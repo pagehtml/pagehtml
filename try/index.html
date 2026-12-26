@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; script-src 'self' 'wasm-unsafe-eval'; frame-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try PageHTML with a Word file</title>
+<meta name="description" content="Turns a Word file into PageHTML, shows its pages, and turns it back into Word. All in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PageHTML">
+<meta property="og:title" content="Try PageHTML with a Word file">
+<meta property="og:description" content="Turns a Word file into PageHTML, shows its pages, and turns it back into Word. All in your browser.">
+<meta property="og:url" content="https://pagehtml.org/try/">
+<meta property="og:image" content="https://pagehtml.org/share.png">
+<meta property="og:image:alt" content="The sign of PageHTML: one page ends and the next begins">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pagehtml.org/try/">
+<link rel="icon" href="../sign.svg">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a class="name" href="../">PageHTML</a><a href="../try/" aria-current="page">Try it</a><a href="../start/">Five minutes</a><a href="../1/core/">The core</a><a href="../build/">Developers</a><a href="../1/tests/">Tests</a><a href="../check/">Checker</a><a href="../licence/">Licence</a></header>
+<main>
+<h1>See your Word document as PageHTML</h1>
+<p class="lead">Choose a Word file and look at its pages. Then take it with you as one HTML file, or turn it back into Word.</p>
+<div id="drop">
+  <p><label class="main" for="file">Choose a Word file</label> <input id="file" type="file" accept=".docx,.html,.htm"> or drop it here</p>
+  <p class="or">No file at hand? <button id="sample" type="button">Use our example</button></p>
+</div>
+<p class="quiet">Everything happens in this page. Your file is not sent anywhere.</p>
+<div id="busy" role="status" aria-live="polite"></div>
+<section id="done" aria-labelledby="name" hidden>
+  <div class="bar">
+    <div><h2 id="name" tabindex="-1"></h2><p id="facts"></p></div>
+    <p class="do"><a class="main" id="html">Download HTML</a> <a class="main second" id="word" href="#name">Download Word</a></p>
+  </div>
+  <iframe id="pages" class="demo" title="The pages of your document" sandbox="allow-scripts"></iframe>
+  <h3>What to try next</h3>
+  <ul>
+    <li><strong>Open the HTML file.</strong> It opens in any browser, with no internet, and shows these same pages.</li>
+    <li><strong>Open the Word file.</strong> It is made from the HTML file. Edit it in Word and drop it here again.</li>
+    <li><strong>Look inside.</strong> Open the HTML file in a text editor: the text, the notes and the styles are plain HTML and CSS.</li>
+  </ul>
+  <details id="told"><summary></summary><ul></ul></details>
+</section>
+<noscript><p>This page needs JavaScript, for your file is converted here and not on a server.</p></noscript>
+<p class="quiet"><a href="notices.txt">Licences of what this page is built with</a></p>
+<script type="module" src="try.js"></script>
+
+</main>
+<footer>© Yechiel Ben David. <a href="../licence/">Licence</a>. <a href="https://github.com/pagehtml/pagehtml/issues">Comments and errors</a>. <a href="https://github.com/pagehtml/pagehtml">Source</a>.</footer>
+</body>
+</html>

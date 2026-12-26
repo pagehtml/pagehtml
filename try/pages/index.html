@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<title>The pages of a document</title>
+</head>
+<body>
+<script>
+// A file is shown here in a frame of its own: it may draw itself, and may ask nothing of any address.
+addEventListener('message', (e) => { if (e.source !== parent || typeof e.data !== 'string') return; document.open(); document.write(e.data); document.close(); });
+parent.postMessage('ready', '*');
+</script>
+</body>
+</html>
