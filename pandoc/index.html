@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PageHTML from Pandoc</title>
+<meta name="description" content="Makes PageHTML files from Markdown, Word and all that Pandoc reads.">
+<link rel="canonical" href="https://pagehtml.org/pandoc/">
+<link rel="icon" href="../sign.svg">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a class="name" href="../">PageHTML</a><a href="../start/">Five minutes</a><a href="../1/core/">The core</a><a href="../build/">Developers</a><a href="../1/tests/">Tests</a><a href="../check/">Checker</a><a href="../licence/">Licence</a></header>
+<main>
+<h1 id="pagehtml-from-pandoc">PageHTML from Pandoc</h1>
+<p><a href="https://pandoc.org">Pandoc</a> turns documents from one format into another. With this writer it makes <a href="https://pagehtml.org">PageHTML</a> files from Markdown, Word, LaTeX, EPUB and everything else it reads.</p>
+<pre tabindex="0"><code>pandoc book.md -t pagehtml.lua -o book.page.html</code></pre>
+<p>The writer is one file, <a href="../pandoc/pagehtml.lua">pagehtml.lua</a>. Put it beside the document, or give its path after <code>-t</code>. It needs Pandoc 3.7.1 or later, and was tested with 3.15.</p>
+<p>What comes out is one file with its images inside and no script. It follows the core of PageHTML 1.</p>
+<h2 id="a-document">A document</h2>
+<pre tabindex="0"><code>---
+title: A short book
+author: Dana Levi
+lang: en
+papersize: a5
+margin: 18mm
+---
+
+# The first chapter {#one}
+
+Text with a note.^[It goes to the bottom of its page.]
+
+See page [](#one){.pageref}.</code></pre>
+<p>Add <code>--toc</code> for a table of contents, with a reference to the page of each heading.</p>
+<h2 id="settings">Settings</h2>
+<p>Write them at the top of the document, or on the command line as <code>-M name=value</code>.</p>
+<div class="wide"><table><thead><tr><th scope="col">Name</th><th scope="col">What it is</th><th scope="col">When it is not given</th></tr></thead><tbody><tr><td><code>title</code>, <code>subtitle</code>, <code>author</code>, <code>date</code>, <code>abstract</code></td><td>The opening of the document</td><td>Nothing is written</td></tr><tr><td><code>lang</code></td><td>The language, such as <code>en</code> or <code>he</code></td><td><code>und</code>, which is &quot;unknown&quot;</td></tr><tr><td><code>dir</code></td><td><code>rtl</code> or <code>ltr</code></td><td>By the language</td></tr><tr><td><code>papersize</code></td><td><code>a3</code> <code>a4</code> <code>a5</code> <code>a6</code> <code>b5</code> <code>letter</code>, or two lengths: <code>120mm 190mm</code></td><td><code>a4</code></td></tr><tr><td><code>margin</code></td><td>One to four lengths, as in CSS</td><td><code>20mm</code></td></tr><tr><td><code>margin-top</code> and the other sides</td><td>One length</td><td>As <code>margin</code></td></tr><tr><td><code>page-numbers</code></td><td><code>false</code> for none</td><td>At the bottom of each page</td></tr><tr><td><code>fontsize</code></td><td>A length</td><td><code>11pt</code></td></tr><tr><td><code>linestretch</code></td><td>The height of a line, as a number</td><td><code>1.4</code></td></tr><tr><td><code>fonts</code></td><td>Font files to put in the file. See below</td><td>None</td></tr><tr><td><code>css</code></td><td>A style sheet to add, also as <code>--css</code></td><td>None</td></tr><tr><td><code>toc-title</code></td><td>A title above the contents</td><td>None</td></tr></tbody></table></div>
+<p>These options of Pandoc work as well: <code>--toc</code>, <code>--toc-depth</code>, <code>--number-sections</code>, <code>--resource-path</code>, and <code>--top-level-division=chapter</code>, which starts each chapter on a new page.</p>
+<h2 id="fonts">Fonts</h2>
+<p>Lines end in the same places on every computer only when the fonts are in the file. Give TrueType files (<code>.ttf</code>), one for each weight and style:</p>
+<pre tabindex="0"><code>fonts:
+  - Body-Regular.ttf
+  - Body-Bold.ttf
+  - Body-Italic.ttf
+  - file: Mono-Regular.ttf
+    use: code</code></pre>
+<p>The weight and the style are read from the files. The fonts go in only if they cover every character of the document, and only if each allows it to be embedded in a document that can be edited. Otherwise the file is made with no fonts, and the writer says why and which characters are missing. The licence of a font is for you to check.</p>
+<h2 id="page-references-and-page-breaks">Page references and page breaks</h2>
+<div class="wide"><table><thead><tr><th scope="col">To have</th><th scope="col">Write in Markdown</th></tr></thead><tbody><tr><td>The number of a page</td><td><code>[](#one){.pageref}</code></td></tr><tr><td>A new page</td><td><code>\newpage</code> on a line of its own</td></tr></tbody></table></div>
+<p>Pandoc does not make pages, so the number is written as <code>?</code>. A program that makes pages by the standard shows the right one.</p>
+<h2 id="what-changes-on-the-way">What changes on the way</h2>
+<p>The core has a closed list of what a file may hold. For what is not in it, the writer keeps the words and Pandoc prints a warning.</p>
+<div class="wide"><table><thead><tr><th scope="col">In the document</th><th scope="col">In the file</th></tr></thead><tbody><tr><td>An equation</td><td>Text: <code>x² + α</code>, or its TeX where Pandoc cannot write it so</td></tr><tr><td>An image that is not PNG or JPEG, or that is not found</td><td>Its description, in brackets</td></tr><tr><td>Small capitals</td><td>Ordinary letters</td></tr><tr><td>A code block</td><td>A paragraph with ends of lines, and spaces that do not collapse. No colours</td></tr><tr><td><code>(a)</code> or <code>1)</code> in a list</td><td><code>a.</code> or <code>1.</code></td></tr><tr><td>Raw HTML</td><td>Read again as a document, so its text and structure stay where the core has them. A tag inside a line is left out, and its text stays</td></tr><tr><td>A <code>style</code> attribute</td><td>Left out</td></tr><tr><td><code>header-includes</code></td><td>Left out</td></tr><tr><td>A link to <code>javascript:</code></td><td>Its text</td></tr></tbody></table></div>
+<p><code>css</code> is put in as it is. It may break the list of the core, so check the file afterwards:</p>
+<pre tabindex="0"><code>npx @pagehtml/check book.page.html</code></pre>
+<p>For PageHTML that you write yourself inside Markdown, use a raw block or run marked <code>{=pagehtml}</code>. It is not checked either.</p>
+<p>The licence of the writer is the Apache License 2.0.</p>
+</main>
+<footer>© The PageHTML authors. <a href="../licence/">Licence</a>. <a href="https://github.com/pagehtml/pagehtml/issues">Comments and errors</a>. <a href="https://github.com/pagehtml/pagehtml">Source</a>.</footer>
+</body>
+</html>

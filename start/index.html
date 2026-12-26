@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PageHTML in five minutes</title>
+<meta name="description" content="Enough to write a valid PageHTML file.">
+<link rel="canonical" href="https://pagehtml.org/start/">
+<link rel="icon" href="../sign.svg">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a class="name" href="../">PageHTML</a><a href="../start/" aria-current="page">Five minutes</a><a href="../1/core/">The core</a><a href="../build/">Developers</a><a href="../1/tests/">Tests</a><a href="../check/">Checker</a><a href="../licence/">Licence</a></header>
+<main>
+<h1 id="pagehtml-in-five-minutes">PageHTML in five minutes</h1>
+<p>PageHTML is a document with pages, in one HTML file. If you can write HTML, you can already write it. This page is enough to make a valid file. <a href="../1/core/">The core</a> has every rule.</p>
+<h2 id="a-whole-file">A whole file</h2>
+<p>Copy this, change the text, and save it as <code>first.page.html</code>. It opens in any browser.</p>
+<pre tabindex="0"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;pagehtml&quot; content=&quot;1&quot;&gt;
+  &lt;title&gt;A first document&lt;/title&gt;
+  &lt;style&gt;
+    html { line-height: 1.4; font-kerning: none; }
+    body { margin: 0; }
+    img { max-width: 100%; }
+    @page { size: A5; margin: 18mm; @bottom-center { content: counter(page); } }
+    h1 { break-after: avoid; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1 id=&quot;start&quot;&gt;A first document&lt;/h1&gt;
+  &lt;p&gt;Text with a note.&lt;a href=&quot;#n1&quot; role=&quot;doc-noteref&quot;&gt;&lt;sup&gt;1&lt;/sup&gt;&lt;/a&gt;&lt;/p&gt;
+  &lt;aside role=&quot;doc-footnote&quot; id=&quot;n1&quot;&gt;&lt;p&gt;&lt;sup&gt;1&lt;/sup&gt; The note, at the bottom of its page.&lt;/p&gt;&lt;/aside&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p>A browser shows it as one long page, with the note after its paragraph. A program that makes pages by the standard gives it A5 pages, puts the note at the bottom of its page, and numbers the pages.</p>
+<h2 id="the-parts-of-a-document">The parts of a document</h2>
+<div class="wide"><table><thead><tr><th scope="col">To have</th><th scope="col">Write</th></tr></thead><tbody><tr><td>The size of the page and its margins</td><td><code>@page { size: A4; margin: 20mm; }</code></td></tr><tr><td>A page number at the bottom</td><td><code>@bottom-center { content: counter(page); }</code> inside <code>@page</code></td></tr><tr><td>A chapter that starts a new page</td><td><code>h1 { break-before: page; }</code></td></tr><tr><td>A heading that stays with the text after it</td><td><code>h2 { break-after: avoid; }</code></td></tr><tr><td>A document from right to left</td><td><code>&lt;html lang=&quot;he&quot; dir=&quot;rtl&quot;&gt;</code></td></tr><tr><td>An image</td><td><code>&lt;img src=&quot;data:image/png;base64,…&quot; alt=&quot;What it shows&quot;&gt;</code></td></tr></tbody></table></div>
+<p>A footnote is an <code>aside</code> with <code>role=&quot;doc-footnote&quot;</code> and an <code>id</code>, right after the paragraph that calls it. The call is a link to it with <code>role=&quot;doc-noteref&quot;</code>.</p>
+<p>A reference to a page is a link with one more property. The number in it is what a reader shows when it does not make pages:</p>
+<pre tabindex="0"><code>&lt;p&gt;See page &lt;a href=&quot;#there&quot; style=&quot;content: target-counter(attr(href url), page)&quot;&gt;12&lt;/a&gt;.&lt;/p&gt;
+&lt;h2 id=&quot;there&quot;&gt;There&lt;/h2&gt;</code></pre>
+<h2 id="four-things-that-are-different-from-a-web-page">Four things that are different from a web page</h2>
+<ol><li><strong>Everything is inside the file.</strong> Fonts and images are <code>data:</code> URLs. There are no links to style sheets, fonts or images on a server.</li><li><strong>There is no script</strong> in the document.</li><li><strong>The list is closed.</strong> Only the elements, properties and values in <a href="../1/core/#5-styles">the core</a> and in the modules may be used. <code>display: flex</code>, for example, is not in it.</li><li><strong>Say the line height.</strong> <code>line-height: normal</code> differs from browser to browser, so the file must give a number.</li></ol>
+<h2 id="before-you-send-it-to-others">Before you send it to others</h2>
+<p>Put the fonts in the file, so that the lines end in the same places for everyone. Embed a font only if its licence and the file of the font allow it.</p>
+<pre tabindex="0"><code>@font-face { font-family: Body; src: url(data:font/woff;base64,…) format(&quot;woff&quot;); }
+html { font-family: Body, serif; }</code></pre>
+<p>Then check the file. The checker says which rule is broken, and in which line.</p>
+<p class="do"><a class="main" href="../check/">Check a file</a></p>
+</main>
+<footer>© The PageHTML authors. <a href="../licence/">Licence</a>. <a href="https://github.com/pagehtml/pagehtml/issues">Comments and errors</a>. <a href="https://github.com/pagehtml/pagehtml">Source</a>.</footer>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PageHTML: a document with pages, in one HTML file</title>
+<meta name="description" content="An open format for documents with pages, in one HTML file.">
+<link rel="canonical" href="https://pagehtml.org/">
+<link rel="icon" href="./sign.svg">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header><a class="name" href="./">PageHTML</a><a href="./start/">Five minutes</a><a href="./1/core/">The core</a><a href="./build/">Developers</a><a href="./1/tests/">Tests</a><a href="./check/">Checker</a><a href="./licence/">Licence</a></header>
+<main>
+<div class="hero">
+  <div>
+    <h1>A document with pages, in one HTML file</h1>
+    <p class="lead">PageHTML is an open format for books, reports and letters. The file opens in any browser, and people and programs can go on editing it. The standard says how its text becomes pages, so it can come out the same everywhere.</p>
+    <p class="do"><a class="main" href="start/">Write one in five minutes</a> <a href="check/">Check a file</a></p>
+  </div>
+  <svg viewBox="0 0 1024 1024" role="img" aria-label="The sign of PageHTML: one page ends and the next begins"><path class="a" d="M212 96H812V560L512 690 212 560z"/><path class="b" d="M212 656L512 786 812 656V928H212z"/></svg>
+</div>
+<h2>What is in the file</h2>
+<pre><code>&lt;meta name="pagehtml" content="1"&gt;
+@page { size: A5; margin: 18mm; @bottom-center { content: counter(page); } }
+
+&lt;p&gt;Text with a note.&lt;a href="#n1" role="doc-noteref"&gt;&lt;sup&gt;1&lt;/sup&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;aside role="doc-footnote" id="n1"&gt;&lt;p&gt;&lt;sup&gt;1&lt;/sup&gt; The note.&lt;/p&gt;&lt;/aside&gt;</code></pre>
+<p>It is HTML and CSS with a closed list of what may be used. Fonts and images are inside, so nothing is fetched. A new name is added only where HTML, CSS and ARIA have none.</p>
+<h2>For whoever writes a program</h2>
+<table>
+<tr><th scope="row"><a href="build/">Where to start</a></th><td>Which role to choose, in what order to build it, and an example in Go</td></tr>
+<tr><th scope="row"><a href="1/core/">The core</a></th><td>159 rules. Each has a name and an address of its own, and says which programs it binds</td></tr>
+<tr><th scope="row"><a href="1/tests/">The test suite</a></th><td>209 tests that a program in any language can run, with the right result and a wrong one</td></tr>
+<tr><th scope="row"><a href="check/">The checker</a></th><td>In the browser, where your file does not leave your computer, and as a command</td></tr>
+<tr><th scope="row"><a href="pandoc/">From Pandoc</a></th><td>A writer that makes PageHTML from Markdown, Word and all that Pandoc reads</td></tr>
+<tr><th scope="row"><a href="start.txt">For AI tools</a></th><td>The five-minute page as plain text</td></tr>
+</table>
+<h2>Where it stands</h2>
+<p>Edition 1 is a draft for comments. Until it is frozen, any rule may change. The core is written; the modules beyond it, such as columns and tracked changes, have no English text yet.</p>
+<p>Two AI agents wrote a reader and a writer from the text alone, and their files are valid. No person or organization outside the project has done so yet. If you try, please say where the text was not enough.</p>
+<p>PageHTML is not a standard of W3C or of ISO.</p>
+
+</main>
+<footer>© The PageHTML authors. <a href="./licence/">Licence</a>. <a href="https://github.com/pagehtml/pagehtml/issues">Comments and errors</a>. <a href="https://github.com/pagehtml/pagehtml">Source</a>.</footer>
+</body>
+</html>

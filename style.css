@@ -1,0 +1,27 @@
+:root { color-scheme: light dark; --ink: #17324d; --soft: #52677c; --teal: #0b766f; --paper: #fff; --shade: #f1f5f7; --line: #d5dee5; }
+@media (prefers-color-scheme: dark) { :root { --ink: #e8eef4; --soft: #a5b6c6; --teal: #35c9bd; --paper: #0f1d2b; --shade: #182a3c; --line: #2d4358; } }
+* { box-sizing: border-box; }
+html { font: 1.0625rem/1.65 Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif; color: var(--ink); background: var(--paper); scroll-padding-top: 1rem; }
+body { margin: 0; }
+header, main, footer { max-width: 60rem; margin: 0 auto; padding: 0 1.5rem; }
+header, footer, th, .do, .draft, #drop, .toc, #said td { font-family: ui-sans-serif, system-ui, sans-serif; }
+header { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; align-items: baseline; padding-block: 1.25rem; font-size: .95rem; }
+header a { color: var(--ink); text-decoration: none; } header a:hover, header a[aria-current] { color: var(--teal); text-decoration: underline; text-underline-offset: .3em; }
+header .name { font-weight: 700; font-size: 1.15rem; margin-inline-end: auto; }
+.draft { background: #8a3b00; color: #fff; text-align: center; padding: .5rem 1rem; font-size: .9rem; }
+main { padding-block: 2rem 4rem; } main > p, main > ul, main > ol { max-width: 42rem; }
+h1, h2, h3 { line-height: 1.2; text-wrap: balance; } h1 { font-size: clamp(2rem, 5vw, 3.1rem); margin: 0 0 1.25rem; letter-spacing: -.015em; }
+h2 { font-size: 1.6rem; margin: 3rem 0 .75rem; } h3 { font-size: 1.2rem; margin: 2rem 0 .5rem; }
+.lead { font-size: 1.25rem; line-height: 1.5; color: var(--soft); }
+a { color: var(--teal); text-underline-offset: .2em; } :focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+.hero { display: grid; grid-template-columns: 1fr 15rem; gap: 3rem; align-items: center; padding-block: 1.5rem 1rem; } .hero svg { width: 100%; } .hero .a { fill: #0e8f86; } .hero .b { fill: #17324d; }
+@media (prefers-color-scheme: dark) { .hero .a { fill: #19b5a9; } .hero .b { fill: #e8eef4; } }
+@media (max-width: 44rem) { .hero { grid-template-columns: 1fr; } .hero svg { width: 7rem; order: -1; } }
+.do { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center; } .main { display: inline-block; background: var(--teal); color: var(--paper); padding: .6rem 1.1rem; border-radius: .3rem; text-decoration: none; cursor: pointer; }
+code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .86em; } code { overflow-wrap: anywhere; background: var(--shade); padding: .1em .3em; border-radius: .2em; }
+pre { background: var(--shade); padding: 1.1rem 1.25rem; overflow-x: auto; border-radius: .3rem; line-height: 1.5; } pre code { padding: 0; background: none; overflow-wrap: normal; font-size: 1em; }
+.wide, #said > div { overflow-x: auto; } table { border-collapse: collapse; width: 100%; font-size: .95rem; } th, td { text-align: start; vertical-align: top; padding: .55rem .9rem .55rem 0; border-bottom: 1px solid var(--line); } thead th { color: var(--soft); font-weight: 600; } th[scope=row] { white-space: nowrap; }
+.rule { max-width: 46rem; padding: .7rem 0 .7rem 1rem; border-inline-start: 3px solid var(--line); margin: 1rem 0; } .rule:target { border-color: var(--teal); background: var(--shade); } .rule > a:first-child { font-family: ui-monospace, Menlo, monospace; font-size: .86em; font-weight: 700; text-decoration: none; } .rule > em:first-of-type { color: var(--soft); }
+.toc { columns: 2 18rem; padding-inline-start: 1.2rem; font-size: .95rem; }
+#drop { border: 2px dashed var(--line); border-radius: .3rem; padding: 1rem 1.5rem; } #drop.over { border-color: var(--teal); background: var(--shade); } #file { position: absolute; opacity: 0; width: 1px; } #file:focus-visible { outline: none; } label:has(+ #file:focus-visible) { outline: 3px solid var(--ink); outline-offset: 2px; } #said tr.error td:nth-child(2) { font-weight: 700; } #said td:nth-child(3) { overflow-wrap: anywhere; }
+footer { border-top: 1px solid var(--line); padding-block: 1.5rem 3rem; color: var(--soft); font-size: .9rem; }

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; script-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check a PageHTML file</title>
+<meta name="description" content="Checks a file in your browser, without sending it anywhere.">
+<link rel="canonical" href="https://pagehtml.org/check/">
+<link rel="icon" href="../sign.svg">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a class="name" href="../">PageHTML</a><a href="../start/">Five minutes</a><a href="../1/core/">The core</a><a href="../build/">Developers</a><a href="../1/tests/">Tests</a><a href="../check/" aria-current="page">Checker</a><a href="../licence/">Licence</a></header>
+<main>
+<h1>Check a file</h1>
+<p class="lead">The checker says which rule is broken, and in which line. It runs in this page: your file is not sent anywhere.</p>
+<div id="drop">
+  <p><label class="main" for="file">Choose a file</label> <input id="file" type="file" accept=".html,.htm,text/html"> or drop one here</p>
+  <p><label><input id="sealed" type="checkbox"> The file goes to others: also check that all its letters are in its own fonts</label></p>
+</div>
+<div id="said" role="status" aria-live="polite"></div>
+<noscript><p>The checker needs JavaScript. The command <code>npx @pagehtml/check file.html</code> does the same.</p></noscript>
+<script type="module" src="../check.js"></script>
+
+</main>
+<footer>© The PageHTML authors. <a href="../licence/">Licence</a>. <a href="https://github.com/pagehtml/pagehtml/issues">Comments and errors</a>. <a href="https://github.com/pagehtml/pagehtml">Source</a>.</footer>
+</body>
+</html>
