@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@pagehtml/document: PageHTML in JavaScript</title>
+<meta name="description" content="Opens, changes, writes and checks PageHTML files, in Node and in a browser.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PageHTML">
+<meta property="og:title" content="@pagehtml/document: PageHTML in JavaScript">
+<meta property="og:description" content="Opens, changes, writes and checks PageHTML files, in Node and in a browser.">
+<meta property="og:url" content="https://pagehtml.org/document/">
+<meta property="og:image" content="https://pagehtml.org/share.png">
+<meta property="og:image:alt" content="The sign of PageHTML: one page ends and the next begins">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pagehtml.org/document/">
+<link rel="icon" href="../sign.svg">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a class="name" href="../">PageHTML</a><a href="../start/">Five minutes</a><a href="../1/core/">The core</a><a href="../build/">Developers</a><a href="../1/tests/">Tests</a><a href="../check/">Checker</a><a href="../licence/">Licence</a></header>
+<main>
+<h1 id="pagehtmldocument">@pagehtml/document</h1>
+<p class="lead">Opens, changes, writes and checks <a href="https://pagehtml.org">PageHTML</a> files. It works in Node and in a browser, opens no file and no connection, and has no dependencies to install.</p>
+<p><strong>This is version 0:</strong> names may still change.</p>
+<p class="do"><a class="main" href="https://github.com/pagehtml/pagehtml/tree/main/js/open">Source on GitHub</a> <a href="https://www.npmjs.com/package/@pagehtml/document">On npm</a></p>
+<h2 id="read-a-file">Read a file</h2>
+<pre tabindex="0"><code>import { readFileSync } from 'node:fs';
+import { open } from '@pagehtml/document';
+
+const file = open(readFileSync('book.page.html'));
+console.log(file.title, file.language);
+for (const p of file.paragraphs) console.log(p.heading ? `# ${p.text}` : p.text);
+for (const n of file.notes) console.log(n.call, n.paragraphs.map((p) =&gt; p.text).join('\n'));</code></pre>
+<p>Text that the file hides is in <code>hidden</code>, and is not in the paragraphs. In <code>pieces</code>, each paragraph says what is bold, italic, a link, an image or the call of a note.</p>
+<h2 id="change-it">Change it</h2>
+<pre tabindex="0"><code>import { readFileSync, writeFileSync } from 'node:fs';
+import { open } from '@pagehtml/document';
+
+const file = open(readFileSync('book.page.html'));
+const first = file.paragraphs.find((p) =&gt; !p.heading);
+file.replace(first.id, 'draft', 'final');
+file.insertAfter(first.id, 'One more paragraph.');
+if (!file.locked.length) writeFileSync('book-2.page.html', file.save());</code></pre>
+<p>All the rest of the file stays, also what this package does not know. With no change, <code>save()</code> gives the file exactly as it was. A file that does not say its edition is for reading only: <code>locked</code> says why, and <code>save()</code> throws <code>LockedError</code>.</p>
+<p>A file may carry a program that shows it as pages. A changed file is saved without it, since its pages are no longer right. <code>renderer</code> says that there was one.</p>
+<h2 id="write-a-new-one">Write a new one</h2>
+<pre tabindex="0"><code>import { writeFileSync } from 'node:fs';
+import { write } from '@pagehtml/document';
+
+writeFileSync('new.page.html', write({
+  title: 'On Old Maps',
+  language: 'en',
+  page: { size: 'A5', margin: '18mm', numbers: true },
+  blocks: [
+    { heading: 1, text: 'On Old Maps' },
+    { text: ['A map is an ', { text: 'argument', italic: true }, ', not a photograph.', { note: 'So says a teacher of mine.' }] },
+    { list: 'numbered', items: ['The scale.', 'The north.', 'The date.'] },
+    { table: [['Map', 'Year'], ['The first', '1482']], head: 1, caption: 'Two maps' },
+  ],
+}));</code></pre>
+<p>What comes out is valid, or <code>write</code> throws <code>InvalidError</code> with what is not. Footnotes are numbered by their place.</p>
+<p>To have the same lines everywhere, put the fonts in: <code>fonts: [{ family: 'Body', data: readFileSync('body.woff2') }]</code>. Then every character has to be in one of them, and each has to allow being embedded.</p>
+<h2 id="check-a-file">Check a file</h2>
+<pre tabindex="0"><code>import { readFileSync } from 'node:fs';
+import { check } from '@pagehtml/document';
+
+const { valid, findings } = check(readFileSync('book.page.html'), { sealed: true });
+console.log(valid);
+for (const f of findings) console.log(f.line, f.column, f.level, f.rule, f.what);</code></pre>
+<p>It is the same check as <a href="https://pagehtml.org/check/">@pagehtml/check</a>, which is also a command.</p>
+<h2 id="what-it-does-not-do">What it does not do</h2>
+<ul><li>It makes no pages, so it does not know on which page a text is.</li><li><code>write</code> makes files of the core alone. What belongs to a module, such as columns or equations, <code>open</code> reads and keeps, and <code>write</code> does not make.</li><li>In a table whose foot is written before its rows, the text of the foot comes after them.</li><li><code>replace</code> puts in plain text. It cannot make a word bold.</li></ul>
+<h2 id="licence">Licence</h2>
+<p>Apache License 2.0. The notices of what is inside it are in <code>THIRD-PARTY-NOTICES.txt</code>.</p>
+</main>
+<footer>© Yechiel Ben David. <a href="../licence/">Licence</a>. <a href="https://github.com/pagehtml/pagehtml/issues">Comments and errors</a>. <a href="https://github.com/pagehtml/pagehtml">Source</a>.</footer>
+</body>
+</html>

@@ -26,3 +26,6 @@ pre { background: var(--shade); padding: 1.1rem 1.25rem; overflow-x: auto; borde
 .toc { columns: 2 18rem; padding-inline-start: 1.2rem; font-size: .95rem; }
 #drop { border: 2px dashed var(--line); border-radius: .3rem; padding: 1rem 1.5rem; } #drop.over { border-color: var(--teal); background: var(--shade); } #drop .main { margin-inline-end: .6rem; } #file { position: absolute; opacity: 0; width: 1px; } #file:focus-visible { outline: none; } label:has(+ #file:focus-visible) { outline: 3px solid var(--ink); outline-offset: 2px; } #said tr.error td:nth-child(2) { font-weight: 700; } #said td:nth-child(3) { overflow-wrap: anywhere; }
 footer { border-top: 1px solid var(--line); padding-block: 1.5rem 3rem; color: var(--soft); font-size: .9rem; }
+.demo { display: block; width: 100%; height: min(46rem, 85vh); border: 1px solid var(--line); border-radius: .3rem; background: #8a8a8a; }
+/* A page is wider than a telephone: the frame is as wide as a page needs, and drawn small. */
+@media (max-width: 44rem) { .demo { width: 185%; height: 58rem; transform: scale(.54); transform-origin: 0 0; margin-bottom: -26.7rem; } main:has(.demo) { overflow: hidden; } }
