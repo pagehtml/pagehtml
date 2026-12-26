@@ -24,7 +24,7 @@ export declare class LockedError extends Error { readonly reasons: string[] }
 /** Thrown by write(): what was asked for cannot be a valid file. */
 export declare class InvalidError extends Error { readonly findings: Finding[] }
 `);
-  for (const f of ['README.md', 'LICENSE']) writeFileSync(join(OUT, f), readFileSync(join(HERE, f)));
+  for (const f of ['README.md', 'LICENSE', 'NOTICE']) writeFileSync(join(OUT, f), readFileSync(join(HERE, f)));
   const { name, description, version, license } = own;
   // What is published is this folder. The package of the source stays `private`, so it cannot go out by mistake.
   writeFileSync(join(OUT, 'package.json'), `${JSON.stringify({ name, version, description, license, type: 'module', main: 'index.js', types: 'index.d.ts', exports: { '.': { types: './index.d.ts', default: './index.js' } }, engines: { node: '>=20' }, homepage: 'https://pagehtml.org', repository: { type: 'git', url: 'git+https://github.com/pagehtml/pagehtml.git', directory: 'js/open' }, bugs: 'https://github.com/pagehtml/pagehtml/issues', keywords: ['pagehtml', 'html', 'documents', 'footnotes', 'paged-media'], publishConfig: { access: 'public' }, sideEffects: false }, null, 2)}\n`);

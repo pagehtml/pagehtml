@@ -10,7 +10,7 @@ The source of two packages. They work in Node and in a browser.
 | `fonts/` | Reading a font file: what it covers, and whether it may be embedded |
 | `test/` | Runs the [test suite](../tests/README.md) of the standard on the built package, and the examples of its README |
 
-It lays out no pages. A program that does is of its own, and [the guide](../en/build.md) says how to write one.
+It lays out no pages. [The renderer](https://github.com/pagehtml/renderer) does, and [the guide](../en/build.md) says how to write another.
 
 ```sh
 npm ci

@@ -27,7 +27,7 @@ export function* readHtmlSteps(html: string, extraCss: string[] = [], o?: ReadOp
 const CHUNK = 1 << 16;
 
 /** Why a file is not read, in words for whoever opened it. With a `code`, the text of the interface by that name says it, and the message is only for a program. */
-export class FileError extends Error { readonly ours = true; constructor(message: string, readonly code?: 'open.too-deep') { super(message); } }
+export class FileError extends Error { readonly ours = true; constructor(message: string, readonly code?: 'open.too-deep' | 'open.has-code') { super(message); } }
 
 /** How deep elements may stand in one another: as deep as Chrome builds them. The reader goes down by calling itself, and deeper would end it in the middle. */
 const DEEPEST = 512;

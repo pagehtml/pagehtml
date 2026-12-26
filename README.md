@@ -14,6 +14,8 @@ PageHTML is a document with pages, in one HTML file. It opens in any browser, it
 | [js/](js/README.md) | The source of the JavaScript packages: `@pagehtml/document`, that opens, changes and writes a file, and the checker |
 | [pandoc/](pandoc/README.md) | A writer that makes PageHTML from all that Pandoc reads |
 
+A program that shows the pages, `@pagehtml/renderer`, has [a repository of its own](https://github.com/pagehtml/renderer).
+
 To check a file: `npx @pagehtml/check book.page.html`, or [in the browser](https://pagehtml.org/check/). To read or write files from JavaScript: `npm install @pagehtml/document`.
 
 ## Comments

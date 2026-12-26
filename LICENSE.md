@@ -1,6 +1,6 @@
 # Licence of PageHTML
 
-For edition 1, and for what is published with it. Copyright © 2026 The PageHTML authors.
+For edition 1, and for what is published with it. Copyright © 2026 Yechiel Ben David.
 
 ## In short
 
@@ -13,7 +13,14 @@ Anyone may write a program that reads, writes, shows or edits PageHTML, and may 
 | The test suite, with the fonts made for it | [BSD 3-Clause](#bsd-3-clause) |
 | The writer for Pandoc, `pagehtml.lua` | [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) |
 | The example in Go, without its fonts | [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0). The fonts keep their own licence, the SIL Open Font License |
+| The renderer, `@pagehtml/renderer`, and its source | [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0). A renderer that is inside a document carries its licence and credit in it |
 | The JavaScript packages, `@pagehtml/check` and `@pagehtml/document`, and their source | [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0). The notices of what is inside each are in its `THIRD-PARTY-NOTICES.txt` |
+
+## Credit in what is made from the code
+
+All the code is under the Apache License 2.0, and comes with a file named `NOTICE`. Whoever passes on the code, or a program made from it, for money or not, gives with it a copy of the licence and the credit that is in `NOTICE`: in a file, in the documentation, or where the program shows such notices. A file that was changed says so.
+
+> This product includes software from the PageHTML project, by Yechiel Ben David (https://pagehtml.org).
 
 ## Patents
 
@@ -21,7 +28,7 @@ There is no signed patent commitment for the text of the standard yet. CC BY 4.0
 
 ## Credit for a copy or a translation
 
-> PageHTML 1: Core, draft of 26 December 2026, by The PageHTML authors, https://pagehtml.org/1/core/, under CC BY 4.0. [What was changed, or: Translated into … by …. The English text decides.]
+> PageHTML 1: Core, draft of 26 December 2026, by Yechiel Ben David, https://pagehtml.org/1/core/, under CC BY 4.0. [What was changed, or: Translated into … by …. The English text decides.]
 
 ## The name
 
@@ -33,7 +40,7 @@ The standard, the tests and the checker are given as they are, with no warranty 
 
 ## BSD 3-Clause
 
-Copyright © 2026 The PageHTML authors.
+Copyright © 2026 Yechiel Ben David.
 
 Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
 

@@ -27,7 +27,7 @@ export async function buildCheck(): Promise<{ dir: string; bytes: number }> {
   chmodSync(join(OUT, 'cli.js'), 0o755);
   writeFileSync(join(OUT, 'THIRD-PARTY-NOTICES.txt'), `${noticesOf(Object.keys(lib.metafile.inputs).map((f) => join(HERE, f)))}\n`);
   writeFileSync(join(OUT, 'index.d.ts'), `${TYPES}`);
-  for (const f of ['README.md', 'LICENSE']) if (existsSync(join(HERE, f))) writeFileSync(join(OUT, f), readFileSync(join(HERE, f)));
+  for (const f of ['README.md', 'LICENSE', 'NOTICE']) if (existsSync(join(HERE, f))) writeFileSync(join(OUT, f), readFileSync(join(HERE, f)));
   // What is published is this folder. The package of the source stays `private`, so it cannot go out by mistake.
   const { description, version, license } = own;
   writeFileSync(join(OUT, 'package.json'), `${JSON.stringify({ name: own.name, version, description, license, type: 'module', main: 'index.js', types: 'index.d.ts', exports: { '.': { types: './index.d.ts', default: './index.js' } }, bin: { 'pagehtml-check': 'cli.js' }, engines: { node: '>=20' }, homepage: 'https://pagehtml.org', bugs: 'https://github.com/pagehtml/pagehtml/issues', keywords: ['pagehtml', 'html', 'validator', 'documents', 'paged-media'], publishConfig: { access: 'public' }, sideEffects: false }, null, 2)}\n`);
