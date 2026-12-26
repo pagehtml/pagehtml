@@ -1,0 +1,42 @@
+{
+  "rule": "renderer-element",
+  "roles": [
+    "writer"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "check",
+      "valid": "valid.html",
+      "invalid": "invalid.html",
+      "finding": {
+        "rule": "renderer-element",
+        "level": "error",
+        "line": 18,
+        "column": 1
+      }
+    },
+    {
+      "kind": "check",
+      "valid": "valid-2.html",
+      "invalid": "invalid-2.html",
+      "finding": {
+        "rule": "renderer-element",
+        "level": "error",
+        "line": 18,
+        "column": 1
+      }
+    },
+    {
+      "kind": "check",
+      "valid": "valid-3.html",
+      "invalid": "invalid-3.html",
+      "finding": {
+        "rule": "renderer-element",
+        "level": "error",
+        "line": 17,
+        "column": 4
+      }
+    }
+  ]
+}

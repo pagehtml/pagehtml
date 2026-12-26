@@ -1,0 +1,20 @@
+{
+  "rule": "image-type",
+  "roles": [
+    "writer"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "check",
+      "valid": "valid.html",
+      "invalid": "invalid.html",
+      "finding": {
+        "rule": "image-type",
+        "level": "error",
+        "line": 17,
+        "column": 4
+      }
+    }
+  ]
+}

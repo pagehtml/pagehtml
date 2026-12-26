@@ -1,0 +1,42 @@
+{
+  "rule": "link-target",
+  "roles": [
+    "writer"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "check",
+      "valid": "valid.html",
+      "invalid": "invalid.html",
+      "finding": {
+        "rule": "link-target",
+        "level": "error",
+        "line": 17,
+        "column": 7
+      }
+    },
+    {
+      "kind": "check",
+      "valid": "valid-2.html",
+      "invalid": "invalid-2.html",
+      "finding": {
+        "rule": "link-target",
+        "level": "advice",
+        "line": 17,
+        "column": 11
+      }
+    },
+    {
+      "kind": "check",
+      "valid": "valid-3.html",
+      "invalid": "invalid-3.html",
+      "finding": {
+        "rule": "link-target",
+        "level": "error",
+        "line": 17,
+        "column": 7
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "rule": "attr-role",
+  "roles": [
+    "writer"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "check",
+      "valid": "valid.html",
+      "invalid": "invalid.html",
+      "finding": {
+        "rule": "attr-role",
+        "level": "error",
+        "line": 18,
+        "column": 8
+      }
+    }
+  ]
+}

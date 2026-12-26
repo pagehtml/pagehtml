@@ -1,0 +1,24 @@
+{
+  "rule": "file-name-read",
+  "roles": [
+    "reader",
+    "paginator",
+    "editor"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "read",
+      "file": "a-document.txt",
+      "right": {
+        "edition": 1,
+        "text": [
+          "a b"
+        ]
+      },
+      "wrong": {
+        "edition": null
+      }
+    }
+  ]
+}

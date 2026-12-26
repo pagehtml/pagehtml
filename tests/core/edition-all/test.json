@@ -1,0 +1,81 @@
+{
+  "rule": "edition-all",
+  "roles": [
+    "reader",
+    "paginator",
+    "editor"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "read",
+      "file": "file.html",
+      "right": {
+        "edition": 1,
+        "text": [
+          "a"
+        ]
+      },
+      "wrong": {
+        "edition": null
+      }
+    },
+    {
+      "kind": "read",
+      "file": "file-2.html",
+      "right": {
+        "edition": 7,
+        "reported": true,
+        "text": [
+          "a"
+        ]
+      },
+      "wrong": {
+        "edition": 1
+      }
+    },
+    {
+      "kind": "read",
+      "file": "file-3.html",
+      "right": {
+        "edition": 1,
+        "reported": true,
+        "text": [
+          "a"
+        ]
+      },
+      "wrong": {
+        "edition": 1,
+        "reported": false
+      }
+    },
+    {
+      "kind": "read",
+      "file": "file-4.html",
+      "right": {
+        "edition": null,
+        "reported": true,
+        "text": [
+          "a"
+        ]
+      },
+      "wrong": {
+        "edition": 1
+      }
+    },
+    {
+      "kind": "read",
+      "file": "file-5.html",
+      "right": {
+        "edition": null,
+        "reported": true,
+        "text": [
+          "a"
+        ]
+      },
+      "wrong": {
+        "edition": 1
+      }
+    }
+  ]
+}

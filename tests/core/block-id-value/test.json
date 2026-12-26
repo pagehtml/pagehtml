@@ -1,0 +1,31 @@
+{
+  "rule": "block-id-value",
+  "roles": [
+    "writer"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "check",
+      "valid": "valid.html",
+      "invalid": "invalid.html",
+      "finding": {
+        "rule": "block-id-value",
+        "level": "error",
+        "line": 17,
+        "column": 4
+      }
+    },
+    {
+      "kind": "check",
+      "valid": "valid-2.html",
+      "invalid": "invalid-2.html",
+      "finding": {
+        "rule": "block-id-value",
+        "level": "error",
+        "line": 18,
+        "column": 1
+      }
+    }
+  ]
+}

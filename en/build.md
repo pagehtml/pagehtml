@@ -1,0 +1,83 @@
+# Writing a program for PageHTML
+
+For whoever wants a program to read, write, edit or lay out PageHTML files. It says where to start and in what order to go on. The rules are in [the core](core.md), and where this page and the core differ, the core decides.
+
+## Choose a role
+
+A program does not have to do everything. Each rule of the core names the roles that it binds, and [Appendix A](core.md#appendix-a-rules-by-role) lists the rules of each role.
+
+| You want to | Role | Rules | How much work |
+|---|---|---|---|
+| Export documents | Writer | 50 | Little. You need no parser, and only the elements that you use |
+| Search, convert, read aloud | Reader | 22 | Little to middling. An HTML parser, and a part of CSS |
+| Change a document and save it | Editor | 20, and those of a reader and a writer for what it reads and writes | Middling. What you do not know has to stay |
+| Show or print pages | Paginator | 95 | Much. Fonts, lines, tables and footnotes |
+
+The rules are also data, in [core-rules.json](core-rules.json): the identifier, the roles and the level of each.
+
+## A writer
+
+1. Write the file in [five minutes](start.md) from your program. It is valid.
+2. Put in your text. In a text write `&` as `&amp;` and `<` as `&lt;`, and in an attribute also `"` as `&quot;`.
+3. Set `lang` and `dir` by the document, and give a title.
+4. Add what your documents have: headings, lists, images as `data:` URLs, tables, footnotes. For each, look at [the elements](core.md#4-elements-and-attributes) and [the properties](core.md#53-properties). What is not listed there is not allowed.
+5. For a file that others receive, put the fonts in it, by [the rules of fonts](core.md#8-fonts).
+6. Check every kind of document that you make: `npx @pagehtml/check file.page.html`.
+
+If your documents are already in a form that Pandoc reads, [the writer for Pandoc](../pandoc/README.md) may be all that you need.
+
+## A reader
+
+1. **Parse with a real HTML parser** ([file-parse](core.md#file-parse)). Most languages have one. Do not read the file with regular expressions, and run no script.
+2. **Find the edition** in the `meta` ([edition-all](core.md#edition-all)). With an edition that you do not know, go on reading.
+3. **Leave out the renderer part** ([renderer-skip](core.md#renderer-skip)), if it is whole ([renderer-damaged](core.md#renderer-damaged)).
+4. **Work out `display`** for every element ([css-cascade](core.md#css-cascade)). It is the only property that a reader has to resolve: it says what is hidden, and where a paragraph starts and ends ([element-display](core.md#element-display)).
+5. **Join the spaces** ([space-collapse](core.md#space-collapse)), and take a `br` as the end of a line ([space-br](core.md#space-br)).
+6. **Take the notes out of the text**, each with its call ([note-reader](core.md#note-reader)).
+7. **Give the links**, and open only the addresses that are allowed ([link-open](core.md#link-open)).
+8. **Meet something unknown, and go on** ([list-unknown](core.md#list-unknown)). The text in it is still text.
+
+## An editor
+
+Start from a reader and a writer. Then:
+
+1. Keep what you do not know, as it was ([save-unknown](core.md#save-unknown)). It is easiest to change the tree that you parsed, and not to make the file anew.
+2. After a save, the file is the same document but for what was changed ([save-same](core.md#save-same)).
+3. When you cannot keep something, do not write over the file ([save-refuse](core.md#save-refuse)).
+4. Take care of [the lasting names of paragraphs](core.md#45-the-lasting-name-of-a-paragraph).
+
+## A paginator
+
+Do the reader first. Then go in this order, and run the tests of each step before the next:
+
+1. The page and its margins, and text in one font, with lines filled from the start ([6.1 to 6.3](core.md#6-from-text-to-lines)).
+2. Direction and script, if you read Hebrew or Arabic ([6.4](core.md#64-direction-and-script)). It is hard to add later.
+3. The height of a line, and margins between blocks ([6.5](core.md#65-the-size-of-a-line), [6.6](core.md#66-blocks)).
+4. Where a page ends ([7.2](core.md#72-where-a-page-ends)).
+5. Lists, images, and margin boxes with page numbers.
+6. Tables ([7.3](core.md#73-tables)), and then footnotes ([7.4](core.md#74-footnotes)). These two are most of the work.
+
+Use a library for shaping text, such as HarfBuzz, and one for the order of letters in two directions. Your pages do not have to be the same as those of another program ([claim-pages](core.md#claim-pages)).
+
+## Run the test suite
+
+[The suite](../tests/README.md) has a folder for every rule, with files and with the result that is expected, as JSON. There is no code in it, so any language can use it.
+
+1. Go over `tests/core/*/test.json`. Each has a list of `tests`.
+2. Take the tests with the `kind` of your role: `read` for a reader, `pages` for a paginator, `save` for an editor. `check` is for a checker.
+3. Give your program the `file`, and turn what it gives into [the form of the suite](../tests/README.md#what-a-reader-gives).
+4. Compare with `right`. [How a result is compared](../tests/README.md#how-a-result-is-compared) is three simple rules.
+
+For a writer there is nothing to run. Check the files that it makes.
+
+[The example in Go](../example/README.md) does this in `suite_test.go`, in about 80 lines.
+
+## An example
+
+[A reader and a writer in Go](../example/README.md), short enough to read in one sitting. Copy from it what helps.
+
+## Say what your program does
+
+Name the edition, the roles, and the modules besides the core ([claim-roles](core.md#claim-roles)): "PageHTML 1, reader, core". You need no permission and pay nothing.
+
+Where the text of the core was not enough, please say so: that is a fault of the text.

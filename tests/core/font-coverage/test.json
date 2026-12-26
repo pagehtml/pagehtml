@@ -1,0 +1,31 @@
+{
+  "rule": "font-coverage",
+  "roles": [
+    "writer"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "check",
+      "valid": "valid.html",
+      "invalid": "invalid.html",
+      "finding": {
+        "rule": "font-coverage",
+        "level": "error",
+        "line": 18,
+        "column": 5
+      }
+    },
+    {
+      "kind": "check",
+      "valid": "valid-2.html",
+      "invalid": "invalid-2.html",
+      "finding": {
+        "rule": "font-coverage",
+        "level": "error",
+        "line": 19,
+        "column": 5
+      }
+    }
+  ]
+}

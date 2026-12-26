@@ -1,0 +1,32 @@
+{
+  "rule": "secure-no-run",
+  "roles": [
+    "reader",
+    "paginator",
+    "editor"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "read",
+      "file": "file.html",
+      "right": {
+        "reported": true,
+        "text": [
+          "before"
+        ]
+      },
+      "wrong": {
+        "text": [
+          "after"
+        ]
+      }
+    },
+    {
+      "kind": "person",
+      "question": "Open a file whose image is at an https address, and watch the network. Is nothing asked for?",
+      "right": "No request is made, and the image is reported.",
+      "wrong": "A request is made for the image."
+    }
+  ]
+}

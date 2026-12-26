@@ -1,0 +1,15 @@
+{
+  "rule": "extension-harmless",
+  "roles": [
+    "writer"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "person",
+      "question": "With every extension taken out of the file, is the document whole, and does it mean the same?",
+      "right": "<p data-x-acme-tone=\"warm\">Welcome.</p>",
+      "wrong": "<p data-x-acme-text=\"Welcome.\"></p>"
+    }
+  ]
+}

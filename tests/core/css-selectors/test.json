@@ -1,0 +1,20 @@
+{
+  "rule": "css-selectors",
+  "roles": [
+    "writer"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "check",
+      "valid": "valid.html",
+      "invalid": "invalid.html",
+      "finding": {
+        "rule": "css-selectors",
+        "level": "error",
+        "line": 14,
+        "column": 1
+      }
+    }
+  ]
+}

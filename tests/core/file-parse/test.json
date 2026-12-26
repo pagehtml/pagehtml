@@ -1,0 +1,28 @@
+{
+  "rule": "file-parse",
+  "roles": [
+    "reader",
+    "paginator",
+    "editor"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "read",
+      "file": "file.html",
+      "right": {
+        "text": [
+          "a",
+          "b",
+          "c",
+          "d e f g"
+        ]
+      },
+      "wrong": {
+        "text": [
+          "a b c d e f g"
+        ]
+      }
+    }
+  ]
+}

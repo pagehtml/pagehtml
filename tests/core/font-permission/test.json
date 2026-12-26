@@ -1,0 +1,20 @@
+{
+  "rule": "font-permission",
+  "roles": [
+    "writer"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "check",
+      "valid": "valid.html",
+      "invalid": "invalid.html",
+      "finding": {
+        "rule": "font-permission",
+        "level": "error",
+        "line": 8,
+        "column": 1
+      }
+    }
+  ]
+}

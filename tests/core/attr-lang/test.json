@@ -1,0 +1,15 @@
+{
+  "rule": "attr-lang",
+  "roles": [
+    "writer"
+  ],
+  "level": "should",
+  "tests": [
+    {
+      "kind": "person",
+      "question": "Is text in another language in an element with its lang, and text of the other direction in one with its dir?",
+      "right": "<p>He wrote <span lang=\"fr\">Les Misérables</span>.</p>",
+      "wrong": "<p>He wrote Les Misérables.</p>"
+    }
+  ]
+}

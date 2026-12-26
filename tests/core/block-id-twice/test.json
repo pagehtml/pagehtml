@@ -1,0 +1,46 @@
+{
+  "rule": "block-id-twice",
+  "roles": [
+    "reader",
+    "editor"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "read",
+      "file": "file.html",
+      "right": {
+        "names": [
+          "0000000a",
+          null,
+          "0000000b"
+        ]
+      },
+      "wrong": {
+        "names": [
+          "0000000a",
+          "0000000a",
+          "0000000b"
+        ]
+      }
+    },
+    {
+      "kind": "read",
+      "file": "file-2.html",
+      "right": {
+        "names": [
+          "0000000a",
+          null,
+          null
+        ]
+      },
+      "wrong": {
+        "names": [
+          "0000000a",
+          "0000000A",
+          "title"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "rule": "css-place",
+  "roles": [
+    "writer"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "check",
+      "valid": "valid.html",
+      "invalid": "invalid.html",
+      "finding": {
+        "rule": "css-place",
+        "level": "error",
+        "line": 18,
+        "column": 1
+      }
+    },
+    {
+      "kind": "check",
+      "valid": "valid-2.html",
+      "invalid": "invalid-2.html",
+      "finding": {
+        "rule": "css-place",
+        "level": "error",
+        "line": 17,
+        "column": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "rule": "link-open",
+  "roles": [
+    "reader"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "read",
+      "file": "file.html",
+      "right": {
+        "text": [
+          "one two three"
+        ],
+        "links": [
+          {
+            "text": "one",
+            "opens": "https://example.com/"
+          },
+          {
+            "text": "two",
+            "opens": null
+          },
+          {
+            "text": "three",
+            "opens": "#x"
+          }
+        ]
+      },
+      "wrong": {
+        "links": [
+          {
+            "text": "one"
+          },
+          {
+            "text": "two",
+            "opens": "ftp://example.com/"
+          },
+          {
+            "text": "three"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "read",
+      "file": "file-2.html",
+      "right": {
+        "links": [
+          {
+            "opens": "https://example.com/"
+          },
+          {
+            "opens": null
+          },
+          {
+            "opens": null
+          },
+          {
+            "opens": "#b"
+          }
+        ]
+      },
+      "wrong": {
+        "links": [
+          {
+            "opens": null
+          },
+          {
+            "opens": "#c"
+          },
+          {
+            "opens": null
+          },
+          {
+            "opens": "#b"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "read",
+      "file": "file-3.html",
+      "right": {
+        "links": [
+          {
+            "text": "one",
+            "opens": "#%D7%90"
+          }
+        ]
+      },
+      "wrong": {
+        "links": [
+          {
+            "text": "one",
+            "opens": null
+          }
+        ]
+      }
+    }
+  ]
+}

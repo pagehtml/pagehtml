@@ -1,0 +1,28 @@
+{
+  "rule": "access-order",
+  "roles": [
+    "reader",
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "read",
+      "file": "file.html",
+      "right": {
+        "text": [
+          "one",
+          "two",
+          "three"
+        ]
+      },
+      "wrong": {
+        "text": [
+          "two",
+          "one",
+          "three"
+        ]
+      }
+    }
+  ]
+}

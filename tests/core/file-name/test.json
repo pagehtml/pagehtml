@@ -1,0 +1,20 @@
+{
+  "rule": "file-name",
+  "roles": [
+    "writer"
+  ],
+  "level": "should",
+  "tests": [
+    {
+      "kind": "check",
+      "valid": "valid.html",
+      "invalid": "invalid.txt",
+      "finding": {
+        "rule": "file-name",
+        "level": "advice",
+        "line": 1,
+        "column": 1
+      }
+    }
+  ]
+}

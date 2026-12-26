@@ -1,0 +1,20 @@
+{
+  "rule": "file-meta",
+  "roles": [
+    "writer"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "check",
+      "valid": "valid.html",
+      "invalid": "invalid.html",
+      "finding": {
+        "rule": "file-meta",
+        "level": "error",
+        "line": 6,
+        "column": 1
+      }
+    }
+  ]
+}

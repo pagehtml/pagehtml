@@ -1,0 +1,20 @@
+{
+  "rule": "renderer-replace",
+  "roles": [
+    "editor"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "save",
+      "file": "file.html",
+      "edit": {
+        "find": "a",
+        "insert": "b"
+      },
+      "right": "right.html",
+      "wrong": "wrong.html",
+      "why": "The part may be there, be another, or be gone. It may not be there twice."
+    }
+  ]
+}

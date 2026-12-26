@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="pagehtml" content="1">
+<title>Every kind of thing</title>
+<style>
+html { font-size: 11pt; line-height: 1.4; font-kerning: none; }
+body { margin: 0; }
+img { max-width: 100%; }
+@page { size: A5; margin: 15mm 18mm; @bottom-center { content: counter(page); } }
+h1, h2, h3, h4, h5, h6 { line-height: 1.25; margin: 1.2em 0 0.5em; break-after: avoid; }
+p { margin: 0 0 0.6em; }
+strong { font-weight: 700; }
+sup, sub { font-size: 0.7em; line-height: 0; }
+blockquote { margin: 0.6em 2em; }
+ul, ol { margin: 0 0 0.6em; }
+figure { margin: 1em 0; text-align: center; break-inside: avoid; }
+figcaption, caption { font-size: 0.9em; margin: 0.4em 0; }
+table { border-collapse: collapse; margin: 0.6em auto 1em; }
+th, td { padding: 0.25em 0.6em; border-bottom: 0.5pt solid #999; text-align: start; vertical-align: top; }
+aside { font-size: 0.85em; }
+.title, .subtitle, .author, .date { text-align: center; }
+.title { font-size: 1.9em; }
+.subtitle { font-size: 1.25em; }
+.abstract { margin: 1.5em 2em; }
+.code { font-family: monospace; font-size: 0.85em; }
+p.code { background-color: #f3f3f3; padding: 0.6em 0.8em; margin: 0 0 1em; }
+.math { font-style: italic; }
+.break { text-align: center; margin: 1em 0; }
+.term { font-weight: 700; margin: 0; break-after: avoid; }
+.definition { margin-inline-start: 2em; }
+.toc-title { font-weight: 700; font-size: 1.3em; }
+.toc { margin: 0 0 0.2em; }
+.page-break { break-before: page; }
+</style>
+</head>
+<body>
+<h1 class="title">Every kind of <em>thing</em></h1>
+<p class="subtitle">What the writer knows</p>
+<p class="author">First Author</p>
+<p class="author">Second Author</p>
+<p class="date">2026-12-26</p>
+<div class="abstract">
+<p>A short summary with a note.<a href="#fn1" role="doc-noteref"><sup>1</sup></a></p>
+<aside role="doc-footnote" id="fn1"><p><sup>1</sup> Of the abstract.</p></aside>
+</div>
+<nav>
+<p class="toc" style="margin-inline-start: 0.0em"><a href="#first">1 First chapter</a>, <a href="#first" style="content: target-counter(attr(href url), page)">?</a></p>
+<p class="toc" style="margin-inline-start: 1.5em"><a href="#lists">1.1 Lists</a>, <a href="#lists" style="content: target-counter(attr(href url), page)">?</a></p>
+<p class="toc" style="margin-inline-start: 1.5em"><a href="#tables">1.2 Tables</a>, <a href="#tables" style="content: target-counter(attr(href url), page)">?</a></p>
+</nav>
+<h1 id="first">1 First chapter</h1>
+<p>Plain, <em>italic</em>, <strong>bold</strong>, <strong><em>both</em></strong>, <s>struck</s>, <u>under</u>, H<sub>2</sub>O, x<sup>2</sup>, small, “quoted ‘inside’ it”, <span class="code">code  with   spaces</span> &amp; an escaped &lt; sign.
+A hard<br>
+break, <mark class="mark">marked</mark>, <span lang="he" dir="rtl">עברית</span>, and soft hyphens co­operate.</p>
+<p>See <a href="#tables">the tables</a>, page <a class="pageref" href="#tables" style="content: target-counter(attr(href url), page)">?</a>, <a href="https://example.org/?a=1&amp;b=2">a site</a>, a script, <a href="#nowhere">a lost place</a>, ?.</p>
+<p>A note.<a href="#fn2" role="doc-noteref"><sup>2</sup></a> Another<a href="#fn3" role="doc-noteref"><sup>3</sup></a> and <a href="https://example.org">one in a link</a><a href="#fn4" role="doc-noteref"><sup>4</sup></a>.</p>
+<aside role="doc-footnote" id="fn2"><p><sup>2</sup> First paragraph of the note.</p>
+<p>Second paragraph.</p>
+<p class="code" dir="ltr">code in a note</p></aside>
+<aside role="doc-footnote" id="fn3"><p><sup>3</sup> Inline, with a <a href="https://example.org">link</a>.</p></aside>
+<aside role="doc-footnote" id="fn4"><p><sup>4</sup> Called from a link.</p></aside>
+<h2 id="lists">1.1 Lists</h2>
+<ul>
+<li>tight</li>
+<li>two<a href="#fn5" role="doc-noteref"><sup>5</sup></a>
+<aside role="doc-footnote" id="fn5"><p><sup>5</sup> A note of an item.</p></aside>
+<ol>
+<li>inner</li>
+<li>inner</li>
+</ol></li>
+</ul>
+<ol start="3">
+<li><p>from three</p></li>
+<li><p>loose</p>
+<p>with two paragraphs</p></li>
+</ol>
+<ol style="list-style-type: lower-alpha">
+<li>letters</li>
+<li>letters</li>
+</ol>
+<ul>
+<li>☐ to do</li>
+<li>☒ done</li>
+</ul>
+<p class="term">Term</p>
+<div class="definition">
+<p>Its meaning.<a href="#fn6" role="doc-noteref"><sup>6</sup></a></p>
+<aside role="doc-footnote" id="fn6"><p><sup>6</sup> A note of a meaning.</p></aside>
+</div>
+<p class="term">Other</p>
+<div class="definition">
+<p>One.</p>
+</div>
+<div class="definition">
+<p>Two.</p>
+</div>
+<p>A line of verse<br>
+   and one set in</p>
+<blockquote>
+<p>A quotation.</p>
+<ul>
+<li>with a list</li>
+</ul>
+</blockquote>
+<p class="code python" dir="ltr">def f(x):<br>
+    if x:<br>
+<br>
+        return &quot;&lt;b&gt;&quot;  # two  spaces</p>
+<p class="break">* * *</p>
+<div class="page-break"></div>
+<h2 id="tables">1.2 Tables</h2>
+<table>
+<caption>A caption<a href="#fn7" role="doc-noteref"><sup>7</sup></a></caption>
+<thead>
+<tr><th style="text-align: left">Left</th><th style="text-align: right">Right</th><th style="text-align: center">Centre</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">a</td><td style="text-align: right">1</td><td style="text-align: center">x</td></tr>
+<tr><td style="text-align: left">b<a href="#fn8" role="doc-noteref"><sup>8</sup></a>
+<aside role="doc-footnote" id="fn8"><p><sup>8</sup> A note of a cell.</p></aside></td><td style="text-align: right">2</td><td style="text-align: center">y</td></tr>
+</tbody>
+</table>
+<aside role="doc-footnote" id="fn7"><p><sup>7</sup> A note of a caption.</p></aside>
+<table style="table-layout: fixed; width: 33.33%">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead>
+<tr><th><p>Wide</p></th><th><p>Cells</p></th></tr>
+</thead>
+<tbody>
+<tr><td rowspan="2"><p>two rows</p></td><td><ul>
+<li>a list</li>
+<li>in it</li>
+</ul></td></tr>
+<tr><td><p>below</p></td></tr>
+</tbody>
+</table>
+<figure id="fig"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAA8AQAAAACF1kMFAAAAFUlEQVR4nGNYhQoYRvmj/FH+kOEDAOBgVcfqfJiQAAAAAElFTkSuQmCC" alt="A figure with words" style="width: 50%">
+<figcaption>A figure with <em>words</em><a href="#fn9" role="doc-noteref"><sup>9</sup></a></figcaption></figure>
+<aside role="doc-footnote" id="fn9"><p><sup>9</sup> A note of a figure.</p></aside>
+<p>An image <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAA8AQAAAACF1kMFAAAAFUlEQVR4nGNYhQoYRvmj/FH+kOEDAOBgVcfqfJiQAAAAAElFTkSuQmCC" alt="inline" style="height: 20px"> in a line, one that is <span>[not there]</span>, and one of <span>[another kind]</span>.</p>
+<div class="warning" lang="he" dir="rtl">
+<p>פסקה בעברית.</p>
+</div>
+<p>Raw: a<br>
+b K </p>
+<div>
+<p>A box</p>
+</div>
+<p>Math: <span class="math">x² + α</span> and</p>
+<p><span class="math">$$\frac{a}{b}$$</span></p>
+<h6 id="deepest">1.2.0.0.0.1 Deepest</h6>
+<h6 id="not-a-heading">1.2.0.0.0.1.1 Not a heading</h6>
+</body>
+</html>

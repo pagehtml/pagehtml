@@ -1,0 +1,68 @@
+{
+  "title": "מדריך לקורא",
+  "language": "he",
+  "direction": "rtl",
+  "fonts": [
+    {
+      "family": "Frank Ruhl Libre",
+      "weight": 400,
+      "style": "normal",
+      "file": "../fonts/frank-ruhl-libre-hebrew-400-normal.woff"
+    },
+    {
+      "family": "Frank Ruhl Libre",
+      "weight": 400,
+      "style": "normal",
+      "file": "../fonts/frank-ruhl-libre-latin-400-normal.woff"
+    },
+    {
+      "family": "Frank Ruhl Libre",
+      "weight": 700,
+      "style": "normal",
+      "file": "../fonts/frank-ruhl-libre-hebrew-700-normal.woff"
+    },
+    {
+      "family": "Frank Ruhl Libre",
+      "weight": 700,
+      "style": "normal",
+      "file": "../fonts/frank-ruhl-libre-latin-700-normal.woff"
+    }
+  ],
+  "textFont": "Frank Ruhl Libre",
+  "page": {
+    "width": "148mm",
+    "height": "210mm",
+    "margin": "16mm",
+    "number": "bottom center"
+  },
+  "blocks": [
+    {
+      "heading": 1,
+      "text": [
+        "מדריך לקורא"
+      ],
+      "anchor": "guide"
+    },
+    {
+      "paragraph": [
+        "זה עמוד ראשון."
+      ]
+    },
+    {
+      "paragraph": [
+        {
+          "text": "Page 2.",
+          "language": "en",
+          "direction": "ltr"
+        },
+        " ",
+        {
+          "text": "חוזרים לכותרת",
+          "link": "#guide"
+        },
+        "."
+      ],
+      "newPageBefore": true
+    }
+  ]
+}

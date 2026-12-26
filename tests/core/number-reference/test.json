@@ -1,0 +1,42 @@
+{
+  "rule": "number-reference",
+  "roles": [
+    "writer",
+    "editor"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "check",
+      "valid": "valid.html",
+      "invalid": "invalid.html",
+      "finding": {
+        "rule": "number-reference",
+        "level": "error",
+        "line": 17,
+        "column": 4
+      }
+    },
+    {
+      "kind": "check",
+      "valid": "valid-2.html",
+      "invalid": "invalid-2.html",
+      "finding": {
+        "rule": "number-reference",
+        "level": "error",
+        "line": 17,
+        "column": 4
+      }
+    },
+    {
+      "kind": "save",
+      "file": "file.html",
+      "edit": {
+        "do": "pages"
+      },
+      "right": "right.html",
+      "wrong": "wrong.html",
+      "why": "A program that computed the pages writes the number it found."
+    }
+  ]
+}

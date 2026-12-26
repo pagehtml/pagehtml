@@ -1,0 +1,20 @@
+{
+  "rule": "file-encoding",
+  "roles": [
+    "writer"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "check",
+      "valid": "valid.html",
+      "invalid": "invalid.html",
+      "finding": {
+        "rule": "file-encoding",
+        "level": "error",
+        "line": 2,
+        "column": 1
+      }
+    }
+  ]
+}

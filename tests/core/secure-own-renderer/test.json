@@ -1,0 +1,15 @@
+{
+  "rule": "secure-own-renderer",
+  "roles": [
+    "paginator"
+  ],
+  "level": "should",
+  "tests": [
+    {
+      "kind": "person",
+      "question": "Open a file with a renderer part in a program that has a paginator. Are the pages those of the program?",
+      "right": "The pages are drawn by the program, and no script of the file runs.",
+      "wrong": "The scripts of the file draw the pages."
+    }
+  ]
+}

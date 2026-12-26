@@ -1,0 +1,15 @@
+{
+  "rule": "renderer-optional",
+  "roles": [
+    "writer"
+  ],
+  "level": "should",
+  "tests": [
+    {
+      "kind": "person",
+      "question": "Does a file made for mail or for an archive come with no renderer part?",
+      "right": "The last element of the body is a paragraph.",
+      "wrong": "A file made for mail ends in <div hidden data-pagehtml-renderer>."
+    }
+  ]
+}

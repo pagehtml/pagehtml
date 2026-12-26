@@ -1,0 +1,20 @@
+{
+  "rule": "file-self-contained",
+  "roles": [
+    "writer"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "check",
+      "valid": "valid.html",
+      "invalid": "invalid.html",
+      "finding": {
+        "rule": "file-self-contained",
+        "level": "error",
+        "line": 17,
+        "column": 4
+      }
+    }
+  ]
+}

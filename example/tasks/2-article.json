@@ -1,0 +1,236 @@
+{
+  "title": "On Old Maps",
+  "language": "en",
+  "direction": "ltr",
+  "fonts": [
+    {
+      "family": "Arimo",
+      "weight": 400,
+      "style": "normal",
+      "file": "../fonts/arimo-latin-400-normal.woff"
+    },
+    {
+      "family": "Arimo",
+      "weight": 400,
+      "style": "italic",
+      "file": "../fonts/arimo-latin-400-italic.woff"
+    },
+    {
+      "family": "Arimo",
+      "weight": 700,
+      "style": "normal",
+      "file": "../fonts/arimo-latin-700-normal.woff"
+    },
+    {
+      "family": "Arimo",
+      "weight": 700,
+      "style": "italic",
+      "file": "../fonts/arimo-latin-700-italic.woff"
+    }
+  ],
+  "textFont": "Arimo",
+  "page": {
+    "width": "8.5in",
+    "height": "11in",
+    "margin": "1in",
+    "number": "bottom center",
+    "numberOnFirstPage": false,
+    "top": "On Old Maps"
+  },
+  "blocks": [
+    {
+      "heading": 1,
+      "text": [
+        "On Old Maps"
+      ]
+    },
+    {
+      "paragraph": [
+        "A map is an ",
+        {
+          "text": "argument",
+          "italic": true
+        },
+        ", not a photograph.",
+        {
+          "note": "n1"
+        },
+        " It leaves out ",
+        {
+          "text": "most",
+          "bold": true
+        },
+        " of what is there & keeps < 1% of it."
+      ]
+    },
+    {
+      "heading": 2,
+      "text": [
+        "What to look for"
+      ],
+      "anchor": "look"
+    },
+    {
+      "list": "numbered",
+      "startAt": 3,
+      "items": [
+        {
+          "text": [
+            "The scale."
+          ]
+        },
+        {
+          "text": [
+            "The north."
+          ],
+          "items": {
+            "list": "bullets",
+            "items": [
+              {
+                "text": [
+                  "Drawn as an arrow."
+                ]
+              },
+              {
+                "text": [
+                  "Or not drawn at all.",
+                  {
+                    "note": "n2"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "text": [
+            "The date."
+          ]
+        }
+      ]
+    },
+    {
+      "quotation": [
+        [
+          "The edge of the sheet is not the edge of the world."
+        ],
+        [
+          "A mapmaker, to a student."
+        ]
+      ]
+    },
+    {
+      "picture": "plan.png",
+      "alt": "A plan of a small town",
+      "caption": [
+        "Figure 1. The town."
+      ],
+      "width": "60mm"
+    },
+    {
+      "table": {
+        "caption": [
+          "Three maps"
+        ],
+        "columns": 3,
+        "head": [
+          [
+            {
+              "text": [
+                "Name"
+              ]
+            },
+            {
+              "text": [
+                "Size, in cm"
+              ],
+              "acrossColumns": 2
+            }
+          ]
+        ],
+        "rows": [
+          [
+            {
+              "text": [
+                "Harbour"
+              ],
+              "downRows": 2
+            },
+            {
+              "text": [
+                "40"
+              ]
+            },
+            {
+              "text": [
+                "30"
+              ]
+            }
+          ],
+          [
+            {
+              "text": [
+                "42"
+              ]
+            },
+            {
+              "text": [
+                "31"
+              ]
+            }
+          ],
+          [
+            {
+              "text": [
+                "Hills"
+              ]
+            },
+            {
+              "text": [
+                "25"
+              ]
+            },
+            {
+              "text": [
+                "H",
+                {
+                  "text": "2",
+                  "lowered": true
+                }
+              ]
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "paragraph": [
+        "See ",
+        {
+          "text": "the web",
+          "link": "https://example.com/maps?a=1&b=2"
+        },
+        ", and the list on page ",
+        {
+          "pageOf": "look"
+        },
+        "."
+      ]
+    }
+  ],
+  "notes": {
+    "n1": [
+      [
+        "As every school atlas shows."
+      ],
+      [
+        "And this one too."
+      ]
+    ],
+    "n2": [
+      [
+        "Then the top is not always north."
+      ]
+    ]
+  }
+}

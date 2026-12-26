@@ -1,0 +1,21 @@
+{
+  "rule": "font-sealed",
+  "roles": [
+    "writer"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "check",
+      "valid": "valid.html",
+      "invalid": "invalid.html",
+      "finding": {
+        "rule": "font-sealed",
+        "level": "error",
+        "line": 16,
+        "column": 4
+      },
+      "sealed": true
+    }
+  ]
+}

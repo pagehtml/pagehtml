@@ -1,0 +1,15 @@
+{
+  "rule": "access-paginator",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "person",
+      "question": "Read the pages with a screen reader. Is every paragraph read once, whole, in the order of the file, with its headings, lists, tables, links and alt texts?",
+      "right": "A paragraph over two pages is read as one, and the number of the page is not in it.",
+      "wrong": "The number of the page is read in the middle of a sentence."
+    }
+  ]
+}

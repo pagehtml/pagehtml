@@ -1,0 +1,20 @@
+{
+  "rule": "block-id-give",
+  "roles": [
+    "editor"
+  ],
+  "level": "should",
+  "tests": [
+    {
+      "kind": "save",
+      "file": "file.html",
+      "edit": {
+        "find": "a",
+        "insert": "c"
+      },
+      "right": "right.html",
+      "wrong": "wrong.html",
+      "why": "A star stands for any value the rule block-id-value allows."
+    }
+  ]
+}

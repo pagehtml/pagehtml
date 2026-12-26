@@ -1,0 +1,39 @@
+{
+  "rule": "check-report",
+  "roles": [
+    "checker"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "report",
+      "file": "file.html",
+      "right": [
+        {
+          "rule": "file-title",
+          "level": "advice"
+        },
+        {
+          "rule": "file-html",
+          "level": "error",
+          "line": 16,
+          "column": 14
+        },
+        {
+          "rule": "list-closed",
+          "level": "error",
+          "line": 17,
+          "column": 11
+        }
+      ],
+      "wrong": [
+        {
+          "rule": "list-closed",
+          "level": "error",
+          "line": 17,
+          "column": 11
+        }
+      ]
+    }
+  ]
+}

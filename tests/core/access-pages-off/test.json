@@ -1,0 +1,15 @@
+{
+  "rule": "access-pages-off",
+  "roles": [
+    "reader"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "person",
+      "question": "Can the text be read with no pages, larger and in other colours, and is the file the same after?",
+      "right": "Larger letters are shown, and the bytes of the file did not change.",
+      "wrong": "The size that the one who reads chose was written into the file."
+    }
+  ]
+}

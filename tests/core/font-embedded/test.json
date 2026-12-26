@@ -1,0 +1,20 @@
+{
+  "rule": "font-embedded",
+  "roles": [
+    "writer"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "check",
+      "valid": "valid.html",
+      "invalid": "invalid.html",
+      "finding": {
+        "rule": "font-embedded",
+        "level": "error",
+        "line": 9,
+        "column": 1
+      }
+    }
+  ]
+}

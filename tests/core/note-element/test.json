@@ -1,0 +1,20 @@
+{
+  "rule": "note-element",
+  "roles": [
+    "writer"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "check",
+      "valid": "valid.html",
+      "invalid": "invalid.html",
+      "finding": {
+        "rule": "note-element",
+        "level": "error",
+        "line": 18,
+        "column": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "rule": "access-structure",
+  "roles": [
+    "writer"
+  ],
+  "level": "should",
+  "tests": [
+    {
+      "kind": "check",
+      "valid": "valid.html",
+      "invalid": "invalid.html",
+      "finding": {
+        "rule": "access-structure",
+        "level": "advice",
+        "line": 17,
+        "column": 8
+      }
+    }
+  ]
+}

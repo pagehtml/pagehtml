@@ -1,0 +1,18 @@
+{
+  "rule": "claim-roles",
+  "roles": [
+    "writer",
+    "reader",
+    "paginator",
+    "editor"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "person",
+      "question": "Does the claim of conformance name the edition, the roles and the modules?",
+      "right": "PageHTML 1, reader and editor, core and review.",
+      "wrong": "This program supports PageHTML."
+    }
+  ]
+}

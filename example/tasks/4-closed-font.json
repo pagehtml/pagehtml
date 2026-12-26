@@ -1,0 +1,50 @@
+{
+  "title": "A closed font",
+  "language": "en",
+  "direction": "ltr",
+  "fonts": [
+    {
+      "family": "Closed",
+      "weight": 400,
+      "style": "normal",
+      "file": "../fonts/closed.woff"
+    },
+    {
+      "family": "Arimo",
+      "weight": 400,
+      "style": "normal",
+      "file": "../fonts/arimo-latin-400-normal.woff"
+    },
+    {
+      "family": "Arimo",
+      "weight": 400,
+      "style": "italic",
+      "file": "../fonts/arimo-latin-400-italic.woff"
+    },
+    {
+      "family": "Arimo",
+      "weight": 700,
+      "style": "normal",
+      "file": "../fonts/arimo-latin-700-normal.woff"
+    },
+    {
+      "family": "Arimo",
+      "weight": 700,
+      "style": "italic",
+      "file": "../fonts/arimo-latin-700-italic.woff"
+    }
+  ],
+  "textFont": "Closed",
+  "page": {
+    "width": "100mm",
+    "height": "100mm",
+    "margin": "10mm"
+  },
+  "blocks": [
+    {
+      "paragraph": [
+        "plain words"
+      ]
+    }
+  ]
+}

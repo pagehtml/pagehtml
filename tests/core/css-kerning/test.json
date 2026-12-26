@@ -1,0 +1,20 @@
+{
+  "rule": "css-kerning",
+  "roles": [
+    "writer"
+  ],
+  "level": "should",
+  "tests": [
+    {
+      "kind": "check",
+      "valid": "valid.html",
+      "invalid": "invalid.html",
+      "finding": {
+        "rule": "css-kerning",
+        "level": "advice",
+        "line": 7,
+        "column": 8
+      }
+    }
+  ]
+}

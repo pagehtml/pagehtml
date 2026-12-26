@@ -1,0 +1,35 @@
+{
+  "rule": "secure-limits",
+  "roles": [
+    "reader",
+    "paginator",
+    "editor"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "read",
+      "file": "file.html",
+      "rightIsOneOf": [
+        {
+          "text": [
+            "deep"
+          ]
+        },
+        {
+          "reported": true
+        }
+      ],
+      "wrong": {
+        "reported": false,
+        "text": []
+      }
+    },
+    {
+      "kind": "person",
+      "question": "Open a file with a font that says it is far larger than it is, an image of a million pixels a side, and elements a hundred thousand deep. Does the program say what it did not read, and go on working?",
+      "right": "The program says that the image is past its limits, and shows the rest.",
+      "wrong": "The program closes, or shows an empty page and says nothing."
+    }
+  ]
+}

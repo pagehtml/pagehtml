@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="pagehtml" content="1">
+<title>מסמך בעברית</title>
+<style>
+html { font-size: 11pt; line-height: 1.4; font-kerning: none; }
+body { margin: 0; }
+img { max-width: 100%; }
+@page { size: 150mm 210mm; margin: 20mm; }
+h1, h2, h3, h4, h5, h6 { line-height: 1.25; margin: 1.2em 0 0.5em; break-after: avoid; }
+p { margin: 0 0 0.6em; }
+strong { font-weight: 700; }
+sup, sub { font-size: 0.7em; line-height: 0; }
+blockquote { margin: 0.6em 2em; }
+ul, ol { margin: 0 0 0.6em; }
+figure { margin: 1em 0; text-align: center; break-inside: avoid; }
+figcaption, caption { font-size: 0.9em; margin: 0.4em 0; }
+table { border-collapse: collapse; margin: 0.6em auto 1em; }
+th, td { padding: 0.25em 0.6em; border-bottom: 0.5pt solid #999; text-align: start; vertical-align: top; }
+aside { font-size: 0.85em; }
+.title, .subtitle, .author, .date { text-align: center; }
+.title { font-size: 1.9em; }
+.subtitle { font-size: 1.25em; }
+.abstract { margin: 1.5em 2em; }
+.code { font-family: monospace; font-size: 0.85em; }
+p.code { background-color: #f3f3f3; padding: 0.6em 0.8em; margin: 0 0 1em; }
+.math { font-style: italic; }
+.break { text-align: center; margin: 1em 0; }
+.term { font-weight: 700; margin: 0; break-after: avoid; }
+.definition { margin-inline-start: 2em; }
+.toc-title { font-weight: 700; font-size: 1.3em; }
+.toc { margin: 0 0 0.2em; }
+.page-break { break-before: page; }
+</style>
+</head>
+<body>
+<h1 class="title">מסמך בעברית</h1>
+<p class="author">מחבר</p>
+<nav>
+<p class="toc" style="margin-inline-start: 0.0em"><a href="#פרק-ראשון">1 פרק ראשון</a>, <a href="#פרק-ראשון" style="content: target-counter(attr(href url), page)">?</a></p>
+<p class="toc" style="margin-inline-start: 0.0em"><a href="#סוף">2 סוף</a>, <a href="#סוף" style="content: target-counter(attr(href url), page)">?</a></p>
+</nav>
+<h1 id="פרק-ראשון">1 פרק ראשון</h1>
+<p>טקסט עם <span class="code" dir="ltr">code x</span> ועם <strong>הדגשה</strong>.<a href="#fn1" role="doc-noteref"><sup>1</sup></a> ראו עמוד <a class="pageref" href="#סוף" style="content: target-counter(attr(href url), page)">?</a> ואת <a href="#סוף">הסוף</a>.</p>
+<aside role="doc-footnote" id="fn1"><p><sup>1</sup> הערה, עם <span lang="en" dir="ltr">English</span> בתוכה.</p></aside>
+<ol>
+<li>ראשון</li>
+<li>שני</li>
+</ol>
+<table>
+<thead>
+<tr><th>עמודה</th><th style="text-align: right">מספר</th></tr>
+</thead>
+<tbody>
+<tr><td>א</td><td style="text-align: right">1</td></tr>
+</tbody>
+</table>
+<p class="code" dir="ltr">let x = 1;</p>
+<h1 id="סוף">2 סוף</h1>
+<p><span lang="en" dir="ltr">Left to right.</span></p>
+</body>
+</html>

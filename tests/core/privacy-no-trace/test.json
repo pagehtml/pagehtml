@@ -1,0 +1,20 @@
+{
+  "rule": "privacy-no-trace",
+  "roles": [
+    "writer"
+  ],
+  "level": "should",
+  "tests": [
+    {
+      "kind": "check",
+      "valid": "valid.html",
+      "invalid": "invalid.html",
+      "finding": {
+        "rule": "privacy-no-trace",
+        "level": "advice",
+        "line": 17,
+        "column": 1
+      }
+    }
+  ]
+}

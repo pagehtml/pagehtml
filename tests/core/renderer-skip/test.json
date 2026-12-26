@@ -1,0 +1,28 @@
+{
+  "rule": "renderer-skip",
+  "roles": [
+    "reader",
+    "paginator",
+    "editor"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "read",
+      "file": "file.html",
+      "right": {
+        "text": [
+          "a"
+        ],
+        "hidden": [],
+        "reported": false
+      },
+      "wrong": {
+        "text": [
+          "a",
+          "b"
+        ]
+      }
+    }
+  ]
+}

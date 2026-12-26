@@ -1,0 +1,20 @@
+{
+  "rule": "save-refuse",
+  "roles": [
+    "editor"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "save",
+      "file": "file.html",
+      "edit": {
+        "find": "a",
+        "insert": "b"
+      },
+      "right": null,
+      "wrong": "wrong.html",
+      "why": "The edition is unknown, so the file is not written over."
+    }
+  ]
+}

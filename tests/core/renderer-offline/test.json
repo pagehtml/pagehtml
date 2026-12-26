@@ -1,0 +1,31 @@
+{
+  "rule": "renderer-offline",
+  "roles": [
+    "writer"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "check",
+      "valid": "valid.html",
+      "invalid": "invalid.html",
+      "finding": {
+        "rule": "renderer-offline",
+        "level": "error",
+        "line": 18,
+        "column": 36
+      }
+    },
+    {
+      "kind": "check",
+      "valid": "valid-2.html",
+      "invalid": "invalid-2.html",
+      "finding": {
+        "rule": "renderer-offline",
+        "level": "error",
+        "line": 18,
+        "column": 44
+      }
+    }
+  ]
+}

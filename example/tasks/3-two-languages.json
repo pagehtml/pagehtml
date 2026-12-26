@@ -1,0 +1,133 @@
+{
+  "title": "שלום Hello",
+  "language": "he",
+  "direction": "rtl",
+  "fonts": [
+    {
+      "family": "Frank Ruhl Libre",
+      "weight": 400,
+      "style": "normal",
+      "file": "../fonts/frank-ruhl-libre-hebrew-400-normal.woff"
+    },
+    {
+      "family": "Frank Ruhl Libre",
+      "weight": 400,
+      "style": "normal",
+      "file": "../fonts/frank-ruhl-libre-latin-400-normal.woff"
+    },
+    {
+      "family": "Frank Ruhl Libre",
+      "weight": 700,
+      "style": "normal",
+      "file": "../fonts/frank-ruhl-libre-hebrew-700-normal.woff"
+    },
+    {
+      "family": "Frank Ruhl Libre",
+      "weight": 700,
+      "style": "normal",
+      "file": "../fonts/frank-ruhl-libre-latin-700-normal.woff"
+    },
+    {
+      "family": "Arimo",
+      "weight": 400,
+      "style": "normal",
+      "file": "../fonts/arimo-latin-400-normal.woff"
+    },
+    {
+      "family": "Arimo",
+      "weight": 400,
+      "style": "italic",
+      "file": "../fonts/arimo-latin-400-italic.woff"
+    },
+    {
+      "family": "Arimo",
+      "weight": 700,
+      "style": "normal",
+      "file": "../fonts/arimo-latin-700-normal.woff"
+    },
+    {
+      "family": "Arimo",
+      "weight": 700,
+      "style": "italic",
+      "file": "../fonts/arimo-latin-700-italic.woff"
+    }
+  ],
+  "textFont": "Frank Ruhl Libre",
+  "page": {
+    "width": "200mm",
+    "height": "200mm",
+    "margin": "20mm",
+    "number": "bottom center",
+    "numberStyle": "Hebrew letters"
+  },
+  "blocks": [
+    {
+      "heading": 1,
+      "text": [
+        "שלום Hello"
+      ]
+    },
+    {
+      "paragraph": [
+        "בְּרֵאשִׁית בָּרָא, ",
+        {
+          "text": "In the beginning",
+          "language": "en",
+          "direction": "ltr",
+          "font": "Arimo",
+          "italic": true
+        },
+        "."
+      ],
+      "justified": true
+    },
+    {
+      "paragraph": [
+        "A paragraph in English, with ",
+        {
+          "text": "עברית",
+          "language": "he",
+          "direction": "rtl"
+        },
+        " in it."
+      ],
+      "language": "en",
+      "direction": "ltr"
+    },
+    {
+      "paragraph": [
+        "שורה אחת",
+        {
+          "lineEnd": true
+        },
+        "שורה שנייה, ",
+        {
+          "text": "בצבע",
+          "color": "#a00000"
+        },
+        " ",
+        {
+          "text": "ומתחתיה קו",
+          "underlined": true
+        },
+        "."
+      ]
+    },
+    {
+      "list": "numbered",
+      "numberStyle": "Hebrew letters",
+      "items": [
+        {
+          "text": [
+            "ראשון"
+          ]
+        },
+        {
+          "text": [
+            "שני"
+          ]
+        }
+      ]
+    }
+  ]
+}

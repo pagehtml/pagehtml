@@ -1,0 +1,15 @@
+{
+  "rule": "box-overlap",
+  "roles": [
+    "writer"
+  ],
+  "level": "should",
+  "tests": [
+    {
+      "kind": "person",
+      "question": "Can two boxes of one row have text that meets?",
+      "right": "@top-left { content: \"Notes\"; } @top-right { content: counter(page); }",
+      "wrong": "@top-left and @top-right each hold a sentence as wide as the page."
+    }
+  ]
+}

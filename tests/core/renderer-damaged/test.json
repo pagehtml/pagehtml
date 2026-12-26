@@ -1,0 +1,46 @@
+{
+  "rule": "renderer-damaged",
+  "roles": [
+    "reader",
+    "paginator",
+    "editor"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "read",
+      "file": "file.html",
+      "right": {
+        "reported": true,
+        "text": [
+          "a",
+          "b",
+          "c"
+        ]
+      },
+      "wrong": {
+        "text": [
+          "a"
+        ]
+      }
+    },
+    {
+      "kind": "read",
+      "file": "file-2.html",
+      "right": {
+        "reported": true,
+        "text": [
+          "a",
+          "b"
+        ]
+      },
+      "wrong": {
+        "text": [
+          "a",
+          "b"
+        ],
+        "reported": false
+      }
+    }
+  ]
+}

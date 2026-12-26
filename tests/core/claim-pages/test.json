@@ -1,0 +1,15 @@
+{
+  "rule": "claim-pages",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "person",
+      "question": "Does the claim promise pages only by the rules, and not the same pages as another program?",
+      "right": "PageHTML 1, paginator, core.",
+      "wrong": "Breaks every page exactly as other word processors do."
+    }
+  ]
+}

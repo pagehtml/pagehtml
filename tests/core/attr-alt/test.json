@@ -1,0 +1,20 @@
+{
+  "rule": "attr-alt",
+  "roles": [
+    "writer"
+  ],
+  "level": "should",
+  "tests": [
+    {
+      "kind": "check",
+      "valid": "valid.html",
+      "invalid": "invalid.html",
+      "finding": {
+        "rule": "attr-alt",
+        "level": "advice",
+        "line": 17,
+        "column": 4
+      }
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "rule": "hidden-kept",
+  "roles": [
+    "reader",
+    "editor"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "read",
+      "file": "file.html",
+      "right": {
+        "text": [
+          "a",
+          "c e"
+        ],
+        "hidden": [
+          "b",
+          "d"
+        ]
+      },
+      "wrong": {
+        "text": [
+          "a",
+          "b",
+          "c de"
+        ],
+        "hidden": []
+      }
+    },
+    {
+      "kind": "save",
+      "file": "file-2.html",
+      "edit": {
+        "find": "a",
+        "insert": "x"
+      },
+      "right": "right.html",
+      "wrong": "wrong.html"
+    }
+  ]
+}

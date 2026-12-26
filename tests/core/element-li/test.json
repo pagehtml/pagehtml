@@ -1,0 +1,20 @@
+{
+  "rule": "element-li",
+  "roles": [
+    "writer"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "check",
+      "valid": "valid.html",
+      "invalid": "invalid.html",
+      "finding": {
+        "rule": "element-li",
+        "level": "error",
+        "line": 17,
+        "column": 6
+      }
+    }
+  ]
+}

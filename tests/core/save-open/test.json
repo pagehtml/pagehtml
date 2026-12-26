@@ -1,0 +1,15 @@
+{
+  "rule": "save-open",
+  "roles": [
+    "editor"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "person",
+      "question": "Open a file, look at it, and close it. Are its bytes as they were?",
+      "right": "The checksum is the same before and after.",
+      "wrong": "The file has another date and new values of data-pagehtml-block."
+    }
+  ]
+}

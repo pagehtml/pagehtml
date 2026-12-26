@@ -1,0 +1,41 @@
+{
+  "rule": "number-stored",
+  "roles": [
+    "reader"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "read",
+      "file": "file.html",
+      "right": {
+        "text": [
+          "see 12",
+          "b"
+        ]
+      },
+      "wrong": {
+        "text": [
+          "see",
+          "b"
+        ]
+      }
+    },
+    {
+      "kind": "read",
+      "file": "file-2.html",
+      "right": {
+        "text": [
+          "a - 1 - c",
+          "b"
+        ]
+      },
+      "wrong": {
+        "text": [
+          "a -1- c",
+          "b"
+        ]
+      }
+    }
+  ]
+}

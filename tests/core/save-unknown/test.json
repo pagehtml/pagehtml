@@ -1,0 +1,19 @@
+{
+  "rule": "save-unknown",
+  "roles": [
+    "editor"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "save",
+      "file": "file.html",
+      "edit": {
+        "find": "one",
+        "insert": "s"
+      },
+      "right": "right.html",
+      "wrong": "wrong.html"
+    }
+  ]
+}

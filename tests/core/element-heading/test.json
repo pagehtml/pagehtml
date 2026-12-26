@@ -1,0 +1,15 @@
+{
+  "rule": "element-heading",
+  "roles": [
+    "writer"
+  ],
+  "level": "should",
+  "tests": [
+    {
+      "kind": "person",
+      "question": "Is each heading of the document an h1 to h6, by its level?",
+      "right": "<h1>Chapter one</h1>",
+      "wrong": "<p style=\"font-size: 24pt\"><b>Chapter one</b></p>"
+    }
+  ]
+}

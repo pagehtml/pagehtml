@@ -1,0 +1,15 @@
+{
+  "rule": "font-substitute",
+  "roles": [
+    "writer"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "person",
+      "question": "Give the writer a document in a font whose fsType is 0x0002. Is another font in the file, one that covers the text, and is that said?",
+      "right": "The file has a font that may be embedded, and the writer says which font it took the place of.",
+      "wrong": "The file has no font, and nothing is said."
+    }
+  ]
+}
