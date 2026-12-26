@@ -6,6 +6,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PageHTML: a document with pages, in one HTML file</title>
 <meta name="description" content="An open format for documents with pages, in one HTML file.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PageHTML">
+<meta property="og:title" content="PageHTML: a document with pages, in one HTML file">
+<meta property="og:description" content="An open format for documents with pages, in one HTML file.">
+<meta property="og:url" content="https://pagehtml.org/">
+<meta property="og:image" content="https://pagehtml.org/share.png">
+<meta property="og:image:alt" content="The sign of PageHTML: one page ends and the next begins">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://pagehtml.org/">
 <link rel="icon" href="./sign.svg">
 <link rel="stylesheet" href="./style.css">
@@ -22,7 +30,7 @@
   <svg viewBox="0 0 1024 1024" role="img" aria-label="The sign of PageHTML: one page ends and the next begins"><path class="a" d="M212 96H812V560L512 690 212 560z"/><path class="b" d="M212 656L512 786 812 656V928H212z"/></svg>
 </div>
 <h2>What is in the file</h2>
-<pre><code>&lt;meta name="pagehtml" content="1"&gt;
+<pre tabindex="0"><code>&lt;meta name="pagehtml" content="1"&gt;
 @page { size: A5; margin: 18mm; @bottom-center { content: counter(page); } }
 
 &lt;p&gt;Text with a note.&lt;a href="#n1" role="doc-noteref"&gt;&lt;sup&gt;1&lt;/sup&gt;&lt;/a&gt;&lt;/p&gt;
