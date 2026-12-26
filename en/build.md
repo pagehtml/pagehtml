@@ -4,7 +4,7 @@ For whoever wants a program to read, write, edit or lay out PageHTML files. It s
 
 ## In JavaScript, start from a package
 
-`npm install @pagehtml/document` opens a file, changes its text, writes a new one and checks it, in Node and in a browser. [Its source](../js/open/README.md) is open. The rest of this page is for whoever writes that in another language, or needs more than it does.
+`npm install @pagehtml/document` opens a file, changes its text, writes a new one and checks it, in Node and in a browser. [Its guide](../js/open/README.md) has an example of each. To show the pages of a file, there is [a renderer](https://pagehtml.org/renderer/): `npm install @pagehtml/renderer`. The rest of this page is for whoever writes that in another language, or needs more than they do.
 
 ## Choose a role
 
