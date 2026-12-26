@@ -1,0 +1,22 @@
+{
+  "name": "pagehtml-js",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "build": "tsx check/node/build.ts && tsx open/node/build.ts",
+    "types": "tsc -p .",
+    "test": "npm run build && npm run types && tsx test/run.ts"
+  },
+  "devDependencies": {
+    "@types/node": "25.9.13",
+    "esbuild": "0.25.12",
+    "fflate": "0.8.4",
+    "parse5": "8.1.1",
+    "tsx": "4.23.16",
+    "typescript": "5.7.3"
+  },
+  "overrides": {
+    "entities": "9.0.0"
+  }
+}

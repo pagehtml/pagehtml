@@ -13,7 +13,7 @@ Anyone may write a program that reads, writes, shows or edits PageHTML, and may 
 | The test suite, with the fonts made for it | [BSD 3-Clause](#bsd-3-clause) |
 | The writer for Pandoc, `pagehtml.lua` | [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) |
 | The example in Go, without its fonts | [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0). The fonts keep their own licence, the SIL Open Font License |
-| The checker, `@pagehtml/check` | [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0). The notices of what is inside it are in `THIRD-PARTY-NOTICES.txt` |
+| The JavaScript packages, `@pagehtml/check` and `@pagehtml/document`, and their source | [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0). The notices of what is inside each are in its `THIRD-PARTY-NOTICES.txt` |
 
 ## Patents
 

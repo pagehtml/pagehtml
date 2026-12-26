@@ -1,0 +1,8 @@
+{
+  "name": "@pagehtml/document",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Reads, changes, writes and checks PageHTML files",
+  "license": "Apache-2.0",
+  "type": "module"
+}

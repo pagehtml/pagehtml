@@ -2,6 +2,10 @@
 
 For whoever wants a program to read, write, edit or lay out PageHTML files. It says where to start and in what order to go on. The rules are in [the core](core.md), and where this page and the core differ, the core decides.
 
+## In JavaScript, start from a package
+
+`npm install @pagehtml/document` opens a file, changes its text, writes a new one and checks it, in Node and in a browser. [Its source](../js/open/README.md) is open. The rest of this page is for whoever writes that in another language, or needs more than it does.
+
 ## Choose a role
 
 A program does not have to do everything. Each rule of the core names the roles that it binds, and [Appendix A](core.md#appendix-a-rules-by-role) lists the rules of each role.

@@ -11,9 +11,10 @@ PageHTML is a document with pages, in one HTML file. It opens in any browser, it
 | [en/build.md](en/build.md) | Writing a program: which role to choose, in what order to build it, and how to test it |
 | [tests/](tests/README.md) | Files and expected results for every rule. A program in any language can be held against them |
 | [example/](example/README.md) | A reader and a writer in Go, to read and copy from |
+| [js/](js/README.md) | The source of the JavaScript packages: `@pagehtml/document`, that opens, changes and writes a file, and the checker |
 | [pandoc/](pandoc/README.md) | A writer that makes PageHTML from all that Pandoc reads |
 
-To check a file: `npx @pagehtml/check book.page.html`, or [in the browser](https://pagehtml.org/check/).
+To check a file: `npx @pagehtml/check book.page.html`, or [in the browser](https://pagehtml.org/check/). To read or write files from JavaScript: `npm install @pagehtml/document`.
 
 ## Comments
 
