@@ -68,6 +68,7 @@
   { "id": "line-shrink", "roles": ["paginator"], "level": "must" },
   { "id": "line-stretch", "roles": ["paginator"], "level": "must" },
   { "id": "bidi-uax9", "roles": ["paginator"], "level": "must" },
+  { "id": "bidi-note", "roles": ["paginator"], "level": "must" },
   { "id": "bidi-align", "roles": ["paginator"], "level": "must" },
   { "id": "script-common", "roles": ["paginator"], "level": "must" },
   { "id": "script-separate", "roles": ["paginator"], "level": "must" },

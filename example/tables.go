@@ -13,6 +13,7 @@ font-kerning	elements, @page, margin boxes	none | auto | normal
 letter-spacing	elements, @page, margin boxes	normal | <length>
 line-height	elements, @page, margin boxes	<number [0,∞]> | <length [0,∞]> | <percentage [0,∞]>
 color	elements, @page, margin boxes	<color>
+unicode-bidi	elements	isolate
 direction	elements, @page, margin boxes	rtl | ltr
 text-align	elements, @page, margin boxes	start | end | left | right | center | justify
 text-indent	elements	<length> | <percentage>

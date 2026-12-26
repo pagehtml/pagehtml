@@ -26,6 +26,17 @@
         "line": 17,
         "column": 1
       }
+    },
+    {
+      "kind": "check",
+      "valid": "valid-3.html",
+      "invalid": "invalid-3.html",
+      "finding": {
+        "rule": "css-place",
+        "level": "error",
+        "line": 17,
+        "column": 1
+      }
     }
   ]
 }
