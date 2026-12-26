@@ -99,7 +99,7 @@ export function write(d: NewDocument): string {
     ...(d.blocks.some((b) => 'table' in b) ? ['table { border-collapse: collapse; }', 'td, th { border: 0.5pt solid #808080; padding: 3pt 5pt; text-align: start; vertical-align: top; }'] : []),
   ].join('\n');
   const html = `<!DOCTYPE html>\n<html lang="${esc(d.language)}" dir="${css('a direction', direction, 'rtl|ltr')}">\n<head>\n<meta charset="utf-8">\n<meta name="pagehtml" content="1">\n<title>${esc(d.title)}</title>\n<style>\n${sheet}\n</style>\n</head>\n<body>\n${body}\n</body>\n</html>\n`;
-  const wrong = check(html, { sealed: !!d.fonts?.length }).findings.filter((f) => f.level === 'error');
+  const wrong = check(html, { sealed: !!d.fonts?.length }).findings.filter((f) => f.level === 'error' || /^font-permission/.test(f.rule));
   if (wrong.length) throw new InvalidError(wrong);
   return html;
 }

@@ -11,7 +11,7 @@
       "invalid": "invalid.html",
       "finding": {
         "rule": "font-permission-unknown",
-        "level": "error",
+        "level": "advice",
         "line": 8,
         "column": 1
       }
@@ -22,7 +22,7 @@
       "invalid": "invalid-2.html",
       "finding": {
         "rule": "font-permission-unknown",
-        "level": "error",
+        "level": "advice",
         "line": 8,
         "column": 1
       }

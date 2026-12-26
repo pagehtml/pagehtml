@@ -11,7 +11,7 @@
       "invalid": "invalid.html",
       "finding": {
         "rule": "font-permission",
-        "level": "error",
+        "level": "advice",
         "line": 8,
         "column": 1
       }

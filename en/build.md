@@ -4,7 +4,7 @@ For whoever wants a program to read, write, edit or lay out PageHTML files. It s
 
 ## In JavaScript, start from a package
 
-`npm install @pagehtml/document` opens a file, changes its text, writes a new one and checks it, in Node and in a browser. [Its guide](../js/open/README.md) has an example of each. To show the pages of a file, there is [a renderer](https://pagehtml.org/renderer/): `npm install @pagehtml/renderer`. The rest of this page is for whoever writes that in another language, or needs more than they do.
+`npm install @pagehtml/document` opens a file, changes its text, writes a new one and checks it, in Node and in a browser. [Its guide](../js/open/README.md) has an example of each. To show the pages of a file, there is [a renderer](https://pagehtml.org/renderer/): `npm install @pagehtml/renderer`. To make a PDF of it, there is [another](https://pagehtml.org/pdf/): `npm install @pagehtml/pdf`. The rest of this page is for whoever writes that in another language, or needs more than they do.
 
 ## Choose a role
 
@@ -15,7 +15,7 @@ A program does not have to do everything. Each rule of the core names the roles 
 | Export documents | Writer | 50 | Little. You need no parser, and only the elements that you use |
 | Search, convert, read aloud | Reader | 22 | Little to middling. An HTML parser, and a part of CSS |
 | Change a document and save it | Editor | 20, and those of a reader and a writer for what it reads and writes | Middling. What you do not know has to stay |
-| Show or print pages | Paginator | 96 | Much. Fonts, lines, tables and footnotes |
+| Show or print pages | Paginator | 97 | Much. Fonts, lines, tables and footnotes |
 
 The rules are also data, in [core-rules.json](core-rules.json): the identifier, the roles and the level of each.
 

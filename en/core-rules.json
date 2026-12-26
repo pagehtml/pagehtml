@@ -114,6 +114,7 @@
   { "id": "table-pages", "roles": ["paginator"], "level": "must" },
   { "id": "table-row-tall", "roles": ["paginator"], "level": "must" },
   { "id": "table-head", "roles": ["paginator"], "level": "must" },
+  { "id": "table-head-alone", "roles": ["paginator"], "level": "must" },
   { "id": "table-caption", "roles": ["writer"], "level": "must" },
   { "id": "table-caption-place", "roles": ["paginator"], "level": "must" },
   { "id": "note-element", "roles": ["writer"], "level": "must" },
