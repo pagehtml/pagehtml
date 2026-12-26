@@ -684,6 +684,7 @@ function Writer(doc, opts)
     'p { margin: 0 0 0.6em; }',
     'strong { font-weight: 700; }',
     'sup, sub { font-size: 0.7em; line-height: 0; }',
+    'a[role="doc-noteref"] { unicode-bidi: isolate; }',
     'blockquote { margin: 0.6em 2em; }',
     'ul, ol { margin: 0 0 0.6em; }',
     'figure { margin: 1em 0; text-align: center; break-inside: avoid; }',
