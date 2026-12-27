@@ -1,6 +1,6 @@
 # PageHTML in five minutes
 
-PageHTML is a document with pages, in one HTML file. If you can write HTML, you can already write it. This page is enough to make a valid file. [The core](core.md) has every rule.
+PageHTML is a document with pages, in one HTML file. If you can write HTML, you can already write it. This page is enough to make a valid file. All the rules are in [the core](core.md) and in [its modules](core.md#24-modules).
 
 ## A whole file
 
