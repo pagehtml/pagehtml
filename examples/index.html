@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; script-src 'self'; frame-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; font-src 'self'; script-src 'self'; frame-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PageHTML examples</title>
 <meta name="description" content="Five editable documents with fonts and a viewer.">
@@ -22,10 +22,10 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header><a class="name" dir="ltr" href="../"><img src="../sign.svg" width="34" height="34" alt="">PageHTML</a>
-<nav aria-label="Main"><a href="../examples/" aria-current="page">Examples</a><a href="../try/">Try it</a><a href="../build/">Developers</a><a href="../1/core/">Specification</a><a href="../status/">Status</a></nav>
-<a class="lang" href="../he/examples/" lang="he">עברית</a>
-<details class="menu"><summary>Menu</summary><nav><a href="../examples/" aria-current="page">Examples</a><a href="../try/">Try it</a><a href="../build/">Developers</a><a href="../1/core/">Specification</a><a href="../status/">Status</a><a href="../check/">Checker</a></nav></details></header>
+<header dir="ltr"><a class="name" href="../"><picture><source srcset="../sign-dark.svg" media="(prefers-color-scheme: dark)"><img src="../sign.svg" width="34" height="34" alt=""></picture>PageHTML</a>
+<nav aria-label="Main"><a href="../examples/" aria-current="page">Examples</a><a href="../try/">Try it</a><a href="../build/">Developers</a><a href="../1/core/">Specification</a><a href="../implementations/">Implementations</a><a href="../status/">Status</a></nav>
+<details class="lang"><summary aria-label="Choose language (en)"><span>en</span></summary><ul><li><a href="../he/examples/" hreflang="he" title="עברית">he</a></li></ul></details>
+<details class="menu"><summary>Menu</summary><nav><a href="../examples/" aria-current="page">Examples</a><a href="../try/">Try it</a><a href="../build/">Developers</a><a href="../1/core/">Specification</a><a href="../implementations/">Implementations</a><a href="../status/">Status</a><a href="../check/">Checker</a></nav></details></header>
 <main id="main">
 <h1>Example documents</h1><p class="lead">Choose a document. Each download includes the text, fonts and offline viewer in one editable HTML file.</p><div class="thumbs"><a href="#letter"><img src="letter.png" loading="lazy" alt="">A letter</a><a href="#report"><img src="report.png" loading="lazy" alt="">A report</a><a href="#article"><img src="article.png" loading="lazy" alt="">Two columns</a><a href="#on-old-maps"><img src="on-old-maps.png" loading="lazy" alt="">English and Hebrew</a><a href="#commentary"><img src="commentary.png" loading="lazy" alt="">Two commentaries</a></div>
 <section class="sample" id="letter"><div>
@@ -295,12 +295,12 @@ sup { font-size: 60%; line-height: 0; }
 </code></pre></details></section>
 <h2>Make your own</h2>
 <p class="do"><a href="../start/">Write a file in five minutes</a><a href="../try/">Try a Word document</a></p>
-<aside class="callout"><h3>Want to edit the pages visually?</h3><p>Explore <a href="https://purepages.app/#sample" hreflang="en">PurePages</a>, a word processor built on PageHTML. See how to edit text, lay out a book and save it as one HTML file. In development for Mac and Windows.</p><a href="../implementations/">See all apps and libraries</a></aside>
+<aside class="callout"><h3>Want to edit the pages visually?</h3><p>Explore <a href="https://purepages.app/#sample" hreflang="en">PurePages</a>, a word processor built on PageHTML. See how to edit text, lay out a book and save it as one HTML file. It is free, for Mac, Windows and the web.</p><a href="../implementations/">See all the implementations</a></aside>
 </main>
 <footer><span>© Yechiel Ben David</span>
 <a href="../licence/">Licence</a>
 <a href="../compare/">Other formats</a>
-<a href="../implementations/">Apps and libraries</a>
+<a href="../implementations/">Implementations</a>
 <a href="../check/">Checker</a>
 <a href="../1/tests/">Test suite</a>
 <a href="https://github.com/pagehtml/pagehtml/issues">Feedback</a>

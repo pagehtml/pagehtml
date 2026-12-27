@@ -2,13 +2,13 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; script-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; font-src 'self'; script-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Apps and libraries for PageHTML</title>
+<title>Implementations of PageHTML</title>
 <meta name="description" content="Which programs read, write and show PageHTML, and what each of them does.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PageHTML">
-<meta property="og:title" content="Apps and libraries for PageHTML">
+<meta property="og:title" content="Implementations of PageHTML">
 <meta property="og:description" content="Which programs read, write and show PageHTML, and what each of them does.">
 <meta property="og:url" content="https://pagehtml.org/implementations/">
 <meta property="og:image" content="https://pagehtml.org/share.png">
@@ -22,15 +22,15 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header><a class="name" dir="ltr" href="../"><img src="../sign.svg" width="34" height="34" alt="">PageHTML</a>
-<nav aria-label="Main"><a href="../examples/">Examples</a><a href="../try/">Try it</a><a href="../build/">Developers</a><a href="../1/core/">Specification</a><a href="../status/">Status</a></nav>
-
-<details class="menu"><summary>Menu</summary><nav><a href="../examples/">Examples</a><a href="../try/">Try it</a><a href="../build/">Developers</a><a href="../1/core/">Specification</a><a href="../status/">Status</a><a href="../check/">Checker</a></nav></details></header>
+<header dir="ltr"><a class="name" href="../"><picture><source srcset="../sign-dark.svg" media="(prefers-color-scheme: dark)"><img src="../sign.svg" width="34" height="34" alt=""></picture>PageHTML</a>
+<nav aria-label="Main"><a href="../examples/">Examples</a><a href="../try/">Try it</a><a href="../build/">Developers</a><a href="../1/core/">Specification</a><a href="../implementations/" aria-current="page">Implementations</a><a href="../status/">Status</a></nav>
+<details class="lang"><summary aria-label="Choose language (en)"><span>en</span></summary><ul><li><a href="../he/" hreflang="he" title="עברית">he</a></li></ul></details>
+<details class="menu"><summary>Menu</summary><nav><a href="../examples/">Examples</a><a href="../try/">Try it</a><a href="../build/">Developers</a><a href="../1/core/">Specification</a><a href="../implementations/" aria-current="page">Implementations</a><a href="../status/">Status</a><a href="../check/">Checker</a></nav></details></header>
 <main id="main">
-<h1 id="apps-and-libraries-for-pagehtml">Apps and libraries for PageHTML</h1>
+<h1 id="implementations-of-pagehtml">Implementations of PageHTML</h1>
 <p>This is a list of the programs that read, write or show PageHTML, and of what each of them does. The tests of the standard are <a href="../1/tests/">open to all</a>, so anyone can check what is said here.</p>
 <h2 id="desktop-apps">Desktop apps</h2>
-<div class="wide" role="region" tabindex="0" aria-label="Table 1. Program / What it does with PageHTML / For"><table><thead><tr><th scope="col">Program</th><th scope="col">What it does with PageHTML</th><th scope="col">For</th></tr></thead><tbody><tr><td><a href="https://purepages.app/">PurePages</a></td><td>A word processor that works in PageHTML: opens, edits, lays out the pages, and saves. In development</td><td>Mac and Windows</td></tr><tr><td><a href="https://www.bdtech.app/apps/purebook">PureBook</a></td><td>Turns a Word file into a designed book. Opens PageHTML files, and saves a book as PageHTML</td><td>Mac and Windows</td></tr></tbody></table></div>
+<div class="wide" role="region" tabindex="0" aria-label="Table 1. Program / What it does with PageHTML / For"><table><thead><tr><th scope="col">Program</th><th scope="col">What it does with PageHTML</th><th scope="col">For</th></tr></thead><tbody><tr><td><a href="https://purepages.app/">PurePages</a></td><td>A word processor that works in PageHTML: opens, edits, lays out the pages, and saves. Free</td><td>Mac, Windows and the web</td></tr><tr><td><a href="https://www.bdtech.app/apps/purebook">PureBook</a></td><td>Turns a Word file into a designed book. Opens PageHTML files, and saves a book as PageHTML</td><td>Mac and Windows</td></tr></tbody></table></div>
 <p><a href="../try/">Try a document now in the browser</a></p><h2 id="for-developers">For developers</h2>
 <div class="wide" role="region" tabindex="0" aria-label="Table 2. Program / Roles / What it has"><table><thead><tr><th scope="col">Program</th><th scope="col">Roles</th><th scope="col">What it has</th></tr></thead><tbody><tr><td><a href="../document/">@pagehtml/document</a></td><td>Reader, writer, editor</td><td>Reads files with modules and keeps what is in them. Writes the core alone</td></tr><tr><td><a href="../renderer/">@pagehtml/renderer</a></td><td>Paginator</td><td>The core and the modules</td></tr><tr><td><a href="../pdf/">@pagehtml/pdf</a></td><td>Paginator</td><td>The core and the modules, as a PDF</td></tr><tr><td><a href="../word/">@pagehtml/word</a></td><td>Writer, reader</td><td>From Word and to Word, with conversion notices</td></tr><tr><td><a href="../check/">@pagehtml/check</a></td><td>Checker</td><td>The core and the modules</td></tr><tr><td><a href="../pandoc/">The writer for Pandoc</a></td><td>Writer</td><td>The core</td></tr><tr><td><a href="https://github.com/pagehtml/pagehtml/tree/main/example">The example in Go</a></td><td>Reader, writer</td><td>The core. Written from the text of the standard alone, by an AI agent</td></tr></tbody></table></div>
 <h2 id="results">Compatibility results</h2><p><a href="https://github.com/pagehtml/pagehtml/tree/7b3656552b6da1f61732ec15c7914a0d4967961c/en">27 December draft</a> · <a href="https://github.com/pagehtml/pagehtml/tree/7b3656552b6da1f61732ec15c7914a0d4967961c/tests">Matching tests</a>. Results below describe individual exercises, not full conformance. Projects sharing a layout engine count once for that engine.</p>
@@ -52,7 +52,7 @@
 <footer><span>© Yechiel Ben David</span>
 <a href="../licence/">Licence</a>
 <a href="../compare/">Other formats</a>
-<a href="../implementations/">Apps and libraries</a>
+<a href="../implementations/">Implementations</a>
 <a href="../check/">Checker</a>
 <a href="../1/tests/">Test suite</a>
 <a href="https://github.com/pagehtml/pagehtml/issues">Feedback</a>

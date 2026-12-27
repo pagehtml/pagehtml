@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; script-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; font-src 'self'; script-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Test suite for PageHTML 1</title>
 <meta name="description" content="Check your implementation against expected results.">
@@ -22,10 +22,10 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header><a class="name" dir="ltr" href="../../"><img src="../../sign.svg" width="34" height="34" alt="">PageHTML</a>
-<nav aria-label="Main"><a href="../../examples/">Examples</a><a href="../../try/">Try it</a><a href="../../build/">Developers</a><a href="../../1/core/">Specification</a><a href="../../status/">Status</a></nav>
-
-<details class="menu"><summary>Menu</summary><nav><a href="../../examples/">Examples</a><a href="../../try/">Try it</a><a href="../../build/">Developers</a><a href="../../1/core/">Specification</a><a href="../../status/">Status</a><a href="../../check/">Checker</a></nav></details></header>
+<header dir="ltr"><a class="name" href="../../"><picture><source srcset="../../sign-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../sign.svg" width="34" height="34" alt=""></picture>PageHTML</a>
+<nav aria-label="Main"><a href="../../examples/">Examples</a><a href="../../try/">Try it</a><a href="../../build/">Developers</a><a href="../../1/core/">Specification</a><a href="../../implementations/">Implementations</a><a href="../../status/">Status</a></nav>
+<details class="lang"><summary aria-label="Choose language (en)"><span>en</span></summary><ul><li><a href="../../he/" hreflang="he" title="עברית">he</a></li></ul></details>
+<details class="menu"><summary>Menu</summary><nav><a href="../../examples/">Examples</a><a href="../../try/">Try it</a><a href="../../build/">Developers</a><a href="../../1/core/">Specification</a><a href="../../implementations/">Implementations</a><a href="../../status/">Status</a><a href="../../check/">Checker</a></nav></details></header>
 <main id="main">
 <h1 id="the-test-suite">The test suite</h1><p class="lead">664 automated cases and 59 questions for human review. Pick the tests for your roles and modules.</p>
 <p class="do"><a class="main" href="../tests.zip" download>Download the suite</a><a href="results.md" download>Report template</a><a href="https://github.com/pagehtml/pagehtml/issues/new?title=Implementation%20report&amp;body=Program%20and%20public%20URL%0AVersion%20%2F%20roles%20%2F%20modules%0AShared%20and%20independent%20components%0ASuite%20revision%20%2F%20command%0APassed%2C%20failed%2C%20skipped%0AWhere%20the%20draft%20was%20unclear%0ASmall%20public%20example%20(no%20confidential%20documents)">Share a result</a></p>
@@ -84,7 +84,7 @@ print("note-reader passed")</code></pre></details>
 <footer><span>© Yechiel Ben David</span>
 <a href="../../licence/">Licence</a>
 <a href="../../compare/">Other formats</a>
-<a href="../../implementations/">Apps and libraries</a>
+<a href="../../implementations/">Implementations</a>
 <a href="../../check/">Checker</a>
 <a href="../../1/tests/">Test suite</a>
 <a href="https://github.com/pagehtml/pagehtml/issues">Feedback</a>

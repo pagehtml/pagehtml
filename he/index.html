@@ -2,14 +2,14 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; script-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; font-src 'self'; script-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PageHTML | מסמכים מעומדים בקובץ HTML אחד</title>
-<meta name="description" content="פורמט פתוח לספרים, דוחות ומכתבים.">
+<title>PageHTML | תקן פתוח למסמכים עם עמודים</title>
+<meta name="description" content="תקן פתוח לספרים, דוחות ומכתבים.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PageHTML">
-<meta property="og:title" content="PageHTML | מסמכים מעומדים בקובץ HTML אחד">
-<meta property="og:description" content="פורמט פתוח לספרים, דוחות ומכתבים.">
+<meta property="og:title" content="PageHTML | תקן פתוח למסמכים עם עמודים">
+<meta property="og:description" content="תקן פתוח לספרים, דוחות ומכתבים.">
 <meta property="og:url" content="https://pagehtml.org/he/">
 <meta property="og:image" content="https://pagehtml.org/share.png">
 <meta property="og:image:alt" content="The sign of PageHTML: one page ends and the next begins">
@@ -22,108 +22,69 @@
 </head>
 <body>
 <a class="skip" href="#main">דילוג לתוכן</a>
-<header><a class="name" dir="ltr" href="../he/"><img src="../sign.svg" width="34" height="34" alt="">PageHTML</a>
-<nav aria-label="ניווט ראשי"><a href="../he/examples/">דוגמאות</a><a href="../he/try/">התנסות</a><a href="../build/">פיתוח</a><a href="../1/core/">מפרט</a><a href="../status/">מצב המפרט</a></nav>
-<a class="lang" href="../" lang="en">English</a>
-<details class="menu"><summary>תפריט</summary><nav><a href="../he/examples/">דוגמאות</a><a href="../he/try/">התנסות</a><a href="../build/">פיתוח</a><a href="../1/core/">מפרט</a><a href="../status/">מצב המפרט</a><a href="../check/">בדיקת קובץ</a></nav></details></header>
+<header dir="ltr"><a class="name" href="../he/"><picture><source srcset="../sign-dark.svg" media="(prefers-color-scheme: dark)"><img src="../sign.svg" width="34" height="34" alt=""></picture>PageHTML</a>
+<nav aria-label="ניווט ראשי"><a href="../he/examples/">דוגמאות</a><a href="../he/try/">התנסות</a><a href="../build/">פיתוח</a><a href="../1/core/">מפרט</a><a href="../implementations/">מימושים</a><a href="../status/">מצב המפרט</a></nav>
+<details class="lang"><summary aria-label="בחירת שפה (he)"><span>he</span></summary><ul><li><a href="../" hreflang="en" title="English">en</a></li></ul></details>
+<details class="menu"><summary>תפריט</summary><nav><a href="../he/examples/">דוגמאות</a><a href="../he/try/">התנסות</a><a href="../build/">פיתוח</a><a href="../1/core/">מפרט</a><a href="../implementations/">מימושים</a><a href="../status/">מצב המפרט</a><a href="../check/">בדיקת קובץ</a></nav></details></header>
 <main id="main">
 <div class="hero">
   <div>
-    <a class="eyebrow" href="../status/">מהדורה ראשונה · טיוטה פתוחה להערות הציבור</a>
-    <h1>מסמך מעומד שאפשר לערוך, בקובץ HTML אחד.</h1>
-    <p class="lead">PageHTML הוא פורמט פתוח לספרים, דוחות ומכתבים. כל מסמך הוא קובץ HTML תקני, עם כללי CSS לעיצוב הטקסט, העמודים והערות השוליים. כשמצרפים מציג לקובץ, כל אחד יכול לקרוא את העמודים בדפדפן גם ללא חיבור לרשת.</p>
-    <p class="do"><a class="main" href="try/">נסו מסמך Word</a> <a href="examples/">לדוגמאות</a></p>
-    <p class="do"><a href="../build/">פיתוח יישום</a> <a href="../1/core/">למפרט באנגלית</a></p>
-    <p class="editor">מעדיפים לערוך ישירות על העמוד? הכירו את <a href="https://purepages.app/he#sample" hreflang="he">PurePages</a>.<br>מעבד התמלילים נמצא בפיתוח עבור Mac ו־Windows.</p>
+    <h1>תקן פתוח למסמכים עם עמודים</h1>
+    <p class="lead">PageHTML הוא מסמך בקובץ HTML אחד. הוא נפתח כעמודים בכל הדפדפנים, הקוד שלו פתוח, ותמיד אפשר לערוך אותו.</p>
+    <p class="do"><a class="main" href="try/">לנסות עם קובץ Word</a> <a href="../1/core/">למפרט (באנגלית)</a></p>
   </div>
-  <section class="sky" aria-label="מסמך אינטראקטיבי">
-<button class="main" id="change" type="button" aria-pressed="false">הוספת פסקה</button>
-<div id="sheets"><img src="../demo/sky.png" width="397" height="491" alt="עמוד עם הערה על כוכב הצפון"><img src="../demo/expanded.png" width="397" height="491" alt="העמוד הראשון עם הפסקה החדשה" hidden><img src="../demo/expanded-2.png" width="397" height="491" alt="ההפניה וההערה עברו יחד לעמוד השני" hidden></div>
-<div id="flow" class="sky-panel" dir="ltr" lang="en" hidden>
-<h3>A map of the night sky</h3>
-<p>On a clear night by the harbour, I use the stars to find my way home. The two at the far edge of the Big Dipper point towards the North Star.</p>
-<p class="extra" hidden>One winter night, an hour after the last ferry, the lights along the quay went out. For the first time I could trace the whole river in the sky, from the mill to the sea. A pair of red lights blinked on the far bank. The boatman knew them as the tower by the old bridge. He could tell the tide by the short, broken line of light the tower made on the water.</p>
-<p>My grandfather taught me to look for the star at the end of the little handle. Sailors call it Polaris.<a href="#n1" role="doc-noteref"><sup>1</sup></a></p>
-<aside role="doc-footnote" id="n1"><p><sup>1</sup> Polaris lies close to the north celestial pole.</p></aside>
-<p>By the time I reach the hill, the lights of the town have hidden all but a handful of stars.</p>
+  <dl class="facts">
+    <div><dt>מהדורה</dt><dd><a href="../status/">ראשונה, טיוטה פתוחה להערות</a></dd></div>
+    <div><dt>הקובץ</dt><dd>מסמך HTML אחד, ושום דבר מחוצה לו</dd></div>
+    <div><dt>כללים</dt><dd>161 בליבה, ועוד 260 בשמונה מודולים לבחירה</dd></div>
+    <div><dt>בדיקות</dt><dd><a href="../1/tests/">664 שרצות אוטומטית</a></dd></div>
+  </dl>
 </div>
-<div id="excerpt" hidden><p class="quiet">תצוגה מקוצרת ללא נתוני הגופנים והמציג. הקובץ המלא זמין להורדה.</p>
-<pre class="sky-panel" tabindex="0"><code>&lt;!DOCTYPE html&gt;
-&lt;html lang="en"&gt;
-&lt;head&gt;
-&lt;meta charset="utf-8"&gt;
-&lt;meta name="pagehtml" content="1"&gt;
-&lt;title&gt;A map of the night sky&lt;/title&gt;
-&lt;style&gt;
-@page { size: 105mm 130mm; margin: 12mm; @bottom-center { content: counter(page); } }
-/* Embedded fonts omitted */
-html { font: 11.5pt/1.4 "Text"; font-kerning: normal; }
-body { margin: 0; }
-h1 { font-size: 20pt; line-height: 1.12; margin: 0 0 12pt; color: #095e58; }
-p { margin: 0 0 8pt; }
-[role="doc-footnote"] { font-size: 9pt; }
-[role="doc-footnote"] p { margin: 0; }
-sup { font-size: 65%; line-height: 0; }
-&lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-&lt;h1&gt;A map of the night sky&lt;/h1&gt;
-&lt;p&gt;On a clear night by the harbour, I use the stars to find my way home. The two at the far edge of the Big Dipper point towards the North Star.&lt;/p&gt;
-&lt;p&gt;My grandfather taught me to look for the star at the end of the little handle. Sailors call it Polaris.&lt;a href="#n1" role="doc-noteref"&gt;&lt;sup&gt;1&lt;/sup&gt;&lt;/a&gt;&lt;/p&gt;
-&lt;aside role="doc-footnote" id="n1"&gt;&lt;p&gt;&lt;sup&gt;1&lt;/sup&gt; Polaris lies close to the north celestial pole.&lt;/p&gt;&lt;/aside&gt;
-&lt;p&gt;By the time I reach the hill, the lights of the town have hidden all but a handful of stars.&lt;/p&gt;
-&lt;/body&gt;
-&lt;/html&gt;
-</code></pre><pre class="sky-panel" tabindex="0" hidden><code>&lt;!DOCTYPE html&gt;
-&lt;html lang="en"&gt;
-&lt;head&gt;
-&lt;meta charset="utf-8"&gt;
-&lt;meta name="pagehtml" content="1"&gt;
-&lt;title&gt;A map of the night sky&lt;/title&gt;
-&lt;style&gt;
-@page { size: 105mm 130mm; margin: 12mm; @bottom-center { content: counter(page); } }
-/* Embedded fonts omitted */
-html { font: 11.5pt/1.4 "Text"; font-kerning: normal; }
-body { margin: 0; }
-h1 { font-size: 20pt; line-height: 1.12; margin: 0 0 12pt; color: #095e58; }
-p { margin: 0 0 8pt; }
-[role="doc-footnote"] { font-size: 9pt; }
-[role="doc-footnote"] p { margin: 0; }
-sup { font-size: 65%; line-height: 0; }
-&lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-&lt;h1&gt;A map of the night sky&lt;/h1&gt;
-&lt;p&gt;On a clear night by the harbour, I use the stars to find my way home. The two at the far edge of the Big Dipper point towards the North Star.&lt;/p&gt;
-&lt;p class="extra"&gt;One winter night, an hour after the last ferry, the lights along the quay went out. For the first time I could trace the whole river in the sky, from the mill to the sea. A pair of red lights blinked on the far bank. The boatman knew them as the tower by the old bridge. He could tell the tide by the short, broken line of light the tower made on the water.&lt;/p&gt;
-&lt;p&gt;My grandfather taught me to look for the star at the end of the little handle. Sailors call it Polaris.&lt;a href="#n1" role="doc-noteref"&gt;&lt;sup&gt;1&lt;/sup&gt;&lt;/a&gt;&lt;/p&gt;
-&lt;aside role="doc-footnote" id="n1"&gt;&lt;p&gt;&lt;sup&gt;1&lt;/sup&gt; Polaris lies close to the north celestial pole.&lt;/p&gt;&lt;/aside&gt;
-&lt;p&gt;By the time I reach the hill, the lights of the town have hidden all but a handful of stars.&lt;/p&gt;
-&lt;/body&gt;
-&lt;/html&gt;
-</code></pre></div>
-<p id="state" aria-live="polite">עמוד אחד · הערת השוליים בעמוד הראשון.</p>
-<div class="do"><button hidden id="flip" type="button"></button>
-<select id="view" aria-label="תצוגת מסמך"><option>עמודים</option><option>טקסט רציף</option><option>קוד HTML מקוצר</option></select>
-<a id="save" href="../demo/sky.page.html" download>הורדת HTML</a></div></section>
+<h2 class="lead-in">למה PageHTML</h2>
+<div class="why">
+  <div><h3>תקן פתוח, על בסיס HTML</h3><p>הכללים כתובים ופתוחים לכולם. הם נשענים על HTML ו־CSS, השפות של דפי האינטרנט. כל אחד רשאי לבנות עליהם, גם במוצר שנמכר.</p><a href="../1/core/">למפרט (באנגלית)</a></div>
+  <div><h3>נפתח בכל הדפדפנים</h3><p>הקובץ נפתח כעמודים ב־Chrome, ב־Edge, ב־Safari וב־Firefox, בלי להתקין דבר ובלי רשת.</p><a href="examples/">לפתוח דוגמה</a></div>
+  <div><h3>קוד פתוח</h3><p>הקוד שמציג את העמודים, בודק קובץ, ממיר מ־Word ומפיק PDF פתוח לכולם, ברישיון Apache 2.0.</p><a href="../implementations/">הספריות וקוד המקור (באנגלית)</a></div>
+  <div><h3>ניתן לעריכה</h3><p>מה ששולחים הוא המסמך עצמו, ולא תמונה שלו. מי שמקבל אותו יכול לשנות אותו בעורך, בתוכנה או בקוד.</p><a href="../start/">לכתוב קובץ בחמש דקות (באנגלית)</a></div>
 </div>
-<h2>מה נשמר בקובץ?</h2>
-<div class="tiles">
-<div><h3>טקסט קריא</h3><p>דפדפן יכול להציג את הטקסט ברצף. בעורך תואם אפשר לשנות את הכותרות, הפסקאות וההערות.</p><a href="../start/">יצירת קובץ ראשון</a></div>
-<div><h3>עמודים לשיתוף</h3><p>צרפו גופנים שמכסים את הטקסט ומציג שקורא את הקובץ גם ללא רשת. במנוע עימוד אחר חלוקת השורות עשויה להשתנות.</p><a href="../compare/">השוואה לפורמטים אחרים</a></div>
-<div><h3>כלי פיתוח</h3><p>אפשר להשתמש בספריות הזמינות או לפתח מימוש עצמאי בשפה שתבחרו על פי המפרט הפתוח.</p><a href="../implementations/">יישומים וספריות</a></div>
+<h2>קובץ והעמודים שלו</h2>
+<section class="specimen" aria-label="קובץ והעמודים שלו">
+<div class="source" dir="ltr"><p class="cap" dir="rtl">בקובץ <span>מקוצר</span></p>
+<ol><li><code><bdi></bdi><i>&lt;!DOCTYPE html&gt;</i><bdi></bdi></code></li><li><code><bdi></bdi><i>&lt;html lang="he" dir="rtl"&gt;</i><bdi></bdi></code></li><li><b>1</b><code><bdi></bdi><i>&lt;meta name="pagehtml" content="1"&gt;</i><bdi></bdi></code></li><li><b>2</b><code>@page { size: 105mm 130mm; margin: 12mm;<br>  @bottom-center { content: counter(page); } }</code></li><li><code><bdi></bdi><i>&lt;h1&gt;</i><bdi>מפת שמי הלילה</bdi><i>&lt;/h1&gt;</i><bdi></bdi></code></li><li><code><bdi></bdi><i>&lt;p&gt;</i><bdi>בלילות בהירים ליד הנמל אני מוצא את הדרך הביתה …</bdi><i>&lt;/p&gt;</i><bdi></bdi></code></li><li id="added" hidden><code><bdi></bdi><i>&lt;p class="extra"&gt;</i><bdi>לילה אחד בחורף, שעה אחרי המעבורת האחרונה, כבו …</bdi><i>&lt;/p&gt;</i><bdi></bdi></code></li><li><b>3</b><code><bdi></bdi><i>&lt;p&gt;</i><bdi>סבא לימד אותי לחפש את הכוכב שבקצה הידית …</bdi><br>  <bdi></bdi><i>&lt;a href="#n1" role="doc-noteref"&gt;</i><bdi></bdi><i>&lt;sup&gt;</i><bdi>1</bdi><i>&lt;/sup&gt;</i><bdi></bdi><i>&lt;/a&gt;</i><bdi></bdi><i>&lt;/p&gt;</i><bdi></bdi></code></li><li><b>4</b><code><bdi></bdi><i>&lt;aside role="doc-footnote" id="n1"&gt;</i><bdi></bdi><i>&lt;p&gt;</i><bdi></bdi><i>&lt;sup&gt;</i><bdi>1</bdi><i>&lt;/sup&gt;</i><bdi> פולריס נמצא קרוב לקוטב השמיים הצפוני.</bdi><i>&lt;/p&gt;</i><bdi></bdi><i>&lt;/aside&gt;</i><bdi></bdi></code></li></ol></div>
+<div class="desk"><p class="cap">בדפדפן</p>
+<div id="sheets"><figure><img src="../demo/sky-he.png" width="397" height="491" alt="עמוד אחד עם הערת שוליים על פולריס"><svg viewBox="0 0 100 124" aria-hidden="true"><circle cx="95.5" cy="52.5" r="3.2"/><text x="95.5" y="53.9">3</text></svg><svg viewBox="0 0 100 124" aria-hidden="true"><circle cx="95.5" cy="110.0" r="3.2"/><text x="95.5" y="111.5">4</text></svg><svg viewBox="0 0 100 124" aria-hidden="true"><circle cx="40" cy="118.1" r="3.2"/><text x="40" y="119.6">2</text></svg></figure><figure hidden><img src="../demo/expanded-he.png" width="397" height="491" alt="העמוד הראשון, עם הפסקה החדשה"><svg viewBox="0 0 100 124" aria-hidden="true"><circle cx="40" cy="118.1" r="3.2"/><text x="40" y="119.6">2</text></svg></figure><figure hidden><img src="../demo/expanded-he-2.png" width="397" height="491" alt="העמוד השני, עם ההערה בתחתית שלו"><svg viewBox="0 0 100 124" aria-hidden="true"><circle cx="95.5" cy="20.2" r="3.2"/><text x="95.5" y="21.7">3</text></svg><svg viewBox="0 0 100 124" aria-hidden="true"><circle cx="95.5" cy="110.0" r="3.2"/><text x="95.5" y="111.5">4</text></svg><svg viewBox="0 0 100 124" aria-hidden="true"><circle cx="40" cy="118.1" r="3.2"/><text x="40" y="119.6">2</text></svg></figure></div>
+<div class="do"><button class="main" id="change" type="button" aria-pressed="false">להוסיף פסקה</button>
+<a id="save" href="../demo/sky-he.page.html" download>להוריד את הקובץ</a></div>
+<p id="state" aria-live="polite">הוסיפו פסקה לקובץ, וראו מה קורה לעמוד.</p></div>
+<dl class="keys"><div><dt>1</dt><dd>המהדורה של הפורמט</dd></div><div><dt>2</dt><dd>גודל העמוד, השוליים ומספר העמוד</dd></div><div><dt>3</dt><dd>הקריאה להערת שוליים</dd></div><div><dt>4</dt><dd>ההערה. היא עומדת בעמוד של הקריאה אליה</dd></div></dl></section>
+<h2>חלקי התקן</h2>
+<p>תוכנה יכולה להתחיל מהליבה לבדה. כל מודול מוסיף עליה, והתוכנה מצהירה אילו מודולים יש בה. הנוסח הקובע הוא באנגלית.</p>
+<ul class="parts"><li><a href="../1/core/">ליבה</a><p>טקסט, כותרות, רשימות, טבלאות, תמונות, הערות שוליים, עמודים וגופנים</p><span>161 כללים</span><span class="draft">טיוטה</span></li><li><a href="../1/layout/">פריסה</a><p>טורים, מקטעים, כותרות רצות, טקסט סביב תמונות, תיבות במקום קבוע, טאבים ומספור בכמה רמות</p><span>81 כללים</span><span class="draft">טיוטה</span></li><li><a href="../1/type/">טיפוגרפיה</a><p>בחירת השורות, יישור, מיקוף, תכונות של גופנים, רשת שורות, ערבית, סינית ויפנית</p><span>37 כללים</span><span class="draft">טיוטה</span></li><li><a href="../1/styles/">סגנונות</a><p>סגנונות עם שמות, וערכות נושא</p><span>22 כללים</span><span class="draft">טיוטה</span></li><li><a href="../1/fields/">שדות</a><p>טפסים, תאריכים, מפתחות, ציטוטים, חישוב ומיזוג</p><span>27 כללים</span><span class="experimental">ניסיוני</span></li><li><a href="../1/review/">סקירה</a><p>מעקב אחרי שינויים והערות</p><span>25 כללים</span><span class="experimental">ניסיוני</span></li><li><a href="../1/graphics/">גרפיקה</a><p>משוואות, SVG ואפקטים על תמונות ואותיות</p><span>23 כללים</span><span class="experimental">ניסיוני</span></li><li><a href="../1/scholarly/">ספרי עיון וקודש</a><p>כמה מערכות של הערות, פירושים סביב הטקסט ומילים פותחות</p><span>32 כללים</span><span class="experimental">ניסיוני</span></li><li><a href="../1/print/">דפוס</a><p>שוליים לחיתוך, צבעי דפוס ותמונה על פני שני עמודים</p><span>13 כללים</span><span class="experimental">ניסיוני</span></li></ul>
+<h2 id="implementations">מימושים</h2>
+<p>התוכנות האלה עובדות עם PageHTML כבר היום. בינתיים כולן של מחבר הפורמט, ומימוש של מישהו אחר יתקבל בשמחה.</p>
+<div class="apps"><div><h3><a href="https://purepages.app/he#sample" hreflang="he">PurePages</a></h3><p>מעבד תמלילים שעובד ב־PageHTML: פותח, עורך, מחלק לעמודים ושומר.</p><small>Mac, ‏Windows ודפדפן. בחינם</small></div><div><h3><a href="https://www.bdtech.app/apps/purebook">PureBook</a></h3><p>הופך קובץ Word לספר מעוצב. פותח קובצי PageHTML ושומר ספר כ־PageHTML.</p><small>Mac ו־Windows</small></div></div>
+<h3>למפתחים</h3>
+<ul class="libs"><li><a href="../renderer/"><bdi>@pagehtml/renderer</bdi></a><span>מציג קובץ כעמודים</span></li><li><a href="../document/"><bdi>@pagehtml/document</bdi></a><span>קורא, כותב ועורך קובץ</span></li><li><a href="../word/"><bdi>@pagehtml/word</bdi></a><span>מ־Word ובחזרה ל־Word</span></li><li><a href="../pdf/"><bdi>@pagehtml/pdf</bdi></a><span>מפיק PDF</span></li><li><a href="../check/"><bdi>@pagehtml/check</bdi></a><span>בודק קובץ מול הכללים</span></li><li><a href="../pandoc/"><bdi>כותב ל־Pandoc</bdi></a><span>מ־Markdown ומפורמטים אחרים</span></li><li><a href="https://github.com/pagehtml/pagehtml/tree/main/example"><bdi>דוגמה ב־Go</bdi></a><span>נכתבה מתוך נוסח התקן בלבד</span></li></ul>
+<p class="do"><a href="../implementations/">הרשימה המלאה, תוצאות הבדיקות ואיך מוסיפים תוכנה (באנגלית)</a></p>
+<h2>מאיפה מתחילים</h2>
+<div class="paths">
+  <div><h3>יש לי מסמך Word</h3><p>ממירים אותו ל־PageHTML בדפדפן, רואים את העמודים ושומרים. אפשר גם להפוך אותו בחזרה ל־Word.</p><a href="try/">לנסות עם הקובץ שלי</a></div>
+  <div><h3>אני רוצה לכתוב ולערוך</h3><p>במעבד תמלילים שעובד ב־PageHTML כותבים, מעצבים ושומרים כמו בכל מסמך. הקובץ נשאר HTML אחד.</p><a href="#implementations">היישומים שיש</a></div>
+  <div><h3>אני מפתח תוכנה</h3><p>יוצרים קובץ בכמה שורות JavaScript, או מממשים את הכללים בכל שפה. יש גם <a href="../start.txt">מדריך קצר בטקסט פשוט</a> לכלי AI.</p><a href="../build/">פיתוח עם PageHTML (באנגלית)</a></div>
 </div>
-<h2>חמישה מסמכים לדוגמה</h2>
+<h2>דוגמאות</h2>
+<p>קובצי PageHTML אמיתיים. בחרו קובץ כדי לראות את העמודים ואת הקוד שלו, ולהוריד אותו.</p>
 <div class="thumbs"><a href="examples/#letter"><img src="../examples/letter.png" loading="lazy" alt="">מכתב</a><a href="examples/#report"><img src="../examples/report.png" loading="lazy" alt="">דוח</a><a href="examples/#article"><img src="../examples/article.png" loading="lazy" alt="">מאמר בשני טורים</a><a href="examples/#on-old-maps"><img src="../examples/on-old-maps.png" loading="lazy" alt="">אנגלית ועברית</a><a href="examples/#commentary"><img src="../examples/commentary.png" loading="lazy" alt="">טקסט ושני פירושים</a></div>
-<h2>איך אפשר להשתתף?</h2>
-<p>המפרט באנגלית הוא הנוסח הקובע. הליבה כוללת 161 כללים ושמונה מודולים מוסיפים 260 כללים. אפשר להתחיל ב<a href="../build/#quickstart">דוגמה ב־JavaScript</a>, לנסות לכתוב <a href="../1/tests/#first-test">קורא עצמאי</a> או <a href="../check/">לבדוק קובץ</a>. המדריכים הטכניים באנגלית.</p>
-<p>PageHTML הוא מיזם עצמאי. המהדורה הראשונה פתוחה לשינויים ואינה תקן של W3C או ISO. <a href="../status/">מצב המפרט ומשוב</a></p>
+<p class="do"><a href="examples/">לכל הדוגמאות</a></p>
+<div class="state">
+<p>PageHTML הוא מיזם עצמאי, ולא תקן של W3C או של ISO. כלל עוד עשוי להשתנות לפני שהמהדורה הראשונה תהיה סופית. <a href="../status/">מה מוכן ואיך מעירים</a></p>
+</div>
 
 </main>
 <footer><span>© Yechiel Ben David</span>
 <a href="../licence/">רישיון</a>
 <a href="../compare/">השוואה</a>
-<a href="../implementations/">יישומים וספריות</a>
+<a href="../implementations/">מימושים</a>
 <a href="../check/">בדיקת קובץ</a>
 <a href="../1/tests/">בדיקות תאימות</a>
 <a href="https://github.com/pagehtml/pagehtml/issues">משוב</a>

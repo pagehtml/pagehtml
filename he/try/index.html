@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; script-src 'self' 'wasm-unsafe-eval'; frame-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; font-src 'self'; script-src 'self' 'wasm-unsafe-eval'; frame-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>התנסות ב־PageHTML</title>
 <meta name="description" content="המרת קובץ וורד בדפדפן.">
@@ -22,10 +22,10 @@
 </head>
 <body>
 <a class="skip" href="#main">דילוג לתוכן</a>
-<header><a class="name" dir="ltr" href="../../he/"><img src="../../sign.svg" width="34" height="34" alt="">PageHTML</a>
-<nav aria-label="ניווט ראשי"><a href="../../he/examples/">דוגמאות</a><a href="../../he/try/" aria-current="page">התנסות</a><a href="../../build/">פיתוח</a><a href="../../1/core/">מפרט</a><a href="../../status/">מצב המפרט</a></nav>
-<a class="lang" href="../../try/" lang="en">English</a>
-<details class="menu"><summary>תפריט</summary><nav><a href="../../he/examples/">דוגמאות</a><a href="../../he/try/" aria-current="page">התנסות</a><a href="../../build/">פיתוח</a><a href="../../1/core/">מפרט</a><a href="../../status/">מצב המפרט</a><a href="../../check/">בדיקת קובץ</a></nav></details></header>
+<header dir="ltr"><a class="name" href="../../he/"><picture><source srcset="../../sign-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../sign.svg" width="34" height="34" alt=""></picture>PageHTML</a>
+<nav aria-label="ניווט ראשי"><a href="../../he/examples/">דוגמאות</a><a href="../../he/try/" aria-current="page">התנסות</a><a href="../../build/">פיתוח</a><a href="../../1/core/">מפרט</a><a href="../../implementations/">מימושים</a><a href="../../status/">מצב המפרט</a></nav>
+<details class="lang"><summary aria-label="בחירת שפה (he)"><span>he</span></summary><ul><li><a href="../../try/" hreflang="en" title="English">en</a></li></ul></details>
+<details class="menu"><summary>תפריט</summary><nav><a href="../../he/examples/">דוגמאות</a><a href="../../he/try/" aria-current="page">התנסות</a><a href="../../build/">פיתוח</a><a href="../../1/core/">מפרט</a><a href="../../implementations/">מימושים</a><a href="../../status/">מצב המפרט</a><a href="../../check/">בדיקת קובץ</a></nav></details></header>
 <main id="main">
 <p class="eyebrow">התנסות ב־PageHTML</p>
 <h1>מהמסמך שלכם לעמודים ב־HTML</h1>
@@ -44,7 +44,7 @@
   <h3>מה אפשר לעשות בקובץ?</h3>
   <p>קובץ ה־HTML כולל את התוכן, העיצוב והמציג. הוא נפתח גם ללא חיבור לרשת. לעריכה ב־Word פתחו את העותק בפורמט DOCX.</p>
   <p class="do"><a href="../../check/">בדיקת קובץ (באנגלית)</a><a href="../../word/">פיתוח ממיר (באנגלית)</a></p>
-  <aside class="callout"><h3>רוצים לערוך את העמודים?</h3><p>ראו איך כותבים, מעמדים ספר ושומרים אותו כקובץ HTML אחד ב־<a href="https://purepages.app/he#sample" hreflang="he">PurePages</a>. מעבד התמלילים נמצא בפיתוח עבור Mac ו־Windows.</p><a href="../../implementations/">לכל היישומים והספריות (באנגלית)</a></aside>
+  <aside class="callout"><h3>רוצים לערוך את העמודים?</h3><p>ראו איך כותבים, מעמדים ספר ושומרים אותו כקובץ HTML אחד ב־<a href="https://purepages.app/he#sample" hreflang="he">PurePages</a>. מעבד התמלילים חינמי, ל־Mac, ל־Windows ולדפדפן.</p><a href="../../implementations/">לכל המימושים (באנגלית)</a></aside>
 </section>
 <noscript>כדי להמיר קבצים בדפדפן נדרש JavaScript.</noscript>
 <p class="quiet"><a href="../../try/notices.txt">רישיונות התוכנה והגופנים (באנגלית)</a></p>
@@ -54,7 +54,7 @@
 <footer><span>© Yechiel Ben David</span>
 <a href="../../licence/">רישיון</a>
 <a href="../../compare/">השוואה</a>
-<a href="../../implementations/">יישומים וספריות</a>
+<a href="../../implementations/">מימושים</a>
 <a href="../../check/">בדיקת קובץ</a>
 <a href="../../1/tests/">בדיקות תאימות</a>
 <a href="https://github.com/pagehtml/pagehtml/issues">משוב</a>

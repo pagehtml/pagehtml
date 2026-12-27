@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; script-src 'self'; frame-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; font-src 'self'; script-src 'self'; frame-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>דוגמאות PageHTML</title>
 <meta name="description" content="חמישה מסמכים לעריכה עם גופנים ומציג.">
@@ -22,10 +22,10 @@
 </head>
 <body>
 <a class="skip" href="#main">דילוג לתוכן</a>
-<header><a class="name" dir="ltr" href="../../he/"><img src="../../sign.svg" width="34" height="34" alt="">PageHTML</a>
-<nav aria-label="ניווט ראשי"><a href="../../he/examples/" aria-current="page">דוגמאות</a><a href="../../he/try/">התנסות</a><a href="../../build/">פיתוח</a><a href="../../1/core/">מפרט</a><a href="../../status/">מצב המפרט</a></nav>
-<a class="lang" href="../../examples/" lang="en">English</a>
-<details class="menu"><summary>תפריט</summary><nav><a href="../../he/examples/" aria-current="page">דוגמאות</a><a href="../../he/try/">התנסות</a><a href="../../build/">פיתוח</a><a href="../../1/core/">מפרט</a><a href="../../status/">מצב המפרט</a><a href="../../check/">בדיקת קובץ</a></nav></details></header>
+<header dir="ltr"><a class="name" href="../../he/"><picture><source srcset="../../sign-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../sign.svg" width="34" height="34" alt=""></picture>PageHTML</a>
+<nav aria-label="ניווט ראשי"><a href="../../he/examples/" aria-current="page">דוגמאות</a><a href="../../he/try/">התנסות</a><a href="../../build/">פיתוח</a><a href="../../1/core/">מפרט</a><a href="../../implementations/">מימושים</a><a href="../../status/">מצב המפרט</a></nav>
+<details class="lang"><summary aria-label="בחירת שפה (he)"><span>he</span></summary><ul><li><a href="../../examples/" hreflang="en" title="English">en</a></li></ul></details>
+<details class="menu"><summary>תפריט</summary><nav><a href="../../he/examples/" aria-current="page">דוגמאות</a><a href="../../he/try/">התנסות</a><a href="../../build/">פיתוח</a><a href="../../1/core/">מפרט</a><a href="../../implementations/">מימושים</a><a href="../../status/">מצב המפרט</a><a href="../../check/">בדיקת קובץ</a></nav></details></header>
 <main id="main">
 <h1>מסמכים לדוגמה</h1><p class="lead">בחרו מסמך. כל קובץ HTML להורדה כולל תוכן שניתן לערוך, גופנים ומציג לקריאה ללא רשת.</p><div class="thumbs"><a href="#letter"><img src="../../examples/letter.png" loading="lazy" alt="">מכתב</a><a href="#report"><img src="../../examples/report.png" loading="lazy" alt="">דוח</a><a href="#article"><img src="../../examples/article.png" loading="lazy" alt="">מאמר בשני טורים</a><a href="#on-old-maps"><img src="../../examples/on-old-maps.png" loading="lazy" alt="">אנגלית ועברית</a><a href="#commentary"><img src="../../examples/commentary.png" loading="lazy" alt="">טקסט ושני פירושים</a></div>
 <section class="sample" id="letter"><div>
@@ -295,12 +295,12 @@ sup { font-size: 60%; line-height: 0; }
 </code></pre></details></section>
 <h2>יצירת מסמך משלכם</h2>
 <p class="do"><a href="../../start/">יצירה בחמש דקות (באנגלית)</a><a href="../try/">נסו מסמך Word</a></p>
-<aside class="callout"><h3>רוצים לערוך את העמודים?</h3><p>ראו איך כותבים, מעמדים ספר ושומרים אותו כקובץ HTML אחד ב־<a href="https://purepages.app/he#sample" hreflang="he">PurePages</a>. מעבד התמלילים נמצא בפיתוח עבור Mac ו־Windows.</p><a href="../../implementations/">לכל היישומים והספריות (באנגלית)</a></aside>
+<aside class="callout"><h3>רוצים לערוך את העמודים?</h3><p>ראו איך כותבים, מעמדים ספר ושומרים אותו כקובץ HTML אחד ב־<a href="https://purepages.app/he#sample" hreflang="he">PurePages</a>. מעבד התמלילים חינמי, ל־Mac, ל־Windows ולדפדפן.</p><a href="../../implementations/">לכל המימושים (באנגלית)</a></aside>
 </main>
 <footer><span>© Yechiel Ben David</span>
 <a href="../../licence/">רישיון</a>
 <a href="../../compare/">השוואה</a>
-<a href="../../implementations/">יישומים וספריות</a>
+<a href="../../implementations/">מימושים</a>
 <a href="../../check/">בדיקת קובץ</a>
 <a href="../../1/tests/">בדיקות תאימות</a>
 <a href="https://github.com/pagehtml/pagehtml/issues">משוב</a>

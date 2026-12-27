@@ -12,39 +12,30 @@
     b.addEventListener('click', click)
     return b
   }
-  const nav = document.querySelector('.menu')
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && nav.open) {
-      nav.open = false
-      nav.querySelector('summary').focus()
-    }
-  })
-  document.addEventListener('click', e => { if (!nav.contains(e.target)) nav.open = false })
+  for (const menu of document.querySelectorAll('.menu, .lang')) {
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && menu.open) {
+        menu.open = false
+        menu.querySelector('summary').focus()
+      }
+    })
+    document.addEventListener('click', e => { if (!menu.contains(e.target)) menu.open = false })
+  }
 
   if ($('change')) {
-    let expanded = false, index = 0
-    const save = $('save'), original = save.href
-    function update() {
-      const mode = $('view').selectedIndex
-      $('change').textContent = expanded ? t('Remove the paragraph','הסרת הפסקה') : t('Add a paragraph','הוספת פסקה')
+    let expanded = false
+    const save = $('save'), original = save.href, pages = [...$('sheets').children]
+    $('change').onclick = () => {
+      expanded = !expanded
+      $('change').textContent = expanded ? t('Remove the paragraph','להסיר את הפסקה') : t('Add a paragraph','להוסיף פסקה')
       $('change').setAttribute('aria-pressed', String(expanded))
-      $('sheets').hidden = mode !== 0
-      $('flow').hidden = mode !== 1
-      $('flow').querySelector('.extra').hidden = !expanded
-      $('excerpt').hidden = mode !== 2
-      Array.from($('sheets').children).forEach((el,i) => {el.hidden = i !== (expanded ? index + 1 : 0)})
-      $('excerpt').querySelectorAll('pre').forEach((el,i) => {el.hidden = i !== Number(expanded)})
-      $('flip').hidden = !expanded || mode !== 0
-      $('flip').textContent = index ? t('Previous page','העמוד הקודם') : t('Next page','העמוד הבא')
+      $('added').hidden = !expanded
+      pages.forEach((el, i) => {el.hidden = expanded === (i === 0)})
       $('state').textContent = expanded
-        ? (mode ? '' : t('Page '+(index+1)+' of 2 · ','עמוד '+(index+1)+' מתוך 2 · ')) + t('The footnote moved to page 2.','ההערה עברה לעמוד השני.')
-        : t('1 page · The footnote is on page 1.','עמוד אחד · הערת השוליים בעמוד הראשון.')
-      save.href = expanded ? new URL('expanded.page.html', original).href : original
+        ? t('The page was full, so a second one began. The footnote went with its sentence.','העמוד התמלא, ולכן נפתח עמוד שני. הערת השוליים עברה יחד עם המשפט שלה.')
+        : t('Back to one page.','שוב עמוד אחד.')
+      save.href = expanded ? original.replace('/sky', '/expanded') : original
     }
-    $('change').onclick = () => {expanded = !expanded; index = expanded ? 1 : 0; update()}
-    $('view').onchange = update
-    $('flip').onclick = () => {index = 1-index; update()}
-    update()
   }
 
   // A page has a physical width. Scale its viewport, including the viewer toolbar,

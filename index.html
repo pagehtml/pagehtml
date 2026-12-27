@@ -2,14 +2,14 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; script-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; font-src 'self'; script-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PageHTML · Editable documents with pages in one HTML file</title>
-<meta name="description" content="An open format for books, reports and letters. Try a document, edit HTML or build an app.">
+<title>PageHTML · An open standard for documents with pages</title>
+<meta name="description" content="An open standard for books, reports and letters. The whole document is in one HTML file.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PageHTML">
-<meta property="og:title" content="PageHTML · Editable documents with pages in one HTML file">
-<meta property="og:description" content="An open format for books, reports and letters. Try a document, edit HTML or build an app.">
+<meta property="og:title" content="PageHTML · An open standard for documents with pages">
+<meta property="og:description" content="An open standard for books, reports and letters. The whole document is in one HTML file.">
 <meta property="og:url" content="https://pagehtml.org/">
 <meta property="og:image" content="https://pagehtml.org/share.png">
 <meta property="og:image:alt" content="The sign of PageHTML: one page ends and the next begins">
@@ -22,111 +22,69 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header><a class="name" dir="ltr" href="./"><img src="./sign.svg" width="34" height="34" alt="">PageHTML</a>
-<nav aria-label="Main"><a href="./examples/">Examples</a><a href="./try/">Try it</a><a href="./build/">Developers</a><a href="./1/core/">Specification</a><a href="./status/">Status</a></nav>
-<a class="lang" href="./he/" lang="he">עברית</a>
-<details class="menu"><summary>Menu</summary><nav><a href="./examples/">Examples</a><a href="./try/">Try it</a><a href="./build/">Developers</a><a href="./1/core/">Specification</a><a href="./status/">Status</a><a href="./check/">Checker</a></nav></details></header>
+<header dir="ltr"><a class="name" href="./"><picture><source srcset="./sign-dark.svg" media="(prefers-color-scheme: dark)"><img src="./sign.svg" width="34" height="34" alt=""></picture>PageHTML</a>
+<nav aria-label="Main"><a href="./examples/">Examples</a><a href="./try/">Try it</a><a href="./build/">Developers</a><a href="./1/core/">Specification</a><a href="./implementations/">Implementations</a><a href="./status/">Status</a></nav>
+<details class="lang"><summary aria-label="Choose language (en)"><span>en</span></summary><ul><li><a href="./he/" hreflang="he" title="עברית">he</a></li></ul></details>
+<details class="menu"><summary>Menu</summary><nav><a href="./examples/">Examples</a><a href="./try/">Try it</a><a href="./build/">Developers</a><a href="./1/core/">Specification</a><a href="./implementations/">Implementations</a><a href="./status/">Status</a><a href="./check/">Checker</a></nav></details></header>
 <main id="main">
 <div class="hero">
   <div>
-    <a class="eyebrow" href="status/">Edition 1 · Draft open for comment</a>
-    <h1>Editable documents with pages, in one HTML file.</h1>
-    <p class="lead">PageHTML is an open format for books, reports and letters. Each file uses standard HTML and CSS for text, page layout and footnotes. Include the viewer and anyone can read the pages offline in a browser.</p>
-    <p class="do"><a class="main" href="try/">Try a Word file</a> <a href="examples/">Explore examples</a></p>
-    <p class="do"><a href="build/">Build an app</a> <a href="1/core/">Read the specification</a></p>
-    <p class="editor">Prefer a visual editor? See how <a href="https://purepages.app/#sample" hreflang="en">PurePages</a> works.<br>In development for Mac and Windows.</p>
+    <h1>An open standard for documents with pages</h1>
+    <p class="lead">PageHTML is a document in one HTML file. It opens as pages in every browser, its code is open, and it can always be edited.</p>
+    <p class="do"><a class="main" href="try/">Try it with a Word file</a> <a href="1/core/">Read the specification</a></p>
   </div>
-  <section class="sky" aria-label="Interactive document">
-<button class="main" id="change" type="button" aria-pressed="false">Add a paragraph</button>
-<div id="sheets"><img src="demo/sky.png" width="397" height="491" alt="One page with a footnote about Polaris"><img src="demo/expanded.png" width="397" height="491" alt="The first page with the new paragraph" hidden><img src="demo/expanded-2.png" width="397" height="491" alt="The reference and footnote moved to page two" hidden></div>
-<div id="flow" class="sky-panel" dir="ltr" lang="en" hidden>
-<h3>A map of the night sky</h3>
-<p>On a clear night by the harbour, I use the stars to find my way home. The two at the far edge of the Big Dipper point towards the North Star.</p>
-<p class="extra" hidden>One winter night, an hour after the last ferry, the lights along the quay went out. For the first time I could trace the whole river in the sky, from the mill to the sea. A pair of red lights blinked on the far bank. The boatman knew them as the tower by the old bridge. He could tell the tide by the short, broken line of light the tower made on the water.</p>
-<p>My grandfather taught me to look for the star at the end of the little handle. Sailors call it Polaris.<a href="#n1" role="doc-noteref"><sup>1</sup></a></p>
-<aside role="doc-footnote" id="n1"><p><sup>1</sup> Polaris lies close to the north celestial pole.</p></aside>
-<p>By the time I reach the hill, the lights of the town have hidden all but a handful of stars.</p>
+  <dl class="facts">
+    <div><dt>Edition</dt><dd><a href="status/">1, a draft open for comments</a></dd></div>
+    <div><dt>A file</dt><dd>One HTML document, with nothing outside it</dd></div>
+    <div><dt>Rules</dt><dd>161 in the core, 260 in eight optional modules</dd></div>
+    <div><dt>Tests</dt><dd><a href="1/tests/">664 that run automatically</a></dd></div>
+  </dl>
 </div>
-<div id="excerpt" hidden><p class="quiet">Excerpt without font data or viewer. Download the complete file below.</p>
-<pre class="sky-panel" tabindex="0"><code>&lt;!DOCTYPE html&gt;
-&lt;html lang="en"&gt;
-&lt;head&gt;
-&lt;meta charset="utf-8"&gt;
-&lt;meta name="pagehtml" content="1"&gt;
-&lt;title&gt;A map of the night sky&lt;/title&gt;
-&lt;style&gt;
-@page { size: 105mm 130mm; margin: 12mm; @bottom-center { content: counter(page); } }
-/* Embedded fonts omitted */
-html { font: 11.5pt/1.4 "Text"; font-kerning: normal; }
-body { margin: 0; }
-h1 { font-size: 20pt; line-height: 1.12; margin: 0 0 12pt; color: #095e58; }
-p { margin: 0 0 8pt; }
-[role="doc-footnote"] { font-size: 9pt; }
-[role="doc-footnote"] p { margin: 0; }
-sup { font-size: 65%; line-height: 0; }
-&lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-&lt;h1&gt;A map of the night sky&lt;/h1&gt;
-&lt;p&gt;On a clear night by the harbour, I use the stars to find my way home. The two at the far edge of the Big Dipper point towards the North Star.&lt;/p&gt;
-&lt;p&gt;My grandfather taught me to look for the star at the end of the little handle. Sailors call it Polaris.&lt;a href="#n1" role="doc-noteref"&gt;&lt;sup&gt;1&lt;/sup&gt;&lt;/a&gt;&lt;/p&gt;
-&lt;aside role="doc-footnote" id="n1"&gt;&lt;p&gt;&lt;sup&gt;1&lt;/sup&gt; Polaris lies close to the north celestial pole.&lt;/p&gt;&lt;/aside&gt;
-&lt;p&gt;By the time I reach the hill, the lights of the town have hidden all but a handful of stars.&lt;/p&gt;
-&lt;/body&gt;
-&lt;/html&gt;
-</code></pre><pre class="sky-panel" tabindex="0" hidden><code>&lt;!DOCTYPE html&gt;
-&lt;html lang="en"&gt;
-&lt;head&gt;
-&lt;meta charset="utf-8"&gt;
-&lt;meta name="pagehtml" content="1"&gt;
-&lt;title&gt;A map of the night sky&lt;/title&gt;
-&lt;style&gt;
-@page { size: 105mm 130mm; margin: 12mm; @bottom-center { content: counter(page); } }
-/* Embedded fonts omitted */
-html { font: 11.5pt/1.4 "Text"; font-kerning: normal; }
-body { margin: 0; }
-h1 { font-size: 20pt; line-height: 1.12; margin: 0 0 12pt; color: #095e58; }
-p { margin: 0 0 8pt; }
-[role="doc-footnote"] { font-size: 9pt; }
-[role="doc-footnote"] p { margin: 0; }
-sup { font-size: 65%; line-height: 0; }
-&lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-&lt;h1&gt;A map of the night sky&lt;/h1&gt;
-&lt;p&gt;On a clear night by the harbour, I use the stars to find my way home. The two at the far edge of the Big Dipper point towards the North Star.&lt;/p&gt;
-&lt;p class="extra"&gt;One winter night, an hour after the last ferry, the lights along the quay went out. For the first time I could trace the whole river in the sky, from the mill to the sea. A pair of red lights blinked on the far bank. The boatman knew them as the tower by the old bridge. He could tell the tide by the short, broken line of light the tower made on the water.&lt;/p&gt;
-&lt;p&gt;My grandfather taught me to look for the star at the end of the little handle. Sailors call it Polaris.&lt;a href="#n1" role="doc-noteref"&gt;&lt;sup&gt;1&lt;/sup&gt;&lt;/a&gt;&lt;/p&gt;
-&lt;aside role="doc-footnote" id="n1"&gt;&lt;p&gt;&lt;sup&gt;1&lt;/sup&gt; Polaris lies close to the north celestial pole.&lt;/p&gt;&lt;/aside&gt;
-&lt;p&gt;By the time I reach the hill, the lights of the town have hidden all but a handful of stars.&lt;/p&gt;
-&lt;/body&gt;
-&lt;/html&gt;
-</code></pre></div>
-<p id="state" aria-live="polite">1 page · The footnote is on page 1.</p>
-<div class="do"><button hidden id="flip" type="button"></button>
-<select id="view" aria-label="View document as"><option>Pages</option><option>Continuous text</option><option>HTML excerpt</option></select>
-<a id="save" href="demo/sky.page.html" download>Download HTML</a></div></section>
+<h2 class="lead-in">Why PageHTML</h2>
+<div class="why">
+  <div><h3>An open standard, on HTML</h3><p>The rules are written down and open to all. They stand on HTML and CSS, the languages of the web. Anyone may build on them, also in a product that is sold.</p><a href="1/core/">Read the specification</a></div>
+  <div><h3>It opens in every browser</h3><p>A file opens as pages in Chrome, Edge, Safari and Firefox, with nothing to install and no network.</p><a href="examples/">Open an example</a></div>
+  <div><h3>Open source</h3><p>The code that shows the pages, checks a file, turns Word into PageHTML and makes a PDF is open, under the Apache 2.0 licence.</p><a href="implementations/">The libraries and their source</a></div>
+  <div><h3>It stays editable</h3><p>What you send is the document itself, not a picture of it. Whoever gets it can change it in an editor, in a program or in the code.</p><a href="start/">Write a file in five minutes</a></div>
 </div>
-<h2>What travels with the file?</h2>
-<div class="tiles">
-  <div><h3>Readable text</h3><p>Open the HTML in a browser to read it as a continuous document. Edit the headings, paragraphs and notes in a compatible editor.</p><a href="start/">Write your first file</a></div>
-  <div><h3>Pages you can share</h3><p>Include fonts that cover the text and a viewer to show pages offline. A different layout engine can choose different line breaks.</p><a href="compare/">Compare PDF, Word and EPUB</a></div>
-  <div><h3>Tools you can build</h3><p>Use a library or implement the public rules in your own language. A writer can start with just the core.</p><a href="implementations/">Apps and libraries</a></div>
+<h2>A file and its pages</h2>
+<section class="specimen" aria-label="A file and its pages">
+<div class="source" dir="ltr"><p class="cap" dir="ltr">In the file <span>shortened</span></p>
+<ol><li><code><bdi></bdi><i>&lt;!DOCTYPE html&gt;</i><bdi></bdi></code></li><li><code><bdi></bdi><i>&lt;html lang="en"&gt;</i><bdi></bdi></code></li><li><b>1</b><code><bdi></bdi><i>&lt;meta name="pagehtml" content="1"&gt;</i><bdi></bdi></code></li><li><b>2</b><code>@page { size: 105mm 130mm; margin: 12mm;<br>  @bottom-center { content: counter(page); } }</code></li><li><code><bdi></bdi><i>&lt;h1&gt;</i><bdi>A map of the night sky</bdi><i>&lt;/h1&gt;</i><bdi></bdi></code></li><li><code><bdi></bdi><i>&lt;p&gt;</i><bdi>On a clear night by the harbour, I use the …</bdi><i>&lt;/p&gt;</i><bdi></bdi></code></li><li id="added" hidden><code><bdi></bdi><i>&lt;p class="extra"&gt;</i><bdi>One winter night, an hour after the last …</bdi><i>&lt;/p&gt;</i><bdi></bdi></code></li><li><b>3</b><code><bdi></bdi><i>&lt;p&gt;</i><bdi>My grandfather taught me to look for the …</bdi><br>  <bdi></bdi><i>&lt;a href="#n1" role="doc-noteref"&gt;</i><bdi></bdi><i>&lt;sup&gt;</i><bdi>1</bdi><i>&lt;/sup&gt;</i><bdi></bdi><i>&lt;/a&gt;</i><bdi></bdi><i>&lt;/p&gt;</i><bdi></bdi></code></li><li><b>4</b><code><bdi></bdi><i>&lt;aside role="doc-footnote" id="n1"&gt;</i><bdi></bdi><i>&lt;p&gt;</i><bdi></bdi><i>&lt;sup&gt;</i><bdi>1</bdi><i>&lt;/sup&gt;</i><bdi> Polaris lies close to the north celestial …</bdi><i>&lt;/p&gt;</i><bdi></bdi><i>&lt;/aside&gt;</i><bdi></bdi></code></li></ol></div>
+<div class="desk"><p class="cap">In the browser</p>
+<div id="sheets"><figure><img src="demo/sky.png" width="397" height="491" alt="One page with a footnote about Polaris"><svg viewBox="0 0 100 124" aria-hidden="true"><circle cx="4.5" cy="60.8" r="3.2"/><text x="4.5" y="62.2">3</text></svg><svg viewBox="0 0 100 124" aria-hidden="true"><circle cx="4.5" cy="110.2" r="3.2"/><text x="4.5" y="111.6">4</text></svg><svg viewBox="0 0 100 124" aria-hidden="true"><circle cx="40" cy="118.1" r="3.2"/><text x="40" y="119.6">2</text></svg></figure><figure hidden><img src="demo/expanded.png" width="397" height="491" alt="The first page, now with the new paragraph"><svg viewBox="0 0 100 124" aria-hidden="true"><circle cx="40" cy="118.1" r="3.2"/><text x="40" y="119.6">2</text></svg></figure><figure hidden><img src="demo/expanded-2.png" width="397" height="491" alt="The second page, with the footnote at its foot"><svg viewBox="0 0 100 124" aria-hidden="true"><circle cx="4.5" cy="24.9" r="3.2"/><text x="4.5" y="26.4">3</text></svg><svg viewBox="0 0 100 124" aria-hidden="true"><circle cx="4.5" cy="110.2" r="3.2"/><text x="4.5" y="111.6">4</text></svg><svg viewBox="0 0 100 124" aria-hidden="true"><circle cx="40" cy="118.1" r="3.2"/><text x="40" y="119.6">2</text></svg></figure></div>
+<div class="do"><button class="main" id="change" type="button" aria-pressed="false">Add a paragraph</button>
+<a id="save" href="demo/sky.page.html" download>Download the file</a></div>
+<p id="state" aria-live="polite">Add a paragraph to the file, and see what happens to the page.</p></div>
+<dl class="keys"><div><dt>1</dt><dd>The edition of the format</dd></div><div><dt>2</dt><dd>The size of the page, its margins and its number</dd></div><div><dt>3</dt><dd>The call of a footnote</dd></div><div><dt>4</dt><dd>The footnote. It stands on the page of its call</dd></div></dl></section>
+<h2>The parts of the standard</h2>
+<p>A program can begin with the core alone. Each module adds to it, and a program says which ones it has.</p>
+<ul class="parts"><li><a href="1/core/">Core</a><p>Text, headings, lists, tables, images, footnotes, pages and fonts</p><span>161 rules</span><span class="draft">Draft</span></li><li><a href="1/layout/">Layout</a><p>Columns, sections, running heads, text around images, boxes at a place, tabs, numbers in several levels</p><span>81 rules</span><span class="draft">Draft</span></li><li><a href="1/type/">Typography</a><p>How lines are chosen, justification, hyphenation, features of fonts, line grids, Arabic, Chinese and Japanese</p><span>37 rules</span><span class="draft">Draft</span></li><li><a href="1/styles/">Styles</a><p>Styles with names, and themes</p><span>22 rules</span><span class="draft">Draft</span></li><li><a href="1/fields/">Fields</a><p>Forms, dates, indexes, citations, calculation and merge</p><span>27 rules</span><span class="experimental">Experimental</span></li><li><a href="1/review/">Review</a><p>Tracked changes and comments</p><span>25 rules</span><span class="experimental">Experimental</span></li><li><a href="1/graphics/">Graphics</a><p>Equations, SVG, effects on images and letters</p><span>23 rules</span><span class="experimental">Experimental</span></li><li><a href="1/scholarly/">Scholarly</a><p>Several systems of notes, commentaries around a text, opening words</p><span>32 rules</span><span class="experimental">Experimental</span></li><li><a href="1/print/">Print</a><p>Bleed, inks, an image over two pages</p><span>13 rules</span><span class="experimental">Experimental</span></li></ul>
+<h2 id="implementations">Implementations</h2>
+<p>These programs work with PageHTML today. All of them come from the author of the format so far, and one from someone else is welcome.</p>
+<div class="apps"><div><h3><a href="https://purepages.app/#sample" hreflang="en">PurePages</a></h3><p>A word processor that works in PageHTML: opens, edits, lays out the pages, and saves.</p><small>Mac, Windows and the web. Free</small></div><div><h3><a href="https://www.bdtech.app/apps/purebook">PureBook</a></h3><p>Turns a Word file into a designed book. Opens PageHTML files, and saves a book as PageHTML.</p><small>Mac and Windows</small></div></div>
+<h3>For developers</h3>
+<ul class="libs"><li><a href="renderer/"><bdi>@pagehtml/renderer</bdi></a><span>Shows a file as pages</span></li><li><a href="document/"><bdi>@pagehtml/document</bdi></a><span>Reads, writes and edits a file</span></li><li><a href="word/"><bdi>@pagehtml/word</bdi></a><span>From Word, and back to Word</span></li><li><a href="pdf/"><bdi>@pagehtml/pdf</bdi></a><span>Makes a PDF</span></li><li><a href="check/"><bdi>@pagehtml/check</bdi></a><span>Checks a file against the rules</span></li><li><a href="pandoc/"><bdi>Writer for Pandoc</bdi></a><span>From Markdown and other formats</span></li><li><a href="https://github.com/pagehtml/pagehtml/tree/main/example"><bdi>Example in Go</bdi></a><span>Written from the text of the standard alone</span></li></ul>
+<p class="do"><a href="implementations/">The full list, with test results and how to add yours</a></p>
+<h2>Where to begin</h2>
+<div class="paths">
+  <div><h3>I have a Word document</h3><p>Turn it into PageHTML in your browser, look at its pages, and save it. You can turn it back into Word too.</p><a href="try/">Try your file</a></div>
+  <div><h3>I want to write and edit</h3><p>In a word processor that works in PageHTML you write, style and save as in any document. The file stays one HTML file.</p><a href="#implementations">The apps there are</a></div>
+  <div><h3>I write software</h3><p>Make a file with a few lines of JavaScript, or follow the rules in any language. There is <a href="start.txt">a short guide in plain text</a> for AI tools.</p><a href="build/">Build with PageHTML</a></div>
 </div>
-<h2>See what fits on a page</h2>
+<h2>Examples</h2>
+<p>Real PageHTML files. Choose one to see its pages and its code, and to download it.</p>
 <div class="thumbs"><a href="examples/#letter"><img src="examples/letter.png" loading="lazy" alt="">A letter</a><a href="examples/#report"><img src="examples/report.png" loading="lazy" alt="">A report</a><a href="examples/#article"><img src="examples/article.png" loading="lazy" alt="">Two columns</a><a href="examples/#on-old-maps"><img src="examples/on-old-maps.png" loading="lazy" alt="">English and Hebrew</a><a href="examples/#commentary"><img src="examples/commentary.png" loading="lazy" alt="">Two commentaries</a></div>
-<h2>Build with PageHTML</h2>
-<p>Start with <a href="build/#quickstart">a working JavaScript example</a>, or try the <a href="1/tests/#first-test">independent reader challenge</a>. Use the <a href="check/">checker</a> to find broken rules. An <a href="start.txt">AI-ready guide</a> is available as plain text.</p>
-<p>The <a href="1/core/">core</a> has 161 rules. <a href="1/core/#24-modules">Eight optional modules</a> add 260 more. The <a href="1/tests/">test suite</a> includes 664 automated cases.</p>
-<h2>Help shape the first edition</h2>
-<p>Edition 1 is a public draft. Rules can still change. PageHTML is independent of W3C and ISO. We welcome independent implementations and reports about any rule that was hard to follow.</p>
-<p class="do"><a href="status/">Status and feedback</a><a href="licence/">Licence and logo</a></p>
+<p class="do"><a href="examples/">All the examples</a></p>
+<div class="state">
+<p>PageHTML is an independent project, and not a standard of W3C or ISO. A rule may still change before edition 1 is final. <a href="status/">What is ready, and how to comment</a></p>
+</div>
 
 </main>
 <footer><span>© Yechiel Ben David</span>
 <a href="./licence/">Licence</a>
 <a href="./compare/">Other formats</a>
-<a href="./implementations/">Apps and libraries</a>
+<a href="./implementations/">Implementations</a>
 <a href="./check/">Checker</a>
 <a href="./1/tests/">Test suite</a>
 <a href="https://github.com/pagehtml/pagehtml/issues">Feedback</a>
