@@ -19,6 +19,8 @@ A program does not have to do everything. Each rule of the core names the roles 
 
 The rules are also data, in [core-rules.json](core-rules.json): the identifier, the roles and the level of each.
 
+**Begin with the core alone.** It is enough for letters, reports and most books. Columns, tracked changes, equations and the like are in [eight modules](core.md#24-modules), each with a text and tests of its own. Add one when your documents need it, in any order. A program without a module still shows the text of a file that uses it.
+
 ## A writer
 
 1. Write the file in [five minutes](start.md) from your program. It is valid.
@@ -67,7 +69,7 @@ Use a library for shaping text, such as HarfBuzz, and one for the order of lette
 
 [The suite](../tests/README.md) has a folder for every rule, with files and with the result that is expected, as JSON. There is no code in it, so any language can use it.
 
-1. Go over `tests/core/*/test.json`. Each has a list of `tests`.
+1. Go over `tests/core/*/test.json`. Each has a list of `tests`. A module that you have is in a folder beside it, such as `tests/layout/`.
 2. Take the tests with the `kind` of your role: `read` for a reader, `pages` for a paginator, `save` for an editor. `check` is for a checker.
 3. Give your program the `file`, and turn what it gives into [the form of the suite](../tests/README.md#what-a-reader-gives).
 4. Compare with `right`. [How a result is compared](../tests/README.md#how-a-result-is-compared) is three simple rules.

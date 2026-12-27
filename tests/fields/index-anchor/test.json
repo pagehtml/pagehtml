@@ -1,0 +1,15 @@
+{
+  "rule": "index-anchor",
+  "roles": [
+    "writer"
+  ],
+  "level": "should",
+  "tests": [
+    {
+      "kind": "person",
+      "question": "A word is marked for the index in the editor, and the index is made. Does the number in the index lead to the word when it is pressed?",
+      "right": "It leads to the place.",
+      "wrong": "It is only a number."
+    }
+  ]
+}

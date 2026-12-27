@@ -1,0 +1,15 @@
+{
+  "rule": "running-hide",
+  "roles": [
+    "writer"
+  ],
+  "level": "should",
+  "tests": [
+    {
+      "kind": "person",
+      "question": "Open the file in a browser that does not know position: running(). Is the head of the page kept out of the text?",
+      "right": "@supports not (position: running(x)) { .head { display: none; } }",
+      "wrong": ".head { display: none; }"
+    }
+  ]
+}

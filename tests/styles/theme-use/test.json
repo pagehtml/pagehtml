@@ -1,0 +1,20 @@
+{
+  "rule": "theme-use",
+  "roles": [
+    "writer"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "check",
+      "valid": "valid.html",
+      "invalid": "invalid.html",
+      "finding": {
+        "rule": "theme-use",
+        "level": "error",
+        "line": 15,
+        "column": 5
+      }
+    }
+  ]
+}

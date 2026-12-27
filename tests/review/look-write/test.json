@@ -1,0 +1,31 @@
+{
+  "rule": "look-write",
+  "roles": [
+    "writer"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "check",
+      "valid": "valid.html",
+      "invalid": "invalid.html",
+      "finding": {
+        "rule": "look-write",
+        "level": "error",
+        "line": 17,
+        "column": 31
+      }
+    },
+    {
+      "kind": "check",
+      "valid": "valid-2.html",
+      "invalid": "invalid-2.html",
+      "finding": {
+        "rule": "look-write",
+        "level": "error",
+        "line": 17,
+        "column": 9
+      }
+    }
+  ]
+}

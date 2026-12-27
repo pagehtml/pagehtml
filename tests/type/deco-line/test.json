@@ -1,0 +1,15 @@
+{
+  "rule": "deco-line",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "person",
+      "question": "Is there a wavy red line under the two words, and none under the space between them?",
+      "right": "<u style=\"text-decoration-style: wavy; text-decoration-color: #cc0000; text-decoration-skip-spaces: all\">two words</u>",
+      "wrong": "One line runs under both words and the space."
+    }
+  ]
+}

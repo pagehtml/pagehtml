@@ -1,0 +1,23 @@
+{
+  "rule": "ruby-read",
+  "roles": [
+    "reader"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "read",
+      "file": "file.html",
+      "right": {
+        "text": [
+          "ab d"
+        ]
+      },
+      "wrong": {
+        "text": [
+          "abc d"
+        ]
+      }
+    }
+  ]
+}

@@ -106,14 +106,14 @@ Knowing only part of a file is not a finding that the file is invalid. A name th
 <!-- generated: modules -->
 | Module | Id | What is in it | State |
 |---|---|---|---|
-| Layout | `layout` | Columns, sections, running heads, text around images, boxes at a place, tabs, numbers in several levels | Draft |
-| Typography | `type` | How lines are chosen, justification, hyphenation, features of fonts, line grids, Arabic, Chinese and Japanese | Draft |
-| Styles | `styles` | Styles with names, and themes | Draft |
-| Fields | `fields` | Forms, dates, indexes, citations, calculation and merge | Experimental |
-| Review | `review` | Tracked changes and comments | Experimental |
-| Graphics | `graphics` | Equations, SVG, effects on images and letters | Experimental |
-| Scholarly | `scholarly` | Several systems of notes, commentaries around a text, opening words | Experimental |
-| Print | `print` | Bleed, inks, an image over two pages | Experimental |
+| [Layout](modules/layout.md) | `layout` | Columns, sections, running heads, text around images, boxes at a place, tabs, numbers in several levels | Draft |
+| [Typography](modules/type.md) | `type` | How lines are chosen, justification, hyphenation, features of fonts, line grids, Arabic, Chinese and Japanese | Draft |
+| [Styles](modules/styles.md) | `styles` | Styles with names, and themes | Draft |
+| [Fields](modules/fields.md) | `fields` | Forms, dates, indexes, citations, calculation and merge | Experimental |
+| [Review](modules/review.md) | `review` | Tracked changes and comments | Experimental |
+| [Graphics](modules/graphics.md) | `graphics` | Equations, SVG, effects on images and letters | Experimental |
+| [Scholarly](modules/scholarly.md) | `scholarly` | Several systems of notes, commentaries around a text, opening words | Experimental |
+| [Print](modules/print.md) | `print` | Bleed, inks, an image over two pages | Experimental |
 <!-- /generated -->
 
 A module is stable once it has two independent implementations. The names of each module are listed in [Appendix B](#appendix-b-names-of-the-modules).
@@ -305,7 +305,7 @@ In a file with notes, `a[role="doc-noteref"] { unicode-bidi: isolate; }` is RECO
 
 ### 5.2 Values
 
-<a id="css-values"></a>**css-values** · *writer* · A property MUST have a value that the table in [section 5.3](#53-properties) gives it, or `inherit`. `initial` and `unset` MUST NOT be used. `calc()` is allowed only where the table says so.
+<a id="css-values"></a>**css-values** · *writer* · A property MUST have a value that the table in [section 5.3](#53-properties), or the text of its [module](#24-modules), gives it, or `inherit`. `initial` and `unset` MUST NOT be used. `calc()` is allowed only where the table says so.
 
 <a id="css-units"></a>**css-units** · *writer* · A length MUST be in `px`, `pt`, `pc`, `mm`, `cm`, `in`, `q`, `em` or `rem`, or be `0`. As in CSS, 1in is 96px.
 

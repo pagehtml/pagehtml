@@ -11,7 +11,7 @@ book.page.html:12:4: error: href="javascript:go()" [link-target]
 book.page.html: not valid
 ```
 
-The address of a rule is `https://pagehtml.org/1/core/#` and its name.
+The address of a rule is `https://pagehtml.org/1/core/#` and its name. A rule of a module is told as `[layout:caption-side]`, and is at `https://pagehtml.org/1/layout/#caption-side`.
 
 | Option | |
 |---|---|

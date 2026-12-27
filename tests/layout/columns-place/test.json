@@ -1,0 +1,31 @@
+{
+  "rule": "columns-place",
+  "roles": [
+    "writer"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "check",
+      "valid": "valid.html",
+      "invalid": "invalid.html",
+      "finding": {
+        "rule": "columns-place",
+        "level": "error",
+        "line": 17,
+        "column": 25
+      }
+    },
+    {
+      "kind": "check",
+      "valid": "valid-2.html",
+      "invalid": "invalid-2.html",
+      "finding": {
+        "rule": "columns-place",
+        "level": "error",
+        "line": 17,
+        "column": 16
+      }
+    }
+  ]
+}

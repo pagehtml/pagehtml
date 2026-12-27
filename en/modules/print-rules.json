@@ -1,0 +1,17 @@
+{
+ "format": "pagehtml", "edition": 1,
+ "module": "print", "rules": [{ "id": "bleed-size", "roles": ["paginator"], "level": "must" },
+  { "id": "bleed-print", "roles": ["paginator"], "level": "must" },
+  { "id": "bleed-reach", "roles": ["writer"], "level": "should" },
+  { "id": "ink-write", "roles": ["writer"], "level": "must" },
+  { "id": "ink-use", "roles": ["paginator"], "level": "must" },
+  { "id": "ink-gray", "roles": ["paginator"], "level": "must" },
+  { "id": "spread-two", "roles": ["writer"], "level": "must" },
+  { "id": "spread-draw", "roles": ["paginator"], "level": "must" },
+  { "id": "spread-edit", "roles": ["editor"], "level": "should" },
+  { "id": "media-write", "roles": ["writer"], "level": "should" },
+  { "id": "media-skip", "roles": ["reader", "paginator"], "level": "must" },
+  { "id": "fit-write", "roles": ["editor"], "level": "must" },
+  { "id": "fit-skip", "roles": ["reader", "paginator"], "level": "must" }
+ ]
+}

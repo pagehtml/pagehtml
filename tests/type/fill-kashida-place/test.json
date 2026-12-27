@@ -1,0 +1,15 @@
+{
+  "rule": "fill-kashida-place",
+  "roles": [
+    "paginator"
+  ],
+  "level": "is",
+  "tests": [
+    {
+      "kind": "person",
+      "question": "In a justified line with the word سلام, where does it grow?",
+      "right": "After the first letter, seen.",
+      "wrong": "Between lam and alef."
+    }
+  ]
+}

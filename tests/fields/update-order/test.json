@@ -1,0 +1,15 @@
+{
+  "rule": "update-order",
+  "roles": [
+    "editor"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "person",
+      "question": "In a table one cell is `A1/0`, and the sum of the column is of it too. All fields are brought up to date. What do the two cells say?",
+      "right": "What they said before, and the editor says why.",
+      "wrong": "0, an empty text, or an error in place of the number."
+    }
+  ]
+}

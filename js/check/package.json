@@ -1,7 +1,7 @@
 {
   "name": "@pagehtml/check",
   "private": true,
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Checks a PageHTML file against the standard, and says the rule, the line and the column",
   "license": "Apache-2.0",
   "type": "module"

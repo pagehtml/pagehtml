@@ -1,0 +1,16 @@
+{
+  "rule": "drawing-safe",
+  "roles": [
+    "reader",
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "person",
+      "question": "A drawing has a `script` that would paint it green, and an `image` from another place. Does it stay as it is, and is nothing loaded?",
+      "right": "It stays red, and nothing is asked from the network.",
+      "wrong": "It is green, or something was loaded."
+    }
+  ]
+}

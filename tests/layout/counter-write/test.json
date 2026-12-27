@@ -1,0 +1,20 @@
+{
+  "rule": "counter-write",
+  "roles": [
+    "writer"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "check",
+      "valid": "valid.html",
+      "invalid": "invalid.html",
+      "finding": {
+        "rule": "counter-write",
+        "level": "error",
+        "line": 17,
+        "column": 1
+      }
+    }
+  ]
+}

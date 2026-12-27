@@ -142,8 +142,10 @@ export interface NewDocument {
 
 /** One thing that is not as the standard says. */
 export interface Finding {
-  /** The rule, by its id: https://pagehtml.org/1/core/#<id>. Of a module: `module:` and its name. */
+  /** The rule, by its id: https://pagehtml.org/1/core/#<id>. */
   rule: string;
+  /** The module whose rule it is, at https://pagehtml.org/1/<module>/#<id>. None: of the core. */
+  module?: string;
   /** A rule that is broken, or a recommendation that is not followed. */
   level: 'error' | 'advice';
   what: string;

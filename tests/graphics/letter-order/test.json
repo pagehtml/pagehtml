@@ -1,0 +1,15 @@
+{
+  "rule": "letter-order",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "person",
+      "question": "Red letters with a wide blue `-webkit-text-stroke` and a gray shadow: is the shadow under them, and the blue over the edge of the red?",
+      "right": "Gray lowest, then red, then blue.",
+      "wrong": "The red covers the blue, or the shadow is on top."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "rule": "style-parent",
+  "roles": [
+    "writer"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "check",
+      "valid": "valid.html",
+      "invalid": "invalid.html",
+      "finding": {
+        "rule": "style-parent",
+        "level": "error",
+        "line": 15,
+        "column": 34
+      }
+    }
+  ]
+}

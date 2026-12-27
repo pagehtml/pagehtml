@@ -1,0 +1,19 @@
+{
+  "rule": "style-keep",
+  "roles": [
+    "editor"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "save",
+      "file": "file.html",
+      "edit": {
+        "find": "b",
+        "insert": "c"
+      },
+      "right": "right.html",
+      "wrong": "wrong.html"
+    }
+  ]
+}

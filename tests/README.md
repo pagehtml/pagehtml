@@ -1,6 +1,6 @@
-# The test suite of the core
+# The test suite
 
-A folder for every rule of [the core](../en/core.md), named by the rule: [core/](core/). There is no code in it, so a program in any language can be held against it. Its licence is [BSD 3-Clause](../LICENSE.md#bsd-3-clause).
+A folder for every rule, named by the rule: those of [the core](../en/core.md) in [core/](core/), and those of each of [the modules](../en/core.md#24-modules) in a folder of its name beside it, such as `layout/`. There is no code in it, so a program in any language can be held against it. Its licence is [BSD 3-Clause](../LICENSE.md#bsd-3-clause).
 
 ## What is in a folder
 
@@ -32,11 +32,15 @@ A folder for every rule of [the core](../en/core.md), named by the rule: [core/]
 | Name | What it is |
 |---|---|
 | `side`, `width`, `height`, `background` | The side of the page, its sheet and its color |
-| `lines` | From the top down, and from left to right where the tops are the same, notes included. `text` without the space at its end and without soft hyphens. `x` and `width` of what is drawn, `y` and `height` of the line box, `baseline`. `note`: it is of a note. `hyphen`: a hyphen is drawn at its end. `marker`: the `text`, `x` and `width` of the marker of a list, without its space. `words`: what is between the spaces, in the order of the text, and `slanted` where it is |
-| `boxes` | The margin boxes that are drawn: `name`, `text`, and where the text starts |
+| `lines` | From the top down, and from left to right where the tops are the same, notes included. `text` without the space at its end and without soft hyphens. `x` and `width` of what is drawn, `y` and `height` of the line box, `baseline`. `note`: it is of a note. `hyphen`: a hyphen is drawn at its end. `marker`: the `text`, `x` and `width` of the marker of a list, without its space. `words`: what is between the spaces, in the order of the text, and `slanted` where it is. `turned`: by how many degrees the line is turned clockwise, and then its box is the one it takes on the sheet. `cut`: only a part of its height is seen. A line that holds only what floats is not told |
+| `boxes` | The margin boxes that are drawn: `name`, `text`, and where the text starts. A running element has one for each of its lines. The number of a line has the name `line-number`, and words on the line above the notes `footnote` |
 | `images`, `cells` | Where each image is, and each cell of a table with its borders |
 | `frames` | Blocks with a border or a background |
-| `noteLine` | The line above the notes |
+| `noteLine` | The line above the notes, as the core has it |
+| `noteLines` | The parts of that line that are drawn |
+| `placed` | What stands at a place on the page, the lowest first, each with its border and before any `rotate`. `behind`: it is behind the text |
+| `columnLines` | The lines between columns |
+| `border` | The border of the page: the box of its outer sides, and `sides`, those that are drawn |
 
 All places are from the top left corner of the sheet.
 
@@ -46,7 +50,7 @@ All places are from the top left corner of the sheet.
 
 ## The edits of `save`
 
-`find` is text that is in the file once. `insert` puts text after it. `"do": "split"` splits the paragraph there, and `"do": "join"` joins the paragraph with the next. `"do": "pages"` changes nothing, and saves after the pages were computed.
+`find` is text that is in the file once. `insert` puts text after it. `"do": "split"` splits the paragraph there, and `"do": "join"` joins the paragraph with the next. `"do": "pages"` changes nothing, and saves after the pages were computed. `"do": "accept"` takes every change that is tracked in the file, and `"do": "reject"` refuses every one. `"do": "open"` opens the file on the day of `on`, and saves it.
 
 ## The fonts
 

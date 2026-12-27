@@ -1,0 +1,20 @@
+{
+  "rule": "track-write",
+  "roles": [
+    "writer"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "check",
+      "valid": "valid.html",
+      "invalid": "invalid.html",
+      "finding": {
+        "rule": "track-write",
+        "level": "error",
+        "line": 7,
+        "column": 1
+      }
+    }
+  ]
+}

@@ -2,6 +2,6 @@
 import { join } from 'node:path';
 import { runSuite } from './open';
 
-const { bad, ran } = await runSuite(join(import.meta.dirname, '../open/dist'), join(import.meta.dirname, '../../tests/core'));
+const { bad, ran } = await runSuite(join(import.meta.dirname, '../open/dist'), join(import.meta.dirname, '../../tests'));
 console.log(`${ran}; ${bad.length} faults`);
 if (bad.length) { console.error(bad.join('\n')); process.exitCode = 1; }

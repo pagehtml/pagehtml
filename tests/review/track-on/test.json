@@ -1,0 +1,15 @@
+{
+  "rule": "track-on",
+  "roles": [
+    "editor"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "person",
+      "question": "A file has `<meta name=\"pagehtml-track\" content=\"on\">`. It is opened in the editor, and a word is written. Is it a change, and did the editor tell of it when it opened the file?",
+      "right": "The word is an `ins`, and the editor said that changes are tracked.",
+      "wrong": "The word is plain text, or nothing was said."
+    }
+  ]
+}

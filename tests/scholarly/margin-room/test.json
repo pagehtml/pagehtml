@@ -1,0 +1,20 @@
+{
+  "rule": "margin-room",
+  "roles": [
+    "writer"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "check",
+      "valid": "valid.html",
+      "invalid": "invalid.html",
+      "finding": {
+        "rule": "margin-room",
+        "level": "error",
+        "line": 14,
+        "column": 9
+      }
+    }
+  ]
+}

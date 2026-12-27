@@ -1,0 +1,15 @@
+{
+  "rule": "table-style-order",
+  "roles": [
+    "writer"
+  ],
+  "level": "should",
+  "tests": [
+    {
+      "kind": "person",
+      "question": "Are the rules of the parts in the order of the table of the standard, so that the head is written last?",
+      "right": ".c > * > tr > * { color: #000000; }\n.c.bands > tbody > tr:nth-child(odd) > * { background-color: #eeeeee; }\n.c > thead > tr > * { color: #ffffff; }",
+      "wrong": ".c > thead > tr > * { color: #ffffff; }\n.c > * > tr > * { color: #000000; }"
+    }
+  ]
+}

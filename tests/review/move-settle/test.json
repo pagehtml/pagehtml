@@ -1,0 +1,27 @@
+{
+  "rule": "move-settle",
+  "roles": [
+    "editor"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "save",
+      "file": "file.html",
+      "edit": {
+        "do": "accept"
+      },
+      "right": "right.html",
+      "wrong": "wrong.html"
+    },
+    {
+      "kind": "save",
+      "file": "file-2.html",
+      "edit": {
+        "do": "reject"
+      },
+      "right": "right-2.html",
+      "wrong": "wrong-2.html"
+    }
+  ]
+}

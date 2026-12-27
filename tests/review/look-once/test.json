@@ -1,0 +1,15 @@
+{
+  "rule": "look-once",
+  "roles": [
+    "editor"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "person",
+      "question": "With tracking on, Dana makes a word bold, and then Ron makes it red. Both are refused together. What is the word, and whose was the change?",
+      "right": "It was one change, of Ron, and the word is as it was before Dana.",
+      "wrong": "The word is bold, or there are two changes."
+    }
+  ]
+}

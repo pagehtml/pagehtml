@@ -1,0 +1,31 @@
+{
+  "rule": "float-write",
+  "roles": [
+    "writer"
+  ],
+  "level": "may",
+  "tests": [
+    {
+      "kind": "check",
+      "valid": "valid.html",
+      "invalid": "invalid.html",
+      "finding": {
+        "rule": "float-write",
+        "level": "error",
+        "line": 17,
+        "column": 1
+      }
+    },
+    {
+      "kind": "check",
+      "valid": "valid-2.html",
+      "invalid": "invalid-2.html",
+      "finding": {
+        "rule": "float-write",
+        "level": "error",
+        "line": 17,
+        "column": 16
+      }
+    }
+  ]
+}

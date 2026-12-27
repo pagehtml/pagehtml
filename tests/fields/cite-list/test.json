@@ -1,0 +1,16 @@
+{
+  "rule": "cite-list",
+  "roles": [
+    "writer",
+    "editor"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "person",
+      "question": "Two citations have the `id` \"t\", one of a book named \"T\" and one of a book named \"U\". Does the editor tell of it when the list of sources is made?",
+      "right": "It does, and both are kept.",
+      "wrong": "One of the books is gone, and nothing was said."
+    }
+  ]
+}

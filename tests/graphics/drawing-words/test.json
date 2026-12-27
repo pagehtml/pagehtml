@@ -1,0 +1,15 @@
+{
+  "rule": "drawing-words",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "person",
+      "question": "In a drawing 100 wide, a Hebrew `text` has `x=\"90\"`, `direction=\"rtl\"` and no `text-anchor`. Does it end near the right edge?",
+      "right": "Its right end is 10 from the right edge.",
+      "wrong": "It begins there and goes out of the drawing."
+    }
+  ]
+}

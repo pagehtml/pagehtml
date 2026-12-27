@@ -35,7 +35,7 @@ else {
     if (!r.valid && code === 0) code = 1;
     const shown = r.findings.filter((f) => f.level === 'error' || !has('quiet'));
     if (has('json')) { all.push({ file, ...r, findings: shown }); continue; }
-    for (const f of shown) console.log(`${file}:${f.line}:${f.column}: ${f.level}: ${plain(f.what)}${f.count > 1 ? ` (${f.count} times)` : ''} [${f.rule}]`);
+    for (const f of shown) console.log(`${file}:${f.line}:${f.column}: ${f.level}: ${plain(f.what)}${f.count > 1 ? ` (${f.count} times)` : ''} [${f.module ? `${f.module}:` : ''}${f.rule}]`);
     for (const u of r.unread) console.log(`${file}: the font ${plain(u.family)} was not checked: ${plain(u.why)}`);
     console.log(`${file}: ${r.valid ? 'valid' : 'not valid'}`);
   }

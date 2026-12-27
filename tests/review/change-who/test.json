@@ -1,0 +1,42 @@
+{
+  "rule": "change-who",
+  "roles": [
+    "writer"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "check",
+      "valid": "valid.html",
+      "invalid": "invalid.html",
+      "finding": {
+        "rule": "change-who",
+        "level": "error",
+        "line": 17,
+        "column": 37
+      }
+    },
+    {
+      "kind": "check",
+      "valid": "valid-2.html",
+      "invalid": "invalid-2.html",
+      "finding": {
+        "rule": "change-who",
+        "level": "error",
+        "line": 17,
+        "column": 70
+      }
+    },
+    {
+      "kind": "check",
+      "valid": "valid-3.html",
+      "invalid": "invalid-3.html",
+      "finding": {
+        "rule": "change-who",
+        "level": "error",
+        "line": 17,
+        "column": 7
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "rule": "field-fill",
+  "roles": [
+    "editor"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "person",
+      "question": "An empty field with the hint \"full name\" is filled in with \"Dana\". What is in the file?",
+      "right": "The text is \"Dana\", with no `data-pagehtml-field-empty`, and with the name, the label and the hint as they were.",
+      "wrong": "The text is \"Danafull name\", or the hint is gone from `aria-placeholder`."
+    }
+  ]
+}

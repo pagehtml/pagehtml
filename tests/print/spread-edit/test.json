@@ -1,0 +1,15 @@
+{
+  "rule": "spread-edit",
+  "roles": [
+    "editor"
+  ],
+  "level": "should",
+  "tests": [
+    {
+      "kind": "person",
+      "question": "One image stands over two facing pages. After its left half is moved down in the editor, do the halves still meet?",
+      "right": "The right half moved with it.",
+      "wrong": "Only the left half moved."
+    }
+  ]
+}

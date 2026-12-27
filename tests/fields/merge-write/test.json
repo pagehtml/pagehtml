@@ -1,0 +1,20 @@
+{
+  "rule": "merge-write",
+  "roles": [
+    "writer"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "check",
+      "valid": "valid.html",
+      "invalid": "invalid.html",
+      "finding": {
+        "rule": "merge-write",
+        "level": "error",
+        "line": 17,
+        "column": 4
+      }
+    }
+  ]
+}

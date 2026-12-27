@@ -1,0 +1,15 @@
+{
+  "rule": "style-known",
+  "roles": [
+    "writer"
+  ],
+  "level": "should",
+  "tests": [
+    {
+      "kind": "person",
+      "question": "Does the program that writes a table of contents of two levels give its paragraphs the styles of these names, whatever the language of the document is?",
+      "right": ".c1 { --pagehtml-style-name: \"TOC 1\"; }\n.c2 { --pagehtml-style-name: \"TOC 2\"; }",
+      "wrong": ".c1 { --pagehtml-style-name: \"Contents, first level\"; }"
+    }
+  ]
+}

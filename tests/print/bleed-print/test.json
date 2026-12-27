@@ -1,0 +1,15 @@
+{
+  "rule": "bleed-print",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "person",
+      "question": "A file with a gray page and `bleed: 3mm` is made for a printing house. Does the gray go 3 mm past each edge of the page?",
+      "right": "It does, on all four sides.",
+      "wrong": "There is white outside the page."
+    }
+  ]
+}

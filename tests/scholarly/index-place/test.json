@@ -1,0 +1,15 @@
+{
+  "rule": "index-place",
+  "roles": [
+    "editor"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "person",
+      "question": "An index in the order of the books has `אבות ב, ד`, `ברכות ב, א` and `משנה ברכות א, א`. In what order are they?",
+      "right": "`משנה ברכות א, א` and `אבות ב, ד`, which are of the Mishnah, and then `ברכות ב, א`, of the Babylonian Talmud.",
+      "wrong": "`ברכות ב, א` before one of the others."
+    }
+  ]
+}

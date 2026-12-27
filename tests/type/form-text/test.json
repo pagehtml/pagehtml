@@ -1,0 +1,34 @@
+{
+  "rule": "form-text",
+  "roles": [
+    "reader",
+    "editor"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "read",
+      "file": "file.html",
+      "right": {
+        "text": [
+          "aB"
+        ]
+      },
+      "wrong": {
+        "text": [
+          "AB"
+        ]
+      }
+    },
+    {
+      "kind": "save",
+      "file": "file-2.html",
+      "edit": {
+        "find": "aB",
+        "insert": "c"
+      },
+      "right": "right.html",
+      "wrong": "wrong.html"
+    }
+  ]
+}

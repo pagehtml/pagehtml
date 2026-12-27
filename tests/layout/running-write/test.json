@@ -1,0 +1,31 @@
+{
+  "rule": "running-write",
+  "roles": [
+    "writer"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "check",
+      "valid": "valid.html",
+      "invalid": "invalid.html",
+      "finding": {
+        "rule": "running-write",
+        "level": "error",
+        "line": 18,
+        "column": 6
+      }
+    },
+    {
+      "kind": "check",
+      "valid": "valid-2.html",
+      "invalid": "invalid-2.html",
+      "finding": {
+        "rule": "running-write",
+        "level": "error",
+        "line": 18,
+        "column": 35
+      }
+    }
+  ]
+}

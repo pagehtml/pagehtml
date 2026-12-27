@@ -1,0 +1,15 @@
+{
+  "rule": "file-open",
+  "roles": [
+    "editor"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "person",
+      "question": "A file with `data-pagehtml-file=\"full\"` is saved under the name `new.page.html`. What does the text say?",
+      "right": "new.page.html",
+      "wrong": "The old name, or a path."
+    }
+  ]
+}

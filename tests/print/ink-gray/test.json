@@ -1,0 +1,15 @@
+{
+  "rule": "ink-gray",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "person",
+      "question": "In a file for the printing house, what inks does black text have?",
+      "right": "Black alone.",
+      "wrong": "All four inks."
+    }
+  ]
+}

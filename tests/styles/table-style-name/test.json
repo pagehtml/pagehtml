@@ -1,0 +1,15 @@
+{
+  "rule": "table-style-name",
+  "roles": [
+    "writer"
+  ],
+  "level": "may",
+  "tests": [
+    {
+      "kind": "person",
+      "question": "The look of the style \"grid\" is written on the cells, and the table shows its head and its bands. Does the table say so?",
+      "right": "<table data-pagehtml-table-style=\"grid head bands\">",
+      "wrong": "<table data-pagehtml-table-style=\"grid\" class=\"head bands\">"
+    }
+  ]
+}

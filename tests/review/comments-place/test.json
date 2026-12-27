@@ -1,0 +1,53 @@
+{
+  "rule": "comments-place",
+  "roles": [
+    "writer"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "check",
+      "valid": "valid.html",
+      "invalid": "invalid.html",
+      "finding": {
+        "rule": "comments-place",
+        "level": "error",
+        "line": 18,
+        "column": 1
+      }
+    },
+    {
+      "kind": "check",
+      "valid": "valid-2.html",
+      "invalid": "invalid-2.html",
+      "finding": {
+        "rule": "comments-place",
+        "level": "error",
+        "line": 18,
+        "column": 1
+      }
+    },
+    {
+      "kind": "check",
+      "valid": "valid-3.html",
+      "invalid": "invalid-3.html",
+      "finding": {
+        "rule": "comments-place",
+        "level": "error",
+        "line": 18,
+        "column": 1
+      }
+    },
+    {
+      "kind": "check",
+      "valid": "valid-4.html",
+      "invalid": "invalid-4.html",
+      "finding": {
+        "rule": "comments-place",
+        "level": "error",
+        "line": 18,
+        "column": 158
+      }
+    }
+  ]
+}

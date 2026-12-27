@@ -1,0 +1,15 @@
+{
+  "rule": "media-write",
+  "roles": [
+    "writer"
+  ],
+  "level": "should",
+  "tests": [
+    {
+      "kind": "person",
+      "question": "A file has a table wider than the text. Printed by a common browser, is all its text on the paper?",
+      "right": "It is: the file has rules for it in `@media print`.",
+      "wrong": "The columns at the end are cut."
+    }
+  ]
+}

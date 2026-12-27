@@ -1,0 +1,53 @@
+{
+  "rule": "ink-write",
+  "roles": [
+    "writer"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "check",
+      "valid": "valid.html",
+      "invalid": "invalid.html",
+      "finding": {
+        "rule": "ink-write",
+        "level": "error",
+        "line": 14,
+        "column": 9
+      }
+    },
+    {
+      "kind": "check",
+      "valid": "valid-2.html",
+      "invalid": "invalid-2.html",
+      "finding": {
+        "rule": "ink-write",
+        "level": "error",
+        "line": 14,
+        "column": 9
+      }
+    },
+    {
+      "kind": "check",
+      "valid": "valid-3.html",
+      "invalid": "invalid-3.html",
+      "finding": {
+        "rule": "ink-write",
+        "level": "error",
+        "line": 14,
+        "column": 9
+      }
+    },
+    {
+      "kind": "check",
+      "valid": "valid-4.html",
+      "invalid": "invalid-4.html",
+      "finding": {
+        "rule": "ink-write",
+        "level": "error",
+        "line": 14,
+        "column": 9
+      }
+    }
+  ]
+}

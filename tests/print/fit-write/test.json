@@ -1,0 +1,15 @@
+{
+  "rule": "fit-write",
+  "roles": [
+    "editor"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "person",
+      "question": "A saved file had a wide table with `data-pagehtml-fit` and rules for it. The table was made narrow, and the file saved again. Are the attribute and the rules gone, or right for the new width?",
+      "right": "Gone, or right.",
+      "wrong": "The old part of the size is still there."
+    }
+  ]
+}

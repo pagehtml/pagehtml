@@ -1,0 +1,15 @@
+{
+  "rule": "tab-fill",
+  "roles": [
+    "paginator"
+  ],
+  "level": "is",
+  "tests": [
+    {
+      "kind": "person",
+      "question": "Are there dots from the name of the chapter to the number of its page, whole ones only, close to the number? Are they left out when the line is copied?",
+      "right": "Maps . . . . . . . . 12",
+      "wrong": "Maps, an empty space, and 12."
+    }
+  ]
+}

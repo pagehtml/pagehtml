@@ -1,0 +1,35 @@
+{
+  "rule": "field-broken",
+  "roles": [
+    "reader",
+    "editor"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "read",
+      "file": "file.html",
+      "right": {
+        "reported": true,
+        "text": [
+          "Haifa"
+        ]
+      },
+      "wrong": {
+        "text": [
+          ""
+        ]
+      }
+    },
+    {
+      "kind": "save",
+      "file": "file-2.html",
+      "edit": {
+        "find": "a",
+        "insert": "b"
+      },
+      "right": "right.html",
+      "wrong": "wrong.html"
+    }
+  ]
+}

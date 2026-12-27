@@ -1,0 +1,15 @@
+{
+  "rule": "ink-use",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "person",
+      "question": "A file says that #cc0000 is `device-cmyk(0 1 1 0.1)`, and is printed in four colors. In the file for the printing house, what are the inks of a heading in that color?",
+      "right": "Cyan 0, magenta 100%, yellow 100%, black 10%.",
+      "wrong": "What a profile makes of the red."
+    }
+  ]
+}

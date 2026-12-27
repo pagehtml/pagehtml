@@ -1,0 +1,20 @@
+{
+  "rule": "columns-widths",
+  "roles": [
+    "writer"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "check",
+      "valid": "valid.html",
+      "invalid": "invalid.html",
+      "finding": {
+        "rule": "columns-widths",
+        "level": "error",
+        "line": 17,
+        "column": 25
+      }
+    }
+  ]
+}

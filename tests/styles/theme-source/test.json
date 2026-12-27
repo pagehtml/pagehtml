@@ -1,0 +1,15 @@
+{
+  "rule": "theme-source",
+  "roles": [
+    "writer"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "person",
+      "question": "Is the name of the font of the first file said beside the name of the fonts, and used nowhere?",
+      "right": ":root { --pagehtml-theme-body-font: \"Lato\"; --pagehtml-theme-body-font-source: \"Calibri\"; }\np { font-family: var(--pagehtml-theme-body-font); }",
+      "wrong": ":root { --pagehtml-theme-body-font: \"Lato\"; --pagehtml-theme-body-font-source: \"Calibri\"; }\np { font-family: var(--pagehtml-theme-body-font-source); }"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "rule": "drawing-path",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "person",
+      "question": "Words on a path that is an arch: does each letter stand on the arch, turned with it?",
+      "right": "Each letter is turned as the arch goes at its middle.",
+      "wrong": "The letters are upright, or on a straight line."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "rule": "page-border-pattern",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "person",
+      "question": "Is there one star in each corner of the sheet and a whole number of them between, with their tops to the outside?",
+      "right": "@page { --pagehtml-page-border: 24pt 12pt stars #204060; }",
+      "wrong": "The last star of a side is cut in the middle."
+    }
+  ]
+}

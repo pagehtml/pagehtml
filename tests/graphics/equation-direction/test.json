@@ -1,0 +1,15 @@
+{
+  "rule": "equation-direction",
+  "roles": [
+    "paginator"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "person",
+      "question": "In a Hebrew paragraph from right to left, is the equation 1 + 2 = 3 read from left to right?",
+      "right": "1 + 2 = 3",
+      "wrong": "3 = 2 + 1"
+    }
+  ]
+}

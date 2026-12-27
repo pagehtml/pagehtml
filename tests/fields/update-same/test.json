@@ -1,0 +1,15 @@
+{
+  "rule": "update-same",
+  "roles": [
+    "editor"
+  ],
+  "level": "should",
+  "tests": [
+    {
+      "kind": "person",
+      "question": "Does the program say in what language and by which rules it writes citations and numbers?",
+      "right": "It does, in its papers or beside the result.",
+      "wrong": "It does not."
+    }
+  ]
+}

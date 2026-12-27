@@ -1,0 +1,15 @@
+{
+  "rule": "bleed-reach",
+  "roles": [
+    "writer"
+  ],
+  "level": "should",
+  "tests": [
+    {
+      "kind": "person",
+      "question": "A page has `bleed: 3mm` and an image that should reach its left edge. Does the image begin 3 mm outside?",
+      "right": "`--pagehtml-place-x: page -3mm`",
+      "wrong": "`--pagehtml-place-x: page 0`"
+    }
+  ]
+}

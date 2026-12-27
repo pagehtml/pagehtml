@@ -7,6 +7,7 @@ PageHTML is a document with pages, in one HTML file. It opens in any browser, it
 | Folder | What is in it |
 |---|---|
 | [en/core.md](en/core.md) | The core: the text that decides |
+| [en/modules/](en/core.md#24-modules) | Eight modules, each with its own text: layout, typography, styles, fields, review, graphics, scholarly, print |
 | [en/start.md](en/start.md) | Enough to write a valid file, in five minutes |
 | [en/build.md](en/build.md) | Writing a program: which role to choose, in what order to build it, and how to test it |
 | [tests/](tests/README.md) | Files and expected results for every rule. A program in any language can be held against them |

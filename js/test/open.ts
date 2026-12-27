@@ -1,15 +1,15 @@
 // Holds the built @pagehtml/document against the test suite of the standard, and runs the examples of its README as whoever
 // copies them would.
 import { execFileSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import type { Api, PageHTML } from '../open/src/types';
-import { sameFile, unlike, type Json } from './compare';
+import { rulesIn, sameFile, unlike, type Json } from './compare';
 
 /** What the reading does not keep yet: a foot of a table that is written before its rows is read after them. */
-const KNOWN = ['access-order'];
+const KNOWN = ['core/access-order'];
 
 /** A file told in the words of the suite. Soft hyphens and the space at an end are not in them. */
 const shown = (s: string) => s.replace(/\u00ad/g, '').replace(/[ \n]+$/, '');
@@ -21,16 +21,16 @@ function said({ open, check }: Api, html: string) {
     links: [...f.paragraphs, ...f.notes.flatMap((n) => n.paragraphs)].flatMap((p) => p.pieces).filter((p) => p.link !== undefined).map((p) => ({ text: p.text, opens: p.opens ? p.link! : null })),
   };
 }
-/** `dir`: the built package. `SUITE`: the folder of the tests of the core. What is wrong, and how much was run. */
+/** `dir`: the built package. `SUITE`: the tests of the standard, a folder for each module. What is wrong, and how much was run. */
 export async function runSuite(dir: string, SUITE: string, show = false): Promise<{ bad: string[]; ran: string }> {
   const api = (await import(pathToFileURL(join(dir, 'index.js')).href)) as Api, { open, check } = api, bad: string[] = [];
   let read = 0, saved = 0, checked = 0;
-  for (const rule of readdirSync(SUITE)) {
+  for (const rule of rulesIn(SUITE)) {
     const file = (f: string) => readFileSync(join(SUITE, rule, f), 'utf8');
     for (const [i, t] of (JSON.parse(file('test.json')).tests as Record<string, any>[]).entries()) {
       const name = `${rule} ${i + 1}`;
       if (t.kind === 'read') { read++; const got = said(api, file(t.file)), not = ((t.rightIsOneOf ?? [t.right]) as Json[]).map((r) => unlike(r, got)).sort((a, b) => a.length - b.length)[0]; if (!!not.length !== KNOWN.includes(rule)) bad.push(`${name}: ${not.slice(0, 3).join('; ')}`); }
-      if (t.kind === 'check') { checked++; const o = { sealed: t.sealed, ...(rule === 'file-name' ? { name: t.invalid } : {}) }; if (!check(file(t.invalid), o).findings.some((f) => f.rule === t.finding.rule && f.line === t.finding.line && f.column === t.finding.column)) bad.push(`${name}: not found`); }
+      if (t.kind === 'check') { checked++; const o = { sealed: t.sealed, ...(rule === 'core/file-name' ? { name: t.invalid } : {}) }; if (!check(file(t.invalid), o).findings.some((f) => f.rule === t.finding.rule && f.line === t.finding.line && f.column === t.finding.column)) bad.push(`${name}: not found`); }
       // Of the edits of the suite, this package has the one that puts text in.
       if (t.kind === 'save' && t.edit.insert !== undefined && !t.edit.do) {
         saved++;

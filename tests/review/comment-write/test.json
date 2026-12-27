@@ -1,0 +1,42 @@
+{
+  "rule": "comment-write",
+  "roles": [
+    "writer"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "check",
+      "valid": "valid.html",
+      "invalid": "invalid.html",
+      "finding": {
+        "rule": "comment-write",
+        "level": "error",
+        "line": 18,
+        "column": 94
+      }
+    },
+    {
+      "kind": "check",
+      "valid": "valid-2.html",
+      "invalid": "invalid-2.html",
+      "finding": {
+        "rule": "comment-write",
+        "level": "error",
+        "line": 18,
+        "column": 66
+      }
+    },
+    {
+      "kind": "check",
+      "valid": "valid-3.html",
+      "invalid": "invalid-3.html",
+      "finding": {
+        "rule": "comment-write",
+        "level": "error",
+        "line": 18,
+        "column": 108
+      }
+    }
+  ]
+}

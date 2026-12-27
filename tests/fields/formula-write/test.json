@@ -1,0 +1,31 @@
+{
+  "rule": "formula-write",
+  "roles": [
+    "writer"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "check",
+      "valid": "valid.html",
+      "invalid": "invalid.html",
+      "finding": {
+        "rule": "formula-write",
+        "level": "error",
+        "line": 17,
+        "column": 26
+      }
+    },
+    {
+      "kind": "check",
+      "valid": "valid-2.html",
+      "invalid": "invalid-2.html",
+      "finding": {
+        "rule": "formula-write",
+        "level": "error",
+        "line": 17,
+        "column": 26
+      }
+    }
+  ]
+}

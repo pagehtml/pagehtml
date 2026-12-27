@@ -1,0 +1,16 @@
+{
+  "rule": "checkbox-state",
+  "roles": [
+    "reader",
+    "editor"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "person",
+      "question": "A box with the signs \"xo\" has `aria-checked=\"false\"` and the text \"x\". Is it checked? After a click on it, what is in the file?",
+      "right": "It is not checked. After the click it has `true` and \"x\".",
+      "wrong": "It is checked."
+    }
+  ]
+}

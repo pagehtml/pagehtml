@@ -1,0 +1,16 @@
+{
+  "rule": "index-made",
+  "roles": [
+    "writer",
+    "editor"
+  ],
+  "level": "should",
+  "tests": [
+    {
+      "kind": "person",
+      "question": "A file has places \"b\", \"a\" and \"a\" again on the same page. What is in the index?",
+      "right": "\"a\" and then \"b\", with one page number each.",
+      "wrong": "\"b\" before \"a\", or one page twice."
+    }
+  ]
+}

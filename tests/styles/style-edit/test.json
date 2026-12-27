@@ -1,0 +1,15 @@
+{
+  "rule": "style-edit",
+  "roles": [
+    "editor"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "person",
+      "question": "The style \"A\" is the parent of \"B\", and neither of them says a color in B. A person makes A red, and then changes its name to \"C\". Is B red now, and is its parent \"C\"?",
+      "right": ".a { --pagehtml-style-name: \"C\"; color: #cc0000; }\n.b { --pagehtml-style-name: \"B\"; --pagehtml-style-parent: \"C\"; color: #cc0000; }",
+      "wrong": ".a { --pagehtml-style-name: \"C\"; color: #cc0000; }\n.b { --pagehtml-style-name: \"B\"; --pagehtml-style-parent: \"A\"; }"
+    }
+  ]
+}

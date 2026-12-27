@@ -1,0 +1,63 @@
+{
+  "rule": "cell-settle",
+  "roles": [
+    "editor"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "save",
+      "file": "file.html",
+      "edit": {
+        "do": "accept"
+      },
+      "right": "right.html",
+      "wrong": "wrong.html"
+    },
+    {
+      "kind": "save",
+      "file": "file-2.html",
+      "edit": {
+        "do": "reject"
+      },
+      "right": "right-2.html",
+      "wrong": "wrong-2.html"
+    },
+    {
+      "kind": "save",
+      "file": "file-3.html",
+      "edit": {
+        "do": "accept"
+      },
+      "right": "right-3.html",
+      "wrong": "wrong-3.html"
+    },
+    {
+      "kind": "save",
+      "file": "file-4.html",
+      "edit": {
+        "do": "reject"
+      },
+      "right": "right-4.html",
+      "wrong": "wrong-4.html"
+    },
+    {
+      "kind": "save",
+      "file": "file-5.html",
+      "edit": {
+        "do": "accept"
+      },
+      "right": "right-5.html",
+      "wrong": "wrong-5.html"
+    },
+    {
+      "kind": "save",
+      "file": "file-6.html",
+      "edit": {
+        "do": "reject"
+      },
+      "right": "right-6.html",
+      "wrong": "wrong-6.html"
+    }
+  ]
+}

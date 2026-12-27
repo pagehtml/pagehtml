@@ -1,0 +1,20 @@
+{
+  "rule": "endnote-write",
+  "roles": [
+    "writer"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "check",
+      "valid": "valid.html",
+      "invalid": "invalid.html",
+      "finding": {
+        "rule": "endnote-write",
+        "level": "error",
+        "line": 18,
+        "column": 1
+      }
+    }
+  ]
+}
