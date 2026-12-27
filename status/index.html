@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Status and changes of PageHTML</title>
+<meta name="description" content="What is ready, what may still change, and what changed when.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PageHTML">
+<meta property="og:title" content="Status and changes of PageHTML">
+<meta property="og:description" content="What is ready, what may still change, and what changed when.">
+<meta property="og:url" content="https://pagehtml.org/status/">
+<meta property="og:image" content="https://pagehtml.org/share.png">
+<meta property="og:image:alt" content="The sign of PageHTML: one page ends and the next begins">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pagehtml.org/status/">
+<link rel="icon" href="../sign.svg">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a class="name" href="../">PageHTML</a><a href="../try/">Try it</a><a href="../examples/">Examples</a><a href="../start/">Five minutes</a><a href="../1/core/">The core</a><a href="../1/core/#24-modules">Modules</a><a href="../build/">Developers</a><a href="../check/">Checker</a><a href="../status/" aria-current="page">Status</a></header>
+<main>
+<h1 id="status-and-changes">Status and changes</h1>
+<p><strong>Edition 1 is a draft for comments.</strong> It can be used today. Until it is frozen, a rule may still change, and a file that follows today's text may need a small change later.</p>
+<h2 id="what-is-ready">What is ready</h2>
+<div class="wide"><table><thead><tr><th scope="col">Part</th><th scope="col">State</th></tr></thead><tbody><tr><td><a href="../1/core/">The core</a></td><td>Written, with tests for every rule</td></tr><tr><td><a href="../1/layout/">Layout</a>, <a href="../1/type/">typography</a> and <a href="../1/styles/">styles</a></td><td>Written, with tests. Drafts, like the core</td></tr><tr><td><a href="../1/fields/">Fields</a>, <a href="../1/review/">review</a>, <a href="../1/graphics/">graphics</a>, <a href="../1/scholarly/">scholarly</a> and <a href="../1/print/">print</a></td><td>Written, with tests. Experimental: their names may change more than the others</td></tr><tr><td><a href="../1/print/">Print</a> in a printing house</td><td>Not proven. No printed book has been made from it yet</td></tr></tbody></table></div>
+<p>A module becomes stable once two programs that were written apart from each other can do it. Today <a href="../implementations/">no module has two</a>.</p>
+<h2 id="before-it-is-frozen">Before it is frozen</h2>
+<ol><li>A developer who has no part in the standard writes a program for the core from its text alone. So far two AI agents have done this, and it showed where the text was not clear.</li><li>The comments that arrive are answered, and the text is mended.</li><li>The core is frozen as edition 1.</li></ol>
+<p>There is no date for this. It depends on what the first developers find.</p>
+<h2 id="after-it-is-frozen">After it is frozen</h2>
+<ul><li><strong>A valid file stays valid, with the same meaning.</strong> What turns out badly is marked as not recommended, and is not removed.</li><li><strong>New things can be added</strong> without a new number, as long as the files that are there stay as they were.</li><li><strong>The number in a file goes up only when the meaning of an existing file changes.</strong> The aim is that it never does. <a href="../1/core/#edition-promise">The rule</a> is in the core.</li></ul>
+<h2 id="changes">Changes</h2>
+<div class="wide"><table><thead><tr><th scope="col">Date</th><th scope="col">What changed</th></tr></thead><tbody><tr><td>27 December 2026</td><td>The eight modules in English, each with its rules and tests. The suite has a folder for each module. The checker says which module a rule is of</td></tr><tr><td>27 December 2026</td><td><a href="../word/">A package that turns Word into PageHTML and back</a>, and <a href="../try/">a page to try it</a>. The licence says that the name and the logo stay with their owner</td></tr><tr><td>26 December 2026</td><td><a href="../pdf/">A PDF of a file</a>, and <a href="../renderer/">a program that shows its pages</a>. The head of a table does not stand alone at the end of a page</td></tr><tr><td>26 December 2026</td><td>The first text of the core, with its tests, the checker, an example in Go and <a href="../pandoc/">a writer for Pandoc</a></td></tr></tbody></table></div>
+<p>Every version of the text is in <a href="https://github.com/pagehtml/pagehtml/commits/main">the public repository</a>.</p>
+<h2 id="to-say-what-you-found">To say what you found</h2>
+<p><a href="https://github.com/pagehtml/pagehtml/issues">Open an issue</a>. The most useful one names the rule you tried to follow and says where the text was not enough.</p>
+</main>
+<footer>© Yechiel Ben David. <a href="../licence/">Licence</a>. <a href="../compare/">Other formats</a>. <a href="../implementations/">Programs</a>. <a href="https://github.com/pagehtml/pagehtml/issues">Comments and errors</a>. <a href="https://github.com/pagehtml/pagehtml">Source</a>.</footer>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programs that have PageHTML</title>
+<meta name="description" content="Which programs read, write and show PageHTML, and what each of them does.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PageHTML">
+<meta property="og:title" content="Programs that have PageHTML">
+<meta property="og:description" content="Which programs read, write and show PageHTML, and what each of them does.">
+<meta property="og:url" content="https://pagehtml.org/implementations/">
+<meta property="og:image" content="https://pagehtml.org/share.png">
+<meta property="og:image:alt" content="The sign of PageHTML: one page ends and the next begins">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pagehtml.org/implementations/">
+<link rel="icon" href="../sign.svg">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a class="name" href="../">PageHTML</a><a href="../try/">Try it</a><a href="../examples/">Examples</a><a href="../start/">Five minutes</a><a href="../1/core/">The core</a><a href="../1/core/#24-modules">Modules</a><a href="../build/">Developers</a><a href="../check/">Checker</a><a href="../status/">Status</a></header>
+<main>
+<h1 id="programs-that-have-pagehtml">Programs that have PageHTML</h1>
+<p>This is a list of the programs that read, write or show PageHTML, and of what each of them does. The tests of the standard are <a href="../1/tests/">open to all</a>, so anyone can check what is said here.</p>
+<h2 id="programs-for-people">Programs for people</h2>
+<div class="wide"><table><thead><tr><th scope="col">Program</th><th scope="col">What it does with PageHTML</th><th scope="col">For</th></tr></thead><tbody><tr><td><a href="https://purepages.app/">PurePages</a></td><td>A word processor that works in PageHTML: opens, edits, lays out the pages, and saves. In development</td><td>Mac and Windows</td></tr><tr><td><a href="https://www.bdtech.app/apps/purebook">PureBook</a></td><td>Turns a Word file into a designed book. Opens PageHTML files, and saves a book as PageHTML</td><td>Mac and Windows</td></tr></tbody></table></div>
+<h2 id="for-developers">For developers</h2>
+<div class="wide"><table><thead><tr><th scope="col">Program</th><th scope="col">Roles</th><th scope="col">What it has</th></tr></thead><tbody><tr><td><a href="../document/">@pagehtml/document</a></td><td>Reader, writer, editor</td><td>Reads files with modules and keeps what is in them. Writes the core alone</td></tr><tr><td><a href="../renderer/">@pagehtml/renderer</a></td><td>Paginator</td><td>The core and the modules</td></tr><tr><td><a href="../pdf/">@pagehtml/pdf</a></td><td>Paginator</td><td>The core and the modules, as a PDF</td></tr><tr><td><a href="../word/">@pagehtml/word</a></td><td>Writer, reader</td><td>From Word and to Word, with the modules that Word has a like of</td></tr><tr><td><a href="../check/">@pagehtml/check</a></td><td>Checker</td><td>The core and the modules</td></tr><tr><td><a href="../pandoc/">The writer for Pandoc</a></td><td>Writer</td><td>The core</td></tr><tr><td><a href="https://github.com/pagehtml/pagehtml/tree/main/example">The example in Go</a></td><td>Reader, writer</td><td>The core. Written from the text of the standard alone, by an AI agent</td></tr></tbody></table></div>
+<h2 id="what-is-not-here-yet">What is not here yet</h2>
+<p><strong>All of these come from one author.</strong> The two programs for people and the JavaScript packages also share the same code for lines and pages, so they count as one implementation. The example in Go is the only reader here that was written apart from it, and it makes no pages.</p>
+<p>The standard needs a program from someone else before a module can be called <a href="../status/">stable</a>.</p>
+<h2 id="to-add-yours">To add yours</h2>
+<p><a href="https://github.com/pagehtml/pagehtml/issues">Open an issue</a> with the name of the program, a link, its roles, and its modules, in the words that <a href="../build/#say-what-your-program-does">the guide for developers</a> gives. Say also which tests of the suite pass. A program that is sold can be listed too.</p>
+</main>
+<footer>© Yechiel Ben David. <a href="../licence/">Licence</a>. <a href="../compare/">Other formats</a>. <a href="../implementations/">Programs</a>. <a href="https://github.com/pagehtml/pagehtml/issues">Comments and errors</a>. <a href="https://github.com/pagehtml/pagehtml">Source</a>.</footer>
+</body>
+</html>

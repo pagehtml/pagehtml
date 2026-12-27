@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Examples of PageHTML</title>
+<meta name="description" content="Five documents to open, download and copy from: a letter, a report, an article, a text in two languages and one with commentaries.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PageHTML">
+<meta property="og:title" content="Examples of PageHTML">
+<meta property="og:description" content="Five documents to open, download and copy from: a letter, a report, an article, a text in two languages and one with commentaries.">
+<meta property="og:url" content="https://pagehtml.org/examples/">
+<meta property="og:image" content="https://pagehtml.org/share.png">
+<meta property="og:image:alt" content="The sign of PageHTML: one page ends and the next begins">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pagehtml.org/examples/">
+<link rel="icon" href="../sign.svg">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a class="name" href="../">PageHTML</a><a href="../try/">Try it</a><a href="../examples/" aria-current="page">Examples</a><a href="../start/">Five minutes</a><a href="../1/core/">The core</a><a href="../1/core/#24-modules">Modules</a><a href="../build/">Developers</a><a href="../check/">Checker</a><a href="../status/">Status</a></header>
+<main>
+<h1 id="examples">Examples</h1>
+<p>Five documents to open, download and copy from. Each is one HTML file with its fonts inside, and with a small program that makes its pages in your browser. Nothing is fetched from anywhere.</p>
+<p>Every one of them passes <a href="../check/">the checker</a>. The code that is shown leaves out the fonts, which are long, so download the file to have it whole.</p>
+<h2 id="letter">A letter</h2>
+<p>One page of A4 with an address, a list and a signature. The shortest file here, and a good one to begin with. One page, 630 KB.</p>
+<iframe class="demo" src="letter.page.html" title="A letter" sandbox="allow-scripts allow-popups" loading="lazy"></iframe>
+<p class="do"><a href="letter.page.html">Open it alone</a> <a href="letter.page.html" download>Download it</a></p>
+<details><summary>See the code</summary>
+<pre tabindex="0"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;pagehtml&quot; content=&quot;1&quot;&gt;
+&lt;title&gt;A letter about a reading room&lt;/title&gt;
+&lt;style&gt;
+@page { size: A4; margin: 25mm 28mm; }
+/* The fonts are here: @font-face with a data: URL. */
+html { font: 11.5pt/1.5 &quot;Text&quot;; font-kerning: normal; }
+body { margin: 0; }
+p { margin: 0 0 9pt; }
+.from { text-align: end; margin-bottom: 24pt; font-size: 10pt; }
+.to { margin-bottom: 24pt; }
+.subject { font-weight: bold; }
+ul { margin: 0 0 9pt; padding-inline-start: 18pt; }
+.sign { margin-top: 18pt; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;p class=&quot;from&quot;&gt;Harbour Lane Library&lt;br&gt;12 Harbour Lane&lt;br&gt;4 March 2026&lt;/p&gt;
+&lt;p class=&quot;to&quot;&gt;The Members of the Reading Room&lt;br&gt;Harbour Lane&lt;/p&gt;
+&lt;p class=&quot;subject&quot;&gt;The reading room will be closed for two weeks&lt;/p&gt;
+&lt;p&gt;Dear members,&lt;/p&gt;
+&lt;p&gt;The reading room will be closed from Monday, 16 March, to Friday, 27 March. The windows on the north side let in the rain, and they are going to be replaced.&lt;/p&gt;
+&lt;p&gt;During these two weeks:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;The lending desk stays open at its usual hours.&lt;/li&gt;
+&lt;li&gt;Newspapers will be on the table beside the desk.&lt;/li&gt;
+&lt;li&gt;A book that is kept in the reading room can be ordered at the desk, and read in the small hall.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Books that you have at home and that are due in these weeks may be returned until 3 April.&lt;/p&gt;
+&lt;p&gt;We are sorry for the trouble. The new windows will also keep out the noise of the street, which many of you have asked for.&lt;/p&gt;
+&lt;p class=&quot;sign&quot;&gt;With thanks,&lt;br&gt;The librarians of Harbour Lane&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+</details>
+<h2 id="report">A report</h2>
+<p>A list of contents with live page numbers, numbered headings, the name of the part at the top of each page, a table and a chart. 2 pages, 633 KB.</p>
+<iframe class="demo" src="report.page.html" title="A report" sandbox="allow-scripts allow-popups" loading="lazy"></iframe>
+<p class="do"><a href="report.page.html">Open it alone</a> <a href="report.page.html" download>Download it</a></p>
+<details><summary>See the code</summary>
+<pre tabindex="0"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;pagehtml&quot; content=&quot;1&quot;&gt;
+&lt;title&gt;Visits to the library&lt;/title&gt;
+&lt;style&gt;
+@page { size: A4; margin: 24mm 24mm 26mm; @top-left { content: string(part); font-size: 9pt; } @bottom-right { content: counter(page); font-size: 9pt; } }
+@page :first { @top-left { content: none; } }
+/* The fonts are here: @font-face with a data: URL. */
+html { font: 11pt/1.5 &quot;Text&quot;; font-kerning: normal; }
+body { margin: 0; counter-reset: part; }
+h1 { font-size: 26pt; line-height: 1.2; margin: 0 0 6pt; }
+.under { font-size: 13pt; margin: 0 0 24pt; }
+h2 { display: list-item; list-style-position: inside; counter-increment: part; string-set: part content(text); font-size: 15pt; line-height: 1.3; margin: 18pt 0 6pt; break-after: avoid; }
+h2::marker { content: counter(part) &quot;. &quot;; }
+.new { break-before: page; }
+p { margin: 0 0 8pt; }
+.contents { --pagehtml-tab-stops: 162mm end dotted; margin: 0 0 3pt; tab-size: 12mm; }
+.tab { white-space: pre; }
+table { table-layout: fixed; width: 100%; border-collapse: collapse; margin: 12pt 0; }
+th, td { border-bottom: 0.5pt solid #8a8a8a; padding: 4pt; text-align: start; }
+th.n, td.n { text-align: end; }
+figure { margin: 12pt 0; break-inside: avoid; }
+img { max-width: 100%; }
+figcaption { font-size: 9.5pt; margin-top: 4pt; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;Visits to the library&lt;/h1&gt;
+&lt;p class=&quot;under&quot;&gt;A report on one year, with numbers made up for this example&lt;/p&gt;
+&lt;p class=&quot;contents&quot;&gt;&lt;a href=&quot;#who&quot;&gt;Who comes, and when&lt;/a&gt;&lt;span class=&quot;tab&quot;&gt;&amp;#9;&lt;/span&gt;&lt;a href=&quot;#who&quot; style=&quot;content: target-counter(attr(href url), page)&quot;&gt;1&lt;/a&gt;&lt;/p&gt;
+&lt;p class=&quot;contents&quot;&gt;&lt;a href=&quot;#seasons&quot;&gt;The four seasons&lt;/a&gt;&lt;span class=&quot;tab&quot;&gt;&amp;#9;&lt;/span&gt;&lt;a href=&quot;#seasons&quot; style=&quot;content: target-counter(attr(href url), page)&quot;&gt;2&lt;/a&gt;&lt;/p&gt;
+&lt;p class=&quot;contents&quot;&gt;&lt;a href=&quot;#next&quot;&gt;What to do next&lt;/a&gt;&lt;span class=&quot;tab&quot;&gt;&amp;#9;&lt;/span&gt;&lt;a href=&quot;#next&quot; style=&quot;content: target-counter(attr(href url), page)&quot;&gt;2&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id=&quot;who&quot;&gt;Who comes, and when&lt;/h2&gt;
+&lt;p&gt;The library counted its visitors at the door for one year. The count was made by hand, three days in every week, and the other days were worked out from them. It says how many people came in, and not how many different people there were.&lt;/p&gt;
+&lt;p&gt;Most visitors come in the late afternoon. The hour after four o'clock is the fullest of the day in every season, and on most days it has about a fifth of all the visits. Mornings are quiet, except on Thursday, when the market is open across the street.&lt;/p&gt;
+&lt;p&gt;Children under twelve are a third of the visitors. They come with an adult, stay for less than an hour, and take home more books than anyone else. The adults who come alone stay longer and mostly read what cannot be taken home.&lt;/p&gt;
+&lt;h2 id=&quot;seasons&quot; class=&quot;new&quot;&gt;The four seasons&lt;/h2&gt;
+&lt;p&gt;Winter is the busiest season. In summer the number falls by almost half, and the reading room is often empty after six.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Season&lt;/th&gt;&lt;th class=&quot;n&quot;&gt;Visits&lt;/th&gt;&lt;th class=&quot;n&quot;&gt;Books lent&lt;/th&gt;&lt;th class=&quot;n&quot;&gt;Books for each visit&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;Winter&lt;/td&gt;&lt;td class=&quot;n&quot;&gt;9,200&lt;/td&gt;&lt;td class=&quot;n&quot;&gt;11,040&lt;/td&gt;&lt;td class=&quot;n&quot;&gt;1.2&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Spring&lt;/td&gt;&lt;td class=&quot;n&quot;&gt;7,400&lt;/td&gt;&lt;td class=&quot;n&quot;&gt;8,140&lt;/td&gt;&lt;td class=&quot;n&quot;&gt;1.1&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Summer&lt;/td&gt;&lt;td class=&quot;n&quot;&gt;4,800&lt;/td&gt;&lt;td class=&quot;n&quot;&gt;7,200&lt;/td&gt;&lt;td class=&quot;n&quot;&gt;1.5&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Autumn&lt;/td&gt;&lt;td class=&quot;n&quot;&gt;7,900&lt;/td&gt;&lt;td class=&quot;n&quot;&gt;8,690&lt;/td&gt;&lt;td class=&quot;n&quot;&gt;1.1&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;figure id=&quot;chart&quot;&gt;&lt;img alt=&quot;Bars of the visits in each season: winter 9,200, spring 7,400, summer 4,800 and autumn 7,900&quot; width=&quot;560&quot; height=&quot;190&quot; src=&quot;data:image/svg+xml;base64,…&quot;&gt;&lt;figcaption&gt;Visits in winter, spring, summer and autumn, from the top. The bars are an SVG inside the file.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;p&gt;Summer visitors borrow more books on each visit. Many of them take enough for a whole holiday, so fewer visits do not mean less reading.&lt;/p&gt;
+&lt;h2 id=&quot;next&quot;&gt;What to do next&lt;/h2&gt;
+&lt;p&gt;Two changes would cost little. The first is to close an hour earlier in July and August, and to open an hour earlier in the winter. The second is to put a second desk near the children's shelves in the hour after four o'clock, when the line at the desk is longest.&lt;/p&gt;
+&lt;p&gt;The count should go on for another year. One year is not enough to tell a habit from an accident.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+</details>
+<h2 id="article">An article in two columns</h2>
+<p>Justified text in two columns of equal height, with the footnotes of both at the foot of the page. One page, 632 KB.</p>
+<iframe class="demo" src="article.page.html" title="An article in two columns" sandbox="allow-scripts allow-popups" loading="lazy"></iframe>
+<p class="do"><a href="article.page.html">Open it alone</a> <a href="article.page.html" download>Download it</a></p>
+<details><summary>See the code</summary>
+<pre tabindex="0"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;pagehtml&quot; content=&quot;1&quot;&gt;
+&lt;title&gt;How a paragraph is broken into lines&lt;/title&gt;
+&lt;style&gt;
+@page { size: A4; margin: 22mm 20mm 24mm; @bottom-center { content: counter(page); font-size: 9pt; } @footnote { border-top: 0.5pt solid #17324d; border-top-clip: 25mm; } }
+/* The fonts are here: @font-face with a data: URL. */
+html { font: 10.5pt/1.4 &quot;Text&quot;; font-kerning: normal; }
+body { margin: 0; }
+h1 { font-size: 22pt; line-height: 1.2; margin: 0 0 6pt; text-align: center; }
+.by { text-align: center; margin: 0 0 16pt; }
+.columns { columns: 2; column-gap: 7mm; }
+h2 { font-size: 12pt; line-height: 1.3; margin: 10pt 0 3pt; break-after: avoid; }
+p { margin: 0; text-align: justify; text-indent: 4mm; hyphens: manual; }
+h2 + p, .by, .first { text-indent: 0; }
+[role=&quot;doc-footnote&quot;] { font-size: 8.5pt; line-height: 1.35; }
+[role=&quot;doc-footnote&quot;] p { text-indent: 0; }
+sup { font-size: 65%; line-height: 0; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;How a paragraph is broken into lines&lt;/h1&gt;
+&lt;p class=&quot;by&quot;&gt;An example of an article in two columns&lt;/p&gt;
+&lt;div class=&quot;columns&quot;&gt;
+&lt;p class=&quot;first&quot;&gt;A paragraph is one long line of words until something cuts it. The simplest way to cut it is to put words on a line for as long as they fit, and then to start another line. This is quick, and it never has to go back.&lt;/p&gt;
+&lt;p&gt;It also has a weakness. A line that takes one more short word may leave a long word for the next, and that line then stands half empty. In justified text the empty room goes into the spaces, so the reader sees a line full of holes between two good ones.&lt;a href=&quot;#n1&quot; role=&quot;doc-noteref&quot;&gt;&lt;sup&gt;1&lt;/sup&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;aside role=&quot;doc-footnote&quot; id=&quot;n1&quot;&gt;&lt;p&gt;&lt;sup&gt;1&lt;/sup&gt; The holes are easiest to see in narrow columns, where each line has only a few spaces to share the room.&lt;/p&gt;&lt;/aside&gt;
+&lt;h2&gt;Looking at the whole&lt;/h2&gt;
+&lt;p&gt;The other way is to look at the whole paragraph before cutting it. Each way to break the text gets a mark, and the mark is worse as the spaces are further from their natural width. The way with the best mark wins. A line may then end a word earlier than it could, because this helps the two lines after it.&lt;/p&gt;
+&lt;p&gt;There are very many ways to break a paragraph, but only a few have to be looked at. Once the best way to reach a certain place is known, all the other ways to reach it can be forgotten.&lt;/p&gt;
+&lt;h2&gt;What it asks of a file&lt;/h2&gt;
+&lt;p&gt;For two programs to give the same lines, they have to agree on more than the rule. They need the same fonts, for a letter that is a little wider can move a word. They need the same marks, and the same answer when two ways are equally good.&lt;/p&gt;
+&lt;p&gt;A file that has its fonts inside answers the first need. A standard that says how the marks are given answers the rest.&lt;a href=&quot;#n2&quot; role=&quot;doc-noteref&quot;&gt;&lt;sup&gt;2&lt;/sup&gt;&lt;/a&gt; The lines can then be the same on two computers that share nothing but the file.&lt;/p&gt;
+&lt;aside role=&quot;doc-footnote&quot; id=&quot;n2&quot;&gt;&lt;p&gt;&lt;sup&gt;2&lt;/sup&gt; The notes of both columns stand together at the foot of the page, and the columns above make room for them.&lt;/p&gt;&lt;/aside&gt;
+&lt;h2&gt;Why it matters&lt;/h2&gt;
+&lt;p&gt;Someone who cites a page wants the page to stay where it is. Someone who proofreads a book wants the lines to stay as they were read. When the lines move, page numbers move after them, and a list of contents that was right yesterday is wrong today.&lt;/p&gt;
+&lt;p&gt;The reader does not see any of this. A page whose spaces are even looks like nothing at all, and that is how it should be.&lt;/p&gt;
+&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+</details>
+<h2 id="on-old-maps">A text in two languages</h2>
+<p>English and then Hebrew, each in its own direction, with footnotes, a table and page numbers. 3 pages, 633 KB.</p>
+<iframe class="demo" src="on-old-maps.page.html" title="A text in two languages" sandbox="allow-scripts allow-popups" loading="lazy"></iframe>
+<p class="do"><a href="on-old-maps.page.html">Open it alone</a> <a href="on-old-maps.page.html" download>Download it</a></p>
+<details><summary>See the code</summary>
+<pre tabindex="0"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;pagehtml&quot; content=&quot;1&quot;&gt;
+&lt;title&gt;On Old Maps&lt;/title&gt;
+&lt;style&gt;
+@page { size: A5; margin: 18mm; @bottom-center { content: counter(page); } }
+/* The fonts are here: @font-face with a data: URL. */
+html { font: 11pt/1.45 &quot;Text&quot;; font-kerning: normal; }
+body { margin: 0; }
+h1 { font-size: 22pt; line-height: 1.2; margin: 0 0 12pt; break-after: avoid; }
+h2 { font-size: 14pt; line-height: 1.3; margin: 16pt 0 6pt; break-after: avoid; }
+p { margin: 0 0 6pt; text-align: justify; }
+table { table-layout: fixed; width: 100%; border-collapse: collapse; margin: 12pt 0; }
+th, td { border-bottom: 0.5pt solid #8a8a8a; padding: 3pt 4pt; text-align: start; }
+[role=&quot;doc-footnote&quot;] { font-size: 9pt; line-height: 1.35; }
+[role=&quot;doc-footnote&quot;] p { margin: 0; }
+sup { font-size: 65%; line-height: 0; }
+.next { break-before: page; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;On Old Maps&lt;/h1&gt;
+&lt;p&gt;A map is an argument, not a photograph.&lt;a href=&quot;#n1&quot; role=&quot;doc-noteref&quot;&gt;&lt;sup&gt;1&lt;/sup&gt;&lt;/a&gt; Whoever draws one decides what is worth a line and what is left white, and the reader sees only what was decided. The white places are the more interesting ones. They say what the maker did not know, or did not want to say.&lt;/p&gt;
+&lt;aside role=&quot;doc-footnote&quot; id=&quot;n1&quot;&gt;&lt;p&gt;&lt;sup&gt;1&lt;/sup&gt; This note stands at the foot of the page that calls it. Change the text above, and the note moves with it.&lt;/p&gt;&lt;/aside&gt;
+&lt;p&gt;The first thing to ask of an old map is who paid for it. A map for sailors is full at the shore and empty behind it. A map for a tax collector is the other way round, and the sea on it is only the place where the fields end. Both are right, and neither would be of use to the owner of the other.&lt;/p&gt;
+&lt;p&gt;The second thing is what it was copied from. Most maps were drawn at a table by people who had never seen the place, with an older map in front of them. A mistake could live in this way for two hundred years, and an island that nobody ever landed on was moved, renamed and painted green before somebody took it off.&lt;a href=&quot;#n2&quot; role=&quot;doc-noteref&quot;&gt;&lt;sup&gt;2&lt;/sup&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;aside role=&quot;doc-footnote&quot; id=&quot;n2&quot;&gt;&lt;p&gt;&lt;sup&gt;2&lt;/sup&gt; Lines are broken with the whole paragraph in view, so that the spaces come out even.&lt;/p&gt;&lt;/aside&gt;
+&lt;h2&gt;What to look at&lt;/h2&gt;
+&lt;p&gt;There is an order that saves time. It goes from what is easy to see to what has to be worked out, and at each step it is worth writing down what you think before going on to the next.&lt;/p&gt;
+&lt;p&gt;The names are the hardest. They were heard by one person, written by another and engraved by a third, and each of them corrected what looked wrong. A village can stand on the same sheet twice, under two names, a finger apart.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Look at&lt;/th&gt;&lt;th&gt;It tells you&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;The scale&lt;/td&gt;&lt;td&gt;For whom it was made&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;The north&lt;/td&gt;&lt;td&gt;From where the maker looked&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;The names&lt;/td&gt;&lt;td&gt;In whose language, and by whose rule&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;The date&lt;/td&gt;&lt;td&gt;When it was printed, which is not when it was drawn&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Then put the map away and draw the place from memory. What you leave out will show what the map made you see, and that is the argument it was making.&lt;/p&gt;
+&lt;div lang=&quot;he&quot; dir=&quot;rtl&quot;&gt;
+&lt;h1 class=&quot;next&quot;&gt;מפות ישנות&lt;/h1&gt;
+&lt;p&gt;מפה היא טענה, ולא תצלום.&lt;a href=&quot;#n3&quot; role=&quot;doc-noteref&quot;&gt;&lt;sup&gt;3&lt;/sup&gt;&lt;/a&gt; מי שמצייר אותה מחליט מה ראוי לקו ומה יישאר לבן, והקורא רואה רק את מה שהוחלט. המקומות הלבנים מעניינים יותר. הם מספרים מה הצייר לא ידע, או מה לא רצה לומר.&lt;/p&gt;
+&lt;aside role=&quot;doc-footnote&quot; id=&quot;n3&quot;&gt;&lt;p&gt;&lt;sup&gt;3&lt;/sup&gt; גם הערה בעברית יושבת בתחתית העמוד שקורא לה, ומיושרת לימין.&lt;/p&gt;&lt;/aside&gt;
+&lt;p&gt;השאלה הראשונה על מפה ישנה היא מי שילם עליה. מפה ליורדי ים מלאה בחוף וריקה מאחוריו. במפה לגובה מסים המצב הפוך, והים הוא רק המקום שבו נגמרים השדות. שתיהן נכונות, ואף אחת מהן לא הייתה מועילה לבעליה של האחרת.&lt;/p&gt;
+&lt;p&gt;השאלה השנייה היא ממה היא הועתקה. רוב המפות צוירו ליד שולחן, בידי אנשים שלא ראו את המקום מימיהם. במפה משנת 1482 אפשר למצוא שם לטיני כמו &lt;span lang=&quot;en&quot; dir=&quot;ltr&quot;&gt;Terra incognita&lt;/span&gt; באמצע שורה בעברית, והסדר נשמר.&lt;/p&gt;
+&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+</details>
+<h2 id="commentary">A text with two commentaries</h2>
+<p>A Hebrew text with a commentary on each side of it, as on a page of the Talmud. The text was written for this example. One page, 680 KB.</p>
+<iframe class="demo" src="commentary.page.html" title="A text with two commentaries" sandbox="allow-scripts allow-popups" loading="lazy"></iframe>
+<p class="do"><a href="commentary.page.html">Open it alone</a> <a href="commentary.page.html" download>Download it</a></p>
+<details><summary>See the code</summary>
+<pre tabindex="0"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;he&quot; dir=&quot;rtl&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;pagehtml&quot; content=&quot;1&quot;&gt;
+&lt;title&gt;על הספר ועל הקורא, עם שני פירושים&lt;/title&gt;
+&lt;style&gt;
+@page { size: 170mm 240mm; margin: 18mm 16mm 20mm; --pagehtml-note-areas: around(inner outer); @bottom-center { content: counter(page, hebrew); } @footnote { column-gap: 5mm; } }
+/* The fonts are here: @font-face with a data: URL. */
+html { font: 14pt/1.5 &quot;Text&quot;; font-kerning: normal; }
+body { margin: 0; }
+h1 { font-size: 20pt; line-height: 1.3; margin: 0 0 10pt; text-align: center; break-after: avoid; }
+p { margin: 0; text-align: justify; }
+[role=&quot;doc-footnote&quot;] { font-size: 9.5pt; line-height: 1.4; }
+.inner { --pagehtml-note-area: inner; font-family: &quot;Rashi&quot;, &quot;Text&quot;; }
+.outer { --pagehtml-note-area: outer; }
+sup { font-size: 60%; line-height: 0; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;על הספר ועל הקורא&lt;/h1&gt;
+&lt;p&gt;הפותח ספר&lt;a href=&quot;#a1&quot; role=&quot;doc-noteref&quot;&gt;&lt;sup&gt;א&lt;/sup&gt;&lt;/a&gt; יקרא תחילה את שמו&lt;a href=&quot;#b1&quot; role=&quot;doc-noteref&quot;&gt;&lt;sup&gt;1&lt;/sup&gt;&lt;/a&gt; ואת שם מחברו, וידע מה בא ללמוד. ולא יאמר ספר גדול הוא ולא אגמור, אלא יקרא בכל יום דף אחד, ובסוף השנה יראה כמה עלה בידו. הקורא במהירות רואה את המילים, והקורא במתינות&lt;a href=&quot;#a2&quot; role=&quot;doc-noteref&quot;&gt;&lt;sup&gt;ב&lt;/sup&gt;&lt;/a&gt; רואה גם את מה שביניהן. מצא דבר קשה, לא ידלג עליו ולא יעמוד בו כל היום, אלא יסמן אותו&lt;a href=&quot;#b2&quot; role=&quot;doc-noteref&quot;&gt;&lt;sup&gt;2&lt;/sup&gt;&lt;/a&gt; וימשיך, שפעמים סוף העניין מפרש את תחילתו. וכשיגמור יחזור אל הסימנים, וימצא שרובם כבר התבארו לו מאליהם.&lt;/p&gt;
+&lt;aside role=&quot;doc-footnote&quot; class=&quot;inner&quot; id=&quot;a1&quot;&gt;&lt;p&gt;&lt;sup&gt;א&lt;/sup&gt; &lt;b&gt;הפותח ספר.&lt;/b&gt; בין שהוא שלו ובין ששאל אותו מאחר. ומי ששאל ספר ייזהר בו יותר משלו, שהרי יחזיר אותו וצריך שיימצא כמו שהיה. ואם נקרע בו דף יודיע לבעליו ולא ימתין שימצא בעצמו. ויש נוהגים להניח סימן של נייר בין הדפים, ולא לקפל את קצה הדף, מפני שהקפל נשאר גם אחרי שהסימן כבר אינו נצרך.&lt;/p&gt;&lt;/aside&gt;
+&lt;aside role=&quot;doc-footnote&quot; class=&quot;inner&quot; id=&quot;a2&quot;&gt;&lt;p&gt;&lt;sup&gt;ב&lt;/sup&gt; &lt;b&gt;והקורא במתינות.&lt;/b&gt; אין הכוונה שיקרא לאט תמיד, אלא שיתאים את הקריאה לעניין. דבר קל קורא ברצף, ודבר עמוק קורא וחוזר. וסימן לדבר, אם הוא יכול לומר במילים שלו מה שקרא, קרא כראוי. ואם אינו יכול, יחזור לראש הפסקה ויקרא אותה שוב.&lt;/p&gt;&lt;/aside&gt;
+&lt;aside role=&quot;doc-footnote&quot; class=&quot;outer&quot; id=&quot;b1&quot;&gt;&lt;p&gt;&lt;sup&gt;1&lt;/sup&gt; &lt;b&gt;את שמו.&lt;/b&gt; שם הספר הוא תחילת הפירוש שלו, שהמחבר בחר בו מכל השמות. ויש לשאול, הרי יש ספרים ששמם אינו מלמד על עניינם. ונראה שגם בהם יש תועלת, שהקורא תמה על השם, והתמיהה מלווה אותו עד שימצא לה תשובה. ומה שכתוב ואת שם מחברו, כדי שידע באיזה זמן ובאיזה מקום נכתבו הדברים, ולא יקשה מזמנו שלו על זמנו של המחבר.&lt;/p&gt;&lt;/aside&gt;
+&lt;aside role=&quot;doc-footnote&quot; class=&quot;outer&quot; id=&quot;b2&quot;&gt;&lt;p&gt;&lt;sup&gt;2&lt;/sup&gt; &lt;b&gt;אלא יסמן אותו.&lt;/b&gt; ולא כתב היכן יסמן. ויש לומר שבספר שלו יסמן בשוליים, ובספר של אחרים יכתוב על נייר נפרד את מספר הדף והשורה. ולכן טוב שהעמודים והשורות יהיו קבועים, שאם ישתנו מהדפסה להדפסה לא יועיל הסימן, ומי שילמד עם חברו מספר אחר לא ימצא את המקום שהוא מדבר עליו.&lt;/p&gt;&lt;/aside&gt;
+&lt;p&gt;ואל יתבייש לשאול, שהשואל נמצא לפעמים מלמד את מי ששאל. וטוב שניים שקוראים ספר אחד מאחד שקורא שניים, שכל אחד רואה מה שחברו לא ראה. וכשהם חלוקים יכתבו את דברי שניהם זה בצד זה, ולא ימחקו דבר, כדי שהבא אחריהם יקרא ויבחר. כך נעשו רוב הספרים שלפנינו, אדם כתב, ואחר בא והוסיף בצד הדף, ומי שבא אחרי שניהם קרא את שלושתם יחד.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+</details>
+<h2 id="to-make-your-own">To make your own</h2>
+<p>Copy the code of the nearest example and change the text. <a href="../start/">Five minutes</a> explains the parts, and <a href="../check/">the checker</a> says what is wrong and in which line. If you already have the text in Word, <a href="../try/">try it with your file</a>.</p>
+</main>
+<footer>© Yechiel Ben David. <a href="../licence/">Licence</a>. <a href="../compare/">Other formats</a>. <a href="../implementations/">Programs</a>. <a href="https://github.com/pagehtml/pagehtml/issues">Comments and errors</a>. <a href="https://github.com/pagehtml/pagehtml">Source</a>.</footer>
+</body>
+</html>
