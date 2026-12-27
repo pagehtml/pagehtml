@@ -54,13 +54,13 @@ A reference to a page is a link with one more property. The number in it is what
 ## Four things that are different from a web page
 
 1. **Everything is inside the file.** Fonts and images are `data:` URLs. There are no links to style sheets, fonts or images on a server.
-2. **There is no script** in the document.
+2. **Document content is script-free.** An optional, separate viewer may run scripts to display the pages.
 3. **The list is closed.** Only the elements, properties and values in [the core](https://pagehtml.org/1/core/#5-styles) and in the modules may be used. `display: flex`, for example, is not in it.
 4. **Say the line height.** `line-height: normal` differs from browser to browser, so the file must give a number.
 
 ## Before you send it to others
 
-Put the fonts in the file, so that the lines end in the same places for everyone. Embed a font only if its licence and the file of the font allow it.
+Embed fonts covering the text. Matching line and page breaks also requires the same layout engine and version. Embed a font only if its licence and the file of the font allow it.
 
 ```css
 @font-face { font-family: Body; src: url(data:font/woff;base64,…) format("woff"); }

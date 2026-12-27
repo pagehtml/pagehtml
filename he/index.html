@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; script-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PageHTML | מסמכים מעומדים בקובץ HTML אחד</title>
+<meta name="description" content="פורמט פתוח לספרים, דוחות ומכתבים.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PageHTML">
+<meta property="og:title" content="PageHTML | מסמכים מעומדים בקובץ HTML אחד">
+<meta property="og:description" content="פורמט פתוח לספרים, דוחות ומכתבים.">
+<meta property="og:url" content="https://pagehtml.org/he/">
+<meta property="og:image" content="https://pagehtml.org/share.png">
+<meta property="og:image:alt" content="The sign of PageHTML: one page ends and the next begins">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pagehtml.org/he/">
+<link rel="alternate" hreflang="en" href="https://pagehtml.org/"><link rel="alternate" hreflang="he" href="https://pagehtml.org/he/">
+<script defer src="../site.js"></script>
+<link rel="icon" href="../sign.svg">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+<header><a class="name" dir="ltr" href="../he/"><img src="../sign.svg" width="34" height="34" alt="">PageHTML</a>
+<nav aria-label="ניווט ראשי"><a href="../he/examples/">דוגמאות</a><a href="../he/try/">התנסות</a><a href="../build/">פיתוח</a><a href="../1/core/">מפרט</a><a href="../status/">מצב המפרט</a></nav>
+<a class="lang" href="../" lang="en">English</a>
+<details class="menu"><summary>תפריט</summary><nav><a href="../he/examples/">דוגמאות</a><a href="../he/try/">התנסות</a><a href="../build/">פיתוח</a><a href="../1/core/">מפרט</a><a href="../status/">מצב המפרט</a><a href="../check/">בדיקת קובץ</a></nav></details></header>
+<main id="main">
+<div class="hero">
+  <div>
+    <a class="eyebrow" href="../status/">מהדורה ראשונה · טיוטה פתוחה להערות הציבור</a>
+    <h1>מסמך מעומד שאפשר לערוך, בקובץ HTML אחד.</h1>
+    <p class="lead">PageHTML הוא פורמט פתוח לספרים, דוחות ומכתבים. כל מסמך הוא קובץ HTML תקני, עם כללי CSS לעיצוב הטקסט, העמודים והערות השוליים. כשמצרפים מציג לקובץ, כל אחד יכול לקרוא את העמודים בדפדפן גם ללא חיבור לרשת.</p>
+    <p class="do"><a class="main" href="try/">נסו מסמך Word</a> <a href="examples/">לדוגמאות</a></p>
+    <p class="do"><a href="../build/">פיתוח יישום</a> <a href="../1/core/">למפרט באנגלית</a></p>
+    <p class="editor">מעדיפים לערוך ישירות על העמוד? הכירו את <a href="https://purepages.app/he#sample" hreflang="he">PurePages</a>.<br>מעבד התמלילים נמצא בפיתוח עבור Mac ו־Windows.</p>
+  </div>
+  <section class="sky" aria-label="מסמך אינטראקטיבי">
+<button class="main" id="change" type="button" aria-pressed="false">הוספת פסקה</button>
+<div id="sheets"><img src="../demo/sky.png" width="397" height="491" alt="עמוד עם הערה על כוכב הצפון"><img src="../demo/expanded.png" width="397" height="491" alt="העמוד הראשון עם הפסקה החדשה" hidden><img src="../demo/expanded-2.png" width="397" height="491" alt="ההפניה וההערה עברו יחד לעמוד השני" hidden></div>
+<div id="flow" class="sky-panel" dir="ltr" lang="en" hidden>
+<h3>A map of the night sky</h3>
+<p>On a clear night by the harbour, I use the stars to find my way home. The two at the far edge of the Big Dipper point towards the North Star.</p>
+<p class="extra" hidden>One winter night, an hour after the last ferry, the lights along the quay went out. For the first time I could trace the whole river in the sky, from the mill to the sea. A pair of red lights blinked on the far bank. The boatman knew them as the tower by the old bridge. He could tell the tide by the short, broken line of light the tower made on the water.</p>
+<p>My grandfather taught me to look for the star at the end of the little handle. Sailors call it Polaris.<a href="#n1" role="doc-noteref"><sup>1</sup></a></p>
+<aside role="doc-footnote" id="n1"><p><sup>1</sup> Polaris lies close to the north celestial pole.</p></aside>
+<p>By the time I reach the hill, the lights of the town have hidden all but a handful of stars.</p>
+</div>
+<div id="excerpt" hidden><p class="quiet">תצוגה מקוצרת ללא נתוני הגופנים והמציג. הקובץ המלא זמין להורדה.</p>
+<pre class="sky-panel" tabindex="0"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;meta name="pagehtml" content="1"&gt;
+&lt;title&gt;A map of the night sky&lt;/title&gt;
+&lt;style&gt;
+@page { size: 105mm 130mm; margin: 12mm; @bottom-center { content: counter(page); } }
+/* Embedded fonts omitted */
+html { font: 11.5pt/1.4 "Text"; font-kerning: normal; }
+body { margin: 0; }
+h1 { font-size: 20pt; line-height: 1.12; margin: 0 0 12pt; color: #095e58; }
+p { margin: 0 0 8pt; }
+[role="doc-footnote"] { font-size: 9pt; }
+[role="doc-footnote"] p { margin: 0; }
+sup { font-size: 65%; line-height: 0; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;A map of the night sky&lt;/h1&gt;
+&lt;p&gt;On a clear night by the harbour, I use the stars to find my way home. The two at the far edge of the Big Dipper point towards the North Star.&lt;/p&gt;
+&lt;p&gt;My grandfather taught me to look for the star at the end of the little handle. Sailors call it Polaris.&lt;a href="#n1" role="doc-noteref"&gt;&lt;sup&gt;1&lt;/sup&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;aside role="doc-footnote" id="n1"&gt;&lt;p&gt;&lt;sup&gt;1&lt;/sup&gt; Polaris lies close to the north celestial pole.&lt;/p&gt;&lt;/aside&gt;
+&lt;p&gt;By the time I reach the hill, the lights of the town have hidden all but a handful of stars.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre><pre class="sky-panel" tabindex="0" hidden><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;meta name="pagehtml" content="1"&gt;
+&lt;title&gt;A map of the night sky&lt;/title&gt;
+&lt;style&gt;
+@page { size: 105mm 130mm; margin: 12mm; @bottom-center { content: counter(page); } }
+/* Embedded fonts omitted */
+html { font: 11.5pt/1.4 "Text"; font-kerning: normal; }
+body { margin: 0; }
+h1 { font-size: 20pt; line-height: 1.12; margin: 0 0 12pt; color: #095e58; }
+p { margin: 0 0 8pt; }
+[role="doc-footnote"] { font-size: 9pt; }
+[role="doc-footnote"] p { margin: 0; }
+sup { font-size: 65%; line-height: 0; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;A map of the night sky&lt;/h1&gt;
+&lt;p&gt;On a clear night by the harbour, I use the stars to find my way home. The two at the far edge of the Big Dipper point towards the North Star.&lt;/p&gt;
+&lt;p class="extra"&gt;One winter night, an hour after the last ferry, the lights along the quay went out. For the first time I could trace the whole river in the sky, from the mill to the sea. A pair of red lights blinked on the far bank. The boatman knew them as the tower by the old bridge. He could tell the tide by the short, broken line of light the tower made on the water.&lt;/p&gt;
+&lt;p&gt;My grandfather taught me to look for the star at the end of the little handle. Sailors call it Polaris.&lt;a href="#n1" role="doc-noteref"&gt;&lt;sup&gt;1&lt;/sup&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;aside role="doc-footnote" id="n1"&gt;&lt;p&gt;&lt;sup&gt;1&lt;/sup&gt; Polaris lies close to the north celestial pole.&lt;/p&gt;&lt;/aside&gt;
+&lt;p&gt;By the time I reach the hill, the lights of the town have hidden all but a handful of stars.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre></div>
+<p id="state" aria-live="polite">עמוד אחד · הערת השוליים בעמוד הראשון.</p>
+<div class="do"><button hidden id="flip" type="button"></button>
+<select id="view" aria-label="תצוגת מסמך"><option>עמודים</option><option>טקסט רציף</option><option>קוד HTML מקוצר</option></select>
+<a id="save" href="../demo/sky.page.html" download>הורדת HTML</a></div></section>
+</div>
+<h2>מה נשמר בקובץ?</h2>
+<div class="tiles">
+<div><h3>טקסט קריא</h3><p>דפדפן יכול להציג את הטקסט ברצף. בעורך תואם אפשר לשנות את הכותרות, הפסקאות וההערות.</p><a href="../start/">יצירת קובץ ראשון</a></div>
+<div><h3>עמודים לשיתוף</h3><p>צרפו גופנים שמכסים את הטקסט ומציג שקורא את הקובץ גם ללא רשת. במנוע עימוד אחר חלוקת השורות עשויה להשתנות.</p><a href="../compare/">השוואה לפורמטים אחרים</a></div>
+<div><h3>כלי פיתוח</h3><p>אפשר להשתמש בספריות הזמינות או לפתח מימוש עצמאי בשפה שתבחרו על פי המפרט הפתוח.</p><a href="../implementations/">יישומים וספריות</a></div>
+</div>
+<h2>חמישה מסמכים לדוגמה</h2>
+<div class="thumbs"><a href="examples/#letter"><img src="../examples/letter.png" loading="lazy" alt="">מכתב</a><a href="examples/#report"><img src="../examples/report.png" loading="lazy" alt="">דוח</a><a href="examples/#article"><img src="../examples/article.png" loading="lazy" alt="">מאמר בשני טורים</a><a href="examples/#on-old-maps"><img src="../examples/on-old-maps.png" loading="lazy" alt="">אנגלית ועברית</a><a href="examples/#commentary"><img src="../examples/commentary.png" loading="lazy" alt="">טקסט ושני פירושים</a></div>
+<h2>איך אפשר להשתתף?</h2>
+<p>המפרט באנגלית הוא הנוסח הקובע. הליבה כוללת 161 כללים ושמונה מודולים מוסיפים 260 כללים. אפשר להתחיל ב<a href="../build/#quickstart">דוגמה ב־JavaScript</a>, לנסות לכתוב <a href="../1/tests/#first-test">קורא עצמאי</a> או <a href="../check/">לבדוק קובץ</a>. המדריכים הטכניים באנגלית.</p>
+<p>PageHTML הוא מיזם עצמאי. המהדורה הראשונה פתוחה לשינויים ואינה תקן של W3C או ISO. <a href="../status/">מצב המפרט ומשוב</a></p>
+
+</main>
+<footer><span>© Yechiel Ben David</span>
+<a href="../licence/">רישיון</a>
+<a href="../compare/">השוואה</a>
+<a href="../implementations/">יישומים וספריות</a>
+<a href="../check/">בדיקת קובץ</a>
+<a href="../1/tests/">בדיקות תאימות</a>
+<a href="https://github.com/pagehtml/pagehtml/issues">משוב</a>
+<a href="https://github.com/pagehtml/pagehtml">קוד המקור</a></footer>
+</body>
+</html>

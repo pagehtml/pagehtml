@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; script-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>@pagehtml/word: PageHTML and Word</title>
 <meta name="description" content="Turns a Word file into PageHTML, and PageHTML into a Word file.">
@@ -15,13 +15,19 @@
 <meta property="og:image:alt" content="The sign of PageHTML: one page ends and the next begins">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://pagehtml.org/word/">
+
+<script defer src="../site.js"></script>
 <link rel="icon" href="../sign.svg">
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a class="name" href="../">PageHTML</a><a href="../try/">Try it</a><a href="../examples/">Examples</a><a href="../start/">Five minutes</a><a href="../1/core/">The core</a><a href="../1/core/#24-modules">Modules</a><a href="../build/">Developers</a><a href="../check/">Checker</a><a href="../status/">Status</a></header>
-<main>
-<h1 id="pagehtmlword">@pagehtml/word</h1>
+<a class="skip" href="#main">Skip to content</a>
+<header><a class="name" dir="ltr" href="../"><img src="../sign.svg" width="34" height="34" alt="">PageHTML</a>
+<nav aria-label="Main"><a href="../examples/">Examples</a><a href="../try/">Try it</a><a href="../build/">Developers</a><a href="../1/core/">Specification</a><a href="../status/">Status</a></nav>
+
+<details class="menu"><summary>Menu</summary><nav><a href="../examples/">Examples</a><a href="../try/">Try it</a><a href="../build/">Developers</a><a href="../1/core/">Specification</a><a href="../status/">Status</a><a href="../check/">Checker</a></nav></details></header>
+<main id="main">
+<h1 id="pagehtmlword">@pagehtml/word</h1><p class="callout"><a href="../try/">Try it in your browser</a> to add a viewer and available fonts automatically. The basic command below creates editable content. Supply fonts for missing characters, inspect the conversion notices and use <a href="../renderer/">the viewer</a> to show pages offline.</p>
 <p class="lead">Turns a Word file (docx) into <a href="https://pagehtml.org">PageHTML</a>, and PageHTML into a Word file, in Hebrew, Arabic, English and other languages. It needs no Word and no server, installs nothing beside it, and works in Node and in a browser.</p>
 <p><strong>This is version 0:</strong> names may still change. To try it with a file of yours, with nothing to install: <a href="https://pagehtml.org/try/">pagehtml.org/try</a>.</p>
 <p class="do"><a class="main" href="https://github.com/pagehtml/word">Source on GitHub</a> <a href="https://www.npmjs.com/package/@pagehtml/word">On npm</a></p>
@@ -39,7 +45,7 @@ console.log(title);
 for (const n of notices) if (n.level !== 'ok') console.log(n.level, n.text);</code></pre>
 <ul><li><strong>The file is valid,</strong> by <a href="https://pagehtml.org/check/">the checker</a> of the standard.</li><li><strong>What goes over:</strong> styles, headings, lists and their numbers, tables, footnotes and endnotes, sections, columns, running heads, page numbers, pictures, drawings and text boxes, charts as drawings, equations, tracked changes and comments, fields to fill, tables of contents.</li><li><strong><code>notices</code> says what did not,</strong> or went over in another way. Look at it before you send the file to others.</li><li><strong>Nothing in the file is run.</strong> Macros, and links that run code, do not go over.</li></ul>
 <h3 id="fonts">Fonts</h3>
-<p>A Word file names its fonts, and most often does not hold them. So the file that is made names them too, and its lines may break elsewhere on another computer. To have the same lines everywhere, give the fonts:</p>
+<p>A Word file names its fonts, and most often does not hold them. So the file that is made names them too, and its lines may break elsewhere on another computer. To match line breaks with the same layout engine and version, supply fonts covering the entire text:</p>
 <pre tabindex="0"><code>import { readFileSync, writeFileSync } from 'node:fs';
 import { fromWord } from '@pagehtml/word';
 
@@ -65,6 +71,13 @@ for (const n of notices) console.log(n.text);</code></pre>
 <p><a href="../licence/">Apache License 2.0</a>. You may use it in any program, also one that is sold. Whoever passes it on gives with it the licence and the credit that is in <a href="https://github.com/pagehtml/renderer/blob/main/NOTICE">NOTICE</a>. For a file that it made you owe nothing.</p>
 <p>It is built on <a href="https://github.com/mwilliamson/mammoth.js">mammoth</a> by Michael Williamson. The licences of what is inside it are in <code>THIRD-PARTY-NOTICES.txt</code>.</p>
 </main>
-<footer>© Yechiel Ben David. <a href="../licence/">Licence</a>. <a href="../compare/">Other formats</a>. <a href="../implementations/">Programs</a>. <a href="https://github.com/pagehtml/pagehtml/issues">Comments and errors</a>. <a href="https://github.com/pagehtml/pagehtml">Source</a>.</footer>
+<footer><span>© Yechiel Ben David</span>
+<a href="../licence/">Licence</a>
+<a href="../compare/">Other formats</a>
+<a href="../implementations/">Apps and libraries</a>
+<a href="../check/">Checker</a>
+<a href="../1/tests/">Test suite</a>
+<a href="https://github.com/pagehtml/pagehtml/issues">Feedback</a>
+<a href="https://github.com/pagehtml/pagehtml">Source</a></footer>
 </body>
 </html>

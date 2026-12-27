@@ -1,0 +1,34 @@
+{
+  "rule": "note-reader",
+  "roles": [
+    "reader"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "read",
+      "file": "file.html",
+      "right": {
+        "text": [
+          "one1 two",
+          "four"
+        ],
+        "notes": [
+          {
+            "id": "n",
+            "text": "1 three",
+            "call": "1"
+          }
+        ]
+      },
+      "wrong": {
+        "text": [
+          "one1 two",
+          "1 three",
+          "four"
+        ],
+        "notes": []
+      }
+    }
+  ]
+}

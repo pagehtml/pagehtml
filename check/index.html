@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; script-src 'self'">
@@ -15,23 +15,42 @@
 <meta property="og:image:alt" content="The sign of PageHTML: one page ends and the next begins">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://pagehtml.org/check/">
+
+<script defer src="../site.js"></script>
 <link rel="icon" href="../sign.svg">
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a class="name" href="../">PageHTML</a><a href="../try/">Try it</a><a href="../examples/">Examples</a><a href="../start/">Five minutes</a><a href="../1/core/">The core</a><a href="../1/core/#24-modules">Modules</a><a href="../build/">Developers</a><a href="../check/" aria-current="page">Checker</a><a href="../status/">Status</a></header>
-<main>
-<h1>Check a file</h1>
-<p class="lead">The checker says which rule is broken, and in which line. It runs in this page: your file is not sent anywhere.</p>
+<a class="skip" href="#main">Skip to content</a>
+<header><a class="name" dir="ltr" href="../"><img src="../sign.svg" width="34" height="34" alt="">PageHTML</a>
+<nav aria-label="Main"><a href="../examples/">Examples</a><a href="../try/">Try it</a><a href="../build/">Developers</a><a href="../1/core/">Specification</a><a href="../status/">Status</a></nav>
+
+<details class="menu"><summary>Menu</summary><nav><a href="../examples/">Examples</a><a href="../try/">Try it</a><a href="../build/">Developers</a><a href="../1/core/">Specification</a><a href="../status/">Status</a><a href="../check/">Checker</a></nav></details></header>
+<main id="main">
+<p class="eyebrow">Developer tools</p>
+<h1>Check a PageHTML file</h1>
+<p class="lead">Find a problem, jump to the rule and check again. All checks run in this browser. Your file stays here.</p>
 <div id="drop">
   <p><label class="main" for="file">Choose a file</label> <input id="file" type="file" accept=".html,.htm,text/html"> or drop one here</p>
-  <p><label><input id="sealed" type="checkbox"> The file goes to others: also check that all its letters are in its own fonts</label></p>
+  <p><label><input id="sealed" type="checkbox"> Require full font coverage for sharing</label></p>
+  <div class="do"><button id="good" type="button">Try a valid example</button><button id="bad" type="button">Try a broken example</button></div>
 </div>
 <div id="said" role="status" aria-live="polite"></div>
-<noscript><p>The checker needs JavaScript. The command <code>npx @pagehtml/check file.html</code> does the same.</p></noscript>
+<h2>Check locally from a terminal</h2>
+<p>Run the checker with Node.js to verify the embedded fonts, including WOFF2. Replace the file name with your own.</p>
+<pre tabindex="0"><code>npx @pagehtml/check --sealed letter.page.html</code></pre>
+<p><a href="../start/">Create a first file</a> · <a href="../try/">Add fonts and a viewer</a> · <a href="../1/tests/">Test an implementation</a></p>
+<noscript>Enable JavaScript for the browser checker or use the command above.</noscript>
 <script type="module" src="../check.js"></script>
 
 </main>
-<footer>© Yechiel Ben David. <a href="../licence/">Licence</a>. <a href="../compare/">Other formats</a>. <a href="../implementations/">Programs</a>. <a href="https://github.com/pagehtml/pagehtml/issues">Comments and errors</a>. <a href="https://github.com/pagehtml/pagehtml">Source</a>.</footer>
+<footer><span>© Yechiel Ben David</span>
+<a href="../licence/">Licence</a>
+<a href="../compare/">Other formats</a>
+<a href="../implementations/">Apps and libraries</a>
+<a href="../check/">Checker</a>
+<a href="../1/tests/">Test suite</a>
+<a href="https://github.com/pagehtml/pagehtml/issues">Feedback</a>
+<a href="https://github.com/pagehtml/pagehtml">Source</a></footer>
 </body>
 </html>

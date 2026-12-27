@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; script-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The licence of PageHTML</title>
 <meta name="description" content="What may be done with the text, the tests and the code.">
@@ -15,17 +15,25 @@
 <meta property="og:image:alt" content="The sign of PageHTML: one page ends and the next begins">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://pagehtml.org/licence/">
+
+<script defer src="../site.js"></script>
 <link rel="icon" href="../sign.svg">
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a class="name" href="../">PageHTML</a><a href="../try/">Try it</a><a href="../examples/">Examples</a><a href="../start/">Five minutes</a><a href="../1/core/">The core</a><a href="../1/core/#24-modules">Modules</a><a href="../build/">Developers</a><a href="../check/">Checker</a><a href="../status/">Status</a></header>
-<main>
+<a class="skip" href="#main">Skip to content</a>
+<header><a class="name" dir="ltr" href="../"><img src="../sign.svg" width="34" height="34" alt="">PageHTML</a>
+<nav aria-label="Main"><a href="../examples/">Examples</a><a href="../try/">Try it</a><a href="../build/">Developers</a><a href="../1/core/">Specification</a><a href="../status/">Status</a></nav>
+
+<details class="menu"><summary>Menu</summary><nav><a href="../examples/">Examples</a><a href="../try/">Try it</a><a href="../build/">Developers</a><a href="../1/core/">Specification</a><a href="../status/">Status</a><a href="../check/">Checker</a></nav></details></header>
+<main id="main">
 <h1 id="licence-of-pagehtml">Licence of PageHTML</h1>
 <p>For edition 1, and for what is published with it. Copyright © 2026 Yechiel Ben David.</p>
 <h2 id="in-short">In short</h2>
 <p>Anyone may write a program that reads, writes, shows or edits PageHTML, and may sell it, with no payment and no request. No credit is owed in a document that is made with it.</p>
-<div class="wide"><table><thead><tr><th scope="col">What</th><th scope="col">Terms</th></tr></thead><tbody><tr><td>The text of the standard, and translations of it</td><td><a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0</a></td></tr><tr><td>The examples in the text and in &quot;PageHTML in five minutes&quot;</td><td><a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>: copy them with no credit</td></tr><tr><td>The test suite, with the fonts made for it</td><td><a href="#bsd-3-clause">BSD 3-Clause</a></td></tr><tr><td>The writer for Pandoc, <code>pagehtml.lua</code></td><td><a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a></td></tr><tr><td>The example in Go, without its fonts</td><td><a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>. The fonts keep their own licence, the SIL Open Font License</td></tr><tr><td>The renderer, <code>@pagehtml/renderer</code>, and its source</td><td><a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>. A renderer that is inside a document carries its licence and credit in it</td></tr><tr><td>The converter from Word and to Word, <code>@pagehtml/word</code>, and its source</td><td><a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>. The notices of what is inside it are in its <code>THIRD-PARTY-NOTICES.txt</code></td></tr><tr><td>The JavaScript packages, <code>@pagehtml/check</code> and <code>@pagehtml/document</code>, and their source</td><td><a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>. The notices of what is inside each are in its <code>THIRD-PARTY-NOTICES.txt</code></td></tr></tbody></table></div>
+<div class="wide" role="region" tabindex="0" aria-label="Table 1. What / Terms"><table><thead><tr><th scope="col">What</th><th scope="col">Terms</th></tr></thead><tbody><tr><td>The text of the standard, and translations of it</td><td><a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0</a></td></tr><tr><td>The examples in the text and in &quot;PageHTML in five minutes&quot;</td><td><a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>: copy them with no credit</td></tr><tr><td>The test suite, with the fonts made for it</td><td><a href="#bsd-3-clause">BSD 3-Clause</a></td></tr><tr><td>The writer for Pandoc, <code>pagehtml.lua</code></td><td><a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a></td></tr><tr><td>The example in Go, without its fonts</td><td><a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>. The fonts keep their own licence, the SIL Open Font License</td></tr><tr><td>The renderer, <code>@pagehtml/renderer</code>, and its source</td><td><a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>. A renderer that is inside a document carries its licence and credit in it</td></tr><tr><td>The converter from Word and to Word, <code>@pagehtml/word</code>, and its source</td><td><a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>. The notices of what is inside it are in its <code>THIRD-PARTY-NOTICES.txt</code></td></tr><tr><td>The JavaScript packages, <code>@pagehtml/check</code> and <code>@pagehtml/document</code>, and their source</td><td><a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>. The notices of what is inside each are in its <code>THIRD-PARTY-NOTICES.txt</code></td></tr><tr><td>PDF package</td><td><a href="../pdf/#licence-and-credit">Package licence and credit</a></td></tr>
+<tr><td>Gallery documents</td><td>See the <a href="../examples/">example files</a> and embedded viewer notices. The CC0 entry above covers the specification and starter examples. For other reuse questions <a href="https://github.com/pagehtml/pagehtml/issues">ask the maintainer</a>.</td></tr>
+<tr><td>Embedded example fonts</td><td>SIL Open Font License · <a href="../frank.txt">Frank Ruhl Libre</a> · <a href="../rashi.txt">Noto Rashi Hebrew</a></td></tr></tbody></table></div>
 <h2 id="credit-in-what-is-made-from-the-code">Credit in what is made from the code</h2>
 <p>All the code is under the Apache License 2.0, and comes with a file named <code>NOTICE</code>. Whoever passes on the code, or a program made from it, for money or not, gives with it a copy of the licence and the credit that is in <code>NOTICE</code>: in a file, in the documentation, or where the program shows such notices. A file that was changed says so. The credit is given as it is written, and is not changed:</p>
 <blockquote><p>This product includes software from the PageHTML project, by Yechiel Ben David (https://pagehtml.org).</p></blockquote>
@@ -33,7 +41,7 @@
 <p>There is no signed patent commitment for the text of the standard yet. CC BY 4.0 gives no patent rights. The Apache License 2.0 gives those that it names, for the code under it.</p>
 <h2 id="credit-for-a-copy-or-a-translation">Credit for a copy or a translation</h2>
 <blockquote><p>PageHTML 1: Core, draft of 26 December 2026, by Yechiel Ben David, https://pagehtml.org/1/core/, under CC BY 4.0. [What was changed, or: Translated into … by …. The English text decides.]</p></blockquote>
-<h2 id="the-name-and-the-logo">The name and the logo</h2>
+<h2 id="the-name-and-the-logo">The name and the logo</h2><p class="do"><img src="../sign.svg" alt="PageHTML logo" width="52" height="52"><a href="../sign.svg" download="pagehtml.svg">Download the original SVG</a></p>
 <p>The name PageHTML and its logo belong to Yechiel Ben David. The code and the text are open, and the name and the logo are not: no licence here gives a right to them.</p>
 <p><strong>What anyone may do, with no request:</strong></p>
 <ul><li>say what is true with the name, such as &quot;reads PageHTML 1&quot; or &quot;made with @pagehtml/word&quot;;</li><li>show <a href="https://pagehtml.org/sign.svg">the logo</a> beside such words, with a link to pagehtml.org, in the form and the colors that it has.</li></ul>
@@ -48,6 +56,13 @@
 <ol><li>Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.</li><li>Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.</li><li>Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.</li></ol>
 <p>THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS &quot;AS IS&quot; AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</p>
 </main>
-<footer>© Yechiel Ben David. <a href="../licence/">Licence</a>. <a href="../compare/">Other formats</a>. <a href="../implementations/">Programs</a>. <a href="https://github.com/pagehtml/pagehtml/issues">Comments and errors</a>. <a href="https://github.com/pagehtml/pagehtml">Source</a>.</footer>
+<footer><span>© Yechiel Ben David</span>
+<a href="../licence/">Licence</a>
+<a href="../compare/">Other formats</a>
+<a href="../implementations/">Apps and libraries</a>
+<a href="../check/">Checker</a>
+<a href="../1/tests/">Test suite</a>
+<a href="https://github.com/pagehtml/pagehtml/issues">Feedback</a>
+<a href="https://github.com/pagehtml/pagehtml">Source</a></footer>
 </body>
 </html>

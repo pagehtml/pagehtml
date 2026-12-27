@@ -1,29 +1,38 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; script-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PageHTML in five minutes</title>
-<meta name="description" content="Enough to write a valid PageHTML file.">
+<meta name="description" content="Create a minimal file, then add fonts and an offline viewer.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PageHTML">
 <meta property="og:title" content="PageHTML in five minutes">
-<meta property="og:description" content="Enough to write a valid PageHTML file.">
+<meta property="og:description" content="Create a minimal file, then add fonts and an offline viewer.">
 <meta property="og:url" content="https://pagehtml.org/start/">
 <meta property="og:image" content="https://pagehtml.org/share.png">
 <meta property="og:image:alt" content="The sign of PageHTML: one page ends and the next begins">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://pagehtml.org/start/">
+
+<script defer src="../site.js"></script>
 <link rel="icon" href="../sign.svg">
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a class="name" href="../">PageHTML</a><a href="../try/">Try it</a><a href="../examples/">Examples</a><a href="../start/" aria-current="page">Five minutes</a><a href="../1/core/">The core</a><a href="../1/core/#24-modules">Modules</a><a href="../build/">Developers</a><a href="../check/">Checker</a><a href="../status/">Status</a></header>
-<main>
+<a class="skip" href="#main">Skip to content</a>
+<header><a class="name" dir="ltr" href="../"><img src="../sign.svg" width="34" height="34" alt="">PageHTML</a>
+<nav aria-label="Main"><a href="../examples/">Examples</a><a href="../try/">Try it</a><a href="../build/">Developers</a><a href="../1/core/">Specification</a><a href="../status/">Status</a></nav>
+
+<details class="menu"><summary>Menu</summary><nav><a href="../examples/">Examples</a><a href="../try/">Try it</a><a href="../build/">Developers</a><a href="../1/core/">Specification</a><a href="../status/">Status</a><a href="../check/">Checker</a></nav></details></header>
+<main id="main">
 <h1 id="pagehtml-in-five-minutes">PageHTML in five minutes</h1>
 <p>PageHTML is a document with pages, in one HTML file. If you can write HTML, you can already write it. This page is enough to make a valid file. All the rules are in <a href="../1/core/">the core</a> and in <a href="../1/core/#24-modules">its modules</a>.</p>
-<h2 id="a-whole-file">A whole file</h2>
+<div class="tiles two">
+<div><h2>Minimal HTML</h2><p>Read the text in a browser as one continuous page. This valid starter has no embedded fonts or viewer.</p><a href="first.page.html" download>Download minimal HTML</a></div>
+<div><h2>With the viewer</h2><p>Same content with fonts and a viewer. Open the file offline to see an A5 page, number and footnote.</p><a href="first-paged.page.html" download>Download paginated HTML</a></div></div>
+<p><a href="../try/">Open either file in the converter</a> or <a href="../check/">check the file</a>. Look for the difference between valid content and full font coverage.</p><h2 id="a-whole-file">A whole file</h2>
 <p>Copy this, change the text, and save it as <code>first.page.html</code>. It opens in any browser.</p>
 <pre tabindex="0"><code>&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;en&quot;&gt;
@@ -47,20 +56,26 @@
 &lt;/html&gt;</code></pre>
 <p>A browser shows it as one long page, with the note after its paragraph. A program that makes pages by the standard gives it A5 pages, puts the note at the bottom of its page, and numbers the pages.</p>
 <h2 id="the-parts-of-a-document">The parts of a document</h2>
-<div class="wide"><table><thead><tr><th scope="col">To have</th><th scope="col">Write</th></tr></thead><tbody><tr><td>The size of the page and its margins</td><td><code>@page { size: A4; margin: 20mm; }</code></td></tr><tr><td>A page number at the bottom</td><td><code>@bottom-center { content: counter(page); }</code> inside <code>@page</code></td></tr><tr><td>A chapter that starts a new page</td><td><code>h1 { break-before: page; }</code></td></tr><tr><td>A heading that stays with the text after it</td><td><code>h2 { break-after: avoid; }</code></td></tr><tr><td>A document from right to left</td><td><code>&lt;html lang=&quot;he&quot; dir=&quot;rtl&quot;&gt;</code></td></tr><tr><td>An image</td><td><code>&lt;img src=&quot;data:image/png;base64,…&quot; alt=&quot;What it shows&quot;&gt;</code></td></tr></tbody></table></div>
+<div class="wide" role="region" tabindex="0" aria-label="Table 1. To have / Write"><table><thead><tr><th scope="col">To have</th><th scope="col">Write</th></tr></thead><tbody><tr><td>The size of the page and its margins</td><td><code>@page { size: A4; margin: 20mm; }</code></td></tr><tr><td>A page number at the bottom</td><td><code>@bottom-center { content: counter(page); }</code> inside <code>@page</code></td></tr><tr><td>A chapter that starts a new page</td><td><code>h1 { break-before: page; }</code></td></tr><tr><td>A heading that stays with the text after it</td><td><code>h2 { break-after: avoid; }</code></td></tr><tr><td>A document from right to left</td><td><code>&lt;html lang=&quot;he&quot; dir=&quot;rtl&quot;&gt;</code></td></tr><tr><td>An image</td><td><code>&lt;img src=&quot;data:image/png;base64,…&quot; alt=&quot;What it shows&quot;&gt;</code></td></tr></tbody></table></div>
 <p>A footnote is an <code>aside</code> with <code>role=&quot;doc-footnote&quot;</code> and an <code>id</code>, right after the paragraph that calls it. The call is a link to it with <code>role=&quot;doc-noteref&quot;</code>.</p>
 <p>A reference to a page is a link with one more property. The number in it is what a reader shows when it does not make pages:</p>
 <pre tabindex="0"><code>&lt;p&gt;See page &lt;a href=&quot;#there&quot; style=&quot;content: target-counter(attr(href url), page)&quot;&gt;12&lt;/a&gt;.&lt;/p&gt;
 &lt;h2 id=&quot;there&quot;&gt;There&lt;/h2&gt;</code></pre>
 <h2 id="four-things-that-are-different-from-a-web-page">Four things that are different from a web page</h2>
-<ol><li><strong>Everything is inside the file.</strong> Fonts and images are <code>data:</code> URLs. There are no links to style sheets, fonts or images on a server.</li><li><strong>There is no script</strong> in the document.</li><li><strong>The list is closed.</strong> Only the elements, properties and values in <a href="../1/core/#5-styles">the core</a> and in the modules may be used. <code>display: flex</code>, for example, is not in it.</li><li><strong>Say the line height.</strong> <code>line-height: normal</code> differs from browser to browser, so the file must give a number.</li></ol>
+<ol><li><strong>Everything is inside the file.</strong> Fonts and images are <code>data:</code> URLs. There are no links to style sheets, fonts or images on a server.</li><li><strong>Document content is script-free.</strong> An optional, separate viewer may run scripts to display the pages.</li><li><strong>The list is closed.</strong> Only the elements, properties and values in <a href="../1/core/#5-styles">the core</a> and in the modules may be used. <code>display: flex</code>, for example, is not in it.</li><li><strong>Say the line height.</strong> <code>line-height: normal</code> differs from browser to browser, so the file must give a number.</li></ol>
 <h2 id="before-you-send-it-to-others">Before you send it to others</h2>
-<p>Put the fonts in the file, so that the lines end in the same places for everyone. Embed a font only if its licence and the file of the font allow it.</p>
+<p>Embed fonts covering the text. Matching line and page breaks also requires the same layout engine and version. Embed a font only if its licence and the file of the font allow it.</p>
 <pre tabindex="0"><code>@font-face { font-family: Body; src: url(data:font/woff;base64,…) format(&quot;woff&quot;); }
 html { font-family: Body, serif; }</code></pre>
-<p>Then check the file. The checker says which rule is broken, and in which line.</p>
-<p class="do"><a class="main" href="../check/">Check a file</a></p>
+<p>Then check the file. The checker says which rule is broken, and in which line.</p><p class="do"><a class="main" href="../check/">Check a file</a><a href="../build/">Build an app</a></p>
 </main>
-<footer>© Yechiel Ben David. <a href="../licence/">Licence</a>. <a href="../compare/">Other formats</a>. <a href="../implementations/">Programs</a>. <a href="https://github.com/pagehtml/pagehtml/issues">Comments and errors</a>. <a href="https://github.com/pagehtml/pagehtml">Source</a>.</footer>
+<footer><span>© Yechiel Ben David</span>
+<a href="../licence/">Licence</a>
+<a href="../compare/">Other formats</a>
+<a href="../implementations/">Apps and libraries</a>
+<a href="../check/">Checker</a>
+<a href="../1/tests/">Test suite</a>
+<a href="https://github.com/pagehtml/pagehtml/issues">Feedback</a>
+<a href="https://github.com/pagehtml/pagehtml">Source</a></footer>
 </body>
 </html>
