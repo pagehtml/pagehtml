@@ -14,11 +14,12 @@ Anyone may write a program that reads, writes, shows or edits PageHTML, and may 
 | The writer for Pandoc, `pagehtml.lua` | [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) |
 | The example in Go, without its fonts | [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0). The fonts keep their own licence, the SIL Open Font License |
 | The renderer, `@pagehtml/renderer`, and its source | [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0). A renderer that is inside a document carries its licence and credit in it |
+| The converter from Word and to Word, `@pagehtml/word`, and its source | [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0). The notices of what is inside it are in its `THIRD-PARTY-NOTICES.txt` |
 | The JavaScript packages, `@pagehtml/check` and `@pagehtml/document`, and their source | [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0). The notices of what is inside each are in its `THIRD-PARTY-NOTICES.txt` |
 
 ## Credit in what is made from the code
 
-All the code is under the Apache License 2.0, and comes with a file named `NOTICE`. Whoever passes on the code, or a program made from it, for money or not, gives with it a copy of the licence and the credit that is in `NOTICE`: in a file, in the documentation, or where the program shows such notices. A file that was changed says so.
+All the code is under the Apache License 2.0, and comes with a file named `NOTICE`. Whoever passes on the code, or a program made from it, for money or not, gives with it a copy of the licence and the credit that is in `NOTICE`: in a file, in the documentation, or where the program shows such notices. A file that was changed says so. The credit is given as it is written, and is not changed:
 
 > This product includes software from the PageHTML project, by Yechiel Ben David (https://pagehtml.org).
 
@@ -30,9 +31,22 @@ There is no signed patent commitment for the text of the standard yet. CC BY 4.0
 
 > PageHTML 1: Core, draft of 26 December 2026, by Yechiel Ben David, https://pagehtml.org/1/core/, under CC BY 4.0. [What was changed, or: Translated into … by …. The English text decides.]
 
-## The name
+## The name and the logo
 
-This licence gives no right to the name PageHTML or to its sign as a mark of your own. You may always say what is true, such as "reads PageHTML 1". Please do not call a changed version of the standard PageHTML, so that a file with this name means the same everywhere, and do not say that a program passes the test suite if the tests were changed.
+The name PageHTML and its logo belong to Yechiel Ben David. The code and the text are open, and the name and the logo are not: no licence here gives a right to them.
+
+**What anyone may do, with no request:**
+
+- say what is true with the name, such as "reads PageHTML 1" or "made with @pagehtml/word";
+- show [the logo](https://pagehtml.org/sign.svg) beside such words, with a link to pagehtml.org, in the form and the colors that it has.
+
+**What nobody may do without written permission:**
+
+- change the name or the logo, or make them part of a name or a logo of their own;
+- call a changed version of the standard or of the code PageHTML, or show it with this logo. It goes by another name, and still gives the credit that is in `NOTICE`;
+- show them in a way that says that Yechiel Ben David made the product, or stands behind it, when it is not so.
+
+A program that passes the test suite may say so, if the tests were not changed.
 
 ## No warranty
 
