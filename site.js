@@ -1,6 +1,15 @@
 // All examples are built locally. Selecting a curated one is the only way this
 // script requests a file. The file chosen by a visitor never leaves the page.
 (() => {
+  // One request says that the page was opened: which page, and the site the reader came from. No cookie goes
+  // with it. The pages that open a reader's file have no address to send to. See /privacy/.
+  const count = document.currentScript.dataset.count
+  if (count && location.origin === 'https://pagehtml.org') {
+    let from = new URLSearchParams(location.search).get('utm_source') || ''
+    try { if (!from) from = new URL(document.referrer).host } catch { /* no referrer: direct */ }
+    if (from === location.host) from = 'inside'
+    fetch(count + '?' + new URLSearchParams({p: location.pathname, r: from}), {credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: true}).catch(() => {})
+  }
   const $ = id => document.getElementById(id)
   const root = new URL('.', document.currentScript.src)
   const he = document.documentElement.lang === 'he'
