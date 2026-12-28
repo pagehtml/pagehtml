@@ -65,7 +65,7 @@ func (d *doc) checkTree() {
 	if html := firstElement(d.root); html == nil || attr(html, "lang") == "" {
 		d.report("file-lang", "html has no lang")
 	}
-	charset := false
+	charset, said := false, map[string]bool{}
 	for _, n := range elements(d.root) {
 		if within(n, d.part) {
 			continue
@@ -83,8 +83,12 @@ func (d *doc) checkTree() {
 		if n.Data == "meta" && inHead {
 			_, isCharset := attrOK(n, "charset")
 			charset = charset || strings.EqualFold(attr(n, "charset"), "utf-8")
-			if !isCharset && !strings.EqualFold(attr(n, "name"), "pagehtml") {
-				d.report("file-meta", "a meta named %q", attr(n, "name"))
+			name := attr(n, "name")
+			if !isCharset && !strings.EqualFold(name, "pagehtml") {
+				if !inList("description keywords pagehtml-subject pagehtml-category", name) || said[name] {
+					d.report("file-meta", "a meta named %q", name)
+				}
+				said[name] = true
 			}
 		}
 		if within(n, d.body) {

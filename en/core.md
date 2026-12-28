@@ -138,7 +138,7 @@ No module will ever be called `x`, so such a name never collides with a later ed
 
 <a id="file-edition"></a>**file-edition** · *writer* · The `head` MUST contain exactly one `<meta name="pagehtml" content="1">`. The value is the number of the edition: digits `0` to `9`, with no sign, no space and no leading zero. It is above 0.
 
-<a id="file-meta"></a>**file-meta** · *writer* · In the core, a `meta` MUST be either the one with `charset` or the one named `pagehtml`.
+<a id="file-meta"></a>**file-meta** · *writer* · In the core, a `meta` MUST be the one with `charset`, the one named `pagehtml`, or one of these, each at most once: `description` and `keywords`, [as HTML defines them](https://html.spec.whatwg.org/multipage/semantics.html#standard-metadata-names), `pagehtml-subject`, and `pagehtml-category`. The `content` of the last two is a short text: what the document is about, and the kind of document it is. These four are never shown on a page.
 
 <a id="file-lang"></a>**file-lang** · *writer* · The `html` element MUST have a `lang` that is not empty. Language decides the shapes of letters and digits, and so the length of lines.
 
