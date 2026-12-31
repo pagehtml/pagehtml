@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; font-src 'self'; script-src 'self'; frame-src 'self'; connect-src https://storage.bdtech.app/_count">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make documents and PDFs from data</title>
+<meta name="description" content="A Node.js program that makes an invoice from data, as a PageHTML file and as a PDF, with no browser. The full code, to copy.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PageHTML">
+<meta property="og:title" content="Make documents and PDFs from data">
+<meta property="og:description" content="A Node.js program that makes an invoice from data, as a PageHTML file and as a PDF, with no browser. The full code, to copy.">
+<meta property="og:url" content="https://pagehtml.org/libraries/data/">
+<meta property="og:image" content="https://pagehtml.org/share.png">
+<meta property="og:image:alt" content="The sign of PageHTML: one page ends and the next begins">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pagehtml.org/libraries/data/">
+<link rel="alternate" hreflang="en" href="https://pagehtml.org/libraries/data/"><link rel="alternate" hreflang="he" href="https://pagehtml.org/he/libraries/data/">
+<script defer src="../../site.js" data-count="https://storage.bdtech.app/_count"></script>
+<link rel="icon" href="../../sign.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header dir="ltr"><a class="name" href="../../"><picture><source srcset="../../sign-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../sign.svg" width="34" height="34" alt=""></picture>PageHTML</a>
+<nav aria-label="Main"><a dir="ltr" href="../../examples/">Examples</a><a dir="ltr" href="../../try/">Convert Word</a><a dir="ltr" href="../../libraries/">Build an app</a><a dir="ltr" href="../../1/">Specification</a><a dir="ltr" href="../../implementations/">Programs</a></nav>
+<details class="lang"><summary aria-label="Choose language (en)"><span>en</span></summary><ul><li><a href="../../he/libraries/data/" hreflang="he" title="עברית">he</a></li></ul></details>
+<details class="menu"><summary>Menu</summary><nav><a dir="ltr" href="../../examples/">Examples</a><a dir="ltr" href="../../try/">Convert Word</a><a dir="ltr" href="../../libraries/">Build an app</a><a dir="ltr" href="../../1/">Specification</a><a dir="ltr" href="../../implementations/">Programs</a><a href="../../check/">Checker</a></nav></details></header>
+<main id="main">
+<p class="eyebrow"><a href="../">Build an app</a></p>
+<h1>Make documents from data</h1>
+<p class="lead">Invoices, reports, certificates and letters, made by a program from your data. Each one comes out as a PageHTML file and as a PDF, with no browser.</p>
+<figure class="result"><iframe class="demo" src="live/invoice.page.html" data-width="559" data-height="794" title="The invoice that the program below made" sandbox="allow-scripts allow-popups" loading="lazy"></iframe><figcaption>The invoice that the program below made. <a href="live/invoice.page.html">Open it alone</a></figcaption></figure>
+<p class="do"><a href="live/invoice.pdf">The same invoice as a PDF</a> <a href="live/invoice.page.html" download>Download the PageHTML file</a></p>
+<h2 id="steps">Make it</h2>
+<ol class="steps">
+<li>With <a href="https://nodejs.org">Node.js</a> 20 or newer, run this in an empty folder.
+<pre tabindex="0" data-copy><code>npm install @pagehtml/document @pagehtml/renderer @pagehtml/pdf</code></pre></li>
+<li>Save this file there.
+<div class="file"><p><code>invoice.mjs</code></p><pre tabindex="0" data-copy><code>import { writeFileSync } from 'node:fs';
+import { write } from '@pagehtml/document';
+import { embed } from '@pagehtml/renderer';
+import { toPdf } from '@pagehtml/pdf';
+
+// The data. In your program it comes from a database, a form or a file.
+const order = {
+  number: 1042,
+  date: '31 December 2026',
+  customer: 'Harbour Books',
+  items: [
+    { name: 'Map of the old city, on paper', quantity: 3, price: 40 },
+    { name: 'Map of the harbour, framed', quantity: 1, price: 125 },
+    { name: 'Tube for sending a map', quantity: 3, price: 4.5 },
+  ],
+};
+
+const money = (n) =&gt; `$${n.toFixed(2)}`;
+const total = order.items.reduce((sum, item) =&gt; sum + item.quantity * item.price, 0);
+
+// The design: ordinary CSS.
+const look = `
+h1 { color: #0b5d4a; font-size: 26pt; margin: 0 0 4pt; }
+table { margin: 24pt 0 12pt; }
+th { background-color: #0b5d4a; color: #ffffff; }
+`;
+
+const content = write({
+  title: `Invoice ${order.number}`,
+  language: 'en',
+  page: { size: 'A5', margin: '18mm', numbers: true },
+  blocks: [
+    { heading: 1, text: `Invoice ${order.number}` },
+    { text: order.date },
+    { text: ['For ', { text: order.customer, bold: true }] },
+    {
+      head: 1,
+      table: [
+        ['Item', 'Quantity', 'Price', 'Sum'],
+        ...order.items.map((item) =&gt; [item.name, String(item.quantity), money(item.price), money(item.quantity * item.price)]),
+      ],
+    },
+    { align: 'end', text: [{ text: `Total: ${money(total)}`, bold: true }, { note: 'To be paid within 30 days.' }] },
+  ],
+}).replace('&lt;/style&gt;', `${look}&lt;/style&gt;`);
+
+// The same document twice: a file for the browser, and a PDF.
+writeFileSync('invoice.page.html', embed(content));
+
+const { bytes, pages, missing } = await toPdf(content);
+writeFileSync('invoice.pdf', bytes);
+console.log(`${pages} page. Characters with no font: ${missing.length}`);</code></pre></div></li>
+<li>Run it. It writes <code>invoice.page.html</code> and <code>invoice.pdf</code>.
+<pre tabindex="0" data-copy><code>node invoice.mjs</code></pre></li>
+</ol>
+<h2 id="how">How it works</h2>
+<ul>
+<li><strong><code>write</code></strong> makes the content from a list of blocks: headings, paragraphs, lists, tables, images and quotes. It takes text as it is, so a customer named <code>&lt;b&gt;</code> breaks nothing.</li>
+<li><strong><code>look</code></strong> is CSS that is added to it. Any property on <a href="../../1/core/#5-styles">the list of the format</a> may be used.</li>
+<li><strong><code>embed</code></strong> puts the PageHTML viewer into the content, and that makes it a PageHTML document, which a browser opens in pages.</li>
+<li><strong><code>toPdf</code></strong> makes a PDF of the same content. Look at <code>missing</code> before you send it: it lists the characters that no font has. If there are any, give <code>write</code> a font that has them:
+<pre tabindex="0" data-copy><code>import { readFileSync } from 'node:fs';
+
+const content = write({
+  title: 'Invoice 1042', language: 'en',
+  fonts: [{ family: 'My Font', data: readFileSync('my-font.ttf') }],
+  blocks: [{ text: 'Text in the font' }],
+});</code></pre></li>
+</ul>
+<h2 id="more">Good to know</h2>
+<ul>
+<li><strong>From right to left:</strong> with <code>language: 'he'</code> or <code>'ar'</code> the whole document turns around. Arabic needs a font of yours, in <code>fonts</code>.</li>
+<li><strong>A long table</strong> goes on to the next page, and its head comes again there.</li>
+<li><strong>For a design with columns, running heads or equations,</strong> write the content yourself as HTML, in place of calling <code>write</code>. <a href="../../start/">PageHTML in five minutes</a> shows how, and the calls to <code>embed</code> and <code>toPdf</code> stay as they are.</li>
+<li><strong>In a server,</strong> send <code>bytes</code> as the answer, with the type <code>application/pdf</code>.</li>
+</ul>
+<p>The guides of the packages: <a href="../../document/">document</a>, <a href="../../renderer/">renderer</a> and <a href="../../pdf/">pdf</a>. Next: <a href="../word/">open and convert Word files</a>.</p>
+
+</main>
+<footer><span>© Yechiel Ben David</span>
+<a href="../../status/">Status</a>
+<a href="../../governance/">Governance</a>
+<a href="../../licence/">Licence</a>
+<a href="../../compare/">Other formats</a>
+<a href="../../check/">Checker</a>
+<a href="../../1/tests/">Test suite</a>
+<a href="../../privacy/">Privacy</a>
+<a href="https://github.com/pagehtml/pagehtml/issues">Feedback</a>
+<a href="https://github.com/pagehtml/pagehtml">Source</a></footer>
+</body>
+</html>

@@ -5,11 +5,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; font-src 'self'; script-src 'self'; connect-src https://storage.bdtech.app/_count">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Test suite for PageHTML 1</title>
-<meta name="description" content="Check your implementation against expected results.">
+<meta name="description" content="667 automated tests for programs that read, write, edit or lay out PageHTML. Files and expected results as JSON, for any programming language.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PageHTML">
 <meta property="og:title" content="Test suite for PageHTML 1">
-<meta property="og:description" content="Check your implementation against expected results.">
+<meta property="og:description" content="667 automated tests for programs that read, write, edit or lay out PageHTML. Files and expected results as JSON, for any programming language.">
 <meta property="og:url" content="https://pagehtml.org/1/tests/">
 <meta property="og:image" content="https://pagehtml.org/share.png">
 <meta property="og:image:alt" content="The sign of PageHTML: one page ends and the next begins">
@@ -23,11 +23,11 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header dir="ltr"><a class="name" href="../../"><picture><source srcset="../../sign-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../sign.svg" width="34" height="34" alt=""></picture>PageHTML</a>
-<nav aria-label="Main"><a href="../../examples/">Examples</a><a href="../../try/">Try it</a><a href="../../build/">Developers</a><a href="../../1/core/">Specification</a><a href="../../implementations/">Implementations</a><a href="../../status/">Status</a></nav>
+<nav aria-label="Main"><a dir="ltr" href="../../examples/">Examples</a><a dir="ltr" href="../../try/">Convert Word</a><a dir="ltr" href="../../libraries/">Build an app</a><a dir="ltr" href="../../1/" aria-current="page">Specification</a><a dir="ltr" href="../../implementations/">Programs</a></nav>
 <details class="lang"><summary aria-label="Choose language (en)"><span>en</span></summary><ul><li><a href="../../he/" hreflang="he" title="עברית">he</a></li></ul></details>
-<details class="menu"><summary>Menu</summary><nav><a href="../../examples/">Examples</a><a href="../../try/">Try it</a><a href="../../build/">Developers</a><a href="../../1/core/">Specification</a><a href="../../implementations/">Implementations</a><a href="../../status/">Status</a><a href="../../check/">Checker</a></nav></details></header>
+<details class="menu"><summary>Menu</summary><nav><a dir="ltr" href="../../examples/">Examples</a><a dir="ltr" href="../../try/">Convert Word</a><a dir="ltr" href="../../libraries/">Build an app</a><a dir="ltr" href="../../1/" aria-current="page">Specification</a><a dir="ltr" href="../../implementations/">Programs</a><a href="../../check/">Checker</a></nav></details></header>
 <main id="main">
-<h1 id="the-test-suite">The test suite</h1><p class="lead">665 automated cases and 59 questions for human review. Pick the tests for your roles and modules.</p>
+<h1 id="the-test-suite">The test suite</h1><p class="lead">667 automated cases and 60 questions for human review. Pick the tests for your roles and modules.</p>
 <p class="do"><a class="main" href="../tests.zip" download>Download the suite</a><a href="results.md" download>Report template</a><a href="https://github.com/pagehtml/pagehtml/issues/new?title=Implementation%20report&amp;body=Program%20and%20public%20URL%0AVersion%20%2F%20roles%20%2F%20modules%0AShared%20and%20independent%20components%0ASuite%20revision%20%2F%20command%0APassed%2C%20failed%2C%20skipped%0AWhere%20the%20draft%20was%20unclear%0ASmall%20public%20example%20(no%20confidential%20documents)">Share a result</a></p>
 <p><a href="https://github.com/pagehtml/pagehtml/tree/e915c94f54144cb36ebd843582116a24a8c263b2/en">28 December draft</a> · <a href="https://github.com/pagehtml/pagehtml/tree/e915c94f54144cb36ebd843582116a24a8c263b2/tests">Matching tests</a></p>
 <h2 id="first-test">First independent test · Read a footnote</h2>
@@ -64,7 +64,7 @@ print("note-reader passed")</code></pre></details>
 <p>A folder for every rule, named by the rule: those of <a href="../../1/core/">the core</a> in <a href="../../1/tests.zip">core/</a>, and those of each of <a href="../../1/core/#24-modules">the modules</a> in a folder of its name beside it, such as <code>layout/</code>. There is no code in it, so a program in any language can be held against it. Its licence is <a href="../../licence/#bsd-3-clause">BSD 3-Clause</a>.</p>
 <h2 id="what-is-in-a-folder">What is in a folder</h2>
 <p><code>test.json</code> names the rule, the roles it binds, its level, and a list of tests. The other files are what the tests speak of. <code>why</code>, where there is one, is for people.</p>
-<div class="wide" role="region" tabindex="0" aria-label="Table 1. `kind` / What is there / What passes"><table><thead><tr><th scope="col"><code>kind</code></th><th scope="col">What is there</th><th scope="col">What passes</th></tr></thead><tbody><tr><td><code>check</code></td><td><code>valid</code>, <code>invalid</code>: two files. <code>finding</code>: the rule, the level, and the line and column where it is broken</td><td>A checker finds nothing against this rule and no error in the valid file, and finds this in the invalid one. With <code>sealed</code>, the files are made for others to receive</td></tr><tr><td><code>report</code></td><td><code>file</code>, <code>right</code>, <code>wrong</code>: lists of findings</td><td>A checker gives the list in <code>right</code>, in this order</td></tr><tr><td><code>read</code></td><td><code>file</code>, <code>right</code>, <code>wrong</code>: what a reader gives</td><td>The result has all that <code>right</code> says, and not all that <code>wrong</code> says</td></tr><tr><td><code>pages</code></td><td><code>file</code>, <code>right</code>, <code>wrong</code>: what a paginator gives</td><td>The same</td></tr><tr><td><code>save</code></td><td><code>file</code>, <code>edit</code>, <code>right</code>, <code>wrong</code>: a file, what is done in it, and files</td><td>The saved file is the same document as <code>right</code>, by the rule <strong>save-same</strong></td></tr><tr><td><code>person</code></td><td><code>question</code>, <code>right</code>, <code>wrong</code></td><td>A person answers</td></tr></tbody></table></div>
+<div class="wide" role="region" tabindex="0" aria-label="Table 1. `kind` / What is there / What passes"><table><thead><tr><th scope="col"><code>kind</code></th><th scope="col">What is there</th><th scope="col">What passes</th></tr></thead><tbody><tr><td><code>check</code></td><td><code>valid</code>, <code>invalid</code>: two files. <code>finding</code>: the rule, the level, and the line and column where it is broken</td><td>A checker finds nothing against this rule and no error in the valid file, and finds this in the invalid one. With <code>sealed</code>, the files are made for others to receive. With <code>whole</code>, they are held to be PageHTML files. Without it they are <a href="../../1/core/#12-content-and-file">content</a>, and what <strong>renderer-required</strong> asks for is not looked for</td></tr><tr><td><code>report</code></td><td><code>file</code>, <code>right</code>, <code>wrong</code>: lists of findings</td><td>A checker gives the list in <code>right</code>, in this order</td></tr><tr><td><code>read</code></td><td><code>file</code>, <code>right</code>, <code>wrong</code>: what a reader gives</td><td>The result has all that <code>right</code> says, and not all that <code>wrong</code> says</td></tr><tr><td><code>pages</code></td><td><code>file</code>, <code>right</code>, <code>wrong</code>: what a paginator gives</td><td>The same</td></tr><tr><td><code>save</code></td><td><code>file</code>, <code>edit</code>, <code>right</code>, <code>wrong</code>: a file, what is done in it, and files</td><td>The saved file is the same document as <code>right</code>, by the rule <strong>save-same</strong></td></tr><tr><td><code>person</code></td><td><code>question</code>, <code>right</code>, <code>wrong</code></td><td>A person answers</td></tr></tbody></table></div>
 <p><strong>Why a wrong result, and not a wrong file.</strong> A rule for writers is broken by a file. A rule for programs is broken by a program, on a file that is good. So its test has a result that keeps the rule, and one that breaks it and that a test must refuse.</p>
 <h2 id="how-a-result-is-compared">How a result is compared</h2>
 <ul><li>Only what is named counts. A list has to be as long as the one in the test.</li><li><code>false</code> also stands for something that is not there.</li><li>Lengths are in px and may differ by 0.1.</li><li><code>rightIsOneOf</code>, in place of <code>right</code>, is a list of results that the rule allows. One of them is enough.</li><li>In a file of <code>save</code>, <code>data-pagehtml-block=&quot;*&quot;</code> stands for any value that is allowed. Values that were added are no difference. <code>&quot;right&quot;: null</code> says that the file may not be written over.</li></ul>
@@ -82,9 +82,10 @@ print("note-reader passed")</code></pre></details>
 <p>The folder is made from cases.ts by suite.ts. A result comes from the text of the standard, and not from what a program gave.</p>
 </main>
 <footer><span>© Yechiel Ben David</span>
+<a href="../../status/">Status</a>
+<a href="../../governance/">Governance</a>
 <a href="../../licence/">Licence</a>
 <a href="../../compare/">Other formats</a>
-<a href="../../implementations/">Implementations</a>
 <a href="../../check/">Checker</a>
 <a href="../../1/tests/">Test suite</a>
 <a href="../../privacy/">Privacy</a>

@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; font-src 'self'; script-src 'self'; connect-src https://storage.bdtech.app/_count">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PageHTML · An open standard for documents with pages</title>
-<meta name="description" content="An open standard for books, reports and letters. The whole document is in one HTML file.">
+<title>PageHTML · An open format for documents with pages</title>
+<meta name="description" content="A document with pages in one HTML file that any browser opens and anyone can edit. An open specification, public tests and open source libraries.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PageHTML">
-<meta property="og:title" content="PageHTML · An open standard for documents with pages">
-<meta property="og:description" content="An open standard for books, reports and letters. The whole document is in one HTML file.">
+<meta property="og:title" content="PageHTML · An open format for documents with pages">
+<meta property="og:description" content="A document with pages in one HTML file that any browser opens and anyone can edit. An open specification, public tests and open source libraries.">
 <meta property="og:url" content="https://pagehtml.org/">
 <meta property="og:image" content="https://pagehtml.org/share.png">
 <meta property="og:image:alt" content="The sign of PageHTML: one page ends and the next begins">
@@ -23,68 +23,76 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header dir="ltr"><a class="name" href="./"><picture><source srcset="./sign-dark.svg" media="(prefers-color-scheme: dark)"><img src="./sign.svg" width="34" height="34" alt=""></picture>PageHTML</a>
-<nav aria-label="Main"><a href="./examples/">Examples</a><a href="./try/">Try it</a><a href="./build/">Developers</a><a href="./1/core/">Specification</a><a href="./implementations/">Implementations</a><a href="./status/">Status</a></nav>
+<nav aria-label="Main"><a dir="ltr" href="./examples/">Examples</a><a dir="ltr" href="./try/">Convert Word</a><a dir="ltr" href="./libraries/">Build an app</a><a dir="ltr" href="./1/">Specification</a><a dir="ltr" href="./implementations/">Programs</a></nav>
 <details class="lang"><summary aria-label="Choose language (en)"><span>en</span></summary><ul><li><a href="./he/" hreflang="he" title="עברית">he</a></li></ul></details>
-<details class="menu"><summary>Menu</summary><nav><a href="./examples/">Examples</a><a href="./try/">Try it</a><a href="./build/">Developers</a><a href="./1/core/">Specification</a><a href="./implementations/">Implementations</a><a href="./status/">Status</a><a href="./check/">Checker</a></nav></details></header>
+<details class="menu"><summary>Menu</summary><nav><a dir="ltr" href="./examples/">Examples</a><a dir="ltr" href="./try/">Convert Word</a><a dir="ltr" href="./libraries/">Build an app</a><a dir="ltr" href="./1/">Specification</a><a dir="ltr" href="./implementations/">Programs</a><a href="./check/">Checker</a></nav></details></header>
 <main id="main">
 <div class="hero">
   <div>
-    <h1>An open standard for documents with pages</h1>
-    <p class="lead">PageHTML is a document in one HTML file. It opens as pages in every browser, its code is open, and it can always be edited.</p>
-    <p class="do"><a class="main" href="try/">Try it with a Word file</a> <a href="1/core/">Read the specification</a></p>
+    <h1>An open format for documents with pages</h1>
+    <p class="lead">An ordinary HTML document is shown in a browser as one long page. PageHTML adds rules to HTML and CSS for dividing the text into pages and for designing complex documents, such as books, reports and articles. It has almost all the formatting options of Word, for example styles, tables, columns, footnotes and a table of contents.</p>
+    <p class="lead">A PageHTML document is an ordinary HTML file with the <a href="renderer/">PageHTML viewer</a> embedded in it: our open source JavaScript code, which lays the document out in pages. <strong>The file opens in pages in any browser, with nothing to install and no internet connection.</strong></p>
+    <p class="do"><a class="main" href="try/">Convert a Word file</a> <a class="main second" href="libraries/">Build an app</a> <a href="1/">Read the specification</a></p>
   </div>
   <dl class="facts">
-    <div><dt>Edition</dt><dd><a href="status/">1, a draft open for comments</a></dd></div>
-    <div><dt>A file</dt><dd>One HTML document, with nothing outside it</dd></div>
-    <div><dt>Rules</dt><dd>161 in the core, 260 in eight optional modules</dd></div>
-    <div><dt>Tests</dt><dd><a href="1/tests/">665 that run automatically</a></dd></div>
+    <div><dt>Edition</dt><dd><a href="status/">1, draft of 31 December 2026</a></dd></div>
+    <div><dt>Editor</dt><dd>Yechiel Ben David</dd></div>
+    <div><dt>Licence</dt><dd><a href="licence/">Free to implement, also in a commercial product</a></dd></div>
+    <div><dt>Rules</dt><dd>162 in the core, 260 in eight optional modules</dd></div>
+    <div><dt>Tests</dt><dd><a href="1/tests/">667 automatic tests</a></dd></div>
   </dl>
 </div>
-<h2 class="lead-in">Why PageHTML</h2>
-<div class="why">
-  <div><h3>An open standard, on HTML</h3><p>The rules are written down and open to all. They stand on HTML and CSS, the languages of the web. Anyone may build on them, also in a product that is sold.</p><a href="1/core/">Read the specification</a></div>
-  <div><h3>It opens in every browser</h3><p>A file opens as pages in Chrome, Edge, Safari and Firefox, with nothing to install and no network.</p><a href="examples/">Open an example</a></div>
-  <div><h3>Open source</h3><p>The code that shows the pages, checks a file, turns Word into PageHTML and makes a PDF is open, under the Apache 2.0 licence.</p><a href="implementations/">The libraries and their source</a></div>
-  <div><h3>It stays editable</h3><p>What you send is the document itself, not a picture of it. Whoever gets it can change it in an editor, in a program or in the code.</p><a href="start/">Write a file in five minutes</a></div>
-</div>
-<h2>A file and its pages</h2>
-<section class="specimen" aria-label="A file and its pages">
-<div class="source" dir="ltr"><p class="cap" dir="ltr">In the file <span>shortened</span></p>
-<ol><li><code><bdi></bdi><i>&lt;!DOCTYPE html&gt;</i><bdi></bdi></code></li><li><code><bdi></bdi><i>&lt;html lang="en"&gt;</i><bdi></bdi></code></li><li><b>1</b><code><bdi></bdi><i>&lt;meta name="pagehtml" content="1"&gt;</i><bdi></bdi></code></li><li><b>2</b><code>@page { size: 105mm 130mm; margin: 12mm;<br>  @bottom-center { content: counter(page); } }</code></li><li><code><bdi></bdi><i>&lt;h1&gt;</i><bdi>A map of the night sky</bdi><i>&lt;/h1&gt;</i><bdi></bdi></code></li><li><code><bdi></bdi><i>&lt;p&gt;</i><bdi>On a clear night by the harbour, I use the …</bdi><i>&lt;/p&gt;</i><bdi></bdi></code></li><li id="added" hidden><code><bdi></bdi><i>&lt;p class="extra"&gt;</i><bdi>One winter night, an hour after the last …</bdi><i>&lt;/p&gt;</i><bdi></bdi></code></li><li><b>3</b><code><bdi></bdi><i>&lt;p&gt;</i><bdi>My grandfather taught me to look for the …</bdi><br>  <bdi></bdi><i>&lt;a href="#n1" role="doc-noteref"&gt;</i><bdi></bdi><i>&lt;sup&gt;</i><bdi>1</bdi><i>&lt;/sup&gt;</i><bdi></bdi><i>&lt;/a&gt;</i><bdi></bdi><i>&lt;/p&gt;</i><bdi></bdi></code></li><li><b>4</b><code><bdi></bdi><i>&lt;aside role="doc-footnote" id="n1"&gt;</i><bdi></bdi><i>&lt;p&gt;</i><bdi></bdi><i>&lt;sup&gt;</i><bdi>1</bdi><i>&lt;/sup&gt;</i><bdi> Polaris lies close to the north celestial …</bdi><i>&lt;/p&gt;</i><bdi></bdi><i>&lt;/aside&gt;</i><bdi></bdi></code></li></ol></div>
-<div class="desk"><p class="cap">In the browser</p>
-<div id="sheets"><figure><img src="demo/sky.png" width="397" height="491" alt="One page with a footnote about Polaris"><svg viewBox="0 0 100 124" aria-hidden="true"><circle cx="4.5" cy="60.8" r="3.2"/><text x="4.5" y="62.2">3</text></svg><svg viewBox="0 0 100 124" aria-hidden="true"><circle cx="4.5" cy="110.2" r="3.2"/><text x="4.5" y="111.6">4</text></svg><svg viewBox="0 0 100 124" aria-hidden="true"><circle cx="40" cy="118.1" r="3.2"/><text x="40" y="119.6">2</text></svg></figure><figure hidden><img src="demo/expanded.png" width="397" height="491" alt="The first page, now with the new paragraph"><svg viewBox="0 0 100 124" aria-hidden="true"><circle cx="40" cy="118.1" r="3.2"/><text x="40" y="119.6">2</text></svg></figure><figure hidden><img src="demo/expanded-2.png" width="397" height="491" alt="The second page, with the footnote at its foot"><svg viewBox="0 0 100 124" aria-hidden="true"><circle cx="4.5" cy="24.9" r="3.2"/><text x="4.5" y="26.4">3</text></svg><svg viewBox="0 0 100 124" aria-hidden="true"><circle cx="4.5" cy="110.2" r="3.2"/><text x="4.5" y="111.6">4</text></svg><svg viewBox="0 0 100 124" aria-hidden="true"><circle cx="40" cy="118.1" r="3.2"/><text x="40" y="119.6">2</text></svg></figure></div>
-<div class="do"><button class="main" id="change" type="button" aria-pressed="false">Add a paragraph</button>
-<a id="save" href="demo/sky.page.html" download>Download the file</a></div>
-<p id="state" aria-live="polite">Add a paragraph to the file, and see what happens to the page.</p></div>
-<dl class="keys"><div><dt>1</dt><dd>The edition of the format</dd></div><div><dt>2</dt><dd>The size of the page, its margins and its number</dd></div><div><dt>3</dt><dd>The call of a footnote</dd></div><div><dt>4</dt><dd>The footnote. It stands on the page of its call</dd></div></dl></section>
-<h2>The parts of the standard</h2>
-<p>A program can begin with the core alone. Each module adds to it, and a program says which ones it has.</p>
-<ul class="parts"><li><a href="1/core/">Core</a><p>Text, headings, lists, tables, images, footnotes, pages and fonts</p><span>161 rules</span><span class="draft">Draft</span></li><li><a href="1/layout/">Layout</a><p>Columns, sections, running heads, text around images, boxes at a place, tabs, numbers in several levels</p><span>81 rules</span><span class="draft">Draft</span></li><li><a href="1/type/">Typography</a><p>How lines are chosen, justification, hyphenation, features of fonts, line grids, Arabic, Chinese and Japanese</p><span>37 rules</span><span class="draft">Draft</span></li><li><a href="1/styles/">Styles</a><p>Styles with names, and themes</p><span>22 rules</span><span class="draft">Draft</span></li><li><a href="1/fields/">Fields</a><p>Forms, dates, indexes, citations, calculation and merge</p><span>27 rules</span><span class="experimental">Experimental</span></li><li><a href="1/review/">Review</a><p>Tracked changes and comments</p><span>25 rules</span><span class="experimental">Experimental</span></li><li><a href="1/graphics/">Graphics</a><p>Equations, SVG, effects on images and letters</p><span>23 rules</span><span class="experimental">Experimental</span></li><li><a href="1/scholarly/">Scholarly</a><p>Several systems of notes, commentaries around a text, opening words</p><span>32 rules</span><span class="experimental">Experimental</span></li><li><a href="1/print/">Print</a><p>Bleed, inks, an image over two pages</p><span>13 rules</span><span class="experimental">Experimental</span></li></ul>
-<h2 id="implementations">Implementations</h2>
-<p>These programs work with PageHTML today. All of them come from the author of the format so far, and one from someone else is welcome.</p>
-<div class="apps"><div><h3><a href="https://purepages.app/#sample" hreflang="en">PurePages</a></h3><p>A word processor that works in PageHTML: opens, edits, lays out the pages, and saves.</p><small>Mac, Windows, Linux and the web. Free</small></div><div><h3><a href="https://www.bdtech.app/apps/purebook">PureBook</a></h3><p>Turns a Word file into a designed book. Opens PageHTML files, and saves a book as PageHTML.</p><small>Mac and Windows</small></div></div>
-<h3>For developers</h3>
-<ul class="libs"><li><a href="renderer/"><bdi>@pagehtml/renderer</bdi></a><span>Shows a file as pages</span></li><li><a href="document/"><bdi>@pagehtml/document</bdi></a><span>Reads, writes and edits a file</span></li><li><a href="word/"><bdi>@pagehtml/word</bdi></a><span>From Word, and back to Word</span></li><li><a href="pdf/"><bdi>@pagehtml/pdf</bdi></a><span>Makes a PDF</span></li><li><a href="check/"><bdi>@pagehtml/check</bdi></a><span>Checks a file against the rules</span></li><li><a href="pandoc/"><bdi>Writer for Pandoc</bdi></a><span>From Markdown and other formats</span></li><li><a href="https://github.com/pagehtml/pagehtml/tree/main/example"><bdi>Example in Go</bdi></a><span>Written from the text of the standard alone</span></li></ul>
-<p class="do"><a href="implementations/">The full list, with test results and how to add yours</a></p>
-<h2>Where to begin</h2>
+<h2 class="lead-in">Six sample documents</h2>
+<p>Each sample document is a PageHTML file. Click a document to open all its pages in your browser.</p>
+<div class="showcase"><article><a class="sheet" dir="ltr" href="examples/magazine.page.html"><img src="examples/magazine.png" alt="Magazine article: open the sample"><img src="examples/magazine-p2.png" alt=""></a>
+<h3>Magazine article <small>2 pages</small></h3><p>The text runs on both sides of a round picture. On the next page it follows the slanted side of a drawing of a tower, and under the drawing are three columns.</p><p class="do"><a href="examples/#magazine">Show the code</a> <a href="examples/magazine.page.html" download>Download</a></p></article>
+<article><a class="sheet" dir="rtl" href="examples/commentary.page.html"><img src="examples/commentary.png" alt="Mishnah with two commentaries: open the sample"><img src="examples/commentary-p2.png" alt=""></a>
+<h3>Mishnah with two commentaries <small>3 pages</small></h3><p>The commentaries are set around the Mishnah, and each gets the space that its length needs. After conversion to Word they are ordinary footnotes.</p><p class="do"><a href="examples/#commentary">Show the code</a> <a href="examples/commentary.page.html" download>Download</a></p></article>
+<article><a class="sheet" dir="ltr" href="examples/article.page.html"><img src="examples/article.png" alt="Scientific article: open the sample"><img src="examples/article-p2.png" alt=""></a>
+<h3>Scientific article <small>2 pages</small></h3><p>Two columns with equations, figures and tables. The footnotes of both columns are together at the bottom of the page.</p><p class="do"><a href="examples/#article">Show the code</a> <a href="examples/article.page.html" download>Download</a></p></article>
+<article><a class="sheet" dir="ltr" href="examples/novel.page.html"><img src="examples/novel-p2.png" alt="Novel: open the sample"><img src="examples/novel.png" alt=""></a>
+<h3>Novel <small>6 pages</small></h3><p>The table of contents shows the page number of each chapter. A chapter begins with a large first letter. The header shows the name of the chapter on right-hand pages and the author on left-hand pages.</p><p class="do"><a href="examples/#novel">Show the code</a> <a href="examples/novel.page.html" download>Download</a></p></article>
+<article><a class="sheet" dir="ltr" href="examples/report.page.html"><img src="examples/report.png" alt="Business report: open the sample"><img src="examples/report-p2.png" alt=""></a>
+<h3>Business report <small>2 pages</small></h3><p>The first page has a green band that reaches the edges of the paper, a table of contents and a chart. The second has a table and numbered headings.</p><p class="do"><a href="examples/#report">Show the code</a> <a href="examples/report.page.html" download>Download</a></p></article>
+<article><a class="sheet" dir="ltr" href="examples/languages.page.html"><img src="examples/languages.png" alt="Document in eight languages: open the sample"><img src="examples/languages-p2.png" alt=""></a>
+<h3>Document in eight languages <small>2 pages</small></h3><p>Hebrew and Arabic run from right to left, and the other six languages from left to right. At the end of the first page, words in six languages stand in one paragraph.</p><p class="do"><a href="examples/#languages">Show the code</a> <a href="examples/languages.page.html" download>Download</a></p></article></div>
+<h2>What a PageHTML file is made of</h2>
+<section class="specimen" aria-label="PageHTML content, the PageHTML viewer, and the PageHTML file that they make">
+<div class="alone"><h3>PageHTML content</h3><p>Text, design and fonts, in one HTML document. A browser shows it as an ordinary HTML file, with no page layout. For example: one long page, with the footnote in the middle of the text.</p>
+<div id="long"><figure hidden><img src="demo/sky-plain.png" width="380" height="302" alt="One long page, with the footnote in the middle of the text"><svg viewBox="0 0 100 79.5" aria-hidden="true"><circle cx="4.5" cy="50.5" r="3.2"/><text x="4.5" y="51.9">3</text><circle cx="4.5" cy="58.5" r="3.2"/><text x="4.5" y="59.9">4</text></svg></figure><figure><img src="demo/expanded-plain.png" width="380" height="485" alt="One long page, with the footnote in the middle of the text"><svg viewBox="0 0 100 127.5" aria-hidden="true"><circle cx="4.5" cy="98.4" r="3.2"/><text x="4.5" y="99.9">3</text><circle cx="4.5" cy="106.5" r="3.2"/><text x="4.5" y="107.9">4</text></svg></figure></div></div>
+<div class="desk"><div class="viewer"><h3><b aria-hidden="true">+</b> The PageHTML viewer</h3><p>JavaScript code that divides the text into pages. One command embeds it in the content. <a href="renderer/">How to embed it</a></p></div>
+<h3><b aria-hidden="true">=</b> A PageHTML file</h3><p>The browser shows a document laid out in pages.<br>For example: numbered pages, with the footnote at the bottom of its page.</p>
+<div id="sheets"><figure hidden><img src="demo/sky.png" width="397" height="491" alt="One page with a footnote about Polaris at its foot"><svg viewBox="0 0 100 123.7" aria-hidden="true"><circle cx="4.5" cy="60.8" r="3.2"/><text x="4.5" y="62.2">3</text><circle cx="4.5" cy="110.1" r="3.2"/><text x="4.5" y="111.6">4</text><circle cx="40" cy="118.1" r="3.2"/><text x="40" y="119.6">2</text></svg></figure><figure><img src="demo/expanded.png" width="397" height="491" alt="The first page"><svg viewBox="0 0 100 123.7" aria-hidden="true"><circle cx="40" cy="118.1" r="3.2"/><text x="40" y="119.6">2</text></svg></figure><figure><img src="demo/expanded-2.png" width="397" height="491" alt="The second page, with the footnote at its foot"><svg viewBox="0 0 100 123.7" aria-hidden="true"><circle cx="4.5" cy="24.9" r="3.2"/><text x="4.5" y="26.4">3</text><circle cx="4.5" cy="110.1" r="3.2"/><text x="4.5" y="111.6">4</text><circle cx="40" cy="118.1" r="3.2"/><text x="40" y="119.6">2</text></svg></figure></div>
+<div class="do"><a class="main" href="demo/expanded.page.html" id="open">Open the file</a><a id="save" href="demo/expanded.page.html" download>Download the file</a><button id="change" type="button" aria-pressed="false">Remove a paragraph</button></div>
+<p id="state" aria-live="polite">Remove a paragraph, and the text and its footnote fit on one page.</p></div>
+<div class="source"><h3>Four lines of code from the file</h3><p>Numbers 2, 3 and 4 are also marked on the pages, where the result is seen.</p>
+<ol><li><b>1</b><code dir="ltr"><bdi></bdi><i>&lt;meta name="pagehtml" content="1"&gt;</i><bdi></bdi></code><p>Says that the file is a PageHTML document, edition 1</p></li><li><b>2</b><code dir="ltr">@page { size: 105mm 130mm; margin: 12mm; @bottom-center { content: counter(page); } }</code><p>Sets the page size, the margins, and a page number at the bottom</p></li><li><b>3</b><code dir="ltr"><bdi></bdi><i>&lt;a href="#n1" role="doc-noteref"&gt;</i><bdi></bdi><i>&lt;sup&gt;</i><bdi>1</bdi><i>&lt;/sup&gt;</i><bdi></bdi><i>&lt;/a&gt;</i><bdi></bdi></code><p>Puts the footnote number in the text</p></li><li><b>4</b><code dir="ltr"><bdi></bdi><i>&lt;aside role="doc-footnote" id="n1"&gt;</i><bdi></bdi><i>&lt;p&gt;</i><bdi></bdi><i>&lt;sup&gt;</i><bdi>1</bdi><i>&lt;/sup&gt;</i><bdi> Polaris lies close to …</bdi><i>&lt;/p&gt;</i><bdi></bdi><i>&lt;/aside&gt;</i><bdi></bdi></code><p>The text of the footnote. The PageHTML viewer moves it to the bottom of the page</p></li></ol></div></section>
+<h2>Three ways to start</h2>
 <div class="paths">
-  <div><h3>I have a Word document</h3><p>Turn it into PageHTML in your browser, look at its pages, and save it. You can turn it back into Word too.</p><a href="try/">Try your file</a></div>
-  <div><h3>I want to write and edit</h3><p>In a word processor that works in PageHTML you write, style and save as in any document. The file stays one HTML file.</p><a href="#implementations">The apps there are</a></div>
-  <div><h3>I write software</h3><p>Make a file with a few lines of JavaScript, or follow the rules in any language. There is <a href="start.txt">a short guide in plain text</a> for AI tools.</p><a href="build/">Build with PageHTML</a></div>
+  <div><h3>Convert a Word document</h3><p>Choose a Word file on this site, see it divided into pages, and save it as a PageHTML file. The conversion runs in your browser, and the document is not sent to a server.</p><a href="try/">Convert a file</a></div>
+  <div><h3>Write and edit</h3><p>In a word processor that supports PageHTML you write, style and print, and the document is saved as a PageHTML file. There is a free one, for computers and for the browser.</p><a href="#implementations">See the programs</a></div>
+  <div><h3>Build an app</h3><p>Open source JavaScript packages show a document in pages, change it, check it, make a PDF of it, and convert it from Word and to Word.</p><a href="libraries/">See the guides and the packages</a></div>
 </div>
-<h2>Examples</h2>
-<p>Real PageHTML files. Choose one to see its pages and its code, and to download it.</p>
-<div class="thumbs"><a href="examples/#letter"><img src="examples/letter.png" loading="lazy" alt="">A letter</a><a href="examples/#report"><img src="examples/report.png" loading="lazy" alt="">A report</a><a href="examples/#article"><img src="examples/article.png" loading="lazy" alt="">Two columns</a><a href="examples/#on-old-maps"><img src="examples/on-old-maps.png" loading="lazy" alt="">English and Hebrew</a><a href="examples/#commentary"><img src="examples/commentary.png" loading="lazy" alt="">Two commentaries</a></div>
-<p class="do"><a href="examples/">All the examples</a></p>
+<h2 id="implementations">Programs that work with PageHTML</h2>
+<div class="apps"><div><h3><a href="https://purepages.app/#sample" hreflang="en">PurePages</a></h3><p>A word processor. It opens PageHTML files and saves documents as PageHTML.</p><small>Mac, Windows, Linux and the web. Free</small></div><div><h3><a href="https://www.bdtech.app/apps/purebook">PureBook</a></h3><p>Makes a designed book from a Word file. It opens PageHTML files and saves the book as PageHTML.</p><small>Mac and Windows</small></div></div>
+<p>Both come from the author of the format. <a href="implementations/">The full list, the test results and how to add a program</a></p>
+<h2>What PageHTML adds to HTML</h2>
+<p>HTML and CSS already have headings, tables, images, fonts and colors, and PageHTML uses them as they are. It adds mainly two things: a closed list of what a document may contain, and rules for dividing the text into pages.</p>
+<div class="why">
+  <div><h3>The file opens in any browser and can be edited</h3><p>It opens on a computer, a tablet or a phone. Where scripts are blocked, such as in some mail previews, the text is shown as one long page. Whoever receives the file can correct its text in a code editor, or in a word processor that supports PageHTML.</p><a href="compare/">Compare with PDF, Word and EPUB</a></div>
+  <div><h3>The specification and the code are open</h3><p>The specification has a core and eight optional modules, and anyone may write a program from it, also a commercial one. The packages that show pages, check a file, convert from Word and make a PDF are published under the Apache 2.0 license.</p><a href="1/">Read the specification</a></div>
+</div>
 <div class="state">
-<p>PageHTML is an independent project, and not a standard of W3C or ISO. A rule may still change before edition 1 is final. <a href="status/">What is ready, and how to comment</a></p>
+<p>PageHTML is an independent project, and it is not a standard of W3C or ISO. The rules may still change until edition 1 is final. <a href="status/">What is ready, what is missing and what has changed</a></p>
+<p>For edition 1 to be final, a developer who took no part in writing the specification has to write a program from it. <a href="1/tests/#first-test">Start with one test</a></p>
 </div>
 
 </main>
 <footer><span>© Yechiel Ben David</span>
+<a href="./status/">Status</a>
+<a href="./governance/">Governance</a>
 <a href="./licence/">Licence</a>
 <a href="./compare/">Other formats</a>
-<a href="./implementations/">Implementations</a>
 <a href="./check/">Checker</a>
 <a href="./1/tests/">Test suite</a>
 <a href="./privacy/">Privacy</a>

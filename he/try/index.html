@@ -5,11 +5,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; font-src 'self'; script-src 'self' 'wasm-unsafe-eval'; frame-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>התנסות ב־PageHTML</title>
-<meta name="description" content="המרת קובץ וורד בדפדפן.">
+<meta name="description" content="פתחו מסמך Word בדפדפן, ראו אותו בעמודים ושמרו אותו כקובץ HTML אחד או כ־Word. הקובץ לא נשלח לשום מקום.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PageHTML">
 <meta property="og:title" content="התנסות ב־PageHTML">
-<meta property="og:description" content="המרת קובץ וורד בדפדפן.">
+<meta property="og:description" content="פתחו מסמך Word בדפדפן, ראו אותו בעמודים ושמרו אותו כקובץ HTML אחד או כ־Word. הקובץ לא נשלח לשום מקום.">
 <meta property="og:url" content="https://pagehtml.org/he/try/">
 <meta property="og:image" content="https://pagehtml.org/share.png">
 <meta property="og:image:alt" content="The sign of PageHTML: one page ends and the next begins">
@@ -23,18 +23,18 @@
 <body>
 <a class="skip" href="#main">דילוג לתוכן</a>
 <header dir="ltr"><a class="name" href="../../he/"><picture><source srcset="../../sign-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../sign.svg" width="34" height="34" alt=""></picture>PageHTML</a>
-<nav aria-label="ניווט ראשי"><a href="../../he/examples/">דוגמאות</a><a href="../../he/try/" aria-current="page">התנסות</a><a href="../../build/">פיתוח</a><a href="../../1/core/">מפרט</a><a href="../../implementations/">מימושים</a><a href="../../status/">מצב המפרט</a></nav>
+<nav aria-label="ניווט ראשי"><a dir="rtl" href="../../he/examples/">דוגמאות</a><a dir="rtl" href="../../he/try/" aria-current="page">המרת Word</a><a dir="rtl" href="../../he/libraries/">בניית יישום</a><a dir="rtl" href="../../1/">מפרט</a><a dir="rtl" href="../../implementations/">תוכנות</a></nav>
 <details class="lang"><summary aria-label="בחירת שפה (he)"><span>he</span></summary><ul><li><a href="../../try/" hreflang="en" title="English">en</a></li></ul></details>
-<details class="menu"><summary>תפריט</summary><nav><a href="../../he/examples/">דוגמאות</a><a href="../../he/try/" aria-current="page">התנסות</a><a href="../../build/">פיתוח</a><a href="../../1/core/">מפרט</a><a href="../../implementations/">מימושים</a><a href="../../status/">מצב המפרט</a><a href="../../check/">בדיקת קובץ</a></nav></details></header>
+<details class="menu"><summary>תפריט</summary><nav><a dir="rtl" href="../../he/examples/">דוגמאות</a><a dir="rtl" href="../../he/try/" aria-current="page">המרת Word</a><a dir="rtl" href="../../he/libraries/">בניית יישום</a><a dir="rtl" href="../../1/">מפרט</a><a dir="rtl" href="../../implementations/">תוכנות</a><a href="../../check/">בדיקת קובץ</a></nav></details></header>
 <main id="main">
 <p class="eyebrow">התנסות ב־PageHTML</p>
-<h1>מהמסמך שלכם לעמודים ב־HTML</h1>
-<p class="lead">בחרו קובץ Word ‏(DOCX) או מסמך PageHTML ‏(HTML). ראו איך הסגנונות, הטבלאות והערות השוליים של Word נראים ב־HTML. תוכלו לשמור עותק בכל אחד מהפורמטים.</p>
+<h1>המרת קובץ Word ל־PageHTML</h1>
+<p class="lead">בחרו קובץ Word ‏(DOCX) כדי לראות אותו מחולק לעמודים ולשמור אותו כ־PageHTML. אפשר לבחור גם קובץ PageHTML ‏(HTML) ולשמור אותו כ־Word.</p>
 <div id="drop">
   <label class="main" for="file">בחירת קובץ</label><input id="file" type="file" accept=".docx,.html,.htm"> או גררו אותו לכאן
-  <p class="or">אין לכם קובץ בהישג יד? <button id="sample" type="button">פתחו מסמך לדוגמה</button></p>
+  <p class="or"><button id="sample" type="button">לנסות עם מסמך לדוגמה</button></p>
 </div>
-<p class="quiet">הקובץ נשאר בדפדפן. חלוקת השורות עשויה להשתנות במעבר מ־Word. מומלץ לבדוק את השינויים לפני שיתוף.</p>
+<p class="quiet">ההמרה נעשית בדפדפן, והקובץ לא נשלח לשרת. השורות והעמודים עשויים להיות שונים מאלה שב־Word, ולכן כדאי לעבור על המסמך לפני ששולחים אותו.</p>
 <div id="busy" role="status" aria-live="polite"></div>
 <section id="done" aria-labelledby="name" hidden>
   <div class="bar"><div><h2 id="name" tabindex="-1" dir="auto"></h2><p id="facts"></p></div>
@@ -42,9 +42,9 @@
   <details id="told"><summary></summary><ul></ul></details>
   <iframe id="pages" class="demo" title="עמודי המסמך שלכם" sandbox="allow-scripts"></iframe>
   <h3>מה אפשר לעשות בקובץ?</h3>
-  <p>קובץ ה־HTML כולל את התוכן, העיצוב והמציג. הוא נפתח גם ללא חיבור לרשת. לעריכה ב־Word פתחו את העותק בפורמט DOCX.</p>
-  <p class="do"><a href="../../check/">בדיקת קובץ (באנגלית)</a><a href="../../word/">פיתוח ממיר (באנגלית)</a></p>
-  <aside class="callout"><h3>רוצים לערוך את העמודים?</h3><p>ראו איך כותבים, מעמדים ספר ושומרים אותו כקובץ HTML אחד ב־<a href="https://purepages.app/he#sample" hreflang="he">PurePages</a>. מעבד התמלילים חינמי, ל־Mac, ל־Windows, ל־Linux ולדפדפן.</p><a href="../../implementations/">לכל המימושים (באנגלית)</a></aside>
+  <p>קובץ ה־HTML כולל את התוכן, העיצוב ומציג PageHTML. הוא נפתח גם ללא חיבור לרשת. לעריכה ב־Word פתחו את העותק בפורמט DOCX.</p>
+  <p class="do"><a href="../../check/">בדיקת קובץ (באנגלית)</a><a href="../word/">פיתוח ממיר</a></p>
+  <aside class="callout"><h3>עריכת מסמכים במעבד תמלילים</h3><p><a href="https://purepages.app/he#sample" hreflang="he">PurePages</a> הוא מעבד תמלילים חינמי ששומר מסמכים כקובצי PageHTML. הוא פועל ב־Mac, ב־Windows, ב־Linux ובדפדפן.</p><a href="../../implementations/">לכל התוכנות (באנגלית)</a></aside>
 </section>
 <noscript>כדי להמיר קבצים בדפדפן נדרש JavaScript.</noscript>
 <p class="quiet"><a href="../../try/notices.txt">רישיונות התוכנה והגופנים (באנגלית)</a></p>
@@ -52,9 +52,10 @@
 
 </main>
 <footer><span>© Yechiel Ben David</span>
+<a href="../../status/">מצב המפרט</a>
+<a href="../../governance/">ניהול</a>
 <a href="../../licence/">רישיון</a>
-<a href="../../compare/">השוואה</a>
-<a href="../../implementations/">מימושים</a>
+<a href="../../he/compare/">השוואה לפורמטים אחרים</a>
 <a href="../../check/">בדיקת קובץ</a>
 <a href="../../1/tests/">בדיקות תאימות</a>
 <a href="../../he/privacy/">פרטיות</a>

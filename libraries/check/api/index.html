@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; font-src 'self'; script-src 'self'; connect-src https://storage.bdtech.app/_count">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Everything in @pagehtml/check</title>
+<meta name="description" content="Every function, type and error of the JavaScript package @pagehtml/check, made from the types in it.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PageHTML">
+<meta property="og:title" content="Everything in @pagehtml/check">
+<meta property="og:description" content="Every function, type and error of the JavaScript package @pagehtml/check, made from the types in it.">
+<meta property="og:url" content="https://pagehtml.org/libraries/check/api/">
+<meta property="og:image" content="https://pagehtml.org/share.png">
+<meta property="og:image:alt" content="The sign of PageHTML: one page ends and the next begins">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pagehtml.org/libraries/check/api/">
+<link rel="alternate" hreflang="en" href="https://pagehtml.org/libraries/check/api/"><link rel="alternate" hreflang="he" href="https://pagehtml.org/he/libraries/check/api/">
+<script defer src="../../../site.js" data-count="https://storage.bdtech.app/_count"></script>
+<link rel="icon" href="../../../sign.svg">
+<link rel="stylesheet" href="../../../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header dir="ltr"><a class="name" href="../../../"><picture><source srcset="../../../sign-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../../sign.svg" width="34" height="34" alt=""></picture>PageHTML</a>
+<nav aria-label="Main"><a dir="ltr" href="../../../examples/">Examples</a><a dir="ltr" href="../../../try/">Convert Word</a><a dir="ltr" href="../../../libraries/">Build an app</a><a dir="ltr" href="../../../1/">Specification</a><a dir="ltr" href="../../../implementations/">Programs</a></nav>
+<details class="lang"><summary aria-label="Choose language (en)"><span>en</span></summary><ul><li><a href="../../../he/libraries/check/api/" hreflang="he" title="עברית">he</a></li></ul></details>
+<details class="menu"><summary>Menu</summary><nav><a dir="ltr" href="../../../examples/">Examples</a><a dir="ltr" href="../../../try/">Convert Word</a><a dir="ltr" href="../../../libraries/">Build an app</a><a dir="ltr" href="../../../1/">Specification</a><a dir="ltr" href="../../../implementations/">Programs</a><a href="../../../check/">Checker</a></nav></details></header>
+<main id="main">
+<p class="eyebrow"><a href="../../../libraries/check/"><bdi dir="ltr">@pagehtml/check</bdi></a></p>
+<h1>Everything in <bdi dir="ltr">@pagehtml/check</bdi></h1>
+<p class="lead">Every function, type and error of the package, made from the types in it. For examples, read <a href="../../../libraries/check/">the guide</a>. It also says <a href="../../../libraries/check/#what-it-does-not-check">what the package does not do</a>.</p>
+<p class="do"><a href="#functions">Functions</a><a href="#types">Types</a><a href="#command">The command</a></p>
+<h2 id="functions">Functions</h2><h3 id="check">check</h3><pre tabindex="0"><code>check(file: Uint8Array | string, options?: <a href="#Options">Options</a>): <a href="#Report">Report</a></code></pre><p>Check a file: its bytes, or its text.</p><dl class="api"><dt><code dir="ltr">EDITION: number</code></dt><dd>The edition of the standard that is checked.</dd></dl>
+<h2 id="types">Types</h2><p>A name with <code>?</code> after it may be left out.</p><h3 id="Finding">Finding</h3><p>One thing that is not as the standard says.</p><dl class="api"><dt><code dir="ltr">rule: string</code></dt><dd>The rule, by its id: https://pagehtml.org/1/core/#&lt;id&gt;.</dd><dt><code dir="ltr">module?: string</code></dt><dd>The module whose rule it is, at https://pagehtml.org/1/&lt;module&gt;/#&lt;id&gt;. None: of the core.</dd><dt><code dir="ltr">level: 'error' | 'advice'</code></dt><dd>A rule that is broken, or a recommendation that is not followed.</dd><dt><code dir="ltr">what: string</code></dt><dd></dd><dt><code dir="ltr">line: number</code></dt><dd>From 1.</dd><dt><code dir="ltr">column: number</code></dt><dd></dd><dt><code dir="ltr">offset: number</code></dt><dd>Characters before it.</dd><dt><code dir="ltr">count: number</code></dt><dd>How many there are at this place.</dd></dl><h3 id="Options">Options</h3><dl class="api"><dt><code dir="ltr">name?: string</code></dt><dd>The name of the file, to check that too.</dd><dt><code dir="ltr">sealed?: boolean</code></dt><dd>Hold it to what a file for others is: every character that is drawn is in a font of the file.</dd><dt><code dir="ltr">content?: boolean</code></dt><dd>It is content, with no renderer in it yet. Without this, it is held to be a whole PageHTML file.</dd></dl><h3 id="Report">Report</h3><dl class="api"><dt><code dir="ltr">valid: boolean</code></dt><dd>No rule is broken. Advice does not count.</dd><dt><code dir="ltr">findings: <a href="#Finding">Finding</a>[]</code></dt><dd></dd><dt><code dir="ltr">untested: string[]</code></dt><dd>Rules for a writer that no program can check in this file, or that were not asked for.</dd><dt><code dir="ltr">unread: { family: string; why: string }[]</code></dt><dd>Fonts that could not be read, so their rules were not checked.</dd></dl>
+<h2 id="command">The command</h2><p><code>npx @pagehtml/check --help</code> prints this:</p><pre tabindex="0"><code>Usage: pagehtml-check [options] &lt;file.html&gt; ...
+
+Checks files against PageHTML edition 1: the rule that is broken, the line and the column.
+
+  --content   it is content, with no renderer in it yet. Without this, a file with none is not valid
+  --sealed    also hold the file to what a file for others is: all its letters are in its own fonts
+  --json      one JSON document for all files
+  --quiet     errors only, no advice
+  --version, --help
+
+Exit code: 0 all are valid, 1 one is not, 2 one could not be read.</code></pre>
+</main>
+<footer><span>© Yechiel Ben David</span>
+<a href="../../../status/">Status</a>
+<a href="../../../governance/">Governance</a>
+<a href="../../../licence/">Licence</a>
+<a href="../../../compare/">Other formats</a>
+<a href="../../../check/">Checker</a>
+<a href="../../../1/tests/">Test suite</a>
+<a href="../../../privacy/">Privacy</a>
+<a href="https://github.com/pagehtml/pagehtml/issues">Feedback</a>
+<a href="https://github.com/pagehtml/pagehtml">Source</a></footer>
+</body>
+</html>

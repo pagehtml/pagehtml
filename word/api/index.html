@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; font-src 'self'; script-src 'self'; connect-src https://storage.bdtech.app/_count">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Everything in @pagehtml/word</title>
+<meta name="description" content="Every function, type and error of the JavaScript package @pagehtml/word, made from the types in it.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PageHTML">
+<meta property="og:title" content="Everything in @pagehtml/word">
+<meta property="og:description" content="Every function, type and error of the JavaScript package @pagehtml/word, made from the types in it.">
+<meta property="og:url" content="https://pagehtml.org/word/api/">
+<meta property="og:image" content="https://pagehtml.org/share.png">
+<meta property="og:image:alt" content="The sign of PageHTML: one page ends and the next begins">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pagehtml.org/word/api/">
+<link rel="alternate" hreflang="en" href="https://pagehtml.org/word/api/"><link rel="alternate" hreflang="he" href="https://pagehtml.org/he/word/api/">
+<script defer src="../../site.js" data-count="https://storage.bdtech.app/_count"></script>
+<link rel="icon" href="../../sign.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header dir="ltr"><a class="name" href="../../"><picture><source srcset="../../sign-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../sign.svg" width="34" height="34" alt=""></picture>PageHTML</a>
+<nav aria-label="Main"><a dir="ltr" href="../../examples/">Examples</a><a dir="ltr" href="../../try/">Convert Word</a><a dir="ltr" href="../../libraries/">Build an app</a><a dir="ltr" href="../../1/">Specification</a><a dir="ltr" href="../../implementations/">Programs</a></nav>
+<details class="lang"><summary aria-label="Choose language (en)"><span>en</span></summary><ul><li><a href="../../he/word/api/" hreflang="he" title="עברית">he</a></li></ul></details>
+<details class="menu"><summary>Menu</summary><nav><a dir="ltr" href="../../examples/">Examples</a><a dir="ltr" href="../../try/">Convert Word</a><a dir="ltr" href="../../libraries/">Build an app</a><a dir="ltr" href="../../1/">Specification</a><a dir="ltr" href="../../implementations/">Programs</a><a href="../../check/">Checker</a></nav></details></header>
+<main id="main">
+<p class="eyebrow"><a href="../../word/"><bdi dir="ltr">@pagehtml/word</bdi></a></p>
+<h1>Everything in <bdi dir="ltr">@pagehtml/word</bdi></h1>
+<p class="lead">Every function, type and error of the package, made from the types in it. For examples, read <a href="../../word/">the guide</a>. It also says <a href="../../word/#what-it-does-not-do">what the package does not do</a>.</p>
+<p class="do"><a href="#functions">Functions</a><a href="#types">Types</a><a href="#errors">Errors</a><a href="#command">The command</a></p>
+<h2 id="functions">Functions</h2><h3 id="fromWord">fromWord</h3><pre tabindex="0"><code>fromWord(file: Uint8Array, options?: <a href="#FromOptions">FromOptions</a>): Promise&lt;<a href="#FromWord">FromWord</a>&gt;</code></pre><p>A Word file (docx) as PageHTML. Runs nothing in it, and opens no connection.</p><p>Throws:</p><ul><li><a href="#NotReadError"><code>NotReadError</code></a> when it is not a docx file, or cannot be opened</li><li><code>TypeError</code> when a font that was given cannot be read, or says that it may not be embedded</li></ul><h3 id="toWord">toWord</h3><pre tabindex="0"><code>toWord(file: Uint8Array | string, options?: <a href="#ToOptions">ToOptions</a>): Promise&lt;<a href="#ToWord">ToWord</a>&gt;</code></pre><p>A PageHTML file as a Word file (docx).</p><p>Throws:</p><ul><li><a href="#NotReadError"><code>NotReadError</code></a> when it is not HTML</li></ul><h3 id="useBrotli">useBrotli</h3><pre tabindex="0"><code>useBrotli(decode: (data: Uint8Array) =&gt; Uint8Array): void</code></pre><p>How to open Brotli, which WOFF2 fonts are packed with. Node needs no call. In a browser, only when you give such fonts.</p>
+<h2 id="types">Types</h2><p>A name with <code>?</code> after it may be left out.</p><h3 id="Notice">Notice</h3><p>Something to tell whoever brought the file. <code>lost</code>: it is not in what was made. <code>changed</code>: it is there in another way. <code>ok</code>: it went over.</p><dl class="api"><dt><code dir="ltr">level: 'lost' | 'changed' | 'ok'</code></dt><dd></dd><dt><code dir="ltr">text: string</code></dt><dd></dd></dl><h3 id="Font">Font</h3><p>A font to put into the file.</p><dl class="api"><dt><code dir="ltr">family: string</code></dt><dd></dd><dt><code dir="ltr">data: Uint8Array</code></dt><dd>The bytes of a WOFF2, WOFF or TrueType file.</dd><dt><code dir="ltr">weight?: number</code></dt><dd></dd><dt><code dir="ltr">italic?: boolean</code></dt><dd></dd></dl><h3 id="FromOptions">FromOptions</h3><dl class="api"><dt><code dir="ltr">title?: string</code></dt><dd>Without it: the title that the Word file says, or its first heading.</dd><dt><code dir="ltr">language?: string</code></dt><dd>Such as "en" or "he". Without it: by the letters of the text.</dd><dt><code dir="ltr">fonts?: <a href="#Font">Font</a>[]</code></dt><dd>Fonts to put into the file. One whose family the text names is used for that text; the others, in this order, for what no named one has.</dd></dl><h3 id="FromWord">FromWord</h3><dl class="api"><dt><code dir="ltr">html: string</code></dt><dd>The PageHTML content. It is valid. <code>embed</code> of <code>@pagehtml/renderer</code> makes a file of it, which shows its own pages.</dd><dt><code dir="ltr">title: string</code></dt><dd></dd><dt><code dir="ltr">language: string</code></dt><dd></dd><dt><code dir="ltr">sealed: boolean</code></dt><dd>Every character has a font in the file, so its lines are the same everywhere. Fonts go in only when it is so.</dd><dt><code dir="ltr">missing: string[]</code></dt><dd>Characters that no font at hand has.</dd><dt><code dir="ltr">notices: <a href="#Notice">Notice</a>[]</code></dt><dd></dd></dl><h3 id="ToOptions">ToOptions</h3><dl class="api"><dt><code dir="ltr">title?: string</code></dt><dd>Without it: the title of the PageHTML file.</dd></dl><h3 id="ToWord">ToWord</h3><dl class="api"><dt><code dir="ltr">bytes: Uint8Array</code></dt><dd>The docx file.</dd><dt><code dir="ltr">notices: <a href="#Notice">Notice</a>[]</code></dt><dd></dd></dl>
+<h2 id="errors">Errors</h2><h3 id="NotReadError">NotReadError</h3><p>Thrown when what was given is not a file that can be read. Its message is for whoever brought the file.</p>
+<h2 id="command">The command</h2><p><code>npx @pagehtml/word --help</code> prints this:</p><pre tabindex="0"><code>pagehtml-word report.docx [report.page.html]   from Word to a PageHTML file, which any browser opens in pages
+pagehtml-word report.page.html [report.docx]   from PageHTML to Word
+
+What is in the file says which way, and not its name. With no second name, what is made stands beside the file, under its name,
+and a file that is there already is not written over. A second name is written over.
+
+  --content                  only the document, with no viewer in it (to PageHTML). A browser shows it as one long page
+  --title "A title"          in place of the one that the file says
+  --language he              in place of the one that its letters say (to PageHTML)
+  --font Body=body.woff2     puts a font in the file (to PageHTML). Say it again for more: together they need every letter of the text.
+                             For bold and italic:
+                             Body:700=body-bold.woff2, Body:italic=…, Body:700italic=…
+  --quiet                    does not say what did not go over</code></pre>
+</main>
+<footer><span>© Yechiel Ben David</span>
+<a href="../../status/">Status</a>
+<a href="../../governance/">Governance</a>
+<a href="../../licence/">Licence</a>
+<a href="../../compare/">Other formats</a>
+<a href="../../check/">Checker</a>
+<a href="../../1/tests/">Test suite</a>
+<a href="../../privacy/">Privacy</a>
+<a href="https://github.com/pagehtml/pagehtml/issues">Feedback</a>
+<a href="https://github.com/pagehtml/pagehtml">Source</a></footer>
+</body>
+</html>

@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; font-src 'self'; script-src 'self'; connect-src https://storage.bdtech.app/_count">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Build with PageHTML</title>
-<meta name="description" content="Use a library or build an independent implementation.">
+<title>Implement PageHTML in your own program</title>
+<meta name="description" content="How to write a reader, a writer, an editor or a paginator for PageHTML in any language, and how to test it.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PageHTML">
-<meta property="og:title" content="Build with PageHTML">
-<meta property="og:description" content="Use a library or build an independent implementation.">
+<meta property="og:title" content="Implement PageHTML in your own program">
+<meta property="og:description" content="How to write a reader, a writer, an editor or a paginator for PageHTML in any language, and how to test it.">
 <meta property="og:url" content="https://pagehtml.org/build/">
 <meta property="og:image" content="https://pagehtml.org/share.png">
 <meta property="og:image:alt" content="The sign of PageHTML: one page ends and the next begins">
@@ -23,46 +23,30 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header dir="ltr"><a class="name" href="../"><picture><source srcset="../sign-dark.svg" media="(prefers-color-scheme: dark)"><img src="../sign.svg" width="34" height="34" alt=""></picture>PageHTML</a>
-<nav aria-label="Main"><a href="../examples/">Examples</a><a href="../try/">Try it</a><a href="../build/" aria-current="page">Developers</a><a href="../1/core/">Specification</a><a href="../implementations/">Implementations</a><a href="../status/">Status</a></nav>
+<nav aria-label="Main"><a dir="ltr" href="../examples/">Examples</a><a dir="ltr" href="../try/">Convert Word</a><a dir="ltr" href="../libraries/">Build an app</a><a dir="ltr" href="../1/">Specification</a><a dir="ltr" href="../implementations/">Programs</a></nav>
 <details class="lang"><summary aria-label="Choose language (en)"><span>en</span></summary><ul><li><a href="../he/" hreflang="he" title="עברית">he</a></li></ul></details>
-<details class="menu"><summary>Menu</summary><nav><a href="../examples/">Examples</a><a href="../try/">Try it</a><a href="../build/" aria-current="page">Developers</a><a href="../1/core/">Specification</a><a href="../implementations/">Implementations</a><a href="../status/">Status</a><a href="../check/">Checker</a></nav></details></header>
+<details class="menu"><summary>Menu</summary><nav><a dir="ltr" href="../examples/">Examples</a><a dir="ltr" href="../try/">Convert Word</a><a dir="ltr" href="../libraries/">Build an app</a><a dir="ltr" href="../1/">Specification</a><a dir="ltr" href="../implementations/">Programs</a><a href="../check/">Checker</a></nav></details></header>
 <main id="main">
-<h1 id="build-with-pagehtml">Build with PageHTML</h1>
-<p class="lead">Choose a library to build a feature today, or write an independent implementation using only the public specification.</p>
-<div class="tiles two"><div><h2>Use a library</h2><p>Change a date, regenerate the pages and check the result in Node.js.</p><a href="#quickstart">Edit a letter</a></div>
-<div><h2>Implement the format</h2><p>Read a paragraph and its footnote in any language. Compare your output with the reference JSON.</p><a href="../1/tests/#first-test">Try the reader challenge</a></div></div>
-<p class="do"><a href="#choose-a-role">Choose a role</a><a href="../start.txt">Plain text for AI tools</a><a href="../check/">File checker</a><a href="../implementations/">Compatibility</a></p>
-<h2 id="quickstart">Edit a letter in five minutes</h2>
-<p>Download <a href="../examples/letter.page.html" download>letter.page.html</a> and <a href="edit.mjs" download>edit.mjs</a> into an empty directory. In that directory, using Node.js 20 or newer, run</p>
-<pre tabindex="0"><code>npm install @pagehtml/document@0.1.6 @pagehtml/renderer@0.1.5
-node edit.mjs</code></pre>
-<p>Open <code>edited.page.html</code>. The new return date is 4 April. The code checks font coverage before writing the file.</p>
-<details><summary>JavaScript source</summary><pre tabindex="0"><code>import {readFile, writeFile} from 'node:fs/promises'
-import {open, check} from '@pagehtml/document'
-import {embed} from '@pagehtml/renderer'
-const file = open(await readFile('letter.page.html'))
-const line = file.paragraphs.find(p =&gt; p.text.includes('3 April'))
-file.replace(line.id, '3 April', '4 April')
-const result = embed(file.save())
-const report = check(result, {sealed:true})
-if (!report.valid) throw new Error(JSON.stringify(report.findings))
-await writeFile('edited.page.html', result)</code></pre></details>
-<h2 id="in-javascript-start-from-a-package">Pick a package</h2>
-<div class="tiles"><div><a href="../document/">Read, write and edit</a><br><code>npm install @pagehtml/document</code></div><div><a href="../renderer/">Show pages</a><br><code>npm install @pagehtml/renderer</code></div><div><a href="../pdf/">Make a PDF</a><br><code>npm install @pagehtml/pdf</code></div><div><a href="../word/">Convert DOCX</a><br><code>npm install @pagehtml/word</code></div><div><a href="../check/">Validate a file</a><br><code>npm install @pagehtml/check</code></div><div><a href="../pandoc/">From Markdown</a><br>Pandoc and Lua</div></div>
-<h2>Implement it yourself</h2><p>For independent work, use the <a href="../1/core/">core specification</a> and the fixtures first. The <a href="https://github.com/pagehtml/pagehtml/tree/main/example">Go example</a> and the Python exercise in the <a href="../1/tests/">test guide</a> show how to check your result.</p>
+<h1 id="implement-pagehtml">Implement PageHTML</h1>
+<p class="lead">Write a program that reads, writes, edits or lays out PageHTML, in any language, from the public text alone. No program of ours is needed.</p>
+<p class="callout" id="quickstart">Do you want to build an app in JavaScript? <a href="../libraries/">Start from our packages</a>. They do most of what is on this page.</p>
+<ol class="steps"><li><a href="#choose-a-role">Choose a role.</a> A writer is the least work, and a paginator the most.</li>
+<li><a href="../1/tests/#first-test">Take the first test.</a> Read one paragraph and its footnote, and compare the result.</li>
+<li><a href="../1/core/">Follow the core,</a> and only the rules of your role. <a href="../1/#roles">See them by role</a>.</li>
+<li><a href="#run-the-test-suite">Run the tests of your role,</a> and <a href="https://github.com/pagehtml/pagehtml/issues/new?title=Implementation%20report&amp;body=Program%20and%20public%20URL%0AVersion%20%2F%20roles%20%2F%20modules%0AShared%20and%20independent%20components%0ASuite%20revision%20%2F%20command%0APassed%2C%20failed%2C%20skipped%0AWhere%20the%20draft%20was%20unclear%0ASmall%20public%20example%20(no%20confidential%20documents)">tell us how it went</a>.</li></ol>
 <h2 id="choose-a-role">Choose a role</h2>
 <p>A program does not have to do everything. Each rule of the core names the roles that it binds, and <a href="../1/core/#appendix-a-rules-by-role">Appendix A</a> lists the rules of each role.</p>
-<div class="wide" role="region" tabindex="0" aria-label="Table 1. You want to / Role / Rules / How much work"><table><thead><tr><th scope="col">You want to</th><th scope="col">Role</th><th scope="col">Rules</th><th scope="col">How much work</th></tr></thead><tbody><tr><td>Export documents</td><td>Writer</td><td>50</td><td>Little. You need no parser, and only the elements that you use</td></tr><tr><td>Search, convert, read aloud</td><td>Reader</td><td>22</td><td>Little to middling. An HTML parser, and a part of CSS</td></tr><tr><td>Change a document and save it</td><td>Editor</td><td>20, and those of a reader and a writer for what it reads and writes</td><td>Middling. What you do not know has to stay</td></tr><tr><td>Show or print pages</td><td>Paginator</td><td>97</td><td>Much. Fonts, lines, tables and footnotes</td></tr></tbody></table></div>
+<div class="wide" role="region" tabindex="0" aria-label="Table 1. You want to / Role / Rules / How much work"><table><thead><tr><th scope="col">You want to</th><th scope="col">Role</th><th scope="col">Rules</th><th scope="col">How much work</th></tr></thead><tbody><tr><td>Export documents</td><td>Writer</td><td>51</td><td>Little. You need no parser, and only the elements that you use</td></tr><tr><td>Search, convert, read aloud</td><td>Reader</td><td>22</td><td>Little to moderate. An HTML parser, and a part of CSS</td></tr><tr><td>Change a document and save it</td><td>Editor</td><td>20, and those of a reader and a writer for what it reads and writes</td><td>Moderate. What you do not know has to stay</td></tr><tr><td>Show or print pages</td><td>Paginator</td><td>97</td><td>Much. Fonts, lines, tables and footnotes</td></tr></tbody></table></div>
 <p>The rules are also data, in <a href="../1/core-rules.json">core-rules.json</a>: the identifier, the roles and the level of each.</p>
 <p><strong>Begin with the core alone.</strong> It is enough for letters, reports and most books. Columns, tracked changes, equations and the like are in <a href="../1/core/#24-modules">eight modules</a>, each with a text and tests of its own. Add one when your documents need it, in any order. A program without a module still shows the text of a file that uses it.</p>
 <h2 id="a-writer">A writer</h2>
-<ol><li>Write the file in <a href="../start/">five minutes</a> from your program. It is valid.</li><li>Put in your text. In a text write <code>&amp;</code> as <code>&amp;amp;</code> and <code>&lt;</code> as <code>&amp;lt;</code>, and in an attribute also <code>&quot;</code> as <code>&amp;quot;</code>.</li><li>Set <code>lang</code> and <code>dir</code> by the document, and give a title.</li><li>Add what your documents have: headings, lists, images as <code>data:</code> URLs, tables, footnotes. For each, look at <a href="../1/core/#4-elements-and-attributes">the elements</a> and <a href="../1/core/#53-properties">the properties</a>. What is not listed there is not allowed.</li><li>For a file that others receive, put the fonts in it, by <a href="../1/core/#8-fonts">the rules of fonts</a>.</li><li>Check every kind of document that you make: <code>npx @pagehtml/check file.page.html</code>.</li></ol>
+<ol><li>Write the content in <a href="../start/">five minutes</a> from your program. It is valid.</li><li>Put in your text. In a text write <code>&amp;</code> as <code>&amp;amp;</code> and <code>&lt;</code> as <code>&amp;lt;</code>, and in an attribute also <code>&quot;</code> as <code>&amp;quot;</code>.</li><li>Set <code>lang</code> and <code>dir</code> by the document, and give a title.</li><li>Add what your documents have: headings, lists, images as <code>data:</code> URLs, tables, footnotes. For each, look at <a href="../1/core/#4-elements-and-attributes">the elements</a> and <a href="../1/core/#53-properties">the properties</a>. What is not listed there is not allowed.</li><li>For a file that others receive, put the fonts in it, by <a href="../1/core/#8-fonts">the rules of fonts</a>.</li><li>Check every kind of content that you make: <code>npx @pagehtml/check --content file.html</code>.</li><li>Embed a renderer, and the content is a PageHTML file (<a href="../1/core/#renderer-required">renderer-required</a>). In JavaScript it is <code>embed(content)</code> of <code>@pagehtml/renderer</code>, and from a command line <code>npx @pagehtml/renderer file.html file.page.html</code>. In any other language, put the text of <code>renderer-part.html</code>, which is in that package, right before <code>&lt;/body&gt;</code>. It is the same for every document. For that, the content has to carry its fonts, as WOFF or TrueType: this renderer does not read WOFF2 by itself.</li><li>Check the file: <code>npx @pagehtml/check file.page.html</code>.</li></ol>
 <p>If your documents are already in a form that Pandoc reads, <a href="../pandoc/">the writer for Pandoc</a> may be all that you need.</p>
 <h2 id="a-reader">A reader</h2>
-<ol><li><strong>Parse with a real HTML parser</strong> (<a href="../1/core/#file-parse">file-parse</a>). Most languages have one. Do not read the file with regular expressions, and run no script.</li><li><strong>Find the edition</strong> in the <code>meta</code> (<a href="../1/core/#edition-all">edition-all</a>). With an edition that you do not know, go on reading.</li><li><strong>Leave out the renderer part</strong> (<a href="../1/core/#renderer-skip">renderer-skip</a>), if it is whole (<a href="../1/core/#renderer-damaged">renderer-damaged</a>).</li><li><strong>Work out <code>display</code></strong> for every element (<a href="../1/core/#css-cascade">css-cascade</a>). It is the only property that a reader has to resolve: it says what is hidden, and where a paragraph starts and ends (<a href="../1/core/#element-display">element-display</a>).</li><li><strong>Join the spaces</strong> (<a href="../1/core/#space-collapse">space-collapse</a>), and take a <code>br</code> as the end of a line (<a href="../1/core/#space-br">space-br</a>).</li><li><strong>Take the notes out of the text</strong>, each with its call (<a href="../1/core/#note-reader">note-reader</a>).</li><li><strong>Give the links</strong>, and open only the addresses that are allowed (<a href="../1/core/#link-open">link-open</a>).</li><li><strong>Meet something unknown, and go on</strong> (<a href="../1/core/#list-unknown">list-unknown</a>). The text in it is still text.</li></ol>
+<ol><li><strong>Parse with a real HTML parser</strong> (<a href="../1/core/#file-parse">file-parse</a>). Most languages have one. Do not read the file with regular expressions, and run no script.</li><li><strong>Find the edition</strong> in the <code>meta</code> (<a href="../1/core/#edition-all">edition-all</a>). With an edition that you do not know, go on reading.</li><li><strong>Leave out the renderer part</strong> (<a href="../1/core/#renderer-skip">renderer-skip</a>), if there is one and it is whole (<a href="../1/core/#renderer-damaged">renderer-damaged</a>).</li><li><strong>Work out <code>display</code></strong> for every element (<a href="../1/core/#css-cascade">css-cascade</a>). It is the only property that a reader has to resolve: it says what is hidden, and where a paragraph starts and ends (<a href="../1/core/#element-display">element-display</a>).</li><li><strong>Join the spaces</strong> (<a href="../1/core/#space-collapse">space-collapse</a>), and take a <code>br</code> as the end of a line (<a href="../1/core/#space-br">space-br</a>).</li><li><strong>Take the notes out of the text</strong>, each with its call (<a href="../1/core/#note-reader">note-reader</a>).</li><li><strong>Give the links</strong>, and open only the addresses that are allowed (<a href="../1/core/#link-open">link-open</a>).</li><li><strong>Meet something unknown, and go on</strong> (<a href="../1/core/#list-unknown">list-unknown</a>). The text in it is still text.</li></ol>
 <h2 id="an-editor">An editor</h2>
 <p>Start from a reader and a writer. Then:</p>
-<ol><li>Keep what you do not know, as it was (<a href="../1/core/#save-unknown">save-unknown</a>). It is easiest to change the tree that you parsed, and not to make the file anew.</li><li>After a save, the file is the same document but for what was changed (<a href="../1/core/#save-same">save-same</a>).</li><li>When you cannot keep something, do not write over the file (<a href="../1/core/#save-refuse">save-refuse</a>).</li><li>Take care of <a href="../1/core/#45-the-lasting-name-of-a-paragraph">the lasting names of paragraphs</a>.</li></ol>
+<ol><li>Keep what you do not know, as it was (<a href="../1/core/#save-unknown">save-unknown</a>). It is easiest to change the tree that you parsed, and not to make the file anew.</li><li>After a save, the file is the same document but for what was changed (<a href="../1/core/#save-same">save-same</a>). Save it with a renderer, the one that was there or your own. Without one, say that what was saved is content (<a href="../1/core/#renderer-replace">renderer-replace</a>).</li><li>When you cannot keep something, do not write over the file (<a href="../1/core/#save-refuse">save-refuse</a>).</li><li>Take care of <a href="../1/core/#45-the-lasting-name-of-a-paragraph">the lasting names of paragraphs</a>.</li></ol>
 <h2 id="a-paginator">A paginator</h2>
 <p>Do the reader first. Then go in this order, and run the tests of each step before the next:</p>
 <ol><li>The page and its margins, and text in one font, with lines filled from the start (<a href="../1/core/#6-from-text-to-lines">6.1 to 6.3</a>).</li><li>Direction and script, if you read Hebrew or Arabic (<a href="../1/core/#64-direction-and-script">6.4</a>). It is hard to add later.</li><li>The height of a line, and margins between blocks (<a href="../1/core/#65-the-size-of-a-line">6.5</a>, <a href="../1/core/#66-blocks">6.6</a>).</li><li>Where a page ends (<a href="../1/core/#72-where-a-page-ends">7.2</a>).</li><li>Lists, images, and margin boxes with page numbers.</li><li>Tables (<a href="../1/core/#73-tables">7.3</a>), and then footnotes (<a href="../1/core/#74-footnotes">7.4</a>). These two are most of the work.</li></ol>
@@ -70,18 +54,19 @@ await writeFile('edited.page.html', result)</code></pre></details>
 <h2 id="run-the-test-suite">Run the test suite</h2>
 <p><a href="../1/tests/">The suite</a> has a folder for every rule, with files and with the result that is expected, as JSON. There is no code in it, so any language can use it.</p>
 <ol><li>Go over <code>tests/core/*/test.json</code>. Each has a list of <code>tests</code>. A module that you have is in a folder beside it, such as <code>tests/layout/</code>.</li><li>Take the tests with the <code>kind</code> of your role: <code>read</code> for a reader, <code>pages</code> for a paginator, <code>save</code> for an editor. <code>check</code> is for a checker.</li><li>Give your program the <code>file</code>, and turn what it gives into <a href="../1/tests/#what-a-reader-gives">the form of the suite</a>.</li><li>Compare with <code>right</code>. <a href="../1/tests/#how-a-result-is-compared">How a result is compared</a> is three simple rules.</li></ol>
-<p>For a writer there is nothing to run. Check the files that it makes.</p>
+<p>For a writer there is nothing to run. Check the files that it makes. The files of the suite are content, so that they stay short, but for the tests that say <code>whole</code>.</p>
 <p><a href="https://github.com/pagehtml/pagehtml/tree/main/example">The example in Go</a> does this in <code>suite_test.go</code>, in about 80 lines.</p>
 <h2 id="an-example">An example</h2>
-<p><a href="https://github.com/pagehtml/pagehtml/tree/main/example">A reader and a writer in Go</a>, short enough to read in one sitting. Copy from it what helps.</p>
+<p><a href="https://github.com/pagehtml/pagehtml/tree/main/example">A reader and a writer in Go</a>, short enough to read in one sitting. Copy whatever helps.</p>
 <h2 id="say-what-your-program-does">Say what your program does</h2>
 <p>Name the edition, the roles, and the modules besides the core (<a href="../1/core/#claim-roles">claim-roles</a>): &quot;PageHTML 1, reader, core&quot;. You need no permission and pay nothing.</p>
 <p>Where the text of the core was not enough, please say so: that is a fault of the text.</p>
 </main>
 <footer><span>© Yechiel Ben David</span>
+<a href="../status/">Status</a>
+<a href="../governance/">Governance</a>
 <a href="../licence/">Licence</a>
 <a href="../compare/">Other formats</a>
-<a href="../implementations/">Implementations</a>
 <a href="../check/">Checker</a>
 <a href="../1/tests/">Test suite</a>
 <a href="../privacy/">Privacy</a>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; font-src 'self'; script-src 'self'; connect-src https://storage.bdtech.app/_count">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@pagehtml/document: יצירה ועריכה של מסמכי PageHTML ב־JavaScript</title>
+<meta name="description" content="חבילת JavaScript שיוצרת מסמכי PageHTML, פותחת מסמכים קיימים, עורכת אותם ובודקת אותם, ב־Node.js ובדפדפן.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PageHTML">
+<meta property="og:title" content="@pagehtml/document: יצירה ועריכה של מסמכי PageHTML ב־JavaScript">
+<meta property="og:description" content="חבילת JavaScript שיוצרת מסמכי PageHTML, פותחת מסמכים קיימים, עורכת אותם ובודקת אותם, ב־Node.js ובדפדפן.">
+<meta property="og:url" content="https://pagehtml.org/he/document/">
+<meta property="og:image" content="https://pagehtml.org/share.png">
+<meta property="og:image:alt" content="The sign of PageHTML: one page ends and the next begins">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pagehtml.org/he/document/">
+<link rel="alternate" hreflang="en" href="https://pagehtml.org/document/"><link rel="alternate" hreflang="he" href="https://pagehtml.org/he/document/">
+<script defer src="../../site.js" data-count="https://storage.bdtech.app/_count"></script>
+<link rel="icon" href="../../sign.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+<header dir="ltr"><a class="name" href="../../he/"><picture><source srcset="../../sign-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../sign.svg" width="34" height="34" alt=""></picture>PageHTML</a>
+<nav aria-label="ניווט ראשי"><a dir="rtl" href="../../he/examples/">דוגמאות</a><a dir="rtl" href="../../he/try/">המרת Word</a><a dir="rtl" href="../../he/libraries/">בניית יישום</a><a dir="rtl" href="../../1/">מפרט</a><a dir="rtl" href="../../implementations/">תוכנות</a></nav>
+<details class="lang"><summary aria-label="בחירת שפה (he)"><span>he</span></summary><ul><li><a href="../../document/" hreflang="en" title="English">en</a></li></ul></details>
+<details class="menu"><summary>תפריט</summary><nav><a dir="rtl" href="../../he/examples/">דוגמאות</a><a dir="rtl" href="../../he/try/">המרת Word</a><a dir="rtl" href="../../he/libraries/">בניית יישום</a><a dir="rtl" href="../../1/">מפרט</a><a dir="rtl" href="../../implementations/">תוכנות</a><a href="../../check/">בדיקת קובץ</a></nav></details></header>
+<main id="main">
+<h1 id="pagehtmldocument"><bdi dir="ltr">@pagehtml/document</bdi></h1>
+<p class="lead">חבילת JavaScript שיוצרת תוכן של מסמכי PageHTML, פותחת מסמכי PageHTML קיימים ועורכת אותם, ובודקת אם הם תקינים. תוכן הוא המסמך עצמו, ב־HTML וב־CSS, לפני שמוטמע בו מציג PageHTML: קוד JavaScript שמחלק את הטקסט לעמודים. החבילה עובדת ב־Node.js ובדפדפן, לא ניגשת לקבצים או לרשת, ולא מתקינה חבילות נוספות.</p>
+<p><strong>זו גרסה 0:</strong> שמות עוד עשויים להשתנות.</p>
+<p class="do"><a class="main" href="api/">תיעוד מלא</a> <a href="https://github.com/pagehtml/pagehtml/tree/main/js/open">קוד המקור ב־GitHub</a> <a href="https://www.npmjs.com/package/@pagehtml/document">החבילה ב־npm</a></p>
+<p>מריצים כל קטע קוד כקובץ <code>.mjs</code> נפרד, וכולם באותה תיקייה. מתחילים ביצירת מסמך, ואחר כך קוראים ועורכים אותו. תוכנית שלמה, עם גופנים ועם מציג, נמצאת במדריך <a href="../libraries/#quickstart">"שינוי של מסמך קיים"</a>.</p>
+<h2 id="write-a-new-one">יצירת מסמך</h2>
+<pre tabindex="0"><code>import { writeFileSync } from 'node:fs';
+import { write } from '@pagehtml/document';
+
+writeFileSync('new.html', write({
+  title: 'On Old Maps',
+  language: 'en',
+  page: { size: 'A5', margin: '18mm', numbers: true },
+  blocks: [
+    { heading: 1, text: 'On Old Maps' },
+    { text: ['A map is an ', { text: 'argument', italic: true }, ', not a photograph.', { note: 'So says a teacher of mine.' }] },
+    { list: 'numbered', items: ['The scale.', 'The north.', 'The date.'] },
+    { table: [['Map', 'Year'], ['The first', '1482']], head: 1, caption: 'Two maps' },
+  ],
+}));</code></pre>
+<p>הפונקציה <code>write</code> מחזירה תוכן תקין, עוד בלי מציג. אם אי אפשר ליצור תוכן תקין, היא זורקת שגיאת <code>InvalidError</code> שמפרטת מה לא תקין. הערות השוליים ממוספרות לפי הסדר שלהן בטקסט.</p>
+<p>כדי שהשורות יסתיימו באותם מקומות בכל מחשב שמשתמש באותו מציג ובאותה גרסה שלו, מוסיפים גופנים: <code>fonts: [{ family: 'Body', data: readFileSync('body.woff') }]</code>. אז כל תו בטקסט חייב להיות באחד הגופנים, וכל גופן צריך להתיר הטמעה. החבילה בודקת את זה בגופני WOFF ו־TrueType. גופן WOFF2 מוטמע בלי בדיקה.</p>
+<h2 id="make-it-a-file">מתוכן לקובץ PageHTML</h2>
+<p>הפונקציות <code>write</code> ו־<code>save</code> מחזירות תוכן. כדי ליצור ממנו קובץ PageHTML, שכל דפדפן מציג בעמודים, מטמיעים בו מציג PageHTML. את זה עושה החבילה <a href="../renderer/"><bdi dir="ltr">@pagehtml/renderer</bdi></a>:</p>
+<pre tabindex="0"><code>import { readFileSync, writeFileSync } from 'node:fs';
+import { embed } from '@pagehtml/renderer';
+
+writeFileSync('new.page.html', embed(readFileSync('new.html')));</code></pre>
+<h2 id="read-a-file">קריאת מסמך</h2>
+<pre tabindex="0"><code>import { readFileSync } from 'node:fs';
+import { open } from '@pagehtml/document';
+
+const file = open(readFileSync('new.html'));
+console.log(file.title, file.language);
+for (const p of file.paragraphs) console.log(p.heading ? `# ${p.text}` : p.text);
+for (const n of file.notes) console.log(n.call, n.paragraphs.map((p) =&gt; p.text).join('\n'));</code></pre>
+<p>טקסט שמוסתר בקובץ נמצא ב־<code>hidden</code>, ולא בין הפסקאות. ב־<code>pieces</code> של כל פסקה כתוב מה מודגש, מה נטוי, מה קישור, מה תמונה ומה הפניה להערה.</p>
+<h2 id="change-it">עריכת מסמך</h2>
+<pre tabindex="0"><code>import { readFileSync, writeFileSync } from 'node:fs';
+import { open } from '@pagehtml/document';
+
+const file = open(readFileSync('new.html'));
+const first = file.paragraphs.find((p) =&gt; !p.heading);
+file.replace(first.id, 'map', 'chart');
+file.insertAfter(first.id, 'One more paragraph.');
+if (!file.locked.length) writeFileSync('book-2.html', file.save());</code></pre>
+<p>כל מה שלא שיניתם נשאר במסמך, גם מה שהחבילה לא מכירה. אם לא שיניתם דבר, <code>save()</code> מחזירה את הקובץ בדיוק כמו שהיה. אם לא כתוב בקובץ לפי איזו מהדורה של PageHTML הוא נוצר, אפשר רק לקרוא אותו: הסיבה כתובה ב־<code>locked</code>, ואחרי שינוי <code>save()</code> זורקת שגיאת <code>LockedError</code>.</p>
+<p>אחרי שינוי, <code>save()</code> מחזירה את התוכן בלי המציג שהיה בקובץ, כי צריך לחשב את העמודים מחדש. כדי ליצור ממנו שוב קובץ PageHTML משתמשים ב־<a href="#make-it-a-file"><code>embed</code></a>. השדה <code>file.renderer</code> אומר אם היה בקובץ מציג.</p>
+<h2 id="check-a-file">בדיקת המסמך אחרי העריכה</h2>
+<p>בתוכן שנשמר עוד לא מוטמע מציג, ולכן מבקשים לבדוק אותו כתוכן. כדי לבדוק גם שיש בקובץ גופן לכל תו של הטקסט, מוסיפים <code>sealed: true</code>.</p>
+<pre tabindex="0"><code>import { readFileSync } from 'node:fs';
+import { check } from '@pagehtml/document';
+
+const { valid, findings } = check(readFileSync('book-2.html'), { content: true });
+console.log(valid);
+for (const f of findings) console.log(f.line, f.column, f.level, f.rule, f.what);</code></pre>
+<p>בלי <code>{ content: true }</code>, קובץ שאין בו מציג לא תקין. החבילה לא קוראת גופני WOFF2, ורושמת אותם ב־<code>unread</code>. במקרה כזה <code>valid</code> לא אומר דבר על התווים שלהם. זו אותה בדיקה כמו בחבילה <a href="../libraries/check/"><bdi dir="ltr">@pagehtml/check</bdi></a>, שאפשר להריץ גם כפקודה.</p>
+<h2 id="what-it-does-not-do">מה החבילה לא עושה</h2>
+<ul>
+<li>היא לא מחלקת את הטקסט לעמודים, ולכן היא לא יודעת באיזה עמוד נמצא כל טקסט.</li>
+<li><code>write</code> יוצרת רק מסמכים לפי ליבת המפרט. מה ששייך למודולים, לדוגמה טורים ומשוואות, <code>open</code> קוראת ושומרת, אבל <code>write</code> לא יוצרת.</li>
+<li>בטבלה ששורת הסיכום שלה (<code>tfoot</code>) כתובה בקובץ לפני שאר השורות, הטקסט של שורת הסיכום מופיע אחריהן.</li>
+<li><code>replace</code> מכניסה טקסט פשוט. היא לא יכולה להדגיש מילה.</li>
+</ul>
+<h2 id="licence">רישיון</h2>
+<p>Apache License 2.0. הרישיונות של הקוד שכלול בחבילה נמצאים בקובץ <code>THIRD-PARTY-NOTICES.txt</code>.</p>
+
+</main>
+<footer><span>© Yechiel Ben David</span>
+<a href="../../status/">מצב המפרט</a>
+<a href="../../governance/">ניהול</a>
+<a href="../../licence/">רישיון</a>
+<a href="../../he/compare/">השוואה לפורמטים אחרים</a>
+<a href="../../check/">בדיקת קובץ</a>
+<a href="../../1/tests/">בדיקות תאימות</a>
+<a href="../../he/privacy/">פרטיות</a>
+<a href="https://github.com/pagehtml/pagehtml/issues">משוב</a>
+<a href="https://github.com/pagehtml/pagehtml">קוד המקור</a></footer>
+</body>
+</html>

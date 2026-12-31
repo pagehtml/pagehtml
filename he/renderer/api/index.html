@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; font-src 'self'; script-src 'self'; connect-src https://storage.bdtech.app/_count">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>תיעוד מלא: @pagehtml/renderer</title>
+<meta name="description" content="כל הפונקציות, הטיפוסים והשגיאות של חבילת ה־JavaScript ‏@pagehtml/renderer.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PageHTML">
+<meta property="og:title" content="תיעוד מלא: @pagehtml/renderer">
+<meta property="og:description" content="כל הפונקציות, הטיפוסים והשגיאות של חבילת ה־JavaScript ‏@pagehtml/renderer.">
+<meta property="og:url" content="https://pagehtml.org/he/renderer/api/">
+<meta property="og:image" content="https://pagehtml.org/share.png">
+<meta property="og:image:alt" content="The sign of PageHTML: one page ends and the next begins">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pagehtml.org/he/renderer/api/">
+<link rel="alternate" hreflang="en" href="https://pagehtml.org/renderer/api/"><link rel="alternate" hreflang="he" href="https://pagehtml.org/he/renderer/api/">
+<script defer src="../../../site.js" data-count="https://storage.bdtech.app/_count"></script>
+<link rel="icon" href="../../../sign.svg">
+<link rel="stylesheet" href="../../../style.css">
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+<header dir="ltr"><a class="name" href="../../../he/"><picture><source srcset="../../../sign-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../../sign.svg" width="34" height="34" alt=""></picture>PageHTML</a>
+<nav aria-label="ניווט ראשי"><a dir="rtl" href="../../../he/examples/">דוגמאות</a><a dir="rtl" href="../../../he/try/">המרת Word</a><a dir="rtl" href="../../../he/libraries/">בניית יישום</a><a dir="rtl" href="../../../1/">מפרט</a><a dir="rtl" href="../../../implementations/">תוכנות</a></nav>
+<details class="lang"><summary aria-label="בחירת שפה (he)"><span>he</span></summary><ul><li><a href="../../../renderer/api/" hreflang="en" title="English">en</a></li></ul></details>
+<details class="menu"><summary>תפריט</summary><nav><a dir="rtl" href="../../../he/examples/">דוגמאות</a><a dir="rtl" href="../../../he/try/">המרת Word</a><a dir="rtl" href="../../../he/libraries/">בניית יישום</a><a dir="rtl" href="../../../1/">מפרט</a><a dir="rtl" href="../../../implementations/">תוכנות</a><a href="../../../check/">בדיקת קובץ</a></nav></details></header>
+<main id="main">
+<p class="eyebrow"><a href="../../../he/renderer/"><bdi dir="ltr">@pagehtml/renderer</bdi></a></p>
+<h1>תיעוד מלא: <bdi dir="ltr">@pagehtml/renderer</bdi></h1>
+<p class="lead">כל הפונקציות, הטיפוסים והשגיאות של החבילה. דוגמאות נמצאות ב<a href="../../../he/renderer/">מדריך</a>, וכתוב בו גם <a href="../../../he/renderer/#what-it-does-not-do">מה החבילה לא עושה</a>.</p>
+<p class="do"><a href="#functions">פונקציות</a><a href="#types">טיפוסים</a><a href="#errors">שגיאות</a><a href="#command">הפקודה</a></p>
+<h2 id="functions">פונקציות</h2><h3 id="paginate">paginate</h3><pre tabindex="0"><code>paginate(file: Uint8Array | string, options?: <a href="#Options">Options</a>): <a href="#Pagination">Pagination</a></code></pre><p>מחשבת את המקום של כל שורה בעמודים. קוד שנמצא בקובץ לא רץ.</p><p>שגיאות:</p><ul><li><a href="#NoFontError"><code>NoFontError</code></a> כשיש בקובץ גופנים ואי אפשר לקרוא אף אחד מהם, או כשאין בו טקסט, לדוגמה כשיש בו רק תמונות</li></ul><h3 id="embed">embed</h3><pre tabindex="0"><code>embed(file: Uint8Array | string): string</code></pre><p>מטמיעה מציג PageHTML בתוכן, וכך יוצרת קובץ PageHTML: אותו מסמך, שכל דפדפן מציג בעמודים בלי רשת. אם כבר מוטמע מציג, הוא מוחלף. תוכן בלי גופנים מקבל את הגופן Noto Serif.</p><p>שגיאות:</p><ul><li><a href="#NoFontError"><code>NoFontError</code></a> באותם מקרים כמו ב־<code>paginate</code></li><li><code>Error</code> כשאין בתוכן <code>&lt;/body&gt;</code>, או כשגופן WOFF2 צריך את <code>useBrotli</code></li></ul><h3 id="show">show</h3><pre tabindex="0"><code>show(place: Element, file: Uint8Array | string): HTMLIFrameElement</code></pre><p>פועלת בדפדפן: מציגה את העמודים של קובץ במסגרת (iframe) נפרדת, בתוך האלמנט <code>place</code>.</p><p>שגיאות:</p><ul><li><a href="#NoFontError"><code>NoFontError</code></a> או <code>Error</code>, באותם מקרים כמו ב־<code>embed</code></li></ul><h3 id="useBrotli">useBrotli</h3><pre tabindex="0"><code>useBrotli(decode: (data: Uint8Array) =&gt; Uint8Array): void</code></pre><p>נותנת לחבילה פונקציה שפותחת Brotli, הדחיסה של גופני WOFF2. ב־Node.js אין צורך בזה. בדפדפן קוראים לה לפני <code>paginate</code> או <code>embed</code>.</p>
+<h2 id="types">טיפוסים</h2><p>סימן <code>?</code> אחרי שם אומר שלא חובה לתת אותו.</p><h3 id="Line">Line</h3><p>שורה אחת בעמוד. המידות הן בפיקסלים של CSS, ‏96 לאינץ', מהפינה השמאלית העליונה של העמוד.</p><dl class="api"><dt><code dir="ltr">text: string</code></dt><dd></dd><dt><code dir="ltr">x: number</code></dt><dd></dd><dt><code dir="ltr">y: number</code></dt><dd></dd><dt><code dir="ltr">width: number</code></dt><dd></dd><dt><code dir="ltr">height: number</code></dt><dd></dd><dt><code dir="ltr">baseline: number</code></dt><dd>המרחק של קו הבסיס של האותיות מראש העמוד.</dd><dt><code dir="ltr">note?: true</code></dt><dd>השורה שייכת להערת שוליים.</dd><dt><code dir="ltr">turned?: number</code></dt><dd>בכמה מעלות השורה מסובבת, עם כיוון השעון. המידות הן של השטח שהיא תופסת על הדף אחרי הסיבוב, ו־<code>baseline</code> הוא כמו לפני הסיבוב.</dd></dl><h3 id="Page">Page</h3><dl class="api"><dt><code dir="ltr">number: number</code></dt><dd>המספר שמודפס על העמוד, או שהיה מודפס אילו היו מספרי עמודים.</dd><dt><code dir="ltr">side: 'right' | 'left'</code></dt><dd></dd><dt><code dir="ltr">width: number</code></dt><dd></dd><dt><code dir="ltr">height: number</code></dt><dd></dd><dt><code dir="ltr">lines: <a href="#Line">Line</a>[]</code></dt><dd>השורות מלמעלה למטה. כותרות רצות ומספרי עמודים, שעומדים בשולי העמוד, לא נמצאים כאן, אלא ב־<code>margins</code>.</dd><dt><code dir="ltr">margins: { name: string; text: string }[]</code></dt><dd>מה שכתוב בשולי העמוד, לפי שם המקום. לדוגמה <code>bottom-center</code>, באמצע התחתית.</dd></dl><h3 id="Heading">Heading</h3><dl class="api"><dt><code dir="ltr">text: string</code></dt><dd></dd><dt><code dir="ltr">level: number</code></dt><dd></dd><dt><code dir="ltr">page: number</code></dt><dd>באיזה עמוד מתוך <code>pages</code> נמצאת הכותרת, החל מ־0.</dd></dl><h3 id="Pagination">Pagination</h3><dl class="api"><dt><code dir="ltr">pages: <a href="#Page">Page</a>[]</code></dt><dd></dd><dt><code dir="ltr">headings: <a href="#Heading">Heading</a>[]</code></dt><dd></dd><dt><code dir="ltr">missing: string[]</code></dt><dd>תווים שאין להם גופן בקובץ. אם הרשימה לא ריקה, תוכנה אחרת עשויה לשבור את השורות האלה במקום אחר.</dd><dt><code dir="ltr">notDone: string[]</code></dt><dd>מה בקובץ לא בוצע כמו שכתוב, במילים שמיועדות למפתח (באנגלית).</dd></dl><h3 id="Font">Font</h3><p>גופן למדידה, במקום הגופן שמקבל קובץ שאין בו גופנים.</p><dl class="api"><dt><code dir="ltr">family: string</code></dt><dd></dd><dt><code dir="ltr">data: Uint8Array</code></dt><dd>הבייטים של קובץ גופן בפורמט WOFF2, ‏WOFF או TrueType.</dd><dt><code dir="ltr">weight?: number</code></dt><dd></dd><dt><code dir="ltr">italic?: boolean</code></dt><dd></dd></dl><h3 id="Options">Options</h3><dl class="api"><dt><code dir="ltr">fonts?: <a href="#Font">Font</a>[]</code></dt><dd>גופנים לתווים שאין להם גופן בקובץ, לפי הסדר הזה. הם לא מוטמעים בקובץ.</dd></dl>
+<h2 id="errors">שגיאות</h2><h3 id="NoFontError">NoFontError</h3><p>יש גופנים בקובץ, ואי אפשר לקרוא אף אחד מהם.</p>
+<h2 id="command">הפקודה</h2><p>מטמיעה מציג PageHTML בתוכן, וכך יוצרת קובץ PageHTML שכל דפדפן מציג בעמודים. כשנותנים שם שני, הקובץ הראשון נשאר כמו שהוא. בלי שם שני, הקובץ עצמו משתנה.</p><p>הפקודה <code>npx @pagehtml/renderer --help</code> מדפיסה את זה:</p><pre tabindex="0"><code>pagehtml-renderer book.html [book.page.html]
+
+Embeds a renderer in PageHTML content, which makes it a PageHTML file: any browser shows its pages. With a second name, the first file stays as it is.</code></pre>
+</main>
+<footer><span>© Yechiel Ben David</span>
+<a href="../../../status/">מצב המפרט</a>
+<a href="../../../governance/">ניהול</a>
+<a href="../../../licence/">רישיון</a>
+<a href="../../../he/compare/">השוואה לפורמטים אחרים</a>
+<a href="../../../check/">בדיקת קובץ</a>
+<a href="../../../1/tests/">בדיקות תאימות</a>
+<a href="../../../he/privacy/">פרטיות</a>
+<a href="https://github.com/pagehtml/pagehtml/issues">משוב</a>
+<a href="https://github.com/pagehtml/pagehtml">קוד המקור</a></footer>
+</body>
+</html>

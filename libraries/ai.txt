@@ -1,0 +1,719 @@
+# Building with PageHTML: instructions for an AI tool
+
+This file is for an AI tool that writes code or documents with PageHTML. It has all the functions and types of the packages, and it says what does not exist. Use only the names that are in it. The packages are at version 0, so a name that you remember from elsewhere may be wrong.
+
+Versions this file was made from: `@pagehtml/document` 0.2.0, `@pagehtml/renderer` 0.1.7, `@pagehtml/pdf` 0.1.6, `@pagehtml/word` 0.2.0, `@pagehtml/check` 0.2.0.
+
+## What PageHTML is
+
+A PageHTML file is an ordinary HTML file with a viewer embedded in it: JavaScript code that divides the text into pages. Any browser that runs scripts opens it as pages, with no network and nothing to install.
+
+- **PageHTML content** is the document alone, in HTML and CSS, with no viewer in it. A browser shows it as one long page.
+- **A PageHTML file** is the content after `embed` put the viewer in it. By convention its name ends in `.page.html`.
+
+`write` and `fromWord` return content. `save` returns content after a change, and with no change it returns the file as it was. Only `embed` makes a file, so a document that was changed needs `embed` again. `paginate`, `show`, `toPdf` and `toWord` take a file or content. Give people the file, not the content.
+
+## Which package to use
+
+| To do this | Use |
+|---|---|
+| Make a document from data | `write` of `@pagehtml/document`, then `embed` of `@pagehtml/renderer` |
+| Read the text of a file, or change it | `open` of `@pagehtml/document` |
+| Show pages inside a site or an app | `show` of `@pagehtml/renderer` |
+| Know on which page something is, or how many pages there are | `paginate` of `@pagehtml/renderer` |
+| Make a PDF | `toPdf` of `@pagehtml/pdf` |
+| Open a Word file, or make one | `fromWord` and `toWord` of `@pagehtml/word` |
+| Check a file | `check` of `@pagehtml/document`, or the command `npx @pagehtml/check file.page.html` |
+
+All of them work in Node.js 20 or newer, and in a browser with a bundler such as Vite. They are ES modules. None of them needs a server or a headless browser.
+
+## Rules that are easy to get wrong
+
+1. `toPdf`, `fromWord` and `toWord` return a promise. `write`, `open`, `check`, `paginate`, `embed` and `show` do not.
+2. Give the bytes of a file that was chosen or fetched in a browser as `new Uint8Array(await file.arrayBuffer())`, not as an `ArrayBuffer`.
+3. `show` fills the element that it is given, so the element needs a height. In React and the like, call it in an effect, with a ref to an empty element, and empty the element before showing another document.
+4. Do not divide the text into pages yourself, and do not put in empty paragraphs to reach the next page. Say `newPage: true` in a block of `write`, or `break-before: page` in CSS.
+5. Do not write the number of a page or of a footnote as text. Use `page: { numbers: true }`, and `{ note: '…' }` at the place that calls the note.
+6. To design what `write` made, put CSS before the end of its style: `content.replace('</style>', () => css + '</style>')`. Then run `check(content, { content: true })`, since not every property of CSS is in the format. For example, `width` on a table needs `table-layout: fixed` with it, and then the columns are of one width.
+7. Everything has to be inside the file. An image goes to `write` as bytes, and in HTML it is a `data:` address. No script, style sheet, font or image is taken from the network.
+8. A document with no fonts is given Noto Serif, which has Hebrew, Greek, Cyrillic and Latin. For Arabic, Chinese and other scripts, give a font in `fonts`. It also lacks arrows, check marks, emoji and many signs of mathematics, such as → ✓ ≤ ∞. Use words in their place, or a font that has them.
+9. Look at what is returned: `missing` and `notDone` of `paginate` and `toPdf`, `notices` of `fromWord` and `toWord`, `locked` of `open`. Tell the user what is in them.
+10. In a browser, a font in WOFF2 needs `useBrotli` first, in each package that you use: each keeps its own. A font in WOFF or TrueType does not. Prefer those two in `write` as well: it checks that they have every character of the text, and a WOFF2 font it cannot check. `unread` in what `check` returns lists such fonts.
+11. `save` throws when `locked` is not empty and the document was changed. An HTML file that is not PageHTML can be read, but not changed.
+
+## What does not exist
+
+Do not invent these, and tell the user when they ask for one:
+
+- **An editor component.** No package lets a user type inside the pages. [The guide for an editor](https://pagehtml.org/libraries/editor/) has text on one side and pages on the other.
+- **Keeping the place in `show`.** After each call it begins at the first page.
+- **A change of the design by `open`.** It replaces text, adds a paragraph and removes one. It cannot make a word bold.
+- **Columns, equations, tracked changes and the like in `write`.** To make them, write the content as HTML by the specification.
+- **A PDF of any page of the web.** `toPdf` is for PageHTML.
+- **Old Word files.** `.doc`, and files with a password, are not read.
+- **The same pages as in Word.** A page may end at another line.
+- **Packages for other languages.** In another language, write the content as HTML, and run `npx @pagehtml/renderer content.html file.page.html`.
+
+## Make a document from data
+
+This program runs as it is, after `npm install @pagehtml/document @pagehtml/renderer @pagehtml/pdf`. Save it as `invoice.mjs`.
+
+```js
+import { writeFileSync } from 'node:fs';
+import { write } from '@pagehtml/document';
+import { embed } from '@pagehtml/renderer';
+import { toPdf } from '@pagehtml/pdf';
+
+// The data. In your program it comes from a database, a form or a file.
+const order = {
+  number: 1042,
+  date: '31 December 2026',
+  customer: 'Harbour Books',
+  items: [
+    { name: 'Map of the old city, on paper', quantity: 3, price: 40 },
+    { name: 'Map of the harbour, framed', quantity: 1, price: 125 },
+    { name: 'Tube for sending a map', quantity: 3, price: 4.5 },
+  ],
+};
+
+const money = (n) => `$${n.toFixed(2)}`;
+const total = order.items.reduce((sum, item) => sum + item.quantity * item.price, 0);
+
+// The design: ordinary CSS.
+const look = `
+h1 { color: #0b5d4a; font-size: 26pt; margin: 0 0 4pt; }
+table { margin: 24pt 0 12pt; }
+th { background-color: #0b5d4a; color: #ffffff; }
+`;
+
+const content = write({
+  title: `Invoice ${order.number}`,
+  language: 'en',
+  page: { size: 'A5', margin: '18mm', numbers: true },
+  blocks: [
+    { heading: 1, text: `Invoice ${order.number}` },
+    { text: order.date },
+    { text: ['For ', { text: order.customer, bold: true }] },
+    {
+      head: 1,
+      table: [
+        ['Item', 'Quantity', 'Price', 'Sum'],
+        ...order.items.map((item) => [item.name, String(item.quantity), money(item.price), money(item.quantity * item.price)]),
+      ],
+    },
+    { align: 'end', text: [{ text: `Total: ${money(total)}`, bold: true }, { note: 'To be paid within 30 days.' }] },
+  ],
+}).replace('</style>', `${look}</style>`);
+
+// The same document twice: a file for the browser, and a PDF.
+writeFileSync('invoice.page.html', embed(content));
+
+const { bytes, pages, missing } = await toPdf(content);
+writeFileSync('invoice.pdf', bytes);
+console.log(`${pages} page. Characters with no font: ${missing.length}`);
+```
+
+## Change a document
+
+This needs `npm install @pagehtml/document @pagehtml/renderer`. Save it as `edit.mjs`, with the file [letter.page.html](https://pagehtml.org/examples/letter.page.html) beside it.
+
+```js
+import {readFile, writeFile} from 'node:fs/promises'
+import {open, check} from '@pagehtml/document'
+import {embed} from '@pagehtml/renderer'
+const file = open(await readFile('letter.page.html'))
+const line = file.paragraphs.find(p => p.text.includes('3 April'))
+file.replace(line.id, '3 April', '4 April')
+const result = embed(file.save())
+const report = check(result, {sealed:true})
+if (!report.valid) throw new Error(JSON.stringify(report.findings))
+await writeFile('edited.page.html', result)
+```
+
+## Show a document in a page
+
+This needs `npm install @pagehtml/renderer vite`, and a PageHTML file named `letter.page.html` in a folder named `public`, such as [this one](https://pagehtml.org/examples/letter.page.html).
+
+`index.html`:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>A document in pages</title>
+</head>
+<body>
+  <div id="book" style="height: 90vh"></div>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
+```
+
+`main.js`, beside it. Run it with `npx vite`.
+
+```js
+import { show } from '@pagehtml/renderer';
+
+async function start() {
+  const file = await (await fetch('letter.page.html')).text();
+  show(document.querySelector('#book'), file);
+}
+start();
+```
+
+## Open and convert a Word file in a browser
+
+This needs `npm install @pagehtml/word @pagehtml/renderer @pagehtml/pdf vite`. The last line of `main.js` opens `report.docx` from the folder `public`, so put a Word file there, or take the line out. Run it with `npx vite`.
+
+`index.html`:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>A Word file in pages</title>
+</head>
+<body>
+  <p>
+    <label>Open a Word file: <input type="file" id="file" accept=".docx"></label>
+  </p>
+  <p>
+    <button id="pdf">Save as PDF</button>
+    <button id="html">Save as PageHTML</button>
+    <button id="word">Save as Word</button>
+  </p>
+  <p id="said" role="status"></p>
+  <div id="book" style="height: 80vh"></div>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
+```
+
+`main.js`, beside it:
+
+```js
+import { fromWord, toWord } from '@pagehtml/word';
+import { embed, show } from '@pagehtml/renderer';
+import { toPdf } from '@pagehtml/pdf';
+
+const $ = (id) => document.getElementById(id);
+let html = '';
+let name = '';
+
+/** Turns a Word file into PageHTML and shows its pages. */
+async function open(bytes, fileName) {
+  try {
+    const made = await fromWord(new Uint8Array(bytes));
+    html = made.html;
+    name = fileName.replace(/\.docx$/i, '');
+    $('book').replaceChildren();
+    show($('book'), html);
+    // What did not go over, or went over in another way.
+    $('said').textContent = made.notices.filter((n) => n.level !== 'ok').map((n) => n.text).join(' ');
+  } catch (error) {
+    $('said').textContent = `${fileName} was not opened: ${error.message}`;
+  }
+}
+
+function save(data, type, fileName) {
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([data], { type }));
+  link.download = fileName;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+}
+
+$('file').onchange = async () => {
+  const file = $('file').files[0];
+  if (file) await open(await file.arrayBuffer(), file.name);
+};
+$('pdf').onclick = async () => save((await toPdf(html)).bytes, 'application/pdf', `${name}.pdf`);
+$('html').onclick = () => save(embed(html), 'text/html', `${name}.page.html`);
+$('word').onclick = async () => save((await toWord(html)).bytes, 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', `${name}-copy.docx`);
+
+// A file to begin with.
+fetch('report.docx').then(async (r) => open(await r.arrayBuffer(), 'report.docx'));
+```
+
+## Write the content by hand
+
+When the program is not in JavaScript, or `write` does not have what is needed, write the HTML by these pages:
+
+- [PageHTML in five minutes](https://pagehtml.org/start.txt): a whole example, and the rules that matter first.
+- [The core of the specification](https://pagehtml.org/1/core/), and [its modules](https://pagehtml.org/1/).
+
+Then check it with `npx @pagehtml/check --content content.html`, correct what it says, and embed the viewer with `npx @pagehtml/renderer content.html file.page.html`.
+
+## All of @pagehtml/document
+
+The guide: https://pagehtml.org/document/
+
+```ts
+// ---- Reading ----------------------------------------------------------------------------
+
+/** A stretch of text of one look. */
+export interface Piece {
+  text: string;
+  bold?: true;
+  italic?: true;
+  /** The address of a link, as HTML reads it. */
+  link?: string;
+  /** False: a reader may not open this address (rule link-open), and shows only the text. */
+  opens?: boolean;
+  /** It calls the note with this `id`. */
+  call?: string;
+  /** It is an image, and `text` is what is said in place of it. */
+  image?: { src: string; alt: string };
+}
+export interface Paragraph {
+  /** To name it in a change. Good for this opened document only, and not kept in the file. */
+  id: number;
+  /** What is seen, with "\n" for an end of a line. An image is its `alt`. */
+  text: string;
+  pieces: Piece[];
+  /** From 1 to 6, when it is a heading. */
+  heading?: number;
+  direction: 'rtl' | 'ltr';
+  /** Its lasting name in the file (`data-pagehtml-block`). */
+  name?: string;
+  /** Where it is in a table: `table` counts from 0 through the document. */
+  cell?: { table: number; row: number; column: number };
+}
+export interface Note {
+  /** The `id` in the file. */
+  id: string;
+  paragraphs: Paragraph[];
+  /** The text of its first call, such as "1". Missing: nothing calls it. */
+  call?: string;
+}
+/** An opened file. */
+export interface PageHTML {
+  /** Null: the file does not say one, or says it wrongly. Such a file is for reading only. */
+  readonly edition: number | null;
+  readonly title: string;
+  /** Of the `html` element. Empty when it says none. */
+  readonly language: string;
+  /** The text in its order, without the notes. */
+  readonly paragraphs: Paragraph[];
+  readonly notes: Note[];
+  /** Text of the file that is not shown. */
+  readonly hidden: string[];
+  /** Why this file must not be written over. Empty: it may be. */
+  readonly locked: string[];
+  /** Whether the file carries a program that shows it as pages. A changed file is saved without it, since its pages are no longer right. */
+  readonly renderer: boolean;
+  /** Put other text in place of `find`, at the first place it is seen in the paragraph. It takes the look of the text it replaces.
+   * @throws RangeError when `find` or the paragraph is not there, or goes over an image, hidden text or the call of a note */
+  replace(paragraph: number, find: string, text: string): void;
+  /** A new paragraph after this one, that looks as it does, but not as its bold words or links. After a heading it is a plain paragraph. Gives its `id`.
+   * @throws RangeError when there is no such paragraph */
+  insertAfter(paragraph: number, text: string): number;
+  /** Take a paragraph out.
+   * @throws RangeError when it calls a note, or is all that a note, a cell of a table or the document has */
+  remove(paragraph: number): void;
+  /** The document with the changes, as content: a renderer that was in the file is left out. With no change, the file as it was. All that this package does not know stays in it.
+   * @throws LockedError when it was changed and `locked` is not empty */
+  save(): string;
+}
+
+// ---- Writing ----------------------------------------------------------------------------
+
+/** Text with something about it. */
+export interface Styled {
+  text: string;
+  bold?: boolean;
+  italic?: boolean;
+  underline?: boolean;
+  strike?: boolean;
+  raised?: boolean;
+  lowered?: boolean;
+  /** `https:`, `http:`, `mailto:` or `tel:`, or `#` and the `id` of a block. */
+  link?: string;
+  /** When it is not that of the text around it. */
+  language?: string;
+  direction?: 'rtl' | 'ltr';
+}
+/** A footnote, at the place that calls it. It is numbered by its place. */
+export interface NewNote { note: Text }
+/** "\n" in a text is an end of a line. */
+export type Text = string | (string | Styled | NewNote)[];
+
+interface Common {
+  /** For links to it. */
+  id?: string;
+  language?: string;
+  direction?: 'rtl' | 'ltr';
+  /** It starts a page. */
+  newPage?: boolean;
+}
+export interface HeadingBlock extends Common { heading: 1 | 2 | 3 | 4 | 5 | 6; text: Text }
+export interface ParagraphBlock extends Common { text: Text; align?: 'start' | 'end' | 'center' | 'justify' }
+export interface ListBlock extends Common { list: 'bulleted' | 'numbered'; start?: number; items: (Text | { text: Text; list: ListBlock })[] }
+export interface QuoteBlock extends Common { quote: Text[] }
+export interface ImageBlock extends Common {
+  /** The bytes of a PNG or a JPEG. */
+  image: Uint8Array;
+  /** What the image says. Empty when it only decorates. */
+  alt: string;
+  /** Such as "60mm". */
+  width?: string;
+  caption?: Text;
+}
+export interface TableBlock extends Common { table: Text[][]; /** How many rows from the top are its head, and come again on every page. */ head?: number; caption?: Text }
+export type Block = HeadingBlock | ParagraphBlock | ListBlock | QuoteBlock | ImageBlock | TableBlock;
+
+export interface NewFont {
+  family: string;
+  /** The bytes of a WOFF2, WOFF or TrueType file. */
+  data: Uint8Array;
+  weight?: number;
+  italic?: boolean;
+}
+export interface NewDocument {
+  title: string;
+  /** Such as "en" or "he". */
+  language: string;
+  /** Without it, by the language. */
+  direction?: 'rtl' | 'ltr';
+  page?: {
+    /** "A4" (the default), "A3", "A5", "A6", "B5" or "letter", or two lengths, such as "148mm 210mm". */
+    size?: string;
+    /** One to four lengths in mm, cm, in, pt or px, such as "20mm". */
+    margin?: string;
+    /** The number of the page at the bottom. */
+    numbers?: boolean;
+  };
+  /** The size of the text, such as "11pt". */
+  textSize?: string;
+  lineHeight?: number;
+  /** Fonts to put in the file. The first family is that of the text, and the next ones are for what it does not have. Then every character has to be in one of them. This is not checked in a WOFF2 font. */
+  fonts?: NewFont[];
+  blocks: Block[];
+}
+
+// ---- Checking ---------------------------------------------------------------------------
+
+/** One thing that is not as the standard says. */
+export interface Finding {
+  /** The rule, by its id: https://pagehtml.org/1/core/#<id>. */
+  rule: string;
+  /** The module whose rule it is, at https://pagehtml.org/1/<module>/#<id>. None: of the core. */
+  module?: string;
+  /** A rule that is broken, or a recommendation that is not followed. */
+  level: 'error' | 'advice';
+  what: string;
+  /** From 1. */
+  line: number;
+  column: number;
+  /** Characters before it. */
+  offset: number;
+  /** How many there are at this place. */
+  count: number;
+}
+export interface CheckOptions {
+  /** The name of the file, to check that too. */
+  name?: string;
+  /** Hold it to what a file for others is: every character that is drawn is in a font of the file. */
+  sealed?: boolean;
+  /** It is content, with no renderer in it yet, such as `write` makes. Without this, it is held to be a whole PageHTML file. */
+  content?: boolean;
+}
+export interface Report {
+  /** No rule is broken. Advice does not count. */
+  valid: boolean;
+  findings: Finding[];
+  /** Rules for a writer that no program can check in this file, or that were not asked for. */
+  untested: string[];
+  /** Fonts that could not be read, so their rules were not checked. */
+  unread: { family: string; why: string }[];
+}
+
+// ---- What the package exports --------------------------------------------------------------
+
+export interface Api {
+  /** Open a file: its bytes, or its text. Runs nothing in it. */
+  open(file: Uint8Array | string): PageHTML;
+  /** Make the content of a file. `embed` of `@pagehtml/renderer` makes a file of it.
+   * @throws InvalidError when what comes out would not be valid
+   * @throws TypeError when a value is of a form that is not known, such as a font or an image of another kind */
+  write(document: NewDocument): string;
+  /** Check a file: its bytes, or its text. */
+  check(file: Uint8Array | string, options?: CheckOptions): Report;
+}
+
+export declare const open: Api['open'];
+export declare const write: Api['write'];
+export declare const check: Api['check'];
+/** Thrown by save(): the file says something that this package may not write over. */
+export declare class LockedError extends Error { readonly reasons: string[] }
+/** Thrown by write(): what was asked for cannot be a valid file. */
+export declare class InvalidError extends Error { readonly findings: Finding[] }
+```
+
+## All of @pagehtml/renderer
+
+The guide: https://pagehtml.org/renderer/
+
+```ts
+/** Lengths are CSS pixels, 96 to an inch, from the top left corner of the page. */
+export interface Line {
+  text: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  /** From the top of the page. */
+  baseline: number;
+  /** It is of a footnote. */
+  note?: true;
+  /** By how many degrees the line is turned, clockwise. Its box is then the one it takes on the sheet, and `baseline` is as before the turn. */
+  turned?: number;
+}
+export interface Page {
+  /** The number that is printed on it, or would be. */
+  number: number;
+  side: 'right' | 'left';
+  width: number;
+  height: number;
+  /** From the top down. Heads and numbers in the margins are not here, but in `margins`. */
+  lines: Line[];
+  /** What stands in the margins, by the name of the box: `bottom-center` and the like. */
+  margins: { name: string; text: string }[];
+}
+export interface Heading {
+  text: string;
+  level: number;
+  /** Which of `pages` it is on, from 0. */
+  page: number;
+}
+export interface Pagination {
+  pages: Page[];
+  headings: Heading[];
+  /** Characters that no font of the file has. Not empty: another program may break these lines elsewhere. */
+  missing: string[];
+  /** What in the file was not done as it is written, in words for a developer. */
+  notDone: string[];
+}
+/** A font to measure with, in place of the one that a file with none is given. */
+export interface Font {
+  family: string;
+  /** The bytes of a WOFF2, WOFF or TrueType file. */
+  data: Uint8Array;
+  weight?: number;
+  italic?: boolean;
+}
+export interface Options {
+  /** For the characters that no font of the file has, in this order. They are not put into the file. */
+  fonts?: Font[];
+}
+
+export interface Api {
+  /** Where every line of a file stands. Runs nothing in it.
+   * @throws NoFontError when it has fonts and none can be read, or when there is no text in it, such as when it is images alone */
+  paginate(file: Uint8Array | string, options?: Options): Pagination;
+  /** Makes a PageHTML file of content: the same document with a renderer in it, so that any browser shows its pages with no network. A renderer that is there is replaced. Content with no fonts is given Noto Serif.
+   * @throws NoFontError as `paginate` does
+   * @throws Error when there is no `</body>` in it, or when a WOFF2 font needs `useBrotli` */
+  embed(file: Uint8Array | string): string;
+  /** In a browser: shows the pages of a file in a frame of its own, which is put in `place`.
+   * @throws NoFontError and Error, as `embed` does */
+  show(place: Element, file: Uint8Array | string): HTMLIFrameElement;
+  /** How to open Brotli, which WOFF2 fonts are packed with. Node needs no call. In a browser, give one before `paginate` or `embed`. */
+  useBrotli(decode: (data: Uint8Array) => Uint8Array): void;
+}
+
+export declare const paginate: Api['paginate'];
+export declare const embed: Api['embed'];
+export declare const show: Api['show'];
+export declare const useBrotli: Api['useBrotli'];
+/** Thrown when the file has fonts, and none of them can be read. */
+export declare class NoFontError extends Error {}
+```
+
+## All of @pagehtml/pdf
+
+The guide: https://pagehtml.org/pdf/
+
+```ts
+/** A font to measure with, in place of the one that a file with none is given. */
+export interface Font {
+  family: string;
+  /** The bytes of a WOFF2, WOFF or TrueType file. */
+  data: Uint8Array;
+  weight?: number;
+  italic?: boolean;
+}
+/** For a printing house. New, and not yet proven: no house has printed from it, so send a proof first. */
+export interface Print {
+  /** `house`, when it is not said: 3 mm of bleed, or what the file says, and crop marks. `kdp`: the bleed and margins of Amazon KDP. `final`: the page in its size and no more. */
+  to?: 'house' | 'kdp' | 'final';
+  /** How far what reaches the edge goes past it, in millimetres. */
+  bleed?: number;
+  /** Lines that say where to cut. */
+  marks?: boolean;
+  /** Pages in a signature: it is said when the number of pages is not a multiple of it. */
+  signature?: number;
+  /** The color profile of the press, an ICC file for four inks that the house gives. Colors and pictures are then written in its inks. Without it, black and gray are of the black ink alone, and colors are as on the screen. */
+  profile?: Uint8Array;
+  /** Write the file as PDF/X-4, with a profile only. That standard asks for the date it was made, so it is given. */
+  x4?: { date: string };
+}
+/** Something that may come out wrong in print. */
+export interface Finding {
+  kind: string;
+  /** An error is seen in print; a warning may be meant. */
+  level: 'error' | 'warning';
+  /** The first page it is on, from 0. */
+  page: number;
+  /** On how many pages it is. */
+  pages: number;
+  /** What it is, in words. */
+  says: string;
+}
+export interface Options {
+  /** For the characters that no font of the file has, in this order. */
+  fonts?: Font[];
+  /** Bookmarks from the headings. They are made unless this is false. */
+  bookmarks?: boolean;
+  /** Links, from references to pages and from the calls of notes too. They are made unless this is false. */
+  links?: boolean;
+  /** For a printing house. There are then no bookmarks and no links. */
+  print?: Print;
+}
+export interface Pdf {
+  bytes: Uint8Array;
+  /** How many pages it has. */
+  pages: number;
+  /** Characters that no font of the file has. They are not in the PDF as they should be. */
+  missing: string[];
+  /** What in the file was not done as it is written, in words for a developer. */
+  notDone: string[];
+  /** What was found in the pages before print. Empty when `print` is not asked for. */
+  findings: Finding[];
+}
+
+export interface Api {
+  /** The PDF of a file. Runs nothing in it. The same file gives the same bytes.
+   * @throws NoFontError when it has fonts and none can be read, or when there is no text in it, such as when it is images alone
+   * @throws Error when something in `print` is not of its form, or there is `x4` with no `profile` */
+  toPdf(file: Uint8Array | string, options?: Options): Promise<Pdf>;
+  /** How to open Brotli, which WOFF2 fonts are packed with. Node needs no call. In a browser, give one before `toPdf`. */
+  useBrotli(decode: (data: Uint8Array) => Uint8Array): void;
+  /** What cuts a font down to the letters in use: `harfbuzzjs/dist/harfbuzz-subset.wasm`. Node needs no call. In a browser without one, fonts go in whole. */
+  useSubsetter(wasm: BufferSource | (() => Promise<BufferSource>)): void;
+}
+
+export declare const toPdf: Api['toPdf'];
+export declare const useBrotli: Api['useBrotli'];
+export declare const useSubsetter: Api['useSubsetter'];
+/** Thrown when the file has fonts, and none of them can be read. */
+export declare class NoFontError extends Error {}
+```
+
+## All of @pagehtml/word
+
+The guide: https://pagehtml.org/word/
+
+```ts
+/** Something to tell whoever brought the file. `lost`: it is not in what was made. `changed`: it is there in another way. `ok`: it went over. */
+export interface Notice { level: 'lost' | 'changed' | 'ok'; text: string }
+
+/** A font to put into the file. */
+export interface Font {
+  family: string;
+  /** The bytes of a WOFF2, WOFF or TrueType file. */
+  data: Uint8Array;
+  weight?: number;
+  italic?: boolean;
+}
+export interface FromOptions {
+  /** Without it: the title that the Word file says, or its first heading. */
+  title?: string;
+  /** Such as "en" or "he". Without it: by the letters of the text. */
+  language?: string;
+  /** Fonts to put into the file. One whose family the text names is used for that text; the others, in this order, for what no named one has. */
+  fonts?: Font[];
+}
+export interface FromWord {
+  /** The PageHTML content. It is valid. `embed` of @pagehtml/renderer makes a file of it, which shows its own pages. */
+  html: string;
+  title: string;
+  language: string;
+  /** Every character has a font in the file, so its lines are the same everywhere. Fonts go in only when it is so. */
+  sealed: boolean;
+  /** Characters that no font at hand has. */
+  missing: string[];
+  notices: Notice[];
+}
+export interface ToOptions {
+  /** Without it: the title of the PageHTML file. */
+  title?: string;
+}
+export interface ToWord {
+  /** The docx file. */
+  bytes: Uint8Array;
+  notices: Notice[];
+}
+
+export interface Api {
+  /** A Word file (docx) as PageHTML. Runs nothing in it, and opens no connection. */
+  fromWord(file: Uint8Array, options?: FromOptions): Promise<FromWord>;
+  /** A PageHTML file as a Word file (docx). */
+  toWord(file: Uint8Array | string, options?: ToOptions): Promise<ToWord>;
+  /** How to open Brotli, which WOFF2 fonts are packed with. Node needs no call. In a browser, only when you give such fonts. */
+  useBrotli(decode: (data: Uint8Array) => Uint8Array): void;
+}
+
+export declare const fromWord: Api['fromWord'];
+export declare const toWord: Api['toWord'];
+export declare const useBrotli: Api['useBrotli'];
+/** Thrown when what was given is not a file that can be read. Its message is for whoever brought the file. */
+export declare class NotReadError extends Error {}
+```
+
+## All of @pagehtml/check
+
+The guide: https://pagehtml.org/libraries/check/
+
+```ts
+/** One thing that is not as the standard says. */
+export interface Finding {
+  /** The rule, by its id: https://pagehtml.org/1/core/#<id>. */
+  rule: string;
+  /** The module whose rule it is, at https://pagehtml.org/1/<module>/#<id>. None: of the core. */
+  module?: string;
+  /** A rule that is broken, or a recommendation that is not followed. */
+  level: 'error' | 'advice';
+  what: string;
+  /** From 1. */
+  line: number;
+  column: number;
+  /** Characters before it. */
+  offset: number;
+  /** How many there are at this place. */
+  count: number;
+}
+export interface Options {
+  /** The name of the file, to check that too. */
+  name?: string;
+  /** Hold it to what a file for others is: every character that is drawn is in a font of the file. */
+  sealed?: boolean;
+  /** It is content, with no renderer in it yet. Without this, it is held to be a whole PageHTML file. */
+  content?: boolean;
+}
+export interface Report {
+  /** No rule is broken. Advice does not count. */
+  valid: boolean;
+  findings: Finding[];
+  /** Rules for a writer that no program can check in this file, or that were not asked for. */
+  untested: string[];
+  /** Fonts that could not be read, so their rules were not checked. */
+  unread: { family: string; why: string }[];
+}
+/** The edition of the standard that is checked. */
+export declare const EDITION: number;
+/** Check a file: its bytes, or its text. */
+export declare function check(file: Uint8Array | string, options?: Options): Report;
+```

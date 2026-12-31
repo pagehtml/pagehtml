@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; font-src 'self'; script-src 'self'; frame-src 'self'; connect-src https://storage.bdtech.app/_count">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>פתיחה והמרה של קובצי Word בדפדפן</title>
+<meta name="description" content="עמוד שפותח קובץ Word, מציג אותו בעמודים ושומר כ־PDF, כ־PageHTML או כ־Word, בלי שרת. הקוד המלא, להעתקה.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PageHTML">
+<meta property="og:title" content="פתיחה והמרה של קובצי Word בדפדפן">
+<meta property="og:description" content="עמוד שפותח קובץ Word, מציג אותו בעמודים ושומר כ־PDF, כ־PageHTML או כ־Word, בלי שרת. הקוד המלא, להעתקה.">
+<meta property="og:url" content="https://pagehtml.org/he/libraries/word/">
+<meta property="og:image" content="https://pagehtml.org/share.png">
+<meta property="og:image:alt" content="The sign of PageHTML: one page ends and the next begins">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pagehtml.org/he/libraries/word/">
+<link rel="alternate" hreflang="en" href="https://pagehtml.org/libraries/word/"><link rel="alternate" hreflang="he" href="https://pagehtml.org/he/libraries/word/">
+<script defer src="../../../site.js" data-count="https://storage.bdtech.app/_count"></script>
+<link rel="icon" href="../../../sign.svg">
+<link rel="stylesheet" href="../../../style.css">
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+<header dir="ltr"><a class="name" href="../../../he/"><picture><source srcset="../../../sign-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../../sign.svg" width="34" height="34" alt=""></picture>PageHTML</a>
+<nav aria-label="ניווט ראשי"><a dir="rtl" href="../../../he/examples/">דוגמאות</a><a dir="rtl" href="../../../he/try/">המרת Word</a><a dir="rtl" href="../../../he/libraries/">בניית יישום</a><a dir="rtl" href="../../../1/">מפרט</a><a dir="rtl" href="../../../implementations/">תוכנות</a></nav>
+<details class="lang"><summary aria-label="בחירת שפה (he)"><span>he</span></summary><ul><li><a href="../../../libraries/word/" hreflang="en" title="English">en</a></li></ul></details>
+<details class="menu"><summary>תפריט</summary><nav><a dir="rtl" href="../../../he/examples/">דוגמאות</a><a dir="rtl" href="../../../he/try/">המרת Word</a><a dir="rtl" href="../../../he/libraries/">בניית יישום</a><a dir="rtl" href="../../../1/">מפרט</a><a dir="rtl" href="../../../implementations/">תוכנות</a><a href="../../../check/">בדיקת קובץ</a></nav></details></header>
+<main id="main">
+<p class="eyebrow"><a href="../">בניית יישום</a></p>
+<h1>פתיחה והמרה של קובצי Word</h1>
+<p class="lead">עמוד שפותח קובץ Word, מציג אותו בעמודים, ושומר אותו כ־PDF, כ־PageHTML או שוב כ־Word. הכול רץ בדפדפן, והקובץ לא יוצא מהמחשב.</p>
+<figure class="result"><iframe class="live" src="../../../libraries/word/live/" title="עמוד שנוצר מהקוד שבהמשך. אפשר לנסות אותו עם קובץ Word משלכם" loading="lazy"></iframe><figcaption>עמוד שנוצר מהקוד שבהמשך. אפשר לנסות אותו עם קובץ Word משלכם. <a href="../../../libraries/word/live/">פתיחה בחלון נפרד</a></figcaption></figure>
+<h2 id="command">בלי לכתוב קוד</h2>
+<p>שתי פקודות במסוף. הראשונה ממירה את קובץ ה־Word ל־PageHTML, והשנייה מפיקה PDF מהתוצאה:</p>
+<pre tabindex="0" data-copy><code>npx @pagehtml/word report.docx
+npx @pagehtml/pdf report.page.html report.pdf</code></pre>
+<h2 id="steps">בעמוד שלכם</h2>
+<ol class="steps">
+<li>צריך <a href="https://nodejs.org">Node.js</a> בגרסה 22.12 ומעלה. מריצים בתיקייה ריקה:
+<pre tabindex="0" data-copy><code>npm install @pagehtml/word @pagehtml/renderer @pagehtml/pdf vite</code></pre></li>
+<li>יוצרים תיקייה בשם <code>public</code>, ושמים בה את <a href="../../../libraries/word/live/report.docx" download>report.docx</a>, או קובץ משלכם בשם הזה.</li>
+<li>שומרים את שני הקבצים האלה בתיקייה הראשית, ולא בתוך <code>public</code>.
+<div class="file"><p><code>index.html</code></p><pre tabindex="0" data-copy><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;title&gt;A Word file in pages&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;p&gt;
+    &lt;label&gt;Open a Word file: &lt;input type="file" id="file" accept=".docx"&gt;&lt;/label&gt;
+  &lt;/p&gt;
+  &lt;p&gt;
+    &lt;button id="pdf"&gt;Save as PDF&lt;/button&gt;
+    &lt;button id="html"&gt;Save as PageHTML&lt;/button&gt;
+    &lt;button id="word"&gt;Save as Word&lt;/button&gt;
+  &lt;/p&gt;
+  &lt;p id="said" role="status"&gt;&lt;/p&gt;
+  &lt;div id="book" style="height: 80vh"&gt;&lt;/div&gt;
+  &lt;script type="module" src="main.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+<div class="file"><p><code>main.js</code></p><pre tabindex="0" data-copy><code>import { fromWord, toWord } from '@pagehtml/word';
+import { embed, show } from '@pagehtml/renderer';
+import { toPdf } from '@pagehtml/pdf';
+
+const $ = (id) =&gt; document.getElementById(id);
+let html = '';
+let name = '';
+
+/** Turns a Word file into PageHTML and shows its pages. */
+async function open(bytes, fileName) {
+  try {
+    const made = await fromWord(new Uint8Array(bytes));
+    html = made.html;
+    name = fileName.replace(/\.docx$/i, '');
+    $('book').replaceChildren();
+    show($('book'), html);
+    // What did not go over, or went over in another way.
+    $('said').textContent = made.notices.filter((n) =&gt; n.level !== 'ok').map((n) =&gt; n.text).join(' ');
+  } catch (error) {
+    $('said').textContent = `${fileName} was not opened: ${error.message}`;
+  }
+}
+
+function save(data, type, fileName) {
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([data], { type }));
+  link.download = fileName;
+  link.click();
+  setTimeout(() =&gt; URL.revokeObjectURL(link.href), 1000);
+}
+
+$('file').onchange = async () =&gt; {
+  const file = $('file').files[0];
+  if (file) await open(await file.arrayBuffer(), file.name);
+};
+$('pdf').onclick = async () =&gt; save((await toPdf(html)).bytes, 'application/pdf', `${name}.pdf`);
+$('html').onclick = () =&gt; save(embed(html), 'text/html', `${name}.page.html`);
+$('word').onclick = async () =&gt; save((await toWord(html)).bytes, 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', `${name}-copy.docx`);
+
+// A file to begin with.
+fetch('report.docx').then(async (r) =&gt; open(await r.arrayBuffer(), 'report.docx'));</code></pre></div></li>
+<li>מריצים.
+<pre tabindex="0" data-copy><code>npx vite --open</code></pre></li>
+</ol>
+<h2 id="more">כדאי לדעת</h2>
+<ul>
+<li><strong>כדאי להראות למשתמש מה לא עבר מקובץ ה־Word.</strong> הפונקציה <code>fromWord</code> מחזירה את זה ב־<code>notices</code>, במשפטים באנגלית. לדוגמה, שגופן הוחלף. <code>main.js</code> מציג אותם מעל העמודים.</li>
+<li><strong>עמוד עשוי להסתיים בשורה אחרת מאשר ב־Word,</strong> כי Word שובר שורות בדרך משלו, וכי לרוב הגופנים אינם שמורים בקובץ Word. כדי לשמור על גופן מסוים שמים את קובץ ה־TrueType שלו ב־<code>public</code>, ומעבירים אותו ל־<code>fromWord</code> בשם שכתוב בקובץ ה־Word:
+<pre tabindex="0" data-copy><code>const font = new Uint8Array(await (await fetch('my-font.ttf')).arrayBuffer());
+const made = await fromWord(new Uint8Array(bytes), { fonts: [{ family: 'My Font', data: font }] });</code></pre>
+אם בגופנים שנתתם חסר תו שמופיע בטקסט, אף אחד מהם לא נכנס, וזה כתוב ב־<code>notices</code>.</li>
+<li><strong>נתמכים רק קובצי <code>.docx</code>.</strong> קובץ <code>.doc</code> ישן, או קובץ עם סיסמה, צריך לשמור מחדש ב־Word.</li>
+<li><strong>קובץ ה־PDF קטן יותר</strong> כשנותנים לדפדפן את הקובץ שמשאיר בגופן רק את האותיות שבשימוש. <a href="../../pdf/#in-a-browser">כך נותנים אותו</a>.</li>
+</ul>
+<p>מה עובר מ־Word כתוב <a href="../../word/">במדריך של החבילה</a>. המדריך הבא: <a href="../editor/">עורך עם תצוגת עמודים</a>.</p>
+
+</main>
+<footer><span>© Yechiel Ben David</span>
+<a href="../../../status/">מצב המפרט</a>
+<a href="../../../governance/">ניהול</a>
+<a href="../../../licence/">רישיון</a>
+<a href="../../../he/compare/">השוואה לפורמטים אחרים</a>
+<a href="../../../check/">בדיקת קובץ</a>
+<a href="../../../1/tests/">בדיקות תאימות</a>
+<a href="../../../he/privacy/">פרטיות</a>
+<a href="https://github.com/pagehtml/pagehtml/issues">משוב</a>
+<a href="https://github.com/pagehtml/pagehtml">קוד המקור</a></footer>
+</body>
+</html>

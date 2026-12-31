@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; font-src 'self'; script-src 'self'; connect-src https://storage.bdtech.app/_count">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Everything in @pagehtml/pdf</title>
+<meta name="description" content="Every function, type and error of the JavaScript package @pagehtml/pdf, made from the types in it.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PageHTML">
+<meta property="og:title" content="Everything in @pagehtml/pdf">
+<meta property="og:description" content="Every function, type and error of the JavaScript package @pagehtml/pdf, made from the types in it.">
+<meta property="og:url" content="https://pagehtml.org/pdf/api/">
+<meta property="og:image" content="https://pagehtml.org/share.png">
+<meta property="og:image:alt" content="The sign of PageHTML: one page ends and the next begins">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pagehtml.org/pdf/api/">
+<link rel="alternate" hreflang="en" href="https://pagehtml.org/pdf/api/"><link rel="alternate" hreflang="he" href="https://pagehtml.org/he/pdf/api/">
+<script defer src="../../site.js" data-count="https://storage.bdtech.app/_count"></script>
+<link rel="icon" href="../../sign.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header dir="ltr"><a class="name" href="../../"><picture><source srcset="../../sign-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../sign.svg" width="34" height="34" alt=""></picture>PageHTML</a>
+<nav aria-label="Main"><a dir="ltr" href="../../examples/">Examples</a><a dir="ltr" href="../../try/">Convert Word</a><a dir="ltr" href="../../libraries/">Build an app</a><a dir="ltr" href="../../1/">Specification</a><a dir="ltr" href="../../implementations/">Programs</a></nav>
+<details class="lang"><summary aria-label="Choose language (en)"><span>en</span></summary><ul><li><a href="../../he/pdf/api/" hreflang="he" title="עברית">he</a></li></ul></details>
+<details class="menu"><summary>Menu</summary><nav><a dir="ltr" href="../../examples/">Examples</a><a dir="ltr" href="../../try/">Convert Word</a><a dir="ltr" href="../../libraries/">Build an app</a><a dir="ltr" href="../../1/">Specification</a><a dir="ltr" href="../../implementations/">Programs</a><a href="../../check/">Checker</a></nav></details></header>
+<main id="main">
+<p class="eyebrow"><a href="../../pdf/"><bdi dir="ltr">@pagehtml/pdf</bdi></a></p>
+<h1>Everything in <bdi dir="ltr">@pagehtml/pdf</bdi></h1>
+<p class="lead">Every function, type and error of the package, made from the types in it. For examples, read <a href="../../pdf/">the guide</a>. It also says <a href="../../pdf/#what-it-does-not-do">what the package does not do</a>.</p>
+<p class="do"><a href="#functions">Functions</a><a href="#types">Types</a><a href="#errors">Errors</a><a href="#command">The command</a></p>
+<h2 id="functions">Functions</h2><h3 id="toPdf">toPdf</h3><pre tabindex="0"><code>toPdf(file: Uint8Array | string, options?: <a href="#Options">Options</a>): Promise&lt;<a href="#Pdf">Pdf</a>&gt;</code></pre><p>The PDF of a file. Runs nothing in it. The same file gives the same bytes.</p><p>Throws:</p><ul><li><a href="#NoFontError"><code>NoFontError</code></a> when it has fonts and none can be read, or when there is no text in it, such as when it is images alone</li><li><code>Error</code> when something in <code>print</code> is not of its form, or there is <code>x4</code> with no <code>profile</code></li></ul><h3 id="useBrotli">useBrotli</h3><pre tabindex="0"><code>useBrotli(decode: (data: Uint8Array) =&gt; Uint8Array): void</code></pre><p>How to open Brotli, which WOFF2 fonts are packed with. Node needs no call. In a browser, give one before <code>toPdf</code>.</p><h3 id="useSubsetter">useSubsetter</h3><pre tabindex="0"><code>useSubsetter(wasm: BufferSource | (() =&gt; Promise&lt;BufferSource&gt;)): void</code></pre><p>What cuts a font down to the letters in use: <code>harfbuzzjs/dist/harfbuzz-subset.wasm</code>. Node needs no call. In a browser without one, fonts go in whole.</p>
+<h2 id="types">Types</h2><p>A name with <code>?</code> after it may be left out.</p><h3 id="Font">Font</h3><p>A font to measure with, in place of the one that a file with none is given.</p><dl class="api"><dt><code dir="ltr">family: string</code></dt><dd></dd><dt><code dir="ltr">data: Uint8Array</code></dt><dd>The bytes of a WOFF2, WOFF or TrueType file.</dd><dt><code dir="ltr">weight?: number</code></dt><dd></dd><dt><code dir="ltr">italic?: boolean</code></dt><dd></dd></dl><h3 id="Print">Print</h3><p>For a printing house. New, and not yet proven: no house has printed from it, so send a proof first.</p><dl class="api"><dt><code dir="ltr">to?: 'house' | 'kdp' | 'final'</code></dt><dd><code>house</code>, when it is not said: 3 mm of bleed, or what the file says, and crop marks. <code>kdp</code>: the bleed and margins of Amazon KDP. <code>final</code>: the page in its size and no more.</dd><dt><code dir="ltr">bleed?: number</code></dt><dd>How far what reaches the edge goes past it, in millimetres.</dd><dt><code dir="ltr">marks?: boolean</code></dt><dd>Lines that say where to cut.</dd><dt><code dir="ltr">signature?: number</code></dt><dd>Pages in a signature: it is said when the number of pages is not a multiple of it.</dd><dt><code dir="ltr">profile?: Uint8Array</code></dt><dd>The color profile of the press, an ICC file for four inks that the house gives. Colors and pictures are then written in its inks. Without it, black and gray are of the black ink alone, and colors are as on the screen.</dd><dt><code dir="ltr">x4?: { date: string }</code></dt><dd>Write the file as PDF/X-4, with a profile only. That standard asks for the date it was made, so it is given.</dd></dl><h3 id="Finding">Finding</h3><p>Something that may come out wrong in print.</p><dl class="api"><dt><code dir="ltr">kind: string</code></dt><dd></dd><dt><code dir="ltr">level: 'error' | 'warning'</code></dt><dd>An error is seen in print; a warning may be meant.</dd><dt><code dir="ltr">page: number</code></dt><dd>The first page it is on, from 0.</dd><dt><code dir="ltr">pages: number</code></dt><dd>On how many pages it is.</dd><dt><code dir="ltr">says: string</code></dt><dd>What it is, in words.</dd></dl><h3 id="Options">Options</h3><dl class="api"><dt><code dir="ltr">fonts?: <a href="#Font">Font</a>[]</code></dt><dd>For the characters that no font of the file has, in this order.</dd><dt><code dir="ltr">bookmarks?: boolean</code></dt><dd>Bookmarks from the headings. They are made unless this is false.</dd><dt><code dir="ltr">links?: boolean</code></dt><dd>Links, from references to pages and from the calls of notes too. They are made unless this is false.</dd><dt><code dir="ltr">print?: <a href="#Print">Print</a></code></dt><dd>For a printing house. There are then no bookmarks and no links.</dd></dl><h3 id="Pdf">Pdf</h3><dl class="api"><dt><code dir="ltr">bytes: Uint8Array</code></dt><dd></dd><dt><code dir="ltr">pages: number</code></dt><dd>How many pages it has.</dd><dt><code dir="ltr">missing: string[]</code></dt><dd>Characters that no font of the file has. They are not in the PDF as they should be.</dd><dt><code dir="ltr">notDone: string[]</code></dt><dd>What in the file was not done as it is written, in words for a developer.</dd><dt><code dir="ltr">findings: <a href="#Finding">Finding</a>[]</code></dt><dd>What was found in the pages before print. Empty when <code>print</code> is not asked for.</dd></dl>
+<h2 id="errors">Errors</h2><h3 id="NoFontError">NoFontError</h3><p>Thrown when the file has fonts, and none of them can be read.</p>
+<h2 id="command">The command</h2><p><code>npx @pagehtml/pdf --help</code> prints this:</p><pre tabindex="0"><code>pagehtml-pdf book.page.html [book.pdf] [options]
+
+Writes the PDF of a PageHTML file. With no second name, it stands beside the file, under its name.
+
+For a printing house (new: send a proof first):
+  --print house|kdp|final   bleed and crop marks; the bleed of Amazon KDP; or the page in its size and no more
+  --bleed 3                 how far what reaches the edge goes past it, in millimetres
+  --no-marks                without crop marks
+  --signature 16            say when the number of pages is not a multiple of this
+  --profile press.icc       the color profile of the press: colors are written in its four inks
+  --x4                      write it as PDF/X-4, with a profile</code></pre>
+</main>
+<footer><span>© Yechiel Ben David</span>
+<a href="../../status/">Status</a>
+<a href="../../governance/">Governance</a>
+<a href="../../licence/">Licence</a>
+<a href="../../compare/">Other formats</a>
+<a href="../../check/">Checker</a>
+<a href="../../1/tests/">Test suite</a>
+<a href="../../privacy/">Privacy</a>
+<a href="https://github.com/pagehtml/pagehtml/issues">Feedback</a>
+<a href="https://github.com/pagehtml/pagehtml">Source</a></footer>
+</body>
+</html>

@@ -5,11 +5,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; font-src 'self'; script-src 'self'; frame-src 'self'; connect-src https://storage.bdtech.app/_count">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>דוגמאות PageHTML</title>
-<meta name="description" content="חמישה מסמכים לעריכה עם גופנים ומציג.">
+<meta name="description" content="שמונה מסמכי PageHTML לפתיחה, להעתקה ולעריכה: דף עם שני פירושים, מאמר עם משוואות, עמוד של מגזין, ספר, דוח, מכתב ועוד.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PageHTML">
 <meta property="og:title" content="דוגמאות PageHTML">
-<meta property="og:description" content="חמישה מסמכים לעריכה עם גופנים ומציג.">
+<meta property="og:description" content="שמונה מסמכי PageHTML לפתיחה, להעתקה ולעריכה: דף עם שני פירושים, מאמר עם משוואות, עמוד של מגזין, ספר, דוח, מכתב ועוד.">
 <meta property="og:url" content="https://pagehtml.org/he/examples/">
 <meta property="og:image" content="https://pagehtml.org/share.png">
 <meta property="og:image:alt" content="The sign of PageHTML: one page ends and the next begins">
@@ -23,20 +23,452 @@
 <body>
 <a class="skip" href="#main">דילוג לתוכן</a>
 <header dir="ltr"><a class="name" href="../../he/"><picture><source srcset="../../sign-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../sign.svg" width="34" height="34" alt=""></picture>PageHTML</a>
-<nav aria-label="ניווט ראשי"><a href="../../he/examples/" aria-current="page">דוגמאות</a><a href="../../he/try/">התנסות</a><a href="../../build/">פיתוח</a><a href="../../1/core/">מפרט</a><a href="../../implementations/">מימושים</a><a href="../../status/">מצב המפרט</a></nav>
+<nav aria-label="ניווט ראשי"><a dir="rtl" href="../../he/examples/" aria-current="page">דוגמאות</a><a dir="rtl" href="../../he/try/">המרת Word</a><a dir="rtl" href="../../he/libraries/">בניית יישום</a><a dir="rtl" href="../../1/">מפרט</a><a dir="rtl" href="../../implementations/">תוכנות</a></nav>
 <details class="lang"><summary aria-label="בחירת שפה (he)"><span>he</span></summary><ul><li><a href="../../examples/" hreflang="en" title="English">en</a></li></ul></details>
-<details class="menu"><summary>תפריט</summary><nav><a href="../../he/examples/" aria-current="page">דוגמאות</a><a href="../../he/try/">התנסות</a><a href="../../build/">פיתוח</a><a href="../../1/core/">מפרט</a><a href="../../implementations/">מימושים</a><a href="../../status/">מצב המפרט</a><a href="../../check/">בדיקת קובץ</a></nav></details></header>
+<details class="menu"><summary>תפריט</summary><nav><a dir="rtl" href="../../he/examples/" aria-current="page">דוגמאות</a><a dir="rtl" href="../../he/try/">המרת Word</a><a dir="rtl" href="../../he/libraries/">בניית יישום</a><a dir="rtl" href="../../1/">מפרט</a><a dir="rtl" href="../../implementations/">תוכנות</a><a href="../../check/">בדיקת קובץ</a></nav></details></header>
 <main id="main">
-<h1>מסמכים לדוגמה</h1><p class="lead">בחרו מסמך. כל קובץ HTML להורדה כולל תוכן שניתן לערוך, גופנים ומציג לקריאה ללא רשת.</p><div class="thumbs"><a href="#letter"><img src="../../examples/letter.png" loading="lazy" alt="">מכתב</a><a href="#report"><img src="../../examples/report.png" loading="lazy" alt="">דוח</a><a href="#article"><img src="../../examples/article.png" loading="lazy" alt="">מאמר בשני טורים</a><a href="#on-old-maps"><img src="../../examples/on-old-maps.png" loading="lazy" alt="">אנגלית ועברית</a><a href="#commentary"><img src="../../examples/commentary.png" loading="lazy" alt="">טקסט ושני פירושים</a></div>
-<section class="sample" id="letter"><div>
-<h2>מכתב</h2><p>מכתב קצר עם כתובת, רשימה וחתימה על דף A4.</p>
+<h1>מסמכים לדוגמה</h1><p class="lead">כל מסמך לדוגמה הוא קובץ HTML אחד, והטקסט, הגופנים ומציג PageHTML מוטמעים בתוכו. אפשר לפתוח אותו בלי חיבור לאינטרנט, לקרוא את הקוד ולערוך אותו.</p><div class="thumbs"><a href="#magazine"><span><img src="../../examples/magazine.png" loading="lazy" alt=""></span>כתבה במגזין</a><a href="#commentary"><span><img src="../../examples/commentary.png" loading="lazy" alt=""></span>משנה עם שני פירושים</a><a href="#article"><span><img src="../../examples/article.png" loading="lazy" alt=""></span>מאמר מדעי</a><a href="#novel"><span><img src="../../examples/novel.png" loading="lazy" alt=""></span>רומן</a><a href="#report"><span><img src="../../examples/report.png" loading="lazy" alt=""></span>דוח עסקי</a><a href="#languages"><span><img src="../../examples/languages.png" loading="lazy" alt=""></span>מסמך בשמונה שפות</a><a href="#letter"><span><img src="../../examples/letter.png" loading="lazy" alt=""></span>מכתב</a><a href="#on-old-maps"><span><img src="../../examples/on-old-maps.png" loading="lazy" alt=""></span>מאמר באנגלית ובעברית</a></div>
+<section class="sample" id="magazine"><div>
+<h2>כתבה במגזין</h2><p>הטקסט ממשיך משני צדיה של תמונה עגולה. בעמוד הבא הוא צמוד לצד האלכסוני של ציור מגדל, ומתחת לציור יש שלושה טורים.</p>
+<p class="quiet">שני עמודים · 660 KB</p>
+<p class="tags" dir="ltr"><a href="../../1/core/">core</a> <a href="../../1/layout/">layout</a> <a href="../../1/graphics/">graphics</a></p>
+<p class="do"><a class="main" href="../../examples/magazine.page.html">פתיחת הדוגמה</a><a href="../../examples/magazine.page.html" download>הורדת HTML</a></p>
+<p class="do"><a href="../../check/?example=magazine">בדיקת הקובץ</a><a href="../try/?example=magazine">המרה ל־Word</a></p>
+</div><iframe class="demo" src="../../examples/magazine.page.html" data-width="794" data-height="1123" title="כתבה במגזין" sandbox="allow-scripts allow-popups" loading="lazy"></iframe>
+<details><summary>הצגת קוד המקור</summary>
+<p>הקוד מוצג כאן בלי הגופנים ובלי מציג PageHTML. הכפתור ״העתקת הקובץ המלא״ מעתיק גם אותם.</p>
+<button class="copy" type="button" data-example="magazine">העתקת הקובץ המלא</button>
+<pre tabindex="0"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;meta name="pagehtml" content="1"&gt;
+&lt;title&gt;A night at the lighthouse&lt;/title&gt;
+&lt;style&gt;
+@page { size: A4; margin: 20mm 18mm 18mm; background-color: #fdf9f1; @bottom-left { content: "Harbour Lane"; font-size: 9pt; color: #7a6a52; } @bottom-right { content: counter(page); font-size: 9pt; color: #7a6a52; } }
+/* Embedded font data omitted. */
+html { font: 11pt/1.47 "Text"; font-kerning: normal; }
+body { margin: 0; color: #1d2430; }
+.kind { font: 700 9.5pt/1.4 "Head"; font-kerning: normal; letter-spacing: 1.5pt; color: #c0392b; margin: 0 0 3pt; }
+h1 { font-size: 35pt; line-height: 1.12; color: #14284d; margin: 0 0 7pt; }
+.under { font-size: 14pt; line-height: 1.45; font-style: italic; color: #4a5568; margin: 0 0 13pt; padding-bottom: 9pt; border-bottom: 2pt solid #c0392b; }
+p { margin: 0; text-align: justify; text-indent: 5mm; }
+.kind, h1, .under, .go { text-indent: 0; }
+.kind, .under { text-align: start; }
+.round { float: left; --pagehtml-wrap: both; width: 240px; height: 240px; margin: 6px calc(50% - 120px) 6px calc(50% - 120px); padding: 0 12px; shape-outside: polygon(105.0% 50.0%, 103.1% 64.2%, 97.6% 77.5%, 88.9% 88.9%, 77.5% 97.6%, 64.2% 103.1%, 50.0% 105.0%, 35.8% 103.1%, 22.5% 97.6%, 11.1% 88.9%, 2.4% 77.5%, -3.1% 64.2%, -5.0% 50.0%, -3.1% 35.8%, 2.4% 22.5%, 11.1% 11.1%, 22.5% 2.4%, 35.8% -3.1%, 50.0% -5.0%, 64.2% -3.1%, 77.5% 2.4%, 88.9% 11.1%, 97.6% 22.5%, 103.1% 35.8%) content-box; }
+h2 { font: 700 13pt/1.35 "Head"; font-kerning: normal; color: #14284d; margin: 13pt 0 4pt; break-after: avoid; }
+h2 + p { text-indent: 0; }
+.top { margin-top: 0; }
+.next { break-before: column; }
+.columns { columns: 2; column-gap: 8mm; margin-top: 13pt; }
+.inside { font: 700 25pt/1.2 "Text"; font-kerning: normal; color: #14284d; margin: 0 0 6pt; break-before: page; text-indent: 0; text-align: start; }
+.tower { float: right; width: 178px; height: 441px; margin: 0 0 8px 0; padding: 0 0 0 14px; shape-outside: polygon(24% 0%, 24% 26%, 10% 100%, 100% 100%, 100% 0%) content-box; }
+.stop { text-indent: 0; margin: 0 0 9pt; }
+.stop b { color: #c0392b; }
+.quote { font-size: 17pt; line-height: 1.4; font-style: italic; color: #14284d; text-align: start; text-indent: 0; margin: 14pt 0; padding: 8pt 0; border-top: 2pt solid #c0392b; border-bottom: 2pt solid #c0392b; }
+.year { columns: 3; column-gap: 7mm; margin-top: 6pt; }
+.side { float: right; width: 58mm; margin: 4pt 0 6pt 7mm; padding: 9pt 11pt; background-color: #14284d; color: #ffffff; font: 9.5pt/1.5 "Head"; font-kerning: normal; }
+.side p { text-indent: 0; text-align: start; margin: 0 0 4pt; }
+.side .t { font-weight: 700; font-size: 12pt; color: #fbd38d; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;p class="kind"&gt;ON THE COAST&lt;/p&gt;
+&lt;h1&gt;A night at the lighthouse&lt;/h1&gt;
+&lt;p class="under"&gt;Once a year the keepers leave the door open until morning. We climbed the 142 steps to see what the harbour does when nobody is looking.&lt;/p&gt;
+&lt;p class="go"&gt;&lt;img class="round" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAgMjQwIiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjI0MCI+PHBhdGggZD0iTTEyMC4wIDIuMEwxMDguNiAyLjVMMTAzLjkgMy4xTDEwMC4zIDMuNkw5Ny4zIDQuMkw5NC43IDQuN0w5Mi4zIDUuM0w5MC4xIDUuOEw4OC4xIDYuNEw4Ni4yIDYuOUw4NC40IDcuNUw4Mi43IDguMEw4MS4xIDguNkwxNTguOSA4LjZMMTU3LjMgOC4wTDE1NS42IDcuNUwxNTMuOCA2LjlMMTUxLjkgNi40TDE0OS45IDUuOEwxNDcuNyA1LjNMMTQ1LjMgNC43TDE0Mi43IDQuMkwxMzkuNyAzLjZMMTM2LjEgMy4xTDEzMS40IDIuNUwxMjAuMCAyLjBaIiBmaWxsPSIjMGIxYjNhIi8+PHBhdGggZD0iTTgyLjMgOC4yTDgwLjcgOC43TDc5LjIgOS4zTDc3LjcgOS44TDc2LjMgMTAuNEw3NC45IDEwLjlMNzMuNiAxMS41TDcyLjQgMTIuMEw3MS4xIDEyLjZMNzAuMCAxMy4xTDY4LjggMTMuN0w2Ny43IDE0LjJMNjYuNiAxNC44TDE3My40IDE0LjhMMTcyLjMgMTQuMkwxNzEuMiAxMy43TDE3MC4wIDEzLjFMMTY4LjkgMTIuNkwxNjcuNiAxMi4wTDE2Ni40IDExLjVMMTY1LjEgMTAuOUwxNjMuNyAxMC40TDE2Mi4zIDkuOEwxNjAuOCA5LjNMMTU5LjMgOC43TDE1Ny43IDguMloiIGZpbGw9IiMwZDFlM2UiLz48cGF0aCBkPSJNNjcuNCAxNC40TDY2LjMgMTQuOUw2NS4yIDE1LjVMNjQuMiAxNi4wTDYzLjIgMTYuNkw2Mi4yIDE3LjFMNjEuMiAxNy43TDYwLjMgMTguMkw1OS40IDE4LjhMNTguNCAxOS4zTDU3LjYgMTkuOUw1Ni43IDIwLjRMNTUuOCAyMS4wTDE4NC4yIDIxLjBMMTgzLjMgMjAuNEwxODIuNCAxOS45TDE4MS42IDE5LjNMMTgwLjYgMTguOEwxNzkuNyAxOC4yTDE3OC44IDE3LjdMMTc3LjggMTcuMUwxNzYuOCAxNi42TDE3NS44IDE2LjBMMTc0LjggMTUuNUwxNzMuNyAxNC45TDE3Mi42IDE0LjRaIiBmaWxsPSIjMTAyMjQzIi8+PHBhdGggZD0iTTU2LjQgMjAuNkw1NS42IDIxLjFMNTQuOCAyMS43TDUzLjkgMjIuMkw1My4xIDIyLjhMNTIuMyAyMy4zTDUxLjYgMjMuOUw1MC44IDI0LjRMNTAuMCAyNS4wTDQ5LjMgMjUuNUw0OC42IDI2LjFMNDcuOSAyNi42TDQ3LjIgMjcuMkwxOTIuOCAyNy4yTDE5Mi4xIDI2LjZMMTkxLjQgMjYuMUwxOTAuNyAyNS41TDE5MC4wIDI1LjBMMTg5LjIgMjQuNEwxODguNCAyMy45TDE4Ny43IDIzLjNMMTg2LjkgMjIuOEwxODYuMSAyMi4yTDE4NS4yIDIxLjdMMTg0LjQgMjEuMUwxODMuNiAyMC42WiIgZmlsbD0iIzEyMjU0NyIvPjxwYXRoIGQ9Ik00Ny43IDI2LjhMNDcuMCAyNy4zTDQ2LjMgMjcuOUw0NS42IDI4LjRMNDQuOSAyOS4wTDQ0LjMgMjkuNUw0My42IDMwLjFMNDMuMCAzMC42TDQyLjMgMzEuMkw0MS43IDMxLjdMNDEuMSAzMi4zTDQwLjUgMzIuOEwzOS45IDMzLjRMMjAwLjEgMzMuNEwxOTkuNSAzMi44TDE5OC45IDMyLjNMMTk4LjMgMzEuN0wxOTcuNyAzMS4yTDE5Ny4wIDMwLjZMMTk2LjQgMzAuMUwxOTUuNyAyOS41TDE5NS4xIDI5LjBMMTk0LjQgMjguNEwxOTMuNyAyNy45TDE5My4wIDI3LjNMMTkyLjMgMjYuOFoiIGZpbGw9IiMxNDI4NGIiLz48cGF0aCBkPSJNNDAuMyAzMy4wTDM5LjcgMzMuNUwzOS4xIDM0LjFMMzguNiAzNC42TDM4LjAgMzUuMkwzNy40IDM1LjdMMzYuOSAzNi4zTDM2LjMgMzYuOEwzNS44IDM3LjRMMzUuMiAzNy45TDM0LjcgMzguNUwzNC4yIDM5LjBMMzMuNyAzOS42TDIwNi4zIDM5LjZMMjA1LjggMzkuMEwyMDUuMyAzOC41TDIwNC44IDM3LjlMMjA0LjIgMzcuNEwyMDMuNyAzNi44TDIwMy4xIDM2LjNMMjAyLjYgMzUuN0wyMDIuMCAzNS4yTDIwMS40IDM0LjZMMjAwLjkgMzQuMUwyMDAuMyAzMy41TDE5OS43IDMzLjBaIiBmaWxsPSIjMTcyYjUwIi8+PHBhdGggZD0iTTM0LjAgMzkuMkwzMy41IDM5LjdMMzMuMCA0MC4zTDMyLjUgNDAuOEwzMi4wIDQxLjRMMzEuNSA0MS45TDMxLjEgNDIuNUwzMC42IDQzLjBMMzAuMSA0My41TDI5LjcgNDQuMUwyOS4yIDQ0LjZMMjguNyA0NS4yTDI4LjMgNDUuN0wyMTEuNyA0NS43TDIxMS4zIDQ1LjJMMjEwLjggNDQuNkwyMTAuMyA0NC4xTDIwOS45IDQzLjVMMjA5LjQgNDMuMEwyMDguOSA0Mi41TDIwOC41IDQxLjlMMjA4LjAgNDEuNEwyMDcuNSA0MC44TDIwNy4wIDQwLjNMMjA2LjUgMzkuN0wyMDYuMCAzOS4yWiIgZmlsbD0iIzE5MmY1NCIvPjxwYXRoIGQ9Ik0yOC42IDQ1LjNMMjguMiA0NS45TDI3LjcgNDYuNEwyNy4zIDQ3LjBMMjYuOSA0Ny41TDI2LjQgNDguMUwyNi4wIDQ4LjZMMjUuNiA0OS4yTDI1LjIgNDkuN0wyNC44IDUwLjNMMjQuNCA1MC44TDI0LjAgNTEuNEwyMy42IDUxLjlMMjE2LjQgNTEuOUwyMTYuMCA1MS40TDIxNS42IDUwLjhMMjE1LjIgNTAuM0wyMTQuOCA0OS43TDIxNC40IDQ5LjJMMjE0LjAgNDguNkwyMTMuNiA0OC4xTDIxMy4xIDQ3LjVMMjEyLjcgNDcuMEwyMTIuMyA0Ni40TDIxMS44IDQ1LjlMMjExLjQgNDUuM1oiIGZpbGw9IiMxYjMyNTgiLz48cGF0aCBkPSJNMjMuOSA1MS41TDIzLjUgNTIuMUwyMy4xIDUyLjZMMjIuNyA1My4yTDIyLjQgNTMuN0wyMi4wIDU0LjNMMjEuNiA1NC44TDIxLjMgNTUuNEwyMC45IDU1LjlMMjAuNiA1Ni41TDIwLjIgNTcuMEwxOS45IDU3LjZMMTkuNSA1OC4xTDIyMC41IDU4LjFMMjIwLjEgNTcuNkwyMTkuOCA1Ny4wTDIxOS40IDU2LjVMMjE5LjEgNTUuOUwyMTguNyA1NS40TDIxOC40IDU0LjhMMjE4LjAgNTQuM0wyMTcuNiA1My43TDIxNy4zIDUzLjJMMjE2LjkgNTIuNkwyMTYuNSA1Mi4xTDIxNi4xIDUxLjVaIiBmaWxsPSIjMWUzNTVkIi8+PHBhdGggZD0iTTE5LjggNTcuN0wxOS40IDU4LjNMMTkuMSA1OC44TDE4LjggNTkuNEwxOC40IDU5LjlMMTguMSA2MC41TDE3LjggNjEuMEwxNy41IDYxLjZMMTcuMiA2Mi4xTDE2LjkgNjIuN0wxNi42IDYzLjJMMTYuMyA2My44TDE2LjAgNjQuM0wyMjQuMCA2NC4zTDIyMy43IDYzLjhMMjIzLjQgNjMuMkwyMjMuMSA2Mi43TDIyMi44IDYyLjFMMjIyLjUgNjEuNkwyMjIuMiA2MS4wTDIyMS45IDYwLjVMMjIxLjYgNTkuOUwyMjEuMiA1OS40TDIyMC45IDU4LjhMMjIwLjYgNTguM0wyMjAuMiA1Ny43WiIgZmlsbD0iIzIwMzg2MSIvPjxwYXRoIGQ9Ik0xNi4yIDYzLjlMMTUuOSA2NC41TDE1LjYgNjUuMEwxNS4zIDY1LjZMMTUuMCA2Ni4xTDE0LjcgNjYuN0wxNC41IDY3LjJMMTQuMiA2Ny44TDEzLjkgNjguM0wxMy43IDY4LjlMMTMuNCA2OS40TDEzLjEgNzAuMEwxMi45IDcwLjVMMjI3LjEgNzAuNUwyMjYuOSA3MC4wTDIyNi42IDY5LjRMMjI2LjMgNjguOUwyMjYuMSA2OC4zTDIyNS44IDY3LjhMMjI1LjUgNjcuMkwyMjUuMyA2Ni43TDIyNS4wIDY2LjFMMjI0LjcgNjUuNkwyMjQuNCA2NS4wTDIyNC4xIDY0LjVMMjIzLjggNjMuOVoiIGZpbGw9IiMyMjNjNjUiLz48cGF0aCBkPSJNMTMuMSA3MC4xTDEyLjggNzAuN0wxMi42IDcxLjJMMTIuMyA3MS44TDEyLjEgNzIuM0wxMS44IDcyLjlMMTEuNiA3My40TDExLjQgNzQuMEwxMS4xIDc0LjVMMTAuOSA3NS4xTDEwLjcgNzUuNkwxMC40IDc2LjJMMTAuMiA3Ni43TDIyOS44IDc2LjdMMjI5LjYgNzYuMkwyMjkuMyA3NS42TDIyOS4xIDc1LjFMMjI4LjkgNzQuNUwyMjguNiA3NC4wTDIyOC40IDczLjRMMjI4LjIgNzIuOUwyMjcuOSA3Mi4zTDIyNy43IDcxLjhMMjI3LjQgNzEuMkwyMjcuMiA3MC43TDIyNi45IDcwLjFaIiBmaWxsPSIjMjUzZjZhIi8+PHBhdGggZD0iTTEwLjQgNzYuM0wxMC4yIDc2LjlMMTAuMCA3Ny40TDkuNyA3OC4wTDkuNSA3OC41TDkuMyA3OS4xTDkuMSA3OS42TDguOSA4MC4yTDguNyA4MC43TDguNSA4MS4zTDguNCA4MS44TDguMiA4Mi40TDguMCA4Mi45TDIzMi4wIDgyLjlMMjMxLjggODIuNEwyMzEuNiA4MS44TDIzMS41IDgxLjNMMjMxLjMgODAuN0wyMzEuMSA4MC4yTDIzMC45IDc5LjZMMjMwLjcgNzkuMUwyMzAuNSA3OC41TDIzMC4zIDc4LjBMMjMwLjAgNzcuNEwyMjkuOCA3Ni45TDIyOS42IDc2LjNaIiBmaWxsPSIjMjc0MjZlIi8+PHBhdGggZD0iTTguMSA4Mi41TDcuOSA4My4wTDcuOCA4My42TDcuNiA4NC4xTDcuNCA4NC43TDcuMiA4NS4yTDcuMSA4NS44TDYuOSA4Ni4zTDYuNyA4Ni45TDYuNiA4Ny40TDYuNCA4OC4wTDYuMyA4OC41TDYuMSA4OS4xTDIzMy45IDg5LjFMMjMzLjcgODguNUwyMzMuNiA4OC4wTDIzMy40IDg3LjRMMjMzLjMgODYuOUwyMzMuMSA4Ni4zTDIzMi45IDg1LjhMMjMyLjggODUuMkwyMzIuNiA4NC43TDIzMi40IDg0LjFMMjMyLjIgODMuNkwyMzIuMSA4My4wTDIzMS45IDgyLjVaIiBmaWxsPSIjMjk0NTcyIi8+PHBhdGggZD0iTTYuMiA4OC43TDYuMSA4OS4yTDUuOSA4OS44TDUuOCA5MC4zTDUuNiA5MC45TDUuNSA5MS40TDUuNCA5Mi4wTDUuMiA5Mi41TDUuMSA5My4xTDUuMCA5My42TDQuOSA5NC4yTDQuNyA5NC43TDQuNiA5NS4zTDIzNS40IDk1LjNMMjM1LjMgOTQuN0wyMzUuMSA5NC4yTDIzNS4wIDkzLjZMMjM0LjkgOTMuMUwyMzQuOCA5Mi41TDIzNC42IDkyLjBMMjM0LjUgOTEuNEwyMzQuNCA5MC45TDIzNC4yIDkwLjNMMjM0LjEgODkuOEwyMzMuOSA4OS4yTDIzMy44IDg4LjdaIiBmaWxsPSIjMmM0OTc3Ii8+PHBhdGggZD0iTTQuNyA5NC45TDQuNiA5NS40TDQuNSA5Ni4wTDQuNCA5Ni41TDQuMiA5Ny4xTDQuMSA5Ny42TDQuMCA5OC4yTDMuOSA5OC43TDMuOCA5OS4zTDMuNyA5OS44TDMuNiAxMDAuNEwzLjYgMTAwLjlMMy41IDEwMS41TDIzNi41IDEwMS41TDIzNi40IDEwMC45TDIzNi40IDEwMC40TDIzNi4zIDk5LjhMMjM2LjIgOTkuM0wyMzYuMSA5OC43TDIzNi4wIDk4LjJMMjM1LjkgOTcuNkwyMzUuOCA5Ny4xTDIzNS42IDk2LjVMMjM1LjUgOTYuMEwyMzUuNCA5NS40TDIzNS4zIDk0LjlaIiBmaWxsPSIjMmU0YzdiIi8+PHBhdGggZD0iTTMuNSAxMDEuMUwzLjQgMTAxLjZMMy40IDEwMi4yTDMuMyAxMDIuN0wzLjIgMTAzLjNMMy4xIDEwMy44TDMuMCAxMDQuNEwzLjAgMTA0LjlMMi45IDEwNS41TDIuOCAxMDYuMEwyLjggMTA2LjZMMi43IDEwNy4xTDIuNiAxMDcuN0wyMzcuNCAxMDcuN0wyMzcuMyAxMDcuMUwyMzcuMiAxMDYuNkwyMzcuMiAxMDYuMEwyMzcuMSAxMDUuNUwyMzcuMCAxMDQuOUwyMzcuMCAxMDQuNEwyMzYuOSAxMDMuOEwyMzYuOCAxMDMuM0wyMzYuNyAxMDIuN0wyMzYuNiAxMDIuMkwyMzYuNiAxMDEuNkwyMzYuNSAxMDEuMVoiIGZpbGw9IiMzMDRmN2YiLz48cGF0aCBkPSJNMi43IDEwNy4zTDIuNiAxMDcuOEwyLjYgMTA4LjRMMi41IDEwOC45TDIuNSAxMDkuNUwyLjQgMTEwLjBMMi40IDExMC42TDIuMyAxMTEuMUwyLjMgMTExLjdMMi4zIDExMi4yTDIuMiAxMTIuOEwyLjIgMTEzLjNMMi4yIDExMy45TDIzNy44IDExMy45TDIzNy44IDExMy4zTDIzNy44IDExMi44TDIzNy43IDExMi4yTDIzNy43IDExMS43TDIzNy43IDExMS4xTDIzNy42IDExMC42TDIzNy42IDExMC4wTDIzNy41IDEwOS41TDIzNy41IDEwOC45TDIzNy40IDEwOC40TDIzNy40IDEwNy44TDIzNy4zIDEwNy4zWiIgZmlsbD0iIzMzNTI4NCIvPjxwYXRoIGQ9Ik0yLjIgMTEzLjVMMi4yIDExNC4wTDIuMSAxMTQuNkwyLjEgMTE1LjFMMi4xIDExNS43TDIuMSAxMTYuMkwyLjAgMTE2LjhMMi4wIDExNy4zTDIuMCAxMTcuOUwyLjAgMTE4LjRMMi4wIDExOS4wTDIuMCAxMTkuNUwyLjAgMTIwLjFMMjM4LjAgMTIwLjFMMjM4LjAgMTE5LjVMMjM4LjAgMTE5LjBMMjM4LjAgMTE4LjRMMjM4LjAgMTE3LjlMMjM4LjAgMTE3LjNMMjM4LjAgMTE2LjhMMjM3LjkgMTE2LjJMMjM3LjkgMTE1LjdMMjM3LjkgMTE1LjFMMjM3LjkgMTE0LjZMMjM3LjggMTE0LjBMMjM3LjggMTEzLjVaIiBmaWxsPSIjNDA1OTg0Ii8+PHBhdGggZD0iTTIuMCAxMTkuN0wyLjAgMTIwLjJMMi4wIDEyMC44TDIuMCAxMjEuM0wyLjAgMTIxLjlMMi4wIDEyMi40TDIuMCAxMjMuMEwyLjEgMTIzLjVMMi4xIDEyNC4wTDIuMSAxMjQuNkwyLjEgMTI1LjFMMi4xIDEyNS43TDIuMiAxMjYuMkwyMzcuOCAxMjYuMkwyMzcuOSAxMjUuN0wyMzcuOSAxMjUuMUwyMzcuOSAxMjQuNkwyMzcuOSAxMjQuMEwyMzcuOSAxMjMuNUwyMzguMCAxMjMuMEwyMzguMCAxMjIuNEwyMzguMCAxMjEuOUwyMzguMCAxMjEuM0wyMzguMCAxMjAuOEwyMzguMCAxMjAuMkwyMzguMCAxMTkuN1oiIGZpbGw9IiM1ODYzN2YiLz48cGF0aCBkPSJNMi4xIDEyNS44TDIuMiAxMjYuNEwyLjIgMTI2LjlMMi4yIDEyNy41TDIuMyAxMjguMEwyLjMgMTI4LjZMMi40IDEyOS4xTDIuNCAxMjkuN0wyLjQgMTMwLjJMMi41IDEzMC44TDIuNSAxMzEuM0wyLjYgMTMxLjlMMi43IDEzMi40TDIzNy4zIDEzMi40TDIzNy40IDEzMS45TDIzNy41IDEzMS4zTDIzNy41IDEzMC44TDIzNy42IDEzMC4yTDIzNy42IDEyOS43TDIzNy42IDEyOS4xTDIzNy43IDEyOC42TDIzNy43IDEyOC4wTDIzNy44IDEyNy41TDIzNy44IDEyNi45TDIzNy44IDEyNi40TDIzNy45IDEyNS44WiIgZmlsbD0iIzcwNmQ3YiIvPjxwYXRoIGQ9Ik0yLjYgMTMyLjBMMi43IDEzMi42TDIuNyAxMzMuMUwyLjggMTMzLjdMMi45IDEzNC4yTDIuOSAxMzQuOEwzLjAgMTM1LjNMMy4xIDEzNS45TDMuMSAxMzYuNEwzLjIgMTM3LjBMMy4zIDEzNy41TDMuNCAxMzguMUwzLjUgMTM4LjZMMjM2LjUgMTM4LjZMMjM2LjYgMTM4LjFMMjM2LjcgMTM3LjVMMjM2LjggMTM3LjBMMjM2LjkgMTM2LjRMMjM2LjkgMTM1LjlMMjM3LjAgMTM1LjNMMjM3LjEgMTM0LjhMMjM3LjEgMTM0LjJMMjM3LjIgMTMzLjdMMjM3LjMgMTMzLjFMMjM3LjMgMTMyLjZMMjM3LjQgMTMyLjBaIiBmaWxsPSIjODg3Nzc2Ii8+PHBhdGggZD0iTTMuNCAxMzguMkwzLjUgMTM4LjhMMy42IDEzOS4zTDMuNyAxMzkuOUwzLjggMTQwLjRMMy45IDE0MS4wTDQuMCAxNDEuNUw0LjEgMTQyLjFMNC4yIDE0Mi42TDQuMyAxNDMuMkw0LjQgMTQzLjdMNC41IDE0NC4zTDQuNiAxNDQuOEwyMzUuNCAxNDQuOEwyMzUuNSAxNDQuM0wyMzUuNiAxNDMuN0wyMzUuNyAxNDMuMkwyMzUuOCAxNDIuNkwyMzUuOSAxNDIuMUwyMzYuMCAxNDEuNUwyMzYuMSAxNDEuMEwyMzYuMiAxNDAuNEwyMzYuMyAxMzkuOUwyMzYuNCAxMzkuM0wyMzYuNSAxMzguOEwyMzYuNiAxMzguMloiIGZpbGw9IiNhMTgyNzIiLz48cGF0aCBkPSJNNC42IDE0NC40TDQuNyAxNDUuMEw0LjggMTQ1LjVMNC45IDE0Ni4xTDUuMCAxNDYuNkw1LjIgMTQ3LjJMNS4zIDE0Ny43TDUuNCAxNDguM0w1LjYgMTQ4LjhMNS43IDE0OS40TDUuOSAxNDkuOUw2LjAgMTUwLjVMNi4xIDE1MS4wTDIzMy45IDE1MS4wTDIzNC4wIDE1MC41TDIzNC4xIDE0OS45TDIzNC4zIDE0OS40TDIzNC40IDE0OC44TDIzNC42IDE0OC4zTDIzNC43IDE0Ny43TDIzNC44IDE0Ny4yTDIzNS4wIDE0Ni42TDIzNS4xIDE0Ni4xTDIzNS4yIDE0NS41TDIzNS4zIDE0NS4wTDIzNS40IDE0NC40WiIgZmlsbD0iI2I5OGM2ZCIvPjxwYXRoIGQ9Ik02LjAgMTUwLjZMNi4yIDE1MS4yTDYuMyAxNTEuN0w2LjUgMTUyLjNMNi43IDE1Mi44TDYuOCAxNTMuNEw3LjAgMTUzLjlMNy4xIDE1NC41TDcuMyAxNTUuMEw3LjUgMTU1LjZMNy43IDE1Ni4xTDcuOCAxNTYuN0w4LjAgMTU3LjJMMjMyLjAgMTU3LjJMMjMyLjIgMTU2LjdMMjMyLjMgMTU2LjFMMjMyLjUgMTU1LjZMMjMyLjcgMTU1LjBMMjMyLjkgMTU0LjVMMjMzLjAgMTUzLjlMMjMzLjIgMTUzLjRMMjMzLjMgMTUyLjhMMjMzLjUgMTUyLjNMMjMzLjcgMTUxLjdMMjMzLjggMTUxLjJMMjM0LjAgMTUwLjZaIiBmaWxsPSIjZDE5NjY5Ii8+PHBhdGggZD0iTTcuOSAxNTYuOEw4LjEgMTU3LjRMOC4zIDE1Ny45TDguNCAxNTguNUw4LjYgMTU5LjBMOC44IDE1OS42TDkuMCAxNjAuMUw5LjIgMTYwLjdMOS40IDE2MS4yTDkuNiAxNjEuOEw5LjggMTYyLjNMMTAuMSAxNjIuOUwxMC4zIDE2My40TDIyOS43IDE2My40TDIyOS45IDE2Mi45TDIzMC4yIDE2Mi4zTDIzMC40IDE2MS44TDIzMC42IDE2MS4yTDIzMC44IDE2MC43TDIzMS4wIDE2MC4xTDIzMS4yIDE1OS42TDIzMS40IDE1OS4wTDIzMS42IDE1OC41TDIzMS43IDE1Ny45TDIzMS45IDE1Ny40TDIzMi4xIDE1Ni44WiIgZmlsbD0iI2U5YTA2NCIvPjxwYXRoIGQ9Ik0xMC4xIDE2My4wTDEyLjggMTY5LjJMMTUuOSAxNzUuNUwxOS40IDE4MS44TDIzLjYgMTg4LjBMMjguMyAxOTQuMkwzMy43IDIwMC41TDQwLjAgMjA2LjhMNDcuNCAyMTMuMEw1Ni4yIDIxOS4yTDY3LjEgMjI1LjVMODIuMSAyMzEuOEwxMjAuMCAyMzguMEwxMjAuMCAyMzguMEwxNTcuOSAyMzEuOEwxNzIuOSAyMjUuNUwxODMuOCAyMTkuMkwxOTIuNiAyMTMuMEwyMDAuMCAyMDYuOEwyMDYuMyAyMDAuNUwyMTEuNyAxOTQuMkwyMTYuNCAxODguMEwyMjAuNiAxODEuOEwyMjQuMSAxNzUuNUwyMjcuMiAxNjkuMkwyMjkuOSAxNjMuMFoiIGZpbGw9IiMxNDI4NGQiLz48ZyBmaWxsPSIjZmZmIj48Y2lyY2xlIGN4PSI2NSIgY3k9IjI0IiByPSIxLjgiLz48Y2lyY2xlIGN4PSIxMTYiIGN5PSIyMiIgcj0iMC43Ii8+PGNpcmNsZSBjeD0iOTkiIGN5PSIxMTYiIHI9IjAuNyIvPjxjaXJjbGUgY3g9IjIxMCIgY3k9IjEwNiIgcj0iMS4zIi8+PGNpcmNsZSBjeD0iMTgzIiBjeT0iMzQiIHI9IjEuMyIvPjxjaXJjbGUgY3g9Ijc2IiBjeT0iMTEwIiByPSIxLjMiLz48Y2lyY2xlIGN4PSIzMyIgY3k9IjgwIiByPSIxLjgiLz48Y2lyY2xlIGN4PSIxMjEiIGN5PSIzMiIgcj0iMS44Ii8+PGNpcmNsZSBjeD0iNzQiIGN5PSIxMTkiIHI9IjEuMyIvPjxjaXJjbGUgY3g9IjE2MyIgY3k9IjQ3IiByPSIwLjkiLz48Y2lyY2xlIGN4PSIxMDIiIGN5PSI4MCIgcj0iMS44Ii8+PGNpcmNsZSBjeD0iMTEwIiBjeT0iMzgiIHI9IjEuMyIvPjxjaXJjbGUgY3g9IjI1IiBjeT0iODMiIHI9IjEuMyIvPjxjaXJjbGUgY3g9IjEyNCIgY3k9Ijg1IiByPSIxLjMiLz48Y2lyY2xlIGN4PSI0NSIgY3k9Ijg4IiByPSIwLjciLz48Y2lyY2xlIGN4PSIxMDIiIGN5PSIzNSIgcj0iMS44Ii8+PGNpcmNsZSBjeD0iMTcyIiBjeT0iNDgiIHI9IjAuOSIvPjxjaXJjbGUgY3g9IjE3NiIgY3k9IjgyIiByPSIwLjkiLz48Y2lyY2xlIGN4PSI0MSIgY3k9IjExOCIgcj0iMS4zIi8+PGNpcmNsZSBjeD0iMTExIiBjeT0iMTciIHI9IjAuNyIvPjxjaXJjbGUgY3g9IjIwMyIgY3k9IjEyMCIgcj0iMS4zIi8+PGNpcmNsZSBjeD0iMjE4IiBjeT0iMTAwIiByPSIxLjgiLz48Y2lyY2xlIGN4PSIxOTYiIGN5PSIxMTAiIHI9IjAuNyIvPjxjaXJjbGUgY3g9IjEwOCIgY3k9IjI3IiByPSIxLjgiLz48Y2lyY2xlIGN4PSIxNDEiIGN5PSIzMCIgcj0iMC43Ii8+PGNpcmNsZSBjeD0iOTIiIGN5PSIxMDMiIHI9IjEuMyIvPjxjaXJjbGUgY3g9IjEzNSIgY3k9IjYyIiByPSIwLjkiLz48Y2lyY2xlIGN4PSIxMDQiIGN5PSIzNSIgcj0iMC43Ii8+PGNpcmNsZSBjeD0iMjgiIGN5PSI5NSIgcj0iMC45Ii8+PGNpcmNsZSBjeD0iMTQyIiBjeT0iNzQiIHI9IjAuOSIvPjxjaXJjbGUgY3g9IjgzIiBjeT0iMTYiIHI9IjEuMyIvPjxjaXJjbGUgY3g9IjE3NyIgY3k9IjU4IiByPSIwLjkiLz48Y2lyY2xlIGN4PSIxMTUiIGN5PSIzOSIgcj0iMS44Ii8+PGNpcmNsZSBjeD0iMTE4IiBjeT0iMzciIHI9IjEuOCIvPjxjaXJjbGUgY3g9IjY3IiBjeT0iMTEyIiByPSIwLjkiLz48Y2lyY2xlIGN4PSIxMjAiIGN5PSIxNiIgcj0iMS4zIi8+PGNpcmNsZSBjeD0iMTc3IiBjeT0iNTkiIHI9IjEuMyIvPjxjaXJjbGUgY3g9IjIxMCIgY3k9Ijc2IiByPSIxLjgiLz48Y2lyY2xlIGN4PSIyMTciIGN5PSI4NiIgcj0iMC43Ii8+PGNpcmNsZSBjeD0iMTE5IiBjeT0iMjIiIHI9IjAuOSIvPjxjaXJjbGUgY3g9IjIxMCIgY3k9Ijc3IiByPSIwLjkiLz48Y2lyY2xlIGN4PSI4NiIgY3k9Ijg2IiByPSIxLjMiLz48Y2lyY2xlIGN4PSIxODYiIGN5PSI3MiIgcj0iMS4zIi8+PGNpcmNsZSBjeD0iMTE5IiBjeT0iMTA5IiByPSIxLjMiLz48Y2lyY2xlIGN4PSIyMTciIGN5PSI4OCIgcj0iMC43Ii8+PGNpcmNsZSBjeD0iOTgiIGN5PSI4MiIgcj0iMS4zIi8+PGNpcmNsZSBjeD0iMTU1IiBjeT0iMTkiIHI9IjAuOSIvPjxjaXJjbGUgY3g9IjE1OSIgY3k9IjY0IiByPSIxLjgiLz48Y2lyY2xlIGN4PSIxNzIiIGN5PSIxMTciIHI9IjAuOSIvPjxjaXJjbGUgY3g9IjE4MyIgY3k9IjM2IiByPSIwLjkiLz48Y2lyY2xlIGN4PSIxOCIgY3k9IjExMSIgcj0iMC43Ii8+PGNpcmNsZSBjeD0iOTgiIGN5PSI5OSIgcj0iMS44Ii8+PGNpcmNsZSBjeD0iMTk5IiBjeT0iNzQiIHI9IjAuOSIvPjxjaXJjbGUgY3g9IjQ5IiBjeT0iODEiIHI9IjEuOCIvPjxjaXJjbGUgY3g9IjIwNyIgY3k9IjYyIiByPSIwLjciLz48L2c+PHBhdGggZD0iTTYyIDM5QTE3IDE3IDAgMSAwIDg2IDYyQTE1IDE1IDAgMCAxIDYyIDM5WiIgZmlsbD0iI2ZiZWVjMSIvPjxwYXRoIGQ9Ik0xNjUgNzlMMjE5LjEgNTZMMjIxLjYgNjBMMjIzLjkgNjRMMjI1LjkgNjhMMjI3LjggNzJMMjI5LjUgNzZMMjMxLjAgODBMMjMyLjQgODRMMjMzLjYgODhMMjM0LjYgOTJMMjM1LjUgOTZMMjM2LjMgMTAwWiIgZmlsbD0iI2ZiZWVjMSIgb3BhY2l0eT0iMC4zNSIvPjxwYXRoIGQ9Ik0xNDAgMTcwTDE0NiA4NkgxNjRMMTcwIDE3MFoiIGZpbGw9IiNmNGYxZWEiLz48cGF0aCBkPSJNMTQzLjYgMTIwSDE2Ni40TDE2OCAxNDJIMTQyWiIgZmlsbD0iI2MwMzkyYiIvPjxyZWN0IHg9IjE0NCIgeT0iNzIiIHdpZHRoPSIyMiIgaGVpZ2h0PSIxNSIgZmlsbD0iI2ZiZWVjMSIvPjxwYXRoIGQ9Ik0xNDEgNzNMMTU1IDU4TDE2OSA3M1oiIGZpbGw9IiNjMDM5MmIiLz48cGF0aCBkPSJNOTIgMjM0LjZMOTUgMjMwLjBMOTggMjI0LjFMMTAxIDIxOC4yTDEwNCAyMTIuNEwxMDcgMjA2LjhMMTEwIDIwMS40TDExMyAxOTYuMkwxMTYgMTkxLjNMMTE5IDE4Ni42TDEyMiAxODIuM0wxMjUgMTc4LjNMMTI4IDE3NC42TDEzMSAxNzEuNEwxMzQgMTY4LjZMMTM3IDE2Ni4xTDE0MCAxNjQuMkwxNDMgMTYyLjdMMTQ2IDE2MS43TDE0OSAxNjEuMUwxNTIgMTYxLjBMMTU1IDE2MS40TDE1OCAxNjIuM0wxNjEgMTYzLjZMMTY0IDE2NS40TDE2NyAxNjcuN0wxNzAgMTcwLjRMMTczIDE3My41TDE3NiAxNzcuMEwxNzkgMTgwLjlMMTgyIDE4NS4xTDE4NSAxODkuN0wxODggMTk0LjVMMTkxIDE5OS43TDE5NCAyMDUuMEwxOTcgMjA5LjRMMjAwIDIwNi43TDIwMyAyMDMuOUwyMDMgMjAzLjlMMjAwIDIwNi43TDE5NyAyMDkuNEwxOTQgMjExLjlMMTkxIDIxNC4yTDE4OCAyMTYuNEwxODUgMjE4LjVMMTgyIDIyMC40TDE3OSAyMjIuMkwxNzYgMjIzLjlMMTczIDIyNS40TDE3MCAyMjYuOUwxNjcgMjI4LjJMMTY0IDIyOS41TDE2MSAyMzAuNkwxNTggMjMxLjdMMTU1IDIzMi43TDE1MiAyMzMuNkwxNDkgMjM0LjRMMTQ2IDIzNS4xTDE0MyAyMzUuN0wxNDAgMjM2LjNMMTM3IDIzNi44TDEzNCAyMzcuMkwxMzEgMjM3LjVMMTI4IDIzNy43TDEyNSAyMzcuOUwxMjIgMjM4LjBMMTE5IDIzOC4wTDExNiAyMzcuOUwxMTMgMjM3LjhMMTEwIDIzNy42TDEwNyAyMzcuM0wxMDQgMjM2LjlMMTAxIDIzNi41TDk4IDIzNS45TDk1IDIzNS4zTDkyIDIzNC42WiIgZmlsbD0iIzBhMTQyOCIvPjxwYXRoIGQ9Ik0zMCAxODdIODJMNzMgMTk5SDQwWiIgZmlsbD0iIzBhMTQyOCIvPjxwYXRoIGQ9Ik01NSAxODVWMTQ2TDc5IDE4Mkg1NVoiIGZpbGw9IiNlOGUyZDQiLz48ZyBzdHJva2U9IiNlNTlhNWMiIHN0cm9rZS13aWR0aD0iMS41IiBvcGFjaXR5PSIwLjYiPjxwYXRoIGQ9Ik0yNCAxNzZINjAiLz48cGF0aCBkPSJNODQgMTgzSDEwMiIvPjxwYXRoIGQ9Ik01MCAyMTJIOTYiLz48cGF0aCBkPSJNNzAgMjI0SDExMiIvPjwvZz48L3N2Zz4=" width="240" height="240" alt="A lighthouse on a rock at night, with a crescent moon and a small sailing boat"&gt;The last bus sets you down at the end of the lane, where the street lamps stop. From there the path is a strip of pale gravel, and the light passes over it every nine seconds. You learn to walk by it. You take six steps, wait in the dark, and take six more. By the time you reach the door you are breathing in time with the lamp, and you have stopped looking at your phone. The keeper takes your coat and says that everyone arrives like that. Inside it smells of paint and coffee. The stairs go round the wall, and in every third window there is a chart of the bay with somebody’s careful pencil marks: a rock that moved, a buoy that did not come back after the storm, the place where the porpoises turn round in May. Nobody rubs them out. When a chart is full, the keepers pin a new one over it, so that the wall is by now a finger thick with weather. At the top there is a bench, and room on it for four people who do not mind each other’s elbows.&lt;/p&gt;
+&lt;div class="columns"&gt;
+&lt;h2 class="top"&gt;What the light is for&lt;/h2&gt;
+&lt;p&gt;No ship needs it now, says the keeper, and then thinks about it. The big ones have their screens. The small ones have a telephone in a plastic bag. But twice last winter the screens went dark, and both times somebody came in along the beam as their grandparents did.&lt;/p&gt;
+&lt;h2 class="top next"&gt;The hour before five&lt;/h2&gt;
+&lt;p&gt;The harbour is never quite still. At three a fox walks the whole length of the quay. At four the baker’s window lights up, and the gulls know it. Just before five there is an hour when the sea and the sky are one colour, and the lamp seems to turn for nobody at all.&lt;/p&gt;
+&lt;p&gt;Then a line of orange opens under the clouds, the keeper reaches for a switch, and it is only a tower again.&lt;/p&gt;
+&lt;/div&gt;
+&lt;h2&gt;If you go&lt;/h2&gt;
+&lt;div class="side"&gt;&lt;p class="t"&gt;The next open night&lt;/p&gt;&lt;p&gt;&lt;b&gt;When:&lt;/b&gt; the first Saturday in May, from sunset&lt;/p&gt;&lt;p&gt;&lt;b&gt;Steps:&lt;/b&gt; 142, and no lift&lt;/p&gt;&lt;p&gt;&lt;b&gt;Bring:&lt;/b&gt; a warm coat and a small torch&lt;/p&gt;&lt;/div&gt;
+&lt;p class="go"&gt;There is no need to book, but the bench at the top holds four, so people take turns. Children are welcome as long as they can manage the stairs alone. The keepers sell coffee and very good ginger biscuits, and the money goes into paint. The tower takes forty tins of white every spring, and it always needs one more.&lt;/p&gt;
+&lt;h2 class="inside"&gt;Inside the tower&lt;/h2&gt;
+&lt;p class="stop"&gt;&lt;img class="tower" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMTAgNTIwIiB3aWR0aD0iMjEwIiBoZWlnaHQ9IjUyMCI+PHBhdGggZD0iTTAgNTA1SDIxMFY1MjBIMFoiIGZpbGw9IiMzYjRhNjMiLz48cGF0aCBkPSJNNzAgMTQwTDM4IDUwNUgxNzJMMTQwIDE0MFoiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzE0Mjg0ZCIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTY1LjYgMTkwTDYwLjMgMjUwSDE0OS43TDE0NC40IDE5MFpNNTUgMzEwTDQ5LjggMzcwSDE2MC4yTDE1NSAzMTBaTTQ0LjUgNDMwTDM4IDUwNUgxNzJMMTY1LjUgNDMwWiIgZmlsbD0iI2MwMzkyYiIvPjxwYXRoIGQ9Ik04NCAxNTBMNjAgNTAwSDE1MEwxMjYgMTUwWiIgZmlsbD0iI2YzZTNjMyIvPjxwYXRoIGQ9Ik04NyA0NzBMMTIyIDQ1M00xMjIgNDUzTDg3IDQzNiIgc3Ryb2tlPSIjYzlhNDZhIiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9Im5vbmUiLz48cGF0aCBkPSJNODcgNDM2TDEyMiA0MTlNMTIyIDQxOUw4NyA0MDIiIHN0cm9rZT0iI2M5YTQ2YSIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIi8+PHBhdGggZD0iTTg3IDQwMkwxMjIgMzg1TTEyMiAzODVMODcgMzY4IiBzdHJva2U9IiNjOWE0NmEiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0ibm9uZSIvPjxwYXRoIGQ9Ik04NyAzNjhMMTIyIDM1MU0xMjIgMzUxTDg3IDMzNCIgc3Ryb2tlPSIjYzlhNDZhIiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9Im5vbmUiLz48cGF0aCBkPSJNODcgMzM0TDEyMiAzMTdNMTIyIDMxN0w4NyAzMDAiIHN0cm9rZT0iI2M5YTQ2YSIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIi8+PHBhdGggZD0iTTg3IDMwMEwxMjIgMjgzTTEyMiAyODNMODcgMjY2IiBzdHJva2U9IiNjOWE0NmEiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0ibm9uZSIvPjxwYXRoIGQ9Ik04NyAyNjZMMTIyIDI0OU0xMjIgMjQ5TDg3IDIzMiIgc3Ryb2tlPSIjYzlhNDZhIiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9Im5vbmUiLz48cGF0aCBkPSJNODcgMjMyTDEyMiAyMTVNMTIyIDIxNUw4NyAxOTgiIHN0cm9rZT0iI2M5YTQ2YSIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIi8+PHBhdGggZD0iTTg3IDE5OEwxMjIgMTgxTTEyMiAxODFMODcgMTY0IiBzdHJva2U9IiNjOWE0NmEiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0ibm9uZSIvPjxwYXRoIGQ9Ik01OCAxMjhIMTUyVjE0MEg1OFoiIGZpbGw9IiMxNDI4NGQiLz48cGF0aCBkPSJNNjIgMTA0VjEyOE04MCAxMDRWMTI4TTEzMCAxMDRWMTI4TTE0OCAxMDRWMTI4TTU4IDEwNEgxNTIiIHN0cm9rZT0iIzE0Mjg0ZCIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIi8+PHBhdGggZD0iTTc2IDYySDEzNFYxMjhINzZaIiBmaWxsPSIjZmJkMzhkIiBzdHJva2U9IiMxNDI4NGQiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0xMDUgNjJWMTI4IiBzdHJva2U9IiMxNDI4NGQiIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9IjEwNSIgY3k9Ijk2IiByPSIxMiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjYzAzOTJiIiBzdHJva2Utd2lkdGg9IjQiLz48cGF0aCBkPSJNNjggNjJMMTA1IDI0TDE0MiA2MloiIGZpbGw9IiNjMDM5MmIiLz48cGF0aCBkPSJNMTA1IDI0VjYiIHN0cm9rZT0iIzE0Mjg0ZCIgc3Ryb2tlLXdpZHRoPSI0Ii8+PHBhdGggZD0iTTkyIDUwNVY0NzRIMTE4VjUwNVoiIGZpbGw9IiMxNDI4NGQiLz48L3N2Zz4=" width="178" height="441" alt="The tower cut open: the lamp at the top, the stairs that turn below it, and the door at the bottom"&gt;The tower looks solid from the harbour. Cut it open and it is mostly stairs, with a small room wherever somebody once needed to sit down. This is what you pass on the way, from the top to the door.&lt;/p&gt;
+&lt;p class="stop"&gt;&lt;b&gt;The lamp.&lt;/b&gt; It is no bigger than a fist. The glass around it is as tall as a child, and it is the glass that turns, on a ring so well balanced that one finger can move it. The keepers wipe it every morning with a cloth that is used for nothing else.&lt;/p&gt;
+&lt;p class="stop"&gt;&lt;b&gt;The watch room.&lt;/b&gt; One chair, one stove and one window to the west. The log lies open on the table. Most nights it has a single line, and the line says that nothing happened, in a hand that is proud of it.&lt;/p&gt;
+&lt;p class="stop"&gt;&lt;b&gt;The wall of charts.&lt;/b&gt; Here the stairs are at their narrowest, and people going up have to wait for people coming down. Everyone reads the pencil marks while they wait, so everyone comes out knowing the name of at least one rock.&lt;/p&gt;
+&lt;p class="stop"&gt;&lt;b&gt;The paint store.&lt;/b&gt; Forty tins of white and four of red. The tower is painted from the top, by two people on a plank, and the job takes as long as the good weather does.&lt;/p&gt;
+&lt;p class="stop"&gt;&lt;b&gt;The door.&lt;/b&gt; It is made of oak and opens outward, against the wind. There is a hook beside it for every visitor on an open night, and a bell that nobody has ever had to ring.&lt;/p&gt;
+&lt;p class="quote"&gt;“People ask if it is lonely. You can see eleven villages from up here, and every one of them can see you.”&lt;/p&gt;
+&lt;div class="year"&gt;
+&lt;h2 class="top"&gt;In winter&lt;/h2&gt;
+&lt;p&gt;The lamp is lit by four in the afternoon. Salt dries on the windows and has to be washed off with warm water, twice a day when it blows.&lt;/p&gt;
+&lt;h2 class="top next"&gt;In spring&lt;/h2&gt;
+&lt;p&gt;The plank goes up and the first tin is opened. Swallows come back to the same beam above the door, and for a month the keepers use the window.&lt;/p&gt;
+&lt;h2 class="top next"&gt;In summer&lt;/h2&gt;
+&lt;p&gt;It hardly gets dark. The lamp turns for five hours, and children on the beach stay up to count the seconds between one flash and the next.&lt;/p&gt;
+&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre></details></section><section class="sample" id="commentary"><div>
+<h2>משנה עם שני פירושים</h2><p>הפירושים מסודרים סביב המשנה, וכל פירוש מקבל מקום לפי אורכו. אחרי המרה ל־Word הם מופיעים כהערות שוליים רגילות.</p>
+<p class="quiet">3 עמודים · 607 KB</p>
+<p class="tags" dir="ltr"><a href="../../1/core/">core</a> <a href="../../1/layout/">layout</a> <a href="../../1/scholarly/">scholarly</a></p>
+<p class="do"><a class="main" href="../../examples/commentary.page.html">פתיחת הדוגמה</a><a href="../../examples/commentary.page.html" download>הורדת HTML</a></p>
+<p class="do"><a href="../../check/?example=commentary">בדיקת הקובץ</a><a href="../try/?example=commentary">המרה ל־Word</a></p>
+</div><iframe class="demo" src="../../examples/commentary.page.html" data-width="643" data-height="908" title="משנה עם שני פירושים" sandbox="allow-scripts allow-popups" loading="lazy"></iframe>
+<details><summary>הצגת קוד המקור</summary>
+<p>הקוד מוצג כאן בלי הגופנים ובלי מציג PageHTML. הכפתור ״העתקת הקובץ המלא״ מעתיק גם אותם.</p>
+<button class="copy" type="button" data-example="commentary">העתקת הקובץ המלא</button>
+<pre tabindex="0"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="he" dir="rtl"&gt;
+&lt;head&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;meta name="pagehtml" content="1"&gt;
+&lt;title&gt;פרק ראשון מאבות, עם שני פירושים&lt;/title&gt;
+&lt;style&gt;
+/* Embedded font data omitted. */
+html { font-kerning: none; line-height: 1.2; tab-size: 36pt; }
+img { max-width: 100%; }
+@page { size: 170mm 240mm; margin: 24mm 17mm 18mm; --pagehtml-note-areas: around(bartenura yomtov), sources; --pagehtml-page-border: 6mm 0.75pt solid #6b6257; @footnote { column-gap: 5mm; } @top-center { content: string(chapter) " · אבות"; font-family: "Text"; font-size: 11pt; } @bottom-center { content: counter(page, hebrew); font-family: "Text"; font-size: 10.5pt; } }
+body { font-family: "Text"; font-size: 17.5pt; line-height: 27pt; margin: 0; text-align: justify; }
+p { margin: 0; }
+h1 { font-size: 21pt; line-height: 27pt; text-align: center; margin: 0 0 9pt; string-set: chapter content(text); }
+.text { margin-bottom: 6pt; }
+a[role="doc-noteref"] { color: inherit; text-decoration: none; }
+aside[role="doc-footnote"] { font-size: 11pt; line-height: 15.5pt; }
+.bartenura { --pagehtml-note-area: bartenura; font-family: "Rashi", "Text"; }
+.bartenura b, .yomtov b { font-family: "Text"; }
+.yomtov { --pagehtml-note-area: yomtov; font-family: "Rashi", "Text"; }
+.sources { --pagehtml-note-area: sources; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;פרק ראשון&lt;/h1&gt;
+&lt;p class="text"&gt;&lt;b&gt;יהושע&lt;/b&gt; בן פרחיה ונתאי הארבלי קבלו מהם. יהושע בן פרחיה אומר. עשה לך רב.&lt;a role="doc-noteref" href="#n1"&gt;​&lt;/a&gt; וקנה לך חבר.&lt;a role="doc-noteref" href="#n2"&gt;​&lt;/a&gt; והוי דן את כל האדם לכף זכות:&lt;a role="doc-noteref" href="#n3"&gt;​&lt;/a&gt;&lt;a role="doc-noteref" href="#n9"&gt;​&lt;/a&gt;&lt;/p&gt;
+&lt;aside role="doc-footnote" class="bartenura" id="n1"&gt;&lt;p&gt;&lt;b&gt;עשה לך רב.&lt;/b&gt; רמב״ם פירש, אע״פ שאינו ראוי להיות לך רב, עשה אותו רב עליך ולא תלמוד בינך לבין עצמך. ואני שמעתי, עשה לך רב, שיקבל לו רב אחד שילמוד ממנו תמיד, ולא ילמוד היום מאחד ולמחר מן האחר.&lt;/p&gt;&lt;/aside&gt;
+&lt;aside role="doc-footnote" class="bartenura" id="n2"&gt;&lt;p&gt;&lt;b&gt;וקנה לך חבר.&lt;/b&gt; ואפילו אתה צריך לקנותו בדמים יקרים ולפזר עליו ממון כדי שתקנה אהבתו. אבל ברב לא שייך לומר קנה לך רב, שהרב צריך ללמד בחנם.&lt;/p&gt;&lt;/aside&gt;
+&lt;aside role="doc-footnote" class="bartenura" id="n3"&gt;&lt;p&gt;&lt;b&gt;והוי דן את כל האדם לכף זכות.&lt;/b&gt; כשהדבר בכף מאזנים ואין לו הכרע לכאן ולכאן. כגון אדם שאין אנו יודעים ממעשיו אם צדיק אם רשע ועשה מעשה שאפשר לדונו לזכות ואפשר לדונו לחובה, מדת חסידות היא לדונו לכף זכות.&lt;/p&gt;&lt;/aside&gt;
+&lt;aside role="doc-footnote" class="sources" id="n9"&gt;&lt;p&gt;הביאור הראשון: ר׳ עובדיה מברטנורא. השני: תוספות יום טוב. שניהם בקיצור.&lt;/p&gt;&lt;/aside&gt;
+&lt;p class="text"&gt;&lt;b&gt;נתאי&lt;/b&gt; הארבלי אומר הרחק משכן רע.&lt;a role="doc-noteref" href="#n4"&gt;​&lt;/a&gt;&lt;a role="doc-noteref" href="#n7"&gt;​&lt;/a&gt; ואל תתחבר לרשע.&lt;a role="doc-noteref" href="#n5"&gt;​&lt;/a&gt; ואל תתיאש מן הפורענות:&lt;a role="doc-noteref" href="#n6"&gt;​&lt;/a&gt;&lt;a role="doc-noteref" href="#n8"&gt;​&lt;/a&gt;&lt;/p&gt;
+&lt;aside role="doc-footnote" class="bartenura" id="n4"&gt;&lt;p&gt;&lt;b&gt;הרחק משכן רע.&lt;/b&gt; שלא תלמוד ממעשיו. ועוד, שלא תלקה עמו במפלתו, דאוי לרשע ואוי לשכנו.&lt;/p&gt;&lt;/aside&gt;
+&lt;aside role="doc-footnote" class="yomtov" id="n7"&gt;&lt;p&gt;&lt;b&gt;הרחק משכן רע ואל תתחבר לרשע.&lt;/b&gt; שכנו שאדם קרוב לו אמר בו לשון הרחקה וברשע שאינו שכנו לא הוצרך לומר הרחק שאינו קרוב. רק הזהיר שלא יתחבר לו. ואמר על השכן רע ועל שאינו שכן רשע ואם שניהם רשעים. לפי ששכונת הרשע היא רעה לשכנו. וקרבתו היזק גדול. אבל הרשע שאינו קרוב לאדם אין רשעו גורם לאדם שום רע. אף שהוא רשע לשמים אא״כ הוא מתחבר אליו. כך כתב במדרש שמואל בשם החסיד הר״ר יוסף ן׳ שושן.&lt;/p&gt;&lt;/aside&gt;
+&lt;aside role="doc-footnote" class="bartenura" id="n5"&gt;&lt;p&gt;&lt;b&gt;ואל תתחבר לרשע.&lt;/b&gt; שכך אמרו חכמים, כל המתדבק לרשעים אף על פי שאינו עושה כמעשיהם נוטל שכר כיוצא בהם. למה הדבר דומה, לנכנס לביתו של בורסי, אע״פ שלא לקח ממנו כלום מ״מ ריח רע קלט והוציא עמו.&lt;/p&gt;&lt;/aside&gt;
+&lt;aside role="doc-footnote" class="bartenura" id="n6"&gt;&lt;p&gt;&lt;b&gt;ואל תתיאש מן הפורענות.&lt;/b&gt; שלא תאמר רשע זה מעשיו מצליחין אלך ואדבק עמו הואיל והשעה משחקת לו, לכך אמר ואל תתיאש מן הפורענות, כלומר דע שמהרה תבא עליו פורענות כי פתאום יבוא אידו.&lt;/p&gt;&lt;/aside&gt;
+&lt;aside role="doc-footnote" class="yomtov" id="n8"&gt;&lt;p&gt;&lt;b&gt;ואל תתייאש מן הפורענות.&lt;/b&gt; ולא אמר שידאג מן הפורענות כי דבר זה מדה מגונה מי שהוא דואג מן הפורענות אבל אל יתייאש מן הפורענות. כאשר עשה המן שהיה בוטח בגודל עשרו וכהרף עין נהפך עליו הצלחתו וזהו לשון ואל תתייאש. דרך חיים.&lt;/p&gt;&lt;/aside&gt;
+&lt;p class="text"&gt;&lt;b&gt;יהודה&lt;/b&gt; בן טבאי ושמעון בן שטח קבלו מהם. יהודה בן טבאי אומר. אל תעש עצמך כעורכי הדיינין.&lt;a role="doc-noteref" href="#n10"&gt;​&lt;/a&gt; וכשיהיו בעלי דינין עומדים לפניך יהיו בעיניך כרשעים.&lt;a role="doc-noteref" href="#n11"&gt;​&lt;/a&gt;&lt;a role="doc-noteref" href="#n12"&gt;​&lt;/a&gt; וכשנפטרים מלפניך יהיו בעיניך כזכאין, כשקבלו עליהם את הדין:&lt;a role="doc-noteref" href="#n13"&gt;​&lt;/a&gt;&lt;/p&gt;
+&lt;aside role="doc-footnote" class="bartenura" id="n10"&gt;&lt;p&gt;&lt;b&gt;אל תעש עצמך כעורכי הדיינין.&lt;/b&gt; כאותן אנשים שעורכים ומסדרים טענות בעלי הדין לפני הדיינים. שאסור לאדם לגלות דינו לאחד מבעלי הדין ולומר לו עשה כך בשביל שתזכה בדינך, ואף על פי שיודע שהדין עמו.&lt;/p&gt;&lt;/aside&gt;
+&lt;aside role="doc-footnote" class="bartenura" id="n11"&gt;&lt;p&gt;&lt;b&gt;יהיו בעיניך כרשעים.&lt;/b&gt; שלא יטה לבך לאחד מהם לומר איש פלוני חשוב הוא ולא יטעון טענת שקר. שאם אתה אומר כן, אין אתה רואה לו חובה.&lt;/p&gt;&lt;/aside&gt;
+&lt;aside role="doc-footnote" class="yomtov" id="n12"&gt;&lt;p&gt;&lt;b&gt;יהיו בעיניך כרשעים.&lt;/b&gt; אבל שניהם כצדיקים לא שא״כ לא יחפש בטענותיהם וידין כל אחד לכף זכות ולא ירד לאמיתת הדין. אבל כששניהם בעיניו כרשעים יחפש בטענותיהם של כל אחד וברמאות של כל אחד ובשביל כך ירד לאמתת הדין.&lt;/p&gt;&lt;/aside&gt;
+&lt;aside role="doc-footnote" class="bartenura" id="n13"&gt;&lt;p&gt;&lt;b&gt;כשקבלו עליהם את הדין.&lt;/b&gt; שלא תחשוד החייב לומר גזלן היה זה, אלא תאמר שמא טועה היה ולא נתכוון לגזול. אי נמי, נתחייב אחד מהם שבועה ונשבע, לא תאמר לשקר נשבע.&lt;/p&gt;&lt;/aside&gt;
+&lt;p class="text"&gt;&lt;b&gt;שמעון&lt;/b&gt; בן שטח אומר. הוי מרבה לחקור את העדים. והוי זהיר בדבריך, שמא מתוכם ילמדו לשקר:&lt;a role="doc-noteref" href="#n14"&gt;​&lt;/a&gt;&lt;/p&gt;
+&lt;aside role="doc-footnote" class="bartenura" id="n14"&gt;&lt;p&gt;&lt;b&gt;והוי זהיר בדבריך.&lt;/b&gt; שלא יאמר הדיין שמא כך וכך היה מעשה, או אם היה הדבר כך היה פלוני זכאי, ומתוך דברים הללו לומד בעל הדין או העדים לומר דבר שלא היה.&lt;/p&gt;&lt;/aside&gt;
+&lt;p class="text"&gt;&lt;b&gt;שמעיה&lt;/b&gt; ואבטליון קבלו מהם. שמעיה אומר. אהוב את המלאכה.&lt;a role="doc-noteref" href="#n15"&gt;​&lt;/a&gt;&lt;a role="doc-noteref" href="#n16"&gt;​&lt;/a&gt; ושנא את הרבנות.&lt;a role="doc-noteref" href="#n17"&gt;​&lt;/a&gt;&lt;a role="doc-noteref" href="#n18"&gt;​&lt;/a&gt; ואל תתודע לרשות:&lt;a role="doc-noteref" href="#n19"&gt;​&lt;/a&gt;&lt;/p&gt;
+&lt;aside role="doc-footnote" class="bartenura" id="n15"&gt;&lt;p&gt;&lt;b&gt;אהוב את המלאכה.&lt;/b&gt; אפילו יש לו במה להתפרנס, חייב לעסוק במלאכה. שהבטלה מביאה לידי שעמום.&lt;/p&gt;&lt;/aside&gt;
+&lt;aside role="doc-footnote" class="yomtov" id="n16"&gt;&lt;p&gt;&lt;b&gt;אהוב את המלאכה.&lt;/b&gt; כתב הר״ב אפילו יש לו במה להתפרנס וכו׳ דהשתא אינו עושה המלאכה מפני שכרה אלא לאהבתה בעצמה. והיינו אהוב. דקאמר. ולא אמר עשה מלאכה.&lt;/p&gt;&lt;/aside&gt;
+&lt;aside role="doc-footnote" class="bartenura" id="n17"&gt;&lt;p&gt;&lt;b&gt;ושנא את הרבנות.&lt;/b&gt; ולא תאמר אדם גדול אני וגנאי לי לעסוק במלאכה. פירוש אחר, ושנא את הרבנות, התרחק מלנהוג שררה על צבור, שהרבנות מקברת את בעליה.&lt;/p&gt;&lt;/aside&gt;
+&lt;aside role="doc-footnote" class="yomtov" id="n18"&gt;&lt;p&gt;&lt;b&gt;ושנא את הרבנות.&lt;/b&gt; פירש הר״ב בפי׳ אחר שהרבנות מקברת את בעליה. כדאמר מר מפני מה מת יוסף קודם אחיו מפני שנהג עצמו ברבנות. רש״י.&lt;/p&gt;&lt;/aside&gt;
+&lt;aside role="doc-footnote" class="bartenura" id="n19"&gt;&lt;p&gt;&lt;b&gt;ואל תתודע לרשות.&lt;/b&gt; כדי ליטול רבנות על ידיה. לרשות, השררה קרויה רשות, מפני שהרשות בידה לעשות כרצונה.&lt;/p&gt;&lt;/aside&gt;
+&lt;p class="text"&gt;&lt;b&gt;אבטליון&lt;/b&gt; אומר. חכמים הזהרו בדבריכם, שמא תחובו חובת גלות ותגלו למקום מים הרעים, וישתו התלמידים הבאים אחריכם וימותו, ונמצא שם שמים מתחלל:&lt;a role="doc-noteref" href="#n20"&gt;​&lt;/a&gt;&lt;a role="doc-noteref" href="#n21"&gt;​&lt;/a&gt;&lt;/p&gt;
+&lt;aside role="doc-footnote" class="bartenura" id="n20"&gt;&lt;p&gt;&lt;b&gt;הזהרו בדבריכם.&lt;/b&gt; שלא תניחו מקום למינים לטעות בדבריכם.&lt;/p&gt;&lt;/aside&gt;
+&lt;aside role="doc-footnote" class="yomtov" id="n21"&gt;&lt;p&gt;&lt;b&gt;חכמים הזהרו בדבריכם.&lt;/b&gt; מה שהזהיר לחכמים אין הכונה שאין שאר בני אדם מוזהרים בכך אלא שאם יפול ספק בדבריהם של חכמים יבואו השומעים לכלל טעות משא״כ בדברי הדיוט שאין משגיחין על דבריו. לכן הזהיר יותר לחכמים.&lt;/p&gt;&lt;/aside&gt;
+&lt;p class="text"&gt;&lt;b&gt;הלל&lt;/b&gt; ושמאי קבלו מהם. הלל אומר. הוי מתלמידיו של אהרן, אוהב שלום ורודף שלום,&lt;a role="doc-noteref" href="#n22"&gt;​&lt;/a&gt;&lt;a role="doc-noteref" href="#n23"&gt;​&lt;/a&gt; אוהב את הבריות ומקרבן לתורה:&lt;a role="doc-noteref" href="#n24"&gt;​&lt;/a&gt;&lt;/p&gt;
+&lt;aside role="doc-footnote" class="bartenura" id="n22"&gt;&lt;p&gt;&lt;b&gt;הוי מתלמידיו של אהרן אוהב שלום ורודף שלום.&lt;/b&gt; פירשו באבות דרבי נתן, כיצד היה אהרן אוהב שלום, כשהיה רואה שני בני אדם מתקוטטים היה הולך לכל אחד מהם שלא מדעת חברו, ואומר לו ראה חברך איך הוא מתחרט ומכה את עצמו על שחטא לך, והוא אמר לי שאבוא אליך שתמחל לו, ומתוך כך כשהיו פוגעים זה בזה היו מנשקים זה את זה.&lt;/p&gt;&lt;/aside&gt;
+&lt;aside role="doc-footnote" class="yomtov" id="n23"&gt;&lt;p&gt;&lt;b&gt;ורודף שלום.&lt;/b&gt; כענין שנאמר בקש שלום ורדפהו.&lt;/p&gt;&lt;/aside&gt;
+&lt;aside role="doc-footnote" class="yomtov" id="n24"&gt;&lt;p&gt;&lt;b&gt;אוהב את הבריות.&lt;/b&gt; לפי שהם בריותיו של הקב״ה לפיכך ראוי שתאהבם וגם שתהיה האהבה מזה הפנים ולא מפנים אחרים כגון מפני הנאה המגיע לך מהם. וקרוב לזה פירש במדרש שמואל.&lt;/p&gt;&lt;/aside&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre></details></section><section class="sample" id="article"><div>
+<h2>מאמר מדעי</h2><p>שני טורים עם משוואות, איורים וטבלאות. הערות השוליים של שני הטורים מופיעות יחד בתחתית העמוד.</p>
+<p class="quiet">שני עמודים · 1391 KB</p>
+<p class="tags" dir="ltr"><a href="../../1/core/">core</a> <a href="../../1/layout/">layout</a> <a href="../../1/graphics/">graphics</a></p>
+<p class="do"><a class="main" href="../../examples/article.page.html">פתיחת הדוגמה</a><a href="../../examples/article.page.html" download>הורדת HTML</a></p>
+<p class="do"><a href="../../check/?example=article">בדיקת הקובץ</a><a href="../try/?example=article">המרה ל־Word</a></p>
+</div><iframe class="demo" src="../../examples/article.page.html" data-width="794" data-height="1123" title="מאמר מדעי" sandbox="allow-scripts allow-popups" loading="lazy"></iframe>
+<details><summary>הצגת קוד המקור</summary>
+<p>הקוד מוצג כאן בלי הגופנים ובלי מציג PageHTML. הכפתור ״העתקת הקובץ המלא״ מעתיק גם אותם.</p>
+<button class="copy" type="button" data-example="article">העתקת הקובץ המלא</button>
+<pre tabindex="0"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;meta name="pagehtml" content="1"&gt;
+&lt;title&gt;The shape of a hanging chain&lt;/title&gt;
+&lt;style&gt;
+@page { size: A4; margin: 24mm 19mm 22mm; @top-left { content: "The shape of a hanging chain"; font-size: 8.5pt; color: #55606b; } @top-right { content: counter(page); font-size: 8.5pt; color: #55606b; } @footnote { border-top: 0.5pt solid #17324d; border-top-clip: 25mm; } }
+@page :first { @top-left { content: none; } @top-right { content: none; } }
+/* Embedded font data omitted. */
+html { font: 10.5pt/1.36 "Text", "Math"; font-kerning: normal; }
+body { margin: 0; color: #15191e; }
+h1 { font-size: 25pt; line-height: 1.15; margin: 0 0 8pt; text-align: center; }
+.by { text-align: center; text-indent: 0; margin: 0 0 14pt; font-style: italic; color: #55606b; }
+.abstract { margin: 0 16mm 16pt; padding: 7pt 0; border-top: 0.75pt solid #17324d; border-bottom: 0.75pt solid #17324d; font-size: 9.5pt; text-indent: 0; }
+.columns { columns: 2; column-gap: 7mm; }
+h2 { font-size: 11.5pt; line-height: 1.3; margin: 10pt 0 3pt; break-after: avoid; color: #17324d; }
+p { margin: 0; text-align: justify; text-indent: 4mm; }
+h2 + p, .go { text-indent: 0; }
+.eq { text-indent: 0; text-align: end; margin: 7pt 0; }
+figure { margin: 8pt 0; break-inside: avoid; }
+img { max-width: 100%; }
+figcaption, .caption { font-size: 8.8pt; line-height: 1.35; text-align: start; text-indent: 0; }
+.caption { margin: 8pt 0 3pt; break-after: avoid; }
+table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 9.2pt; margin: 0 0 8pt; }
+th, td { padding: 2.5pt 3pt; text-align: end; border-bottom: 0.4pt solid #b7c0c9; }
+th { border-top: 1pt solid #17324d; border-bottom: 0.75pt solid #17324d; vertical-align: bottom; }
+[role="doc-footnote"] { font-size: 8.5pt; line-height: 1.35; }
+[role="doc-footnote"] p { text-indent: 0; }
+.book { text-indent: 0; margin: 0 0 3pt; font-size: 9.5pt; text-align: start; }
+sup { font-size: 65%; line-height: 0; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;The shape of a hanging chain&lt;/h1&gt;
+&lt;p class="by"&gt;An article with equations, in two columns&lt;/p&gt;
+&lt;p class="abstract"&gt;&lt;b&gt;Abstract.&lt;/b&gt; A chain that hangs from two points looks like a parabola, and it is not one. This note finds its shape from the balance of forces on a short piece of it, gives its length, and shows how far it is from the parabola that Galileo compared it to.&lt;/p&gt;
+&lt;div class="columns"&gt;
+&lt;h2&gt;1. The forces on a piece&lt;/h2&gt;
+&lt;p&gt;Let the chain weigh &lt;math&gt;&lt;mi&gt;w&lt;/mi&gt;&lt;/math&gt; for each unit of its length, and let &lt;math&gt;&lt;mi&gt;H&lt;/mi&gt;&lt;/math&gt; be the pull at its lowest point. Take the piece from that point to a place &lt;math&gt;&lt;mi&gt;x&lt;/mi&gt;&lt;/math&gt; along the ground. Three forces hold it still: the pull &lt;math&gt;&lt;mi&gt;H&lt;/mi&gt;&lt;/math&gt; at one end, the pull &lt;math&gt;&lt;mi&gt;T&lt;/mi&gt;&lt;/math&gt; along the chain at the other, and its weight, which is &lt;math&gt;&lt;mi&gt;w&lt;/mi&gt;&lt;mi&gt;s&lt;/mi&gt;&lt;/math&gt; for a piece of length &lt;math&gt;&lt;mi&gt;s&lt;/mi&gt;&lt;/math&gt;.&lt;/p&gt;
+&lt;p&gt;The level part of &lt;math&gt;&lt;mi&gt;T&lt;/mi&gt;&lt;/math&gt; has to be &lt;math&gt;&lt;mi&gt;H&lt;/mi&gt;&lt;/math&gt;, and the upright part has to be &lt;math&gt;&lt;mi&gt;w&lt;/mi&gt;&lt;mi&gt;s&lt;/mi&gt;&lt;/math&gt;. The slope of the chain is therefore one divided by the other:&lt;/p&gt;
+&lt;p class="eq"&gt;&lt;math displaystyle="true"&gt;&lt;mfrac&gt;&lt;mrow&gt;&lt;mi&gt;d&lt;/mi&gt;&lt;mi&gt;y&lt;/mi&gt;&lt;/mrow&gt;&lt;mrow&gt;&lt;mi&gt;d&lt;/mi&gt;&lt;mi&gt;x&lt;/mi&gt;&lt;/mrow&gt;&lt;/mfrac&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mfrac&gt;&lt;mrow&gt;&lt;mi&gt;w&lt;/mi&gt;&lt;mi&gt;s&lt;/mi&gt;&lt;/mrow&gt;&lt;mi&gt;H&lt;/mi&gt;&lt;/mfrac&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mfrac&gt;&lt;mi&gt;s&lt;/mi&gt;&lt;mi&gt;a&lt;/mi&gt;&lt;/mfrac&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mspace width="0.6em"&gt;&lt;/mspace&gt;&lt;mi&gt;a&lt;/mi&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mfrac&gt;&lt;mi&gt;H&lt;/mi&gt;&lt;mi&gt;w&lt;/mi&gt;&lt;/mfrac&gt;&lt;mspace width="1.5em"&gt;&lt;/mspace&gt;&lt;mrow&gt;&lt;mo stretchy="false"&gt;(&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;mo stretchy="false"&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/math&gt;&lt;/p&gt;
+&lt;p class="go"&gt;The number &lt;math&gt;&lt;mi&gt;a&lt;/mi&gt;&lt;/math&gt; is a length. It is the only thing that tells one hanging chain from another.&lt;a href="#n1" role="doc-noteref"&gt;&lt;sup&gt;1&lt;/sup&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;aside role="doc-footnote" id="n1"&gt;&lt;p&gt;&lt;sup&gt;1&lt;/sup&gt; A heavy chain and a light one of the same length, hung from the same two nails, therefore take the same shape.&lt;/p&gt;&lt;/aside&gt;
+&lt;figure&gt;&lt;img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDggMTkwIiB3aWR0aD0iMzA4IiBoZWlnaHQ9IjE5MCI+PHJlY3Qgd2lkdGg9IjMwOCIgaGVpZ2h0PSIxOTAiIGZpbGw9IiNmM2Y2ZjgiLz48cGF0aCBkPSJNMTQgMTQuMFYxNzhNMjk0IDE0LjBWMTc4IiBzdHJva2U9IiM1NTYwNmIiIHN0cm9rZS13aWR0aD0iNCIvPjxwYXRoIGQ9Ik0wIDE3OEgzMDgiIHN0cm9rZT0iIzU1NjA2YiIvPjxwb2x5bGluZSBwb2ludHM9IjE0LjAsMjAuMCAxOC4wLDI3LjkgMjIuMCwzNS41IDI2LjAsNDMuMCAzMC4wLDUwLjIgMzQuMCw1Ny4xIDM4LjAsNjMuOSA0Mi4wLDcwLjQgNDYuMCw3Ni43IDUwLjAsODIuNyA1NC4wLDg4LjYgNTguMCw5NC4yIDYyLjAsOTkuNSA2Ni4wLDEwNC43IDcwLjAsMTA5LjYgNzQuMCwxMTQuMyA3OC4wLDExOC43IDgyLjAsMTIzLjAgODYuMCwxMjcuMCA5MC4wLDEzMC43IDk0LjAsMTM0LjMgOTguMCwxMzcuNiAxMDIuMCwxNDAuNyAxMDYuMCwxNDMuNSAxMTAuMCwxNDYuMiAxMTQuMCwxNDguNiAxMTguMCwxNTAuNyAxMjIuMCwxNTIuNyAxMjYuMCwxNTQuNCAxMzAuMCwxNTUuOSAxMzQuMCwxNTcuMSAxMzguMCwxNTguMiAxNDIuMCwxNTkuMCAxNDYuMCwxNTkuNSAxNTAuMCwxNTkuOSAxNTQuMCwxNjAuMCAxNTguMCwxNTkuOSAxNjIuMCwxNTkuNSAxNjYuMCwxNTkuMCAxNzAuMCwxNTguMiAxNzQuMCwxNTcuMSAxNzguMCwxNTUuOSAxODIuMCwxNTQuNCAxODYuMCwxNTIuNyAxOTAuMCwxNTAuNyAxOTQuMCwxNDguNiAxOTguMCwxNDYuMiAyMDIuMCwxNDMuNSAyMDYuMCwxNDAuNyAyMTAuMCwxMzcuNiAyMTQuMCwxMzQuMyAyMTguMCwxMzAuNyAyMjIuMCwxMjcuMCAyMjYuMCwxMjMuMCAyMzAuMCwxMTguNyAyMzQuMCwxMTQuMyAyMzguMCwxMDkuNiAyNDIuMCwxMDQuNyAyNDYuMCw5OS41IDI1MC4wLDk0LjIgMjU0LjAsODguNiAyNTguMCw4Mi43IDI2Mi4wLDc2LjcgMjY2LjAsNzAuNCAyNzAuMCw2My45IDI3NC4wLDU3LjEgMjc4LjAsNTAuMiAyODIuMCw0My4wIDI4Ni4wLDM1LjUgMjkwLjAsMjcuOSAyOTQuMCwyMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNjMjQxMGMiIHN0cm9rZS13aWR0aD0iMS40IiBzdHJva2UtZGFzaGFycmF5PSI1IDQiLz48cG9seWxpbmUgcG9pbnRzPSIxNC4wLDIwLjAgMTguMCwzMC44IDIyLjAsNDAuOSAyNi4wLDUwLjMgMzAuMCw1OS4yIDM0LjAsNjcuNCAzOC4wLDc1LjEgNDIuMCw4Mi40IDQ2LjAsODkuMSA1MC4wLDk1LjQgNTQuMCwxMDEuMyA1OC4wLDEwNi44IDYyLjAsMTExLjkgNjYuMCwxMTYuNiA3MC4wLDEyMS4wIDc0LjAsMTI1LjEgNzguMCwxMjkuMCA4Mi4wLDEzMi41IDg2LjAsMTM1LjcgOTAuMCwxMzguOCA5NC4wLDE0MS41IDk4LjAsMTQ0LjEgMTAyLjAsMTQ2LjQgMTA2LjAsMTQ4LjUgMTEwLjAsMTUwLjQgMTE0LjAsMTUyLjEgMTE4LjAsMTUzLjcgMTIyLjAsMTU1LjAgMTI2LjAsMTU2LjIgMTMwLjAsMTU3LjIgMTM0LjAsMTU4LjEgMTM4LjAsMTU4LjggMTQyLjAsMTU5LjMgMTQ2LjAsMTU5LjcgMTUwLjAsMTU5LjkgMTU0LjAsMTYwLjAgMTU4LjAsMTU5LjkgMTYyLjAsMTU5LjcgMTY2LjAsMTU5LjMgMTcwLjAsMTU4LjggMTc0LjAsMTU4LjEgMTc4LjAsMTU3LjIgMTgyLjAsMTU2LjIgMTg2LjAsMTU1LjAgMTkwLjAsMTUzLjcgMTk0LjAsMTUyLjEgMTk4LjAsMTUwLjQgMjAyLjAsMTQ4LjUgMjA2LjAsMTQ2LjQgMjEwLjAsMTQ0LjEgMjE0LjAsMTQxLjUgMjE4LjAsMTM4LjggMjIyLjAsMTM1LjcgMjI2LjAsMTMyLjUgMjMwLjAsMTI5LjAgMjM0LjAsMTI1LjEgMjM4LjAsMTIxLjAgMjQyLjAsMTE2LjYgMjQ2LjAsMTExLjkgMjUwLjAsMTA2LjggMjU0LjAsMTAxLjMgMjU4LjAsOTUuNCAyNjIuMCw4OS4xIDI2Ni4wLDgyLjQgMjcwLjAsNzUuMSAyNzQuMCw2Ny40IDI3OC4wLDU5LjIgMjgyLjAsNTAuMyAyODYuMCw0MC45IDI5MC4wLDMwLjggMjk0LjAsMjAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTczMjRkIiBzdHJva2Utd2lkdGg9IjEuNiIvPjxnIGZpbGw9IiNmM2Y2ZjgiIHN0cm9rZT0iIzE3MzI0ZCIgc3Ryb2tlLXdpZHRoPSIxLjMiPjxjaXJjbGUgY3g9IjE0LjAiIGN5PSIyMC4wIiByPSIyLjMiLz48Y2lyY2xlIGN4PSIxOC4wIiBjeT0iMzAuOCIgcj0iMi4zIi8+PGNpcmNsZSBjeD0iMjIuMCIgY3k9IjQwLjkiIHI9IjIuMyIvPjxjaXJjbGUgY3g9IjI2LjAiIGN5PSI1MC4zIiByPSIyLjMiLz48Y2lyY2xlIGN4PSIzMC4wIiBjeT0iNTkuMiIgcj0iMi4zIi8+PGNpcmNsZSBjeD0iMzQuMCIgY3k9IjY3LjQiIHI9IjIuMyIvPjxjaXJjbGUgY3g9IjM4LjAiIGN5PSI3NS4xIiByPSIyLjMiLz48Y2lyY2xlIGN4PSI0Mi4wIiBjeT0iODIuNCIgcj0iMi4zIi8+PGNpcmNsZSBjeD0iNDYuMCIgY3k9Ijg5LjEiIHI9IjIuMyIvPjxjaXJjbGUgY3g9IjUwLjAiIGN5PSI5NS40IiByPSIyLjMiLz48Y2lyY2xlIGN4PSI1NC4wIiBjeT0iMTAxLjMiIHI9IjIuMyIvPjxjaXJjbGUgY3g9IjU4LjAiIGN5PSIxMDYuOCIgcj0iMi4zIi8+PGNpcmNsZSBjeD0iNjIuMCIgY3k9IjExMS45IiByPSIyLjMiLz48Y2lyY2xlIGN4PSI2Ni4wIiBjeT0iMTE2LjYiIHI9IjIuMyIvPjxjaXJjbGUgY3g9IjcwLjAiIGN5PSIxMjEuMCIgcj0iMi4zIi8+PGNpcmNsZSBjeD0iNzQuMCIgY3k9IjEyNS4xIiByPSIyLjMiLz48Y2lyY2xlIGN4PSI3OC4wIiBjeT0iMTI5LjAiIHI9IjIuMyIvPjxjaXJjbGUgY3g9IjgyLjAiIGN5PSIxMzIuNSIgcj0iMi4zIi8+PGNpcmNsZSBjeD0iODYuMCIgY3k9IjEzNS43IiByPSIyLjMiLz48Y2lyY2xlIGN4PSI5MC4wIiBjeT0iMTM4LjgiIHI9IjIuMyIvPjxjaXJjbGUgY3g9Ijk0LjAiIGN5PSIxNDEuNSIgcj0iMi4zIi8+PGNpcmNsZSBjeD0iOTguMCIgY3k9IjE0NC4xIiByPSIyLjMiLz48Y2lyY2xlIGN4PSIxMDIuMCIgY3k9IjE0Ni40IiByPSIyLjMiLz48Y2lyY2xlIGN4PSIxMDYuMCIgY3k9IjE0OC41IiByPSIyLjMiLz48Y2lyY2xlIGN4PSIxMTAuMCIgY3k9IjE1MC40IiByPSIyLjMiLz48Y2lyY2xlIGN4PSIxMTQuMCIgY3k9IjE1Mi4xIiByPSIyLjMiLz48Y2lyY2xlIGN4PSIxMTguMCIgY3k9IjE1My43IiByPSIyLjMiLz48Y2lyY2xlIGN4PSIxMjIuMCIgY3k9IjE1NS4wIiByPSIyLjMiLz48Y2lyY2xlIGN4PSIxMjYuMCIgY3k9IjE1Ni4yIiByPSIyLjMiLz48Y2lyY2xlIGN4PSIxMzAuMCIgY3k9IjE1Ny4yIiByPSIyLjMiLz48Y2lyY2xlIGN4PSIxMzQuMCIgY3k9IjE1OC4xIiByPSIyLjMiLz48Y2lyY2xlIGN4PSIxMzguMCIgY3k9IjE1OC44IiByPSIyLjMiLz48Y2lyY2xlIGN4PSIxNDIuMCIgY3k9IjE1OS4zIiByPSIyLjMiLz48Y2lyY2xlIGN4PSIxNDYuMCIgY3k9IjE1OS43IiByPSIyLjMiLz48Y2lyY2xlIGN4PSIxNTAuMCIgY3k9IjE1OS45IiByPSIyLjMiLz48Y2lyY2xlIGN4PSIxNTQuMCIgY3k9IjE2MC4wIiByPSIyLjMiLz48Y2lyY2xlIGN4PSIxNTguMCIgY3k9IjE1OS45IiByPSIyLjMiLz48Y2lyY2xlIGN4PSIxNjIuMCIgY3k9IjE1OS43IiByPSIyLjMiLz48Y2lyY2xlIGN4PSIxNjYuMCIgY3k9IjE1OS4zIiByPSIyLjMiLz48Y2lyY2xlIGN4PSIxNzAuMCIgY3k9IjE1OC44IiByPSIyLjMiLz48Y2lyY2xlIGN4PSIxNzQuMCIgY3k9IjE1OC4xIiByPSIyLjMiLz48Y2lyY2xlIGN4PSIxNzguMCIgY3k9IjE1Ny4yIiByPSIyLjMiLz48Y2lyY2xlIGN4PSIxODIuMCIgY3k9IjE1Ni4yIiByPSIyLjMiLz48Y2lyY2xlIGN4PSIxODYuMCIgY3k9IjE1NS4wIiByPSIyLjMiLz48Y2lyY2xlIGN4PSIxOTAuMCIgY3k9IjE1My43IiByPSIyLjMiLz48Y2lyY2xlIGN4PSIxOTQuMCIgY3k9IjE1Mi4xIiByPSIyLjMiLz48Y2lyY2xlIGN4PSIxOTguMCIgY3k9IjE1MC40IiByPSIyLjMiLz48Y2lyY2xlIGN4PSIyMDIuMCIgY3k9IjE0OC41IiByPSIyLjMiLz48Y2lyY2xlIGN4PSIyMDYuMCIgY3k9IjE0Ni40IiByPSIyLjMiLz48Y2lyY2xlIGN4PSIyMTAuMCIgY3k9IjE0NC4xIiByPSIyLjMiLz48Y2lyY2xlIGN4PSIyMTQuMCIgY3k9IjE0MS41IiByPSIyLjMiLz48Y2lyY2xlIGN4PSIyMTguMCIgY3k9IjEzOC44IiByPSIyLjMiLz48Y2lyY2xlIGN4PSIyMjIuMCIgY3k9IjEzNS43IiByPSIyLjMiLz48Y2lyY2xlIGN4PSIyMjYuMCIgY3k9IjEzMi41IiByPSIyLjMiLz48Y2lyY2xlIGN4PSIyMzAuMCIgY3k9IjEyOS4wIiByPSIyLjMiLz48Y2lyY2xlIGN4PSIyMzQuMCIgY3k9IjEyNS4xIiByPSIyLjMiLz48Y2lyY2xlIGN4PSIyMzguMCIgY3k9IjEyMS4wIiByPSIyLjMiLz48Y2lyY2xlIGN4PSIyNDIuMCIgY3k9IjExNi42IiByPSIyLjMiLz48Y2lyY2xlIGN4PSIyNDYuMCIgY3k9IjExMS45IiByPSIyLjMiLz48Y2lyY2xlIGN4PSIyNTAuMCIgY3k9IjEwNi44IiByPSIyLjMiLz48Y2lyY2xlIGN4PSIyNTQuMCIgY3k9IjEwMS4zIiByPSIyLjMiLz48Y2lyY2xlIGN4PSIyNTguMCIgY3k9Ijk1LjQiIHI9IjIuMyIvPjxjaXJjbGUgY3g9IjI2Mi4wIiBjeT0iODkuMSIgcj0iMi4zIi8+PGNpcmNsZSBjeD0iMjY2LjAiIGN5PSI4Mi40IiByPSIyLjMiLz48Y2lyY2xlIGN4PSIyNzAuMCIgY3k9Ijc1LjEiIHI9IjIuMyIvPjxjaXJjbGUgY3g9IjI3NC4wIiBjeT0iNjcuNCIgcj0iMi4zIi8+PGNpcmNsZSBjeD0iMjc4LjAiIGN5PSI1OS4yIiByPSIyLjMiLz48Y2lyY2xlIGN4PSIyODIuMCIgY3k9IjUwLjMiIHI9IjIuMyIvPjxjaXJjbGUgY3g9IjI4Ni4wIiBjeT0iNDAuOSIgcj0iMi4zIi8+PGNpcmNsZSBjeD0iMjkwLjAiIGN5PSIzMC44IiByPSIyLjMiLz48Y2lyY2xlIGN4PSIyOTQuMCIgY3k9IjIwLjAiIHI9IjIuMyIvPjwvZz48Y2lyY2xlIGN4PSIxNTQiIGN5PSIxNjAiIHI9IjQiIGZpbGw9IiNjMjQxMGMiLz48L3N2Zz4=" width="308" height="190" alt="A chain hanging between two posts, and above it a dashed parabola through the same three points"&gt;&lt;figcaption&gt;&lt;b&gt;Figure 1.&lt;/b&gt; The chain (solid) and a parabola through the same three points (dashed).&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;h2&gt;2. The curve&lt;/h2&gt;
+&lt;p&gt;The length of the piece grows with the slope, as the side of a small triangle:&lt;/p&gt;
+&lt;p class="eq"&gt;&lt;math displaystyle="true"&gt;&lt;mfrac&gt;&lt;mrow&gt;&lt;mi&gt;d&lt;/mi&gt;&lt;mi&gt;s&lt;/mi&gt;&lt;/mrow&gt;&lt;mrow&gt;&lt;mi&gt;d&lt;/mi&gt;&lt;mi&gt;x&lt;/mi&gt;&lt;/mrow&gt;&lt;/mfrac&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;msqrt&gt;&lt;mrow&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;mo&gt;+&lt;/mo&gt;&lt;msup&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mfrac&gt;&lt;mrow&gt;&lt;mi&gt;d&lt;/mi&gt;&lt;mi&gt;y&lt;/mi&gt;&lt;/mrow&gt;&lt;mrow&gt;&lt;mi&gt;d&lt;/mi&gt;&lt;mi&gt;x&lt;/mi&gt;&lt;/mrow&gt;&lt;/mfrac&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;/msup&gt;&lt;/mrow&gt;&lt;/msqrt&gt;&lt;mspace width="1.5em"&gt;&lt;/mspace&gt;&lt;mrow&gt;&lt;mo stretchy="false"&gt;(&lt;/mo&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;mo stretchy="false"&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/math&gt;&lt;/p&gt;
+&lt;p class="go"&gt;Put (1) into (2). What is left has one unknown, and its solution is a pair of hyperbolic functions:&lt;/p&gt;
+&lt;p class="eq"&gt;&lt;math displaystyle="true"&gt;&lt;mi&gt;s&lt;/mi&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mi&gt;a&lt;/mi&gt;&lt;mspace width="0.17em"&gt;&lt;/mspace&gt;&lt;mi&gt;sinh&lt;/mi&gt;&lt;mspace width="0.17em"&gt;&lt;/mspace&gt;&lt;mfrac&gt;&lt;mi&gt;x&lt;/mi&gt;&lt;mi&gt;a&lt;/mi&gt;&lt;/mfrac&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mspace width="0.8em"&gt;&lt;/mspace&gt;&lt;mi&gt;y&lt;/mi&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mi&gt;a&lt;/mi&gt;&lt;mspace width="0.17em"&gt;&lt;/mspace&gt;&lt;mi&gt;cosh&lt;/mi&gt;&lt;mspace width="0.17em"&gt;&lt;/mspace&gt;&lt;mfrac&gt;&lt;mi&gt;x&lt;/mi&gt;&lt;mi&gt;a&lt;/mi&gt;&lt;/mfrac&gt;&lt;mspace width="1.5em"&gt;&lt;/mspace&gt;&lt;mrow&gt;&lt;mo stretchy="false"&gt;(&lt;/mo&gt;&lt;mn&gt;3&lt;/mn&gt;&lt;mo stretchy="false"&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/math&gt;&lt;/p&gt;
+&lt;p class="go"&gt;This is the &lt;i&gt;catenary&lt;/i&gt;, from the Latin word for a chain. Leibniz, Huygens and Johann Bernoulli each found it in 1691.&lt;a href="#n2" role="doc-noteref"&gt;&lt;sup&gt;2&lt;/sup&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;aside role="doc-footnote" id="n2"&gt;&lt;p&gt;&lt;sup&gt;2&lt;/sup&gt; Jakob Bernoulli had set the problem a year before, in the &lt;i&gt;Acta Eruditorum&lt;/i&gt;.&lt;/p&gt;&lt;/aside&gt;
+&lt;h2&gt;3. How near is the parabola?&lt;/h2&gt;
+&lt;p&gt;For a small &lt;math&gt;&lt;mfrac&gt;&lt;mi&gt;x&lt;/mi&gt;&lt;mi&gt;a&lt;/mi&gt;&lt;/mfrac&gt;&lt;/math&gt; the curve can be written as a sum:&lt;/p&gt;
+&lt;p class="eq"&gt;&lt;math displaystyle="true"&gt;&lt;mi&gt;y&lt;/mi&gt;&lt;mo&gt;−&lt;/mo&gt;&lt;mi&gt;a&lt;/mi&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;munderover&gt;&lt;mo largeop="true" movablelimits="true"&gt;∑&lt;/mo&gt;&lt;mrow&gt;&lt;mi&gt;n&lt;/mi&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;/mrow&gt;&lt;mi&gt;∞&lt;/mi&gt;&lt;/munderover&gt;&lt;mfrac&gt;&lt;msup&gt;&lt;mi&gt;x&lt;/mi&gt;&lt;mrow&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;mi&gt;n&lt;/mi&gt;&lt;/mrow&gt;&lt;/msup&gt;&lt;mrow&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mrow&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;mi&gt;n&lt;/mi&gt;&lt;/mrow&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;mo&gt;!&lt;/mo&gt;&lt;msup&gt;&lt;mi&gt;a&lt;/mi&gt;&lt;mrow&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;mi&gt;n&lt;/mi&gt;&lt;mo&gt;−&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;/mrow&gt;&lt;/msup&gt;&lt;/mrow&gt;&lt;/mfrac&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mfrac&gt;&lt;msup&gt;&lt;mi&gt;x&lt;/mi&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;/msup&gt;&lt;mrow&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;mi&gt;a&lt;/mi&gt;&lt;/mrow&gt;&lt;/mfrac&gt;&lt;mo&gt;+&lt;/mo&gt;&lt;mfrac&gt;&lt;msup&gt;&lt;mi&gt;x&lt;/mi&gt;&lt;mn&gt;4&lt;/mn&gt;&lt;/msup&gt;&lt;mrow&gt;&lt;mn&gt;24&lt;/mn&gt;&lt;msup&gt;&lt;mi&gt;a&lt;/mi&gt;&lt;mn&gt;3&lt;/mn&gt;&lt;/msup&gt;&lt;/mrow&gt;&lt;/mfrac&gt;&lt;mo&gt;+&lt;/mo&gt;&lt;mo&gt;⋯&lt;/mo&gt;&lt;mspace width="1.5em"&gt;&lt;/mspace&gt;&lt;mrow&gt;&lt;mo stretchy="false"&gt;(&lt;/mo&gt;&lt;mn&gt;4&lt;/mn&gt;&lt;mo stretchy="false"&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/math&gt;&lt;/p&gt;
+&lt;p class="go"&gt;The first term alone is a parabola. The next one is small as long as the chain is tight, and it grows quickly once the chain is slack.&lt;/p&gt;
+&lt;p class="caption"&gt;&lt;b&gt;Table 1.&lt;/b&gt; A span of 100 metres. All lengths are in metres.&lt;/p&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;&lt;math&gt;&lt;mi&gt;a&lt;/mi&gt;&lt;/math&gt;&lt;/th&gt;&lt;th&gt;Sag of the chain&lt;/th&gt;&lt;th&gt;Sag of the parabola&lt;/th&gt;&lt;th&gt;Length of the chain&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;50&lt;/td&gt;&lt;td&gt;27.2&lt;/td&gt;&lt;td&gt;25.0&lt;/td&gt;&lt;td&gt;117.5&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;75&lt;/td&gt;&lt;td&gt;17.3&lt;/td&gt;&lt;td&gt;16.7&lt;/td&gt;&lt;td&gt;107.6&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;100&lt;/td&gt;&lt;td&gt;12.8&lt;/td&gt;&lt;td&gt;12.5&lt;/td&gt;&lt;td&gt;104.2&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;200&lt;/td&gt;&lt;td&gt;6.3&lt;/td&gt;&lt;td&gt;6.2&lt;/td&gt;&lt;td&gt;101.0&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;
+&lt;p class="go"&gt;At &lt;math&gt;&lt;mi&gt;a&lt;/mi&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mn&gt;200&lt;/mn&gt;&lt;/math&gt; the two differ by less than two parts in a hundred. At &lt;math&gt;&lt;mi&gt;a&lt;/mi&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mn&gt;50&lt;/mn&gt;&lt;/math&gt; the chain hangs more than two metres lower, which anyone can see.&lt;/p&gt;
+&lt;h2&gt;4. Turned over&lt;/h2&gt;
+&lt;p&gt;Every piece of a hanging chain is pulled along the chain and never across it. Turn the shape over and every pull becomes a push, again along the curve. An arch of this shape stands under its own weight with nothing trying to bend it. Hooke wrote this down in 1675, as a riddle in Latin letters.&lt;/p&gt;
+&lt;p&gt;It is why the same curve is found in a kiln, in a dome of snow, and in the models of string and small weights that builders hung from a ceiling and looked at in a mirror.&lt;/p&gt;
+&lt;figure&gt;&lt;img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDggMTkwIiB3aWR0aD0iMzA4IiBoZWlnaHQ9IjE5MCI+PHJlY3Qgd2lkdGg9IjMwOCIgaGVpZ2h0PSIxOTAiIGZpbGw9IiNmM2Y2ZjgiLz48cGF0aCBkPSJNMCA5OEgzMDgiIHN0cm9rZT0iIzU1NjA2YiIvPjxwb2x5Z29uIHBvaW50cz0iNTYuNyw5NC44IDU4LjksODkuOSA2MS4xLDg1LjEgNjMuMyw4MC42IDY1LjUsNzYuMyA2Ny43LDcyLjEgNjkuOSw2OC4xIDgzLjgsNzYuMCA4MS43LDc5LjcgNzkuNyw4My42IDc3LjYsODcuNyA3NS41LDkyLjAgNzMuNCw5Ni41IDcxLjMsMTAxLjIiIGZpbGw9IiNkOWUwZTYiIHN0cm9rZT0iIzE3MzI0ZCIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48cG9seWdvbiBwb2ludHM9IjY5LjksNjguMSA3Mi43LDYzLjMgNzUuNSw1OC44IDc4LjMsNTQuNSA4MS4xLDUwLjUgODMuOSw0Ni42IDg2LjcsNDMuMCA5OS4yLDUzLjEgOTYuNyw1Ni4zIDk0LjEsNTkuOCA5MS41LDYzLjUgODkuMCw2Ny40IDg2LjQsNzEuNiA4My44LDc2LjAiIGZpbGw9IiNkOWUwZTYiIHN0cm9rZT0iIzE3MzI0ZCIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48cG9seWdvbiBwb2ludHM9Ijg2LjcsNDMuMCA5MC40LDM4LjcgOTQuMSwzNC43IDk3LjgsMzAuOSAxMDEuNSwyNy41IDEwNS4yLDI0LjQgMTA5LjAsMjEuNSAxMTguNCwzNC41IDExNS4yLDM2LjkgMTEyLjEsMzkuNSAxMDguOSw0Mi41IDEwNS43LDQ1LjcgMTAyLjQsNDkuMiA5OS4yLDUzLjEiIGZpbGw9IiNkOWUwZTYiIHN0cm9rZT0iIzE3MzI0ZCIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48cG9seWdvbiBwb2ludHM9IjEwOS4wLDIxLjUgMTEzLjcsMTguMyAxMTguNSwxNS41IDEyMy4zLDEzLjAgMTI4LjEsMTAuOSAxMzIuOSw5LjIgMTM3LjgsNy45IDE0MS41LDIzLjUgMTM3LjcsMjQuNSAxMzMuOSwyNS45IDEzMC4xLDI3LjUgMTI2LjIsMjkuNSAxMjIuMywzMS44IDExOC40LDM0LjUiIGZpbGw9IiNkOWUwZTYiIHN0cm9rZT0iIzE3MzI0ZCIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48cG9seWdvbiBwb2ludHM9IjEzNy44LDcuOSAxNDMuMiw2LjggMTQ4LjYsNi4yIDE1NC4wLDYuMCAxNTkuNCw2LjIgMTY0LjgsNi44IDE3MC4yLDcuOSAxNjYuNSwyMy41IDE2Mi4zLDIyLjcgMTU4LjIsMjIuMiAxNTQuMCwyMi4wIDE0OS44LDIyLjIgMTQ1LjcsMjIuNyAxNDEuNSwyMy41IiBmaWxsPSIjZDllMGU2IiBzdHJva2U9IiMxNzMyNGQiIHN0cm9rZS13aWR0aD0iMS4yIi8+PHBvbHlnb24gcG9pbnRzPSIxNzAuMiw3LjkgMTc1LjEsOS4yIDE3OS45LDEwLjkgMTg0LjcsMTMuMCAxODkuNSwxNS41IDE5NC4zLDE4LjMgMTk5LjAsMjEuNSAxODkuNiwzNC41IDE4NS43LDMxLjggMTgxLjgsMjkuNSAxNzcuOSwyNy41IDE3NC4xLDI1LjkgMTcwLjMsMjQuNSAxNjYuNSwyMy41IiBmaWxsPSIjZDllMGU2IiBzdHJva2U9IiMxNzMyNGQiIHN0cm9rZS13aWR0aD0iMS4yIi8+PHBvbHlnb24gcG9pbnRzPSIxOTkuMCwyMS41IDIwMi44LDI0LjQgMjA2LjUsMjcuNSAyMTAuMiwzMC45IDIxMy45LDM0LjcgMjE3LjYsMzguNyAyMjEuMyw0My4wIDIwOC44LDUzLjEgMjA1LjYsNDkuMiAyMDIuMyw0NS43IDE5OS4xLDQyLjUgMTk1LjksMzkuNSAxOTIuOCwzNi45IDE4OS42LDM0LjUiIGZpbGw9IiNkOWUwZTYiIHN0cm9rZT0iIzE3MzI0ZCIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48cG9seWdvbiBwb2ludHM9IjIyMS4zLDQzLjAgMjI0LjEsNDYuNiAyMjYuOSw1MC41IDIyOS43LDU0LjUgMjMyLjUsNTguOCAyMzUuMyw2My4zIDIzOC4xLDY4LjEgMjI0LjIsNzYuMCAyMjEuNiw3MS42IDIxOS4wLDY3LjQgMjE2LjUsNjMuNSAyMTMuOSw1OS44IDIxMS4zLDU2LjMgMjA4LjgsNTMuMSIgZmlsbD0iI2Q5ZTBlNiIgc3Ryb2tlPSIjMTczMjRkIiBzdHJva2Utd2lkdGg9IjEuMiIvPjxwb2x5Z29uIHBvaW50cz0iMjM4LjEsNjguMSAyNDAuMyw3Mi4xIDI0Mi41LDc2LjMgMjQ0LjcsODAuNiAyNDYuOSw4NS4xIDI0OS4xLDg5LjkgMjUxLjMsOTQuOCAyMzYuNywxMDEuMiAyMzQuNiw5Ni41IDIzMi41LDkyLjAgMjMwLjQsODcuNyAyMjguMyw4My42IDIyNi4zLDc5LjcgMjI0LjIsNzYuMCIgZmlsbD0iI2Q5ZTBlNiIgc3Ryb2tlPSIjMTczMjRkIiBzdHJva2Utd2lkdGg9IjEuMiIvPjxwb2x5bGluZSBwb2ludHM9IjY0LjAsOTguMCA2Ny4wLDkxLjMgNzAuMCw4NS4wIDczLjAsNzkuMSA3Ni4wLDczLjYgNzkuMCw2OC4zIDgyLjAsNjMuNSA4NS4wLDU4LjkgODguMCw1NC42IDkxLjAsNTAuNiA5NC4wLDQ2LjggOTcuMCw0My4zIDEwMC4wLDQwLjAgMTAzLjAsMzcuMCAxMDYuMCwzNC4yIDEwOS4wLDMxLjYgMTEyLjAsMjkuMiAxMTUuMCwyNy4wIDExOC4wLDI1LjAgMTIxLjAsMjMuMiAxMjQuMCwyMS42IDEyNy4wLDIwLjEgMTMwLjAsMTguOCAxMzMuMCwxNy43IDEzNi4wLDE2LjcgMTM5LjAsMTUuOSAxNDIuMCwxNS4yIDE0NS4wLDE0LjcgMTQ4LjAsMTQuMyAxNTEuMCwxNC4xIDE1NC4wLDE0LjAgMTU3LjAsMTQuMSAxNjAuMCwxNC4zIDE2My4wLDE0LjcgMTY2LjAsMTUuMiAxNjkuMCwxNS45IDE3Mi4wLDE2LjcgMTc1LjAsMTcuNyAxNzguMCwxOC44IDE4MS4wLDIwLjEgMTg0LjAsMjEuNiAxODcuMCwyMy4yIDE5MC4wLDI1LjAgMTkzLjAsMjcuMCAxOTYuMCwyOS4yIDE5OS4wLDMxLjYgMjAyLjAsMzQuMiAyMDUuMCwzNy4wIDIwOC4wLDQwLjAgMjExLjAsNDMuMyAyMTQuMCw0Ni44IDIxNy4wLDUwLjYgMjIwLjAsNTQuNiAyMjMuMCw1OC45IDIyNi4wLDYzLjUgMjI5LjAsNjguMyAyMzIuMCw3My42IDIzNS4wLDc5LjEgMjM4LjAsODUuMCAyNDEuMCw5MS4zIDI0NC4wLDk4LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2MyNDEwYyIgc3Ryb2tlLXdpZHRoPSIxLjQiIHN0cm9rZS1kYXNoYXJyYXk9IjUgNCIvPjxwb2x5bGluZSBwb2ludHM9IjY0LjAsOTguMCA2Ny4wLDEwNC43IDcwLjAsMTExLjAgNzMuMCwxMTYuOSA3Ni4wLDEyMi40IDc5LjAsMTI3LjcgODIuMCwxMzIuNSA4NS4wLDEzNy4xIDg4LjAsMTQxLjQgOTEuMCwxNDUuNCA5NC4wLDE0OS4yIDk3LjAsMTUyLjcgMTAwLjAsMTU2LjAgMTAzLjAsMTU5LjAgMTA2LjAsMTYxLjggMTA5LjAsMTY0LjQgMTEyLjAsMTY2LjggMTE1LjAsMTY5LjAgMTE4LjAsMTcxLjAgMTIxLjAsMTcyLjggMTI0LjAsMTc0LjQgMTI3LjAsMTc1LjkgMTMwLjAsMTc3LjIgMTMzLjAsMTc4LjMgMTM2LjAsMTc5LjMgMTM5LjAsMTgwLjEgMTQyLjAsMTgwLjggMTQ1LjAsMTgxLjMgMTQ4LjAsMTgxLjcgMTUxLjAsMTgxLjkgMTU0LjAsMTgyLjAgMTU3LjAsMTgxLjkgMTYwLjAsMTgxLjcgMTYzLjAsMTgxLjMgMTY2LjAsMTgwLjggMTY5LjAsMTgwLjEgMTcyLjAsMTc5LjMgMTc1LjAsMTc4LjMgMTc4LjAsMTc3LjIgMTgxLjAsMTc1LjkgMTg0LjAsMTc0LjQgMTg3LjAsMTcyLjggMTkwLjAsMTcxLjAgMTkzLjAsMTY5LjAgMTk2LjAsMTY2LjggMTk5LjAsMTY0LjQgMjAyLjAsMTYxLjggMjA1LjAsMTU5LjAgMjA4LjAsMTU2LjAgMjExLjAsMTUyLjcgMjE0LjAsMTQ5LjIgMjE3LjAsMTQ1LjQgMjIwLjAsMTQxLjQgMjIzLjAsMTM3LjEgMjI2LjAsMTMyLjUgMjI5LjAsMTI3LjcgMjMyLjAsMTIyLjQgMjM1LjAsMTE2LjkgMjM4LjAsMTExLjAgMjQxLjAsMTA0LjcgMjQ0LjAsOTguMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTczMjRkIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWRhc2hhcnJheT0iNCAyLjQiLz48L3N2Zz4=" width="308" height="190" alt="An arch of nine stones, and below it the chain that has the same shape, turned over"&gt;&lt;figcaption&gt;&lt;b&gt;Figure 2.&lt;/b&gt; An arch, and the chain that it is the mirror of. The push goes through the middle of every stone.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;h2&gt;5. When a road hangs from it&lt;/h2&gt;
+&lt;p&gt;The cable of a bridge is a different matter. Nearly all of the weight is in the road, and the road is level: each metre of it weighs the same &lt;math&gt;&lt;mi&gt;q&lt;/mi&gt;&lt;/math&gt;, however steep the cable is above it. The weight up to &lt;math&gt;&lt;mi&gt;x&lt;/mi&gt;&lt;/math&gt; is now &lt;math&gt;&lt;mi&gt;q&lt;/mi&gt;&lt;mi&gt;x&lt;/mi&gt;&lt;/math&gt;, and (1) becomes&lt;/p&gt;
+&lt;p class="eq"&gt;&lt;math displaystyle="true"&gt;&lt;mfrac&gt;&lt;mrow&gt;&lt;mi&gt;d&lt;/mi&gt;&lt;mi&gt;y&lt;/mi&gt;&lt;/mrow&gt;&lt;mrow&gt;&lt;mi&gt;d&lt;/mi&gt;&lt;mi&gt;x&lt;/mi&gt;&lt;/mrow&gt;&lt;/mfrac&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mfrac&gt;&lt;mrow&gt;&lt;mi&gt;q&lt;/mi&gt;&lt;mi&gt;x&lt;/mi&gt;&lt;/mrow&gt;&lt;mi&gt;H&lt;/mi&gt;&lt;/mfrac&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mspace width="0.8em"&gt;&lt;/mspace&gt;&lt;mi&gt;y&lt;/mi&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mfrac&gt;&lt;mrow&gt;&lt;mi&gt;q&lt;/mi&gt;&lt;msup&gt;&lt;mi&gt;x&lt;/mi&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;/msup&gt;&lt;/mrow&gt;&lt;mrow&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;mi&gt;H&lt;/mi&gt;&lt;/mrow&gt;&lt;/mfrac&gt;&lt;mspace width="1.5em"&gt;&lt;/mspace&gt;&lt;mrow&gt;&lt;mo stretchy="false"&gt;(&lt;/mo&gt;&lt;mn&gt;5&lt;/mn&gt;&lt;mo stretchy="false"&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/math&gt;&lt;/p&gt;
+&lt;p class="go"&gt;This one is a parabola, with nothing left over. Galileo’s curve was the right answer to another question.&lt;/p&gt;
+&lt;h2&gt;6. The pull along the chain&lt;/h2&gt;
+&lt;p&gt;The pull at any point has a level part &lt;math&gt;&lt;mi&gt;H&lt;/mi&gt;&lt;/math&gt; and an upright part &lt;math&gt;&lt;mi&gt;w&lt;/mi&gt;&lt;mi&gt;s&lt;/mi&gt;&lt;/math&gt;. With (3) the two together are&lt;/p&gt;
+&lt;p class="eq"&gt;&lt;math displaystyle="true"&gt;&lt;mi&gt;T&lt;/mi&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;msqrt&gt;&lt;mrow&gt;&lt;msup&gt;&lt;mi&gt;H&lt;/mi&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;/msup&gt;&lt;mo&gt;+&lt;/mo&gt;&lt;msup&gt;&lt;mi&gt;w&lt;/mi&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;/msup&gt;&lt;msup&gt;&lt;mi&gt;s&lt;/mi&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;/msup&gt;&lt;/mrow&gt;&lt;/msqrt&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mi&gt;H&lt;/mi&gt;&lt;mspace width="0.17em"&gt;&lt;/mspace&gt;&lt;mi&gt;cosh&lt;/mi&gt;&lt;mspace width="0.17em"&gt;&lt;/mspace&gt;&lt;mfrac&gt;&lt;mi&gt;x&lt;/mi&gt;&lt;mi&gt;a&lt;/mi&gt;&lt;/mfrac&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mi&gt;w&lt;/mi&gt;&lt;mi&gt;y&lt;/mi&gt;&lt;mspace width="1.5em"&gt;&lt;/mspace&gt;&lt;mrow&gt;&lt;mo stretchy="false"&gt;(&lt;/mo&gt;&lt;mn&gt;6&lt;/mn&gt;&lt;mo stretchy="false"&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/math&gt;&lt;/p&gt;
+&lt;p class="go"&gt;So the pull at a point is the weight of a piece of the same chain that would reach from there down to the line &lt;math&gt;&lt;mi&gt;y&lt;/mi&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mn&gt;0&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;/math&gt; from which the heights are measured.&lt;a href="#n3" role="doc-noteref"&gt;&lt;sup&gt;3&lt;/sup&gt;&lt;/a&gt; It is least at the bottom and greatest at the nails.&lt;/p&gt;
+&lt;aside role="doc-footnote" id="n3"&gt;&lt;p&gt;&lt;sup&gt;3&lt;/sup&gt; Lay a chain over two smooth pegs and let its ends hang free. It rests only when both ends reach that same line.&lt;/p&gt;&lt;/aside&gt;
+&lt;h2&gt;7. Finding the curve of a real chain&lt;/h2&gt;
+&lt;p&gt;In practice one knows the length &lt;math&gt;&lt;mi&gt;L&lt;/mi&gt;&lt;/math&gt; of the chain and the distance &lt;math&gt;&lt;mi&gt;D&lt;/mi&gt;&lt;/math&gt; between the nails, and wants &lt;math&gt;&lt;mi&gt;a&lt;/mi&gt;&lt;/math&gt;. From (3), with &lt;math&gt;&lt;mi&gt;u&lt;/mi&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mfrac&gt;&lt;mi&gt;D&lt;/mi&gt;&lt;mrow&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;mi&gt;a&lt;/mi&gt;&lt;/mrow&gt;&lt;/mfrac&gt;&lt;/math&gt;,&lt;/p&gt;
+&lt;p class="eq"&gt;&lt;math displaystyle="true"&gt;&lt;mfrac&gt;&lt;mrow&gt;&lt;mi&gt;sinh&lt;/mi&gt;&lt;mspace width="0.17em"&gt;&lt;/mspace&gt;&lt;mi&gt;u&lt;/mi&gt;&lt;/mrow&gt;&lt;mi&gt;u&lt;/mi&gt;&lt;/mfrac&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mfrac&gt;&lt;mi&gt;L&lt;/mi&gt;&lt;mi&gt;D&lt;/mi&gt;&lt;/mfrac&gt;&lt;mspace width="1.5em"&gt;&lt;/mspace&gt;&lt;mrow&gt;&lt;mo stretchy="false"&gt;(&lt;/mo&gt;&lt;mn&gt;7&lt;/mn&gt;&lt;mo stretchy="false"&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/math&gt;&lt;/p&gt;
+&lt;p class="go"&gt;No formula gives &lt;math&gt;&lt;mi&gt;u&lt;/mi&gt;&lt;/math&gt; from this, but a few steps of Newton’s method do. Each step takes the last guess and improves it:&lt;/p&gt;
+&lt;p class="eq"&gt;&lt;math displaystyle="true"&gt;&lt;msub&gt;&lt;mi&gt;u&lt;/mi&gt;&lt;mrow&gt;&lt;mi&gt;n&lt;/mi&gt;&lt;mo&gt;+&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;u&lt;/mi&gt;&lt;mi&gt;n&lt;/mi&gt;&lt;/msub&gt;&lt;mo&gt;−&lt;/mo&gt;&lt;mfrac&gt;&lt;mrow&gt;&lt;mi&gt;sinh&lt;/mi&gt;&lt;mspace width="0.17em"&gt;&lt;/mspace&gt;&lt;msub&gt;&lt;mi&gt;u&lt;/mi&gt;&lt;mi&gt;n&lt;/mi&gt;&lt;/msub&gt;&lt;mo&gt;−&lt;/mo&gt;&lt;mi&gt;r&lt;/mi&gt;&lt;msub&gt;&lt;mi&gt;u&lt;/mi&gt;&lt;mi&gt;n&lt;/mi&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;mrow&gt;&lt;mi&gt;cosh&lt;/mi&gt;&lt;mspace width="0.17em"&gt;&lt;/mspace&gt;&lt;msub&gt;&lt;mi&gt;u&lt;/mi&gt;&lt;mi&gt;n&lt;/mi&gt;&lt;/msub&gt;&lt;mo&gt;−&lt;/mo&gt;&lt;mi&gt;r&lt;/mi&gt;&lt;/mrow&gt;&lt;/mfrac&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mspace width="0.6em"&gt;&lt;/mspace&gt;&lt;mi&gt;r&lt;/mi&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mfrac&gt;&lt;mi&gt;L&lt;/mi&gt;&lt;mi&gt;D&lt;/mi&gt;&lt;/mfrac&gt;&lt;mspace width="1.5em"&gt;&lt;/mspace&gt;&lt;mrow&gt;&lt;mo stretchy="false"&gt;(&lt;/mo&gt;&lt;mn&gt;8&lt;/mn&gt;&lt;mo stretchy="false"&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/math&gt;&lt;/p&gt;
+&lt;p class="caption"&gt;&lt;b&gt;Table 2.&lt;/b&gt; Chains between two nails that are one unit apart. The last column is the pull at a nail, for a chain that weighs one unit.&lt;/p&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Length&lt;/th&gt;&lt;th&gt;&lt;math&gt;&lt;mi&gt;a&lt;/mi&gt;&lt;/math&gt;&lt;/th&gt;&lt;th&gt;Sag&lt;/th&gt;&lt;th&gt;Pull at a nail&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;1.01&lt;/td&gt;&lt;td&gt;2.044&lt;/td&gt;&lt;td&gt;0.061&lt;/td&gt;&lt;td&gt;2.08&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;1.05&lt;/td&gt;&lt;td&gt;0.920&lt;/td&gt;&lt;td&gt;0.139&lt;/td&gt;&lt;td&gt;1.01&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;1.10&lt;/td&gt;&lt;td&gt;0.655&lt;/td&gt;&lt;td&gt;0.200&lt;/td&gt;&lt;td&gt;0.78&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;1.25&lt;/td&gt;&lt;td&gt;0.423&lt;/td&gt;&lt;td&gt;0.332&lt;/td&gt;&lt;td&gt;0.60&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;1.50&lt;/td&gt;&lt;td&gt;0.308&lt;/td&gt;&lt;td&gt;0.503&lt;/td&gt;&lt;td&gt;0.54&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;2.00&lt;/td&gt;&lt;td&gt;0.230&lt;/td&gt;&lt;td&gt;0.796&lt;/td&gt;&lt;td&gt;0.51&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;
+&lt;p class="go"&gt;A chain only one part in a hundred longer than the gap already hangs down by six parts in a hundred, and it pulls on each nail with twice its own weight. This is why a line that looks nearly straight is hard to hold.&lt;/p&gt;
+&lt;h2&gt;To read more&lt;/h2&gt;
+&lt;p class="book"&gt;Galileo Galilei, &lt;i&gt;Two New Sciences&lt;/i&gt;, 1638. The chain and the parabola are in the second day and the fourth.&lt;/p&gt;
+&lt;p class="book"&gt;Robert Hooke, &lt;i&gt;A Description of Helioscopes&lt;/i&gt;, 1676. The riddle about the arch is at the end.&lt;/p&gt;
+&lt;p class="book"&gt;G. W. Leibniz, on the curve of a hanging chain, &lt;i&gt;Acta Eruditorum&lt;/i&gt;, June 1691.&lt;/p&gt;
+&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre></details></section><section class="sample" id="novel"><div>
+<h2>רומן</h2><p>תוכן העניינים מציג את מספר העמוד של כל פרק. כל פרק מתחיל באות פותחת גדולה. הכותרת העליונה מציגה את שם הפרק בעמודים הימניים, ואת שם הסופר בשמאליים.</p>
+<p class="quiet">6 עמודים · 735 KB</p>
+<p class="tags" dir="ltr"><a href="../../1/core/">core</a> <a href="../../1/layout/">layout</a> <a href="../../1/type/">type</a></p>
+<p class="do"><a class="main" href="../../examples/novel.page.html">פתיחת הדוגמה</a><a href="../../examples/novel.page.html" download>הורדת HTML</a></p>
+<p class="do"><a href="../../check/?example=novel">בדיקת הקובץ</a><a href="../try/?example=novel">המרה ל־Word</a></p>
+</div><iframe class="demo" src="../../examples/novel.page.html" data-width="530" data-height="794" title="רומן" sandbox="allow-scripts allow-popups" loading="lazy"></iframe>
+<details><summary>הצגת קוד המקור</summary>
+<p>הקוד מוצג כאן בלי הגופנים ובלי מציג PageHTML. הכפתור ״העתקת הקובץ המלא״ מעתיק גם אותם.</p>
+<button class="copy" type="button" data-example="novel">העתקת הקובץ המלא</button>
+<pre tabindex="0"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;meta name="pagehtml" content="1"&gt;
+&lt;title&gt;Moby-Dick: two chapters&lt;/title&gt;
+&lt;style&gt;
+@page { size: 140mm 210mm; margin: 24mm 18mm 24mm; @bottom-center { content: counter(page); font-size: 9.5pt; } }
+@page :left { margin-right: 21mm; margin-left: 17mm; @top-center { content: "Herman Melville"; font-size: 9pt; font-style: italic; } }
+@page :right { margin-left: 21mm; margin-right: 17mm; @top-center { content: string(chapter); font-size: 9pt; font-style: italic; } }
+@page :first { @top-center { content: none; } @bottom-center { content: none; } }
+/* Embedded font data omitted. */
+html { font: 11pt/1.5 "Text"; font-kerning: normal; }
+body { margin: 0; }
+p { margin: 0; text-align: justify; text-indent: 5mm; orphans: 2; widows: 2; }
+.title { font-size: 34pt; line-height: 1.15; text-align: center; text-indent: 0; margin: 42mm 0 4mm; }
+.or { font-size: 14pt; text-align: center; text-indent: 0; font-style: italic; margin: 0 0 14mm; }
+.author { font-size: 15pt; text-align: center; text-indent: 0; }
+.year { text-align: center; text-indent: 0; margin-top: 52mm; }
+.contents { break-before: page; font-size: 17pt; text-align: center; text-indent: 0; margin: 22mm 0 9mm; }
+.entry { --pagehtml-tab-stops: 102mm end dotted; text-indent: 0; margin: 0 0 3mm; text-align: start; }
+.entry a { color: inherit; text-decoration: none; }
+.tab { white-space: pre; tab-size: 12mm; }
+h1 { break-before: page; font-size: 21pt; line-height: 1.3; font-weight: 400; text-align: center; margin: 22mm 0 11mm; string-set: chapter content(text); break-after: avoid; }
+.no { font-size: 11pt; color: #8a2f1d; }
+.cap { float: left; margin: 0 1mm 0 0; }
+.cap p { font-size: 66pt; line-height: 0.75; text-indent: 0; color: #8a2f1d; }
+.go { text-indent: 0; }
+.lead { font-variant-caps: small-caps; }
+[role="doc-footnote"] { font-size: 8.8pt; line-height: 1.4; }
+[role="doc-footnote"] p { text-indent: 0; }
+sup { font-size: 65%; line-height: 0; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;p class="title"&gt;Moby-Dick&lt;/p&gt;
+&lt;p class="or"&gt;or, The Whale&lt;/p&gt;
+&lt;p class="author"&gt;Herman Melville&lt;/p&gt;
+&lt;p class="year"&gt;1851. Two chapters, as an example of a book&lt;/p&gt;
+&lt;p class="contents"&gt;Contents&lt;/p&gt;
+&lt;p class="entry"&gt;&lt;a href="#c1"&gt;1. Loomings&lt;/a&gt;&lt;span class="tab"&gt;&amp;#9;&lt;/span&gt;&lt;a href="#c1" style="content: target-counter(attr(href url), page)"&gt;3&lt;/a&gt;&lt;/p&gt;
+&lt;p class="entry"&gt;&lt;a href="#c2"&gt;2. The Carpet-Bag&lt;/a&gt;&lt;span class="tab"&gt;&amp;#9;&lt;/span&gt;&lt;a href="#c2" style="content: target-counter(attr(href url), page)"&gt;5&lt;/a&gt;&lt;/p&gt;
+&lt;h1 id="c1"&gt;&lt;span class="no"&gt;Chapter 1&lt;/span&gt;&lt;br&gt;Loomings&lt;/h1&gt;
+&lt;div class="cap"&gt;&lt;p&gt;C&lt;/p&gt;&lt;/div&gt;
+&lt;p class="go"&gt;&lt;span class="lead"&gt;all me Ishmael.&lt;/span&gt; Some years ago—never mind how long precisely—having little or no money in my purse, and nothing particular to interest me on shore, I thought I would sail about a little and see the watery part of the world. It is a way I have of driving off the spleen and regulating the circulation. Whenever I find myself growing grim about the mouth; whenever it is a damp, drizzly November in my soul; whenever I find myself involuntarily pausing before coffin warehouses, and bringing up the rear of every funeral I meet; and especially whenever my hypos get such an upper hand of me, that it requires a strong moral principle to prevent me from deliberately stepping into the street, and methodically knocking people’s hats off—then, I account it high time to get to sea as soon as I can. This is my substitute for pistol and ball. With a philosophical flourish Cato throws himself upon his sword;&lt;a href="#n1" role="doc-noteref"&gt;&lt;sup&gt;1&lt;/sup&gt;&lt;/a&gt; I quietly take to the ship. There is nothing surprising in this. If they but knew it, almost all men in their degree, some time or other, cherish very nearly the same feelings towards the ocean with me.&lt;/p&gt;
+&lt;aside role="doc-footnote" id="n1"&gt;&lt;p&gt;&lt;sup&gt;1&lt;/sup&gt; Cato the Younger, who killed himself at Utica in 46 BC rather than live under Caesar. This note is not Melville’s.&lt;/p&gt;&lt;/aside&gt;
+&lt;p&gt;There now is your insular city of the Manhattoes, belted round by wharves as Indian isles by coral reefs—commerce surrounds it with her surf. Right and left, the streets take you waterward. Its extreme downtown is the battery, where that noble mole is washed by waves, and cooled by breezes, which a few hours previous were out of sight of land. Look at the crowds of water-gazers there.&lt;/p&gt;
+&lt;p&gt;Circumambulate the city of a dreamy Sabbath afternoon. Go from Corlears Hook to Coenties Slip, and from thence, by Whitehall, northward. What do you see?—Posted like silent sentinels all around the town, stand thousands upon thousands of mortal men fixed in ocean reveries. Some leaning against the spiles; some seated upon the pier-heads; some looking over the bulwarks of ships from China; some high aloft in the rigging, as if striving to get a still better seaward peep. But these are all landsmen; of week days pent up in lath and plaster—tied to counters, nailed to benches, clinched to desks. How then is this? Are the green fields gone? What do they here?&lt;/p&gt;
+&lt;p&gt;But look! here come more crowds, pacing straight for the water, and seemingly bound for a dive. Strange! Nothing will content them but the extremest limit of the land; loitering under the shady lee of yonder warehouses will not suffice. No. They must get just as nigh the water as they possibly can without falling in. And there they stand—miles of them—leagues. Inlanders all, they come from lanes and alleys, streets and avenues—north, east, south, and west. Yet here they all unite. Tell me, does the magnetic virtue of the needles of the compasses of all those ships attract them thither?&lt;/p&gt;
+&lt;h1 id="c2"&gt;&lt;span class="no"&gt;Chapter 2&lt;/span&gt;&lt;br&gt;The Carpet-Bag&lt;/h1&gt;
+&lt;div class="cap"&gt;&lt;p&gt;I&lt;/p&gt;&lt;/div&gt;
+&lt;p class="go"&gt;&lt;span class="lead"&gt; stuffed a shirt&lt;/span&gt; or two into my old carpet-bag, tucked it under my arm, and started for Cape Horn and the Pacific. Quitting the good city of old Manhatto, I duly arrived in New Bedford. It was a Saturday night in December. Much was I disappointed upon learning that the little packet for Nantucket had already sailed, and that no way of reaching that place would offer, till the following Monday.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre></details></section><section class="sample" id="report"><div>
+<h2>דוח עסקי</h2><p>בעמוד הראשון יש רצועה ירוקה שמגיעה עד קצות הדף, תוכן עניינים ותרשים. בעמוד השני יש טבלה וכותרות ממוספרות.</p>
+<p class="quiet">שני עמודים · 542 KB</p>
+<p class="tags" dir="ltr"><a href="../../1/core/">core</a> <a href="../../1/layout/">layout</a> <a href="../../1/graphics/">graphics</a></p>
+<p class="do"><a class="main" href="../../examples/report.page.html">פתיחת הדוגמה</a><a href="../../examples/report.page.html" download>הורדת HTML</a></p>
+<p class="do"><a href="../../check/?example=report">בדיקת הקובץ</a><a href="../try/?example=report">המרה ל־Word</a></p>
+</div><iframe class="demo" src="../../examples/report.page.html" data-width="794" data-height="1123" title="דוח עסקי" sandbox="allow-scripts allow-popups" loading="lazy"></iframe>
+<details><summary>הצגת קוד המקור</summary>
+<p>הקוד מוצג כאן בלי הגופנים ובלי מציג PageHTML. הכפתור ״העתקת הקובץ המלא״ מעתיק גם אותם.</p>
+<button class="copy" type="button" data-example="report">העתקת הקובץ המלא</button>
+<pre tabindex="0"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;meta name="pagehtml" content="1"&gt;
+&lt;title&gt;Visits to the library&lt;/title&gt;
+&lt;style&gt;
+@page { size: A4; margin: 26mm 20mm 22mm; @top-left { content: string(part); font-size: 9pt; color: #5b6670; } @top-right { content: "Visits to the library"; font-size: 9pt; color: #5b6670; } @bottom-right { content: counter(page) " of " counter(pages); font-size: 9pt; color: #5b6670; } }
+@page :first { @top-left { content: none; } @top-right { content: none; } }
+/* Embedded font data omitted. */
+html { font: 10.5pt/1.5 "Text"; font-kerning: normal; }
+body { margin: 0; color: #22292a; counter-reset: part; }
+.band { position: absolute; --pagehtml-place-x: page 0mm; --pagehtml-place-y: page 0mm; z-index: -1; width: 210mm; height: 78mm; overflow: hidden; background-color: #1d4f3f; }
+.title { font-size: 34pt; line-height: 1.15; font-weight: 700; color: #ffffff; margin: 6mm 0 3mm; }
+.under { font-size: 13pt; color: #cfe3da; margin: 0 0 24mm; }
+h1 { display: list-item; list-style-position: inside; counter-increment: part; string-set: part content(text); font-size: 16pt; line-height: 1.3; color: #1d4f3f; margin: 16pt 0 5pt; break-after: avoid; }
+h1::marker { content: counter(part) ". "; }
+.new { break-before: page; }
+p { margin: 0 0 8pt; }
+.key { width: 100%; table-layout: fixed; border-spacing: 0; margin: 0 0 12pt; }
+.key td { padding: 9pt 11pt; background-color: #e9f1ed; vertical-align: top; }
+.key .gap { padding: 0; background-color: #ffffff; }
+.key p { margin: 0; }
+.big { font-size: 24pt; line-height: 1.25; font-weight: 700; color: #1d4f3f; }
+.contents { --pagehtml-tab-stops: 170mm end dotted; margin: 0 0 3pt; }
+.contents a { color: inherit; text-decoration: none; }
+.tab { white-space: pre; tab-size: 12mm; }
+figure { margin: 10pt 0; break-inside: avoid; }
+img { max-width: 100%; }
+figcaption { font-size: 9pt; color: #5b6670; margin-top: 3pt; }
+.figures { width: 100%; table-layout: fixed; border-collapse: collapse; margin: 8pt 0 12pt; }
+.figures th, .figures td { padding: 5pt 8pt; border-bottom: 0.75pt solid #c3cfca; text-align: start; }
+.figures th { background-color: #1d4f3f; color: #ffffff; }
+.figures th.n, .figures td.n { text-align: end; }
+.names td { padding: 0; text-align: center; font-size: 9pt; }
+.names { width: 100%; table-layout: fixed; border-spacing: 0; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class="band"&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;/div&gt;
+&lt;p class="title"&gt;Visits to the library&lt;/p&gt;
+&lt;p class="under"&gt;A report on one year, with numbers made up for this example&lt;/p&gt;
+&lt;table class="key"&gt;&lt;colgroup&gt;&lt;col style="width: 32%"&gt;&lt;col style="width: 2%"&gt;&lt;col style="width: 32%"&gt;&lt;col style="width: 2%"&gt;&lt;col style="width: 32%"&gt;&lt;/colgroup&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;&lt;p class="big"&gt;29,300&lt;/p&gt;&lt;p&gt;visits in the year&lt;/p&gt;&lt;/td&gt;&lt;td class="gap"&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p class="big"&gt;35,070&lt;/p&gt;&lt;p&gt;books lent&lt;/p&gt;&lt;/td&gt;&lt;td class="gap"&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p class="big"&gt;4 o’clock&lt;/p&gt;&lt;p&gt;the fullest hour of the day&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;
+&lt;p class="contents"&gt;&lt;a href="#who"&gt;Who comes, and when&lt;/a&gt;&lt;span class="tab"&gt;&amp;#9;&lt;/span&gt;&lt;a href="#who" style="content: target-counter(attr(href url), page)"&gt;1&lt;/a&gt;&lt;/p&gt;
+&lt;p class="contents"&gt;&lt;a href="#seasons"&gt;The four seasons&lt;/a&gt;&lt;span class="tab"&gt;&amp;#9;&lt;/span&gt;&lt;a href="#seasons" style="content: target-counter(attr(href url), page)"&gt;2&lt;/a&gt;&lt;/p&gt;
+&lt;p class="contents"&gt;&lt;a href="#next"&gt;What to do next&lt;/a&gt;&lt;span class="tab"&gt;&amp;#9;&lt;/span&gt;&lt;a href="#next" style="content: target-counter(attr(href url), page)"&gt;2&lt;/a&gt;&lt;/p&gt;
+&lt;figure&gt;&lt;img alt="Two bars for each season, visits and books lent. Winter is the highest in both and summer the lowest in both" width="620" height="205" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MjAgMjA1IiB3aWR0aD0iNjIwIiBoZWlnaHQ9IjIwNSI+PHBhdGggZD0iTTQwIDIwMC4wSDYxMCIgc3Ryb2tlPSIjZDZkZWRiIi8+PHBhdGggZD0iTTQwIDE2Ni43SDYxMCIgc3Ryb2tlPSIjZDZkZWRiIi8+PHBhdGggZD0iTTQwIDEzMy4zSDYxMCIgc3Ryb2tlPSIjZDZkZWRiIi8+PHBhdGggZD0iTTQwIDEwMC4wSDYxMCIgc3Ryb2tlPSIjZDZkZWRiIi8+PHBhdGggZD0iTTQwIDY2LjdINjEwIiBzdHJva2U9IiNkNmRlZGIiLz48cGF0aCBkPSJNNDAgMzMuM0g2MTAiIHN0cm9rZT0iI2Q2ZGVkYiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYwIDApIj48cmVjdCB4PSIwIiB5PSI0NyIgd2lkdGg9IjQ2IiBoZWlnaHQ9IjE1MyIgZmlsbD0iIzFkNGYzZiIvPjxyZWN0IHg9IjUwIiB5PSIxNiIgd2lkdGg9IjQ2IiBoZWlnaHQ9IjE4NCIgZmlsbD0iIzhmYzBhOSIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMDAgMCkiPjxyZWN0IHg9IjAiIHk9Ijc3IiB3aWR0aD0iNDYiIGhlaWdodD0iMTIzIiBmaWxsPSIjMWQ0ZjNmIi8+PHJlY3QgeD0iNTAiIHk9IjY0IiB3aWR0aD0iNDYiIGhlaWdodD0iMTM2IiBmaWxsPSIjOGZjMGE5Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDM0MCAwKSI+PHJlY3QgeD0iMCIgeT0iMTIwIiB3aWR0aD0iNDYiIGhlaWdodD0iODAiIGZpbGw9IiMxZDRmM2YiLz48cmVjdCB4PSI1MCIgeT0iODAiIHdpZHRoPSI0NiIgaGVpZ2h0PSIxMjAiIGZpbGw9IiM4ZmMwYTkiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDgwIDApIj48cmVjdCB4PSIwIiB5PSI2OCIgd2lkdGg9IjQ2IiBoZWlnaHQ9IjEzMiIgZmlsbD0iIzFkNGYzZiIvPjxyZWN0IHg9IjUwIiB5PSI1NSIgd2lkdGg9IjQ2IiBoZWlnaHQ9IjE0NSIgZmlsbD0iIzhmYzBhOSIvPjwvZz48cGF0aCBkPSJNNDAgMjAwSDYxMCIgc3Ryb2tlPSIjMjIyOTJhIiBzdHJva2Utd2lkdGg9IjEuNSIvPjwvc3ZnPg=="&gt;&lt;table class="names"&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;Winter&lt;/td&gt;&lt;td&gt;Spring&lt;/td&gt;&lt;td&gt;Summer&lt;/td&gt;&lt;td&gt;Autumn&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;figcaption&gt;Visits (dark) and books lent (light) in each season. The lines are two thousand apart.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;h1 id="who"&gt;Who comes, and when&lt;/h1&gt;
+&lt;p&gt;The library counted its visitors at the door for one year. The count was made by hand, three days in every week, and the other days were worked out from them. It says how many people came in, and not how many different people there were.&lt;/p&gt;
+&lt;p&gt;Most visitors come in the late afternoon. The hour after four o’clock is the fullest of the day in every season, and on most days it has about a fifth of all the visits.&lt;/p&gt;
+&lt;h1 id="seasons" class="new"&gt;The four seasons&lt;/h1&gt;
+&lt;p&gt;Winter is the busiest season. In summer the number falls by almost half, and the reading room is often empty after six.&lt;/p&gt;
+&lt;table class="figures"&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Season&lt;/th&gt;&lt;th class="n"&gt;Visits&lt;/th&gt;&lt;th class="n"&gt;Books lent&lt;/th&gt;&lt;th class="n"&gt;Books for each visit&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;Winter&lt;/td&gt;&lt;td class="n"&gt;9,200&lt;/td&gt;&lt;td class="n"&gt;11,040&lt;/td&gt;&lt;td class="n"&gt;1.2&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Spring&lt;/td&gt;&lt;td class="n"&gt;7,400&lt;/td&gt;&lt;td class="n"&gt;8,140&lt;/td&gt;&lt;td class="n"&gt;1.1&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Summer&lt;/td&gt;&lt;td class="n"&gt;4,800&lt;/td&gt;&lt;td class="n"&gt;7,200&lt;/td&gt;&lt;td class="n"&gt;1.5&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Autumn&lt;/td&gt;&lt;td class="n"&gt;7,900&lt;/td&gt;&lt;td class="n"&gt;8,690&lt;/td&gt;&lt;td class="n"&gt;1.1&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;
+&lt;p&gt;Summer visitors borrow more books on each visit. Many of them take enough for a whole holiday, so fewer visits do not mean less reading.&lt;/p&gt;
+&lt;h1 id="next"&gt;What to do next&lt;/h1&gt;
+&lt;p&gt;Two changes would cost little. The first is to close an hour earlier in July and August, and to open an hour earlier in the winter. The second is to put a second desk near the children’s shelves in the hour after four o’clock, when the line at the desk is longest.&lt;/p&gt;
+&lt;p&gt;The count should go on for another year. One year is not enough to tell a habit from an accident.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre></details></section><section class="sample" id="languages"><div>
+<h2>מסמך בשמונה שפות</h2><p>עברית וערבית נכתבות מימין לשמאל, ושש השפות האחרות משמאל לימין. בסוף העמוד הראשון מופיעות מילים משש שפות באותה פסקה.</p>
+<p class="quiet">שני עמודים · 1401 KB</p>
+<p class="tags" dir="ltr"><a href="../../1/core/">core</a> <a href="../../1/layout/">layout</a></p>
+<p class="do"><a class="main" href="../../examples/languages.page.html">פתיחת הדוגמה</a><a href="../../examples/languages.page.html" download>הורדת HTML</a></p>
+<p class="do"><a href="../../check/?example=languages">בדיקת הקובץ</a><a href="../try/?example=languages">המרה ל־Word</a></p>
+</div><iframe class="demo" src="../../examples/languages.page.html" data-width="794" data-height="1123" title="מסמך בשמונה שפות" sandbox="allow-scripts allow-popups" loading="lazy"></iframe>
+<details><summary>הצגת קוד המקור</summary>
+<p>הקוד מוצג כאן בלי הגופנים ובלי מציג PageHTML. הכפתור ״העתקת הקובץ המלא״ מעתיק גם אותם.</p>
+<button class="copy" type="button" data-example="languages">העתקת הקובץ המלא</button>
+<pre tabindex="0"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;meta name="pagehtml" content="1"&gt;
+&lt;title&gt;One sentence in eight languages&lt;/title&gt;
+&lt;style&gt;
+@page { size: A4; margin: 20mm 18mm 18mm; --pagehtml-page-border: 9mm 1pt solid #b08d57; }
+/* Embedded font data omitted. */
+html { font: 11.5pt/1.62 "Text", "Hebrew", "Arabic", "Hindi"; font-kerning: normal; }
+body { margin: 0; color: #22252b; }
+h1 { font-size: 27pt; line-height: 1.2; text-align: center; margin: 4mm 0 2mm; color: #6b2737; }
+h2 { font-size: 23pt; line-height: 1.2; text-align: center; margin: 2mm 0 1mm; color: #6b2737; break-before: page; }
+.gapped { margin-bottom: 3pt; }
+.under { text-align: center; margin: 0 0 7mm; color: #6b6257; }
+p { margin: 0; }
+table { width: 100%; table-layout: fixed; border-spacing: 0; }
+td { vertical-align: top; padding: 9pt 0 13pt; border-top: 1pt solid #b08d57; text-align: start; }
+.more td { padding: 6pt 0 8pt; }
+.gap, .more .gap { border-top: 0; padding: 0; }
+.name { font-weight: 700; font-size: 13pt; color: #6b2737; margin: 0 0 2pt; }
+[lang="he"] { font-size: 13.5pt; line-height: 1.5; }
+[lang="ar"] { font-size: 14.5pt; line-height: 1.6; }
+.mixed { border-top: 1pt solid #b08d57; padding-top: 9pt; text-align: justify; }
+.mixed [dir="rtl"] { font-size: 1.2em; line-height: 1; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;One sentence in eight languages&lt;/h1&gt;
+&lt;p class="under"&gt;Article 1 of the Universal Declaration of Human Rights, 1948&lt;/p&gt;
+&lt;table&gt;&lt;colgroup&gt;&lt;col style="width: 47%"&gt;&lt;col style="width: 6%"&gt;&lt;col style="width: 47%"&gt;&lt;/colgroup&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td lang="en" dir="ltr"&gt;&lt;p class="name"&gt;English&lt;/p&gt;&lt;p&gt;All human beings are born free and equal in dignity and rights. They are endowed with reason and conscience and should act towards one another in a spirit of brotherhood.&lt;/p&gt;&lt;/td&gt;&lt;td class="gap"&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;/td&gt;&lt;td lang="he" dir="rtl"&gt;&lt;p class="name"&gt;עברית&lt;/p&gt;&lt;p&gt;כל בני האדם נולדו בני חורין ושווים בערכם ובזכויותיהם. כולם חוננו בתבונה ובמצפון, לפיכך חובה עליהם לנהוג איש ברעהו ברוח של אחווה.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td lang="fr" dir="ltr"&gt;&lt;p class="name"&gt;Français&lt;/p&gt;&lt;p&gt;Tous les êtres humains naissent libres et égaux en dignité et en droits. Ils sont doués de raison et de conscience et doivent agir les uns envers les autres dans un esprit de fraternité.&lt;/p&gt;&lt;/td&gt;&lt;td class="gap"&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;/td&gt;&lt;td lang="ar" dir="rtl"&gt;&lt;p class="name"&gt;العربية&lt;/p&gt;&lt;p&gt;يولد جميع الناس أحرارا متساوين في الكرامة والحقوق. وقد وهبوا عقلا وضميرا وعليهم أن يعامل بعضهم بعضا بروح الإخاء.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td lang="el" dir="ltr"&gt;&lt;p class="name"&gt;Ελληνικά&lt;/p&gt;&lt;p&gt;Όλοι οι άνθρωποι γεννιούνται ελεύθεροι και ίσοι στην αξιοπρέπεια και τα δικαιώματα. Είναι προικισμένοι με λογική και συνείδηση, και οφείλουν να συμπεριφέρονται μεταξύ τους με πνεύμα αδελφοσύνης.&lt;/p&gt;&lt;/td&gt;&lt;td class="gap"&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;/td&gt;&lt;td lang="ru" dir="ltr"&gt;&lt;p class="name"&gt;Русский&lt;/p&gt;&lt;p&gt;Все люди рождаются свободными и равными в своем достоинстве и правах. Они наделены разумом и совестью и должны поступать в отношении друг друга в духе братства.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td lang="hi" dir="ltr"&gt;&lt;p class="name"&gt;हिन्दी&lt;/p&gt;&lt;p&gt;सभी मनुष्यों को गौरव और अधिकारों के मामले में जन्मजात स्वतन्त्रता और समानता प्राप्त है। उन्हें बुद्धि और अन्तरात्मा की देन प्राप्त है और परस्पर उन्हें भाईचारे के भाव से बर्ताव करना चाहिए।&lt;/p&gt;&lt;/td&gt;&lt;td class="gap"&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;/td&gt;&lt;td lang="es" dir="ltr"&gt;&lt;p class="name"&gt;Español&lt;/p&gt;&lt;p&gt;Todos los seres humanos nacen libres e iguales en dignidad y derechos y, dotados como están de razón y conciencia, deben comportarse fraternalmente los unos con los otros.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;p class="mixed"&gt;&lt;b&gt;And all of them in one paragraph.&lt;/b&gt; The word for &lt;i&gt;rights&lt;/i&gt; is &lt;span lang="he" dir="rtl"&gt;זכויות&lt;/span&gt; in Hebrew, &lt;span lang="ar" dir="rtl"&gt;الحقوق&lt;/span&gt; in Arabic, &lt;span lang="ru"&gt;права&lt;/span&gt; in Russian, &lt;span lang="el"&gt;δικαιώματα&lt;/span&gt; in Greek and &lt;span lang="hi"&gt;अधिकार&lt;/span&gt; in Hindi. Each word is read in its own direction, and the line still ends where it should.&lt;/p&gt;
+&lt;h2&gt;To live, and to rest&lt;/h2&gt;
+&lt;p class="under"&gt;Articles 3 and 24&lt;/p&gt;
+&lt;table class="more"&gt;&lt;colgroup&gt;&lt;col style="width: 47%"&gt;&lt;col style="width: 6%"&gt;&lt;col style="width: 47%"&gt;&lt;/colgroup&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td lang="en" dir="ltr"&gt;&lt;p class="name"&gt;English&lt;/p&gt;&lt;p class="gapped"&gt;Everyone has the right to life, liberty and the security of person.&lt;/p&gt;&lt;p&gt;Everyone has the right to rest and leisure, including reasonable limitation of working hours and periodic holidays with pay.&lt;/p&gt;&lt;/td&gt;&lt;td class="gap"&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;/td&gt;&lt;td lang="he" dir="rtl"&gt;&lt;p class="name"&gt;עברית&lt;/p&gt;&lt;p class="gapped"&gt;כל אדם יש לו הזכות לחיים, לחרות ולבטחון אישי.&lt;/p&gt;&lt;p&gt;כל אדם זכאי למנוחה ולפנאי, ובכלל זה הגבלת שעות העבודה במידה המתקבלת על הדעת וחופשה בשכר לעיתים מזומנות.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td lang="fr" dir="ltr"&gt;&lt;p class="name"&gt;Français&lt;/p&gt;&lt;p class="gapped"&gt;Tout individu a droit à la vie, à la liberté et à la sûreté de sa personne.&lt;/p&gt;&lt;p&gt;Toute personne a droit au repos et aux loisirs et notamment à une limitation raisonnable de la durée du travail et à des congés payés périodiques.&lt;/p&gt;&lt;/td&gt;&lt;td class="gap"&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;/td&gt;&lt;td lang="ar" dir="rtl"&gt;&lt;p class="name"&gt;العربية&lt;/p&gt;&lt;p class="gapped"&gt;لكل فرد الحق في الحياة والحرية وسلامة شخصه.&lt;/p&gt;&lt;p&gt;لكل شخص الحق في الراحة، أو في أوقات الفراغ، ولا سيما في تحديد معقول لساعات العمل وفي عطلات دورية بأجر.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td lang="el" dir="ltr"&gt;&lt;p class="name"&gt;Ελληνικά&lt;/p&gt;&lt;p class="gapped"&gt;Κάθε άτομο έχει δικαίωμα στη ζωή, την ελευθερία και την προσωπική του ασφάλεια.&lt;/p&gt;&lt;p&gt;Καθένας έχει το δικαίωμα στην ανάπαυση, σε ελεύθερο χρόνο, και ιδιαίτερα, σε λογικό περιορισμό του χρόνου εργασίας και σε περιοδικές άδειες με πλήρεις αποδοχές.&lt;/p&gt;&lt;/td&gt;&lt;td class="gap"&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;/td&gt;&lt;td lang="ru" dir="ltr"&gt;&lt;p class="name"&gt;Русский&lt;/p&gt;&lt;p class="gapped"&gt;Каждый человек имеет право на жизнь, на свободу и на личную неприкосновенность.&lt;/p&gt;&lt;p&gt;Каждый человек имеет право на отдых и досуг, включая право на разумное ограничение рабочего дня и на оплачиваемый периодический отпуск.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td lang="hi" dir="ltr"&gt;&lt;p class="name"&gt;हिन्दी&lt;/p&gt;&lt;p class="gapped"&gt;प्रत्येक व्यक्ति को जीवन, स्वाधीनता और वैयक्तिक सुरक्षा का अधिकार है।&lt;/p&gt;&lt;p&gt;प्रत्येक व्यक्ति को विश्राम और अवकाश का अधिकार है। इसके अन्तर्गत काम के घंटों की उचित हदबन्दी और समय-समय पर मज़दूरी सहित छुट्टियां सम्मिलित है।&lt;/p&gt;&lt;/td&gt;&lt;td class="gap"&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;/td&gt;&lt;td lang="es" dir="ltr"&gt;&lt;p class="name"&gt;Español&lt;/p&gt;&lt;p class="gapped"&gt;Todo individuo tiene derecho a la vida, a la libertad y a la seguridad de su persona.&lt;/p&gt;&lt;p&gt;Toda persona tiene derecho al descanso, al disfrute del tiempo libre, a una limitación razonable de la duración del trabajo y a vacaciones periódicas pagadas.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre></details></section><section class="sample" id="letter"><div>
+<h2>מכתב</h2><p>עמוד A4 אחד עם כתובת, רשימה וחתימה.</p>
 <p class="quiet">עמוד אחד · 571 KB</p>
 <p class="tags" dir="ltr"><a href="../../1/core/">core</a></p>
-<p class="do"><a class="main" href="../../examples/letter.page.html">פתיחה מלאה</a><a href="../../examples/letter.page.html" download>הורדת HTML</a></p>
-<p class="do"><a href="../../check/?example=letter">בדיקת הקובץ</a><a href="../try/?example=letter">ניסיון המרה</a></p>
+<p class="do"><a class="main" href="../../examples/letter.page.html">פתיחת הדוגמה</a><a href="../../examples/letter.page.html" download>הורדת HTML</a></p>
+<p class="do"><a href="../../check/?example=letter">בדיקת הקובץ</a><a href="../try/?example=letter">המרה ל־Word</a></p>
 </div><iframe class="demo" src="../../examples/letter.page.html" data-width="794" data-height="1123" title="מכתב" sandbox="allow-scripts allow-popups" loading="lazy"></iframe>
 <details><summary>הצגת קוד המקור</summary>
-<p>התצוגה המקוצרת משמיטה את הגופנים ואת המציג. העתקת הקובץ המלא כוללת את שניהם.</p>
+<p>הקוד מוצג כאן בלי הגופנים ובלי מציג PageHTML. הכפתור ״העתקת הקובץ המלא״ מעתיק גם אותם.</p>
 <button class="copy" type="button" data-example="letter">העתקת הקובץ המלא</button>
 <pre tabindex="0"><code>&lt;!DOCTYPE html&gt;
 &lt;html lang="en"&gt;
@@ -74,133 +506,15 @@ ul { margin: 0 0 9pt; padding-inline-start: 18pt; }
 &lt;p class="sign"&gt;With thanks,&lt;br&gt;The librarians of Harbour Lane&lt;/p&gt;
 &lt;/body&gt;
 &lt;/html&gt;
-</code></pre></details></section><section class="sample" id="report"><div>
-<h2>דוח</h2><p>תוכן עניינים עם מספרי עמודים, כותרות רצות, טבלה ותרשים.</p>
-<p class="quiet">2 עמודים · 574 KB</p>
-<p class="tags" dir="ltr"><a href="../../1/core/">core</a> <a href="../../1/layout/">layout</a> <a href="../../1/graphics/">graphics</a></p>
-<p class="do"><a class="main" href="../../examples/report.page.html">פתיחה מלאה</a><a href="../../examples/report.page.html" download>הורדת HTML</a></p>
-<p class="do"><a href="../../check/?example=report">בדיקת הקובץ</a><a href="../try/?example=report">ניסיון המרה</a></p>
-</div><iframe class="demo" src="../../examples/report.page.html" data-width="794" data-height="1123" title="דוח" sandbox="allow-scripts allow-popups" loading="lazy"></iframe>
-<details><summary>הצגת קוד המקור</summary>
-<p>התצוגה המקוצרת משמיטה את הגופנים ואת המציג. העתקת הקובץ המלא כוללת את שניהם.</p>
-<button class="copy" type="button" data-example="report">העתקת הקובץ המלא</button>
-<pre tabindex="0"><code>&lt;!DOCTYPE html&gt;
-&lt;html lang="en"&gt;
-&lt;head&gt;
-&lt;meta charset="utf-8"&gt;
-&lt;meta name="pagehtml" content="1"&gt;
-&lt;title&gt;Visits to the library&lt;/title&gt;
-&lt;style&gt;
-@page { size: A4; margin: 24mm 24mm 26mm; @top-left { content: string(part); font-size: 9pt; } @bottom-right { content: counter(page); font-size: 9pt; } }
-@page :first { @top-left { content: none; } }
-/* Embedded font data omitted. */
-html { font: 11pt/1.5 "Text"; font-kerning: normal; }
-body { margin: 0; counter-reset: part; }
-h1 { font-size: 26pt; line-height: 1.2; margin: 0 0 6pt; }
-.under { font-size: 13pt; margin: 0 0 24pt; }
-h2 { display: list-item; list-style-position: inside; counter-increment: part; string-set: part content(text); font-size: 15pt; line-height: 1.3; margin: 18pt 0 6pt; break-after: avoid; }
-h2::marker { content: counter(part) ". "; }
-.new { break-before: page; }
-p { margin: 0 0 8pt; }
-.contents { --pagehtml-tab-stops: 162mm end dotted; margin: 0 0 3pt; tab-size: 12mm; }
-.tab { white-space: pre; }
-table { table-layout: fixed; width: 100%; border-collapse: collapse; margin: 12pt 0; }
-th, td { border-bottom: 0.5pt solid #8a8a8a; padding: 4pt; text-align: start; }
-th.n, td.n { text-align: end; }
-figure { margin: 12pt 0; break-inside: avoid; }
-img { max-width: 100%; }
-figcaption { font-size: 9.5pt; margin-top: 4pt; }
-&lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-&lt;h1&gt;Visits to the library&lt;/h1&gt;
-&lt;p class="under"&gt;A report on one year, with numbers made up for this example&lt;/p&gt;
-&lt;p class="contents"&gt;&lt;a href="#who"&gt;Who comes, and when&lt;/a&gt;&lt;span class="tab"&gt;&amp;#9;&lt;/span&gt;&lt;a href="#who" style="content: target-counter(attr(href url), page)"&gt;1&lt;/a&gt;&lt;/p&gt;
-&lt;p class="contents"&gt;&lt;a href="#seasons"&gt;The four seasons&lt;/a&gt;&lt;span class="tab"&gt;&amp;#9;&lt;/span&gt;&lt;a href="#seasons" style="content: target-counter(attr(href url), page)"&gt;2&lt;/a&gt;&lt;/p&gt;
-&lt;p class="contents"&gt;&lt;a href="#next"&gt;What to do next&lt;/a&gt;&lt;span class="tab"&gt;&amp;#9;&lt;/span&gt;&lt;a href="#next" style="content: target-counter(attr(href url), page)"&gt;2&lt;/a&gt;&lt;/p&gt;
-&lt;h2 id="who"&gt;Who comes, and when&lt;/h2&gt;
-&lt;p&gt;The library counted its visitors at the door for one year. The count was made by hand, three days in every week, and the other days were worked out from them. It says how many people came in, and not how many different people there were.&lt;/p&gt;
-&lt;p&gt;Most visitors come in the late afternoon. The hour after four o'clock is the fullest of the day in every season, and on most days it has about a fifth of all the visits. Mornings are quiet, except on Thursday, when the market is open across the street.&lt;/p&gt;
-&lt;p&gt;Children under twelve are a third of the visitors. They come with an adult, stay for less than an hour, and take home more books than anyone else. The adults who come alone stay longer and mostly read what cannot be taken home.&lt;/p&gt;
-&lt;h2 id="seasons" class="new"&gt;The four seasons&lt;/h2&gt;
-&lt;p&gt;Winter is the busiest season. In summer the number falls by almost half, and the reading room is often empty after six.&lt;/p&gt;
-&lt;table&gt;
-&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Season&lt;/th&gt;&lt;th class="n"&gt;Visits&lt;/th&gt;&lt;th class="n"&gt;Books lent&lt;/th&gt;&lt;th class="n"&gt;Books for each visit&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
-&lt;tbody&gt;
-&lt;tr&gt;&lt;td&gt;Winter&lt;/td&gt;&lt;td class="n"&gt;9,200&lt;/td&gt;&lt;td class="n"&gt;11,040&lt;/td&gt;&lt;td class="n"&gt;1.2&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Spring&lt;/td&gt;&lt;td class="n"&gt;7,400&lt;/td&gt;&lt;td class="n"&gt;8,140&lt;/td&gt;&lt;td class="n"&gt;1.1&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Summer&lt;/td&gt;&lt;td class="n"&gt;4,800&lt;/td&gt;&lt;td class="n"&gt;7,200&lt;/td&gt;&lt;td class="n"&gt;1.5&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Autumn&lt;/td&gt;&lt;td class="n"&gt;7,900&lt;/td&gt;&lt;td class="n"&gt;8,690&lt;/td&gt;&lt;td class="n"&gt;1.1&lt;/td&gt;&lt;/tr&gt;
-&lt;/tbody&gt;
-&lt;/table&gt;
-&lt;figure id="chart"&gt;&lt;img alt="Bars of the visits in each season: winter 9,200, spring 7,400, summer 4,800 and autumn 7,900" width="560" height="190" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1NjAiIGhlaWdodD0iMTkwIiB2aWV3Qm94PSIwIDAgNTYwIDE5MCI+CjxyZWN0IHg9IjAiIHk9IjQiIHdpZHRoPSI1MzciIGhlaWdodD0iMzQiIGZpbGw9IiMwZThmODYiLz4KPHJlY3QgeD0iMCIgeT0iNTIiIHdpZHRoPSI0MzIiIGhlaWdodD0iMzQiIGZpbGw9IiMwZThmODYiLz4KPHJlY3QgeD0iMCIgeT0iMTAwIiB3aWR0aD0iMjgwIiBoZWlnaHQ9IjM0IiBmaWxsPSIjMTczMjRkIi8+CjxyZWN0IHg9IjAiIHk9IjE0OCIgd2lkdGg9IjQ2MSIgaGVpZ2h0PSIzNCIgZmlsbD0iIzBlOGY4NiIvPgo8L3N2Zz4K"&gt;&lt;figcaption&gt;Visits in winter, spring, summer and autumn, from the top. The bars are an SVG inside the file.&lt;/figcaption&gt;&lt;/figure&gt;
-&lt;p&gt;Summer visitors borrow more books on each visit. Many of them take enough for a whole holiday, so fewer visits do not mean less reading.&lt;/p&gt;
-&lt;h2 id="next"&gt;What to do next&lt;/h2&gt;
-&lt;p&gt;Two changes would cost little. The first is to close an hour earlier in July and August, and to open an hour earlier in the winter. The second is to put a second desk near the children's shelves in the hour after four o'clock, when the line at the desk is longest.&lt;/p&gt;
-&lt;p&gt;The count should go on for another year. One year is not enough to tell a habit from an accident.&lt;/p&gt;
-&lt;/body&gt;
-&lt;/html&gt;
-</code></pre></details></section><section class="sample" id="article"><div>
-<h2>מאמר בשני טורים</h2><p>הערות משני הטורים מופיעות יחד בתחתית העמוד.</p>
-<p class="quiet">עמוד אחד · 573 KB</p>
-<p class="tags" dir="ltr"><a href="../../1/core/">core</a> <a href="../../1/layout/">layout</a></p>
-<p class="do"><a class="main" href="../../examples/article.page.html">פתיחה מלאה</a><a href="../../examples/article.page.html" download>הורדת HTML</a></p>
-<p class="do"><a href="../../check/?example=article">בדיקת הקובץ</a><a href="../try/?example=article">ניסיון המרה</a></p>
-</div><iframe class="demo" src="../../examples/article.page.html" data-width="794" data-height="1123" title="מאמר בשני טורים" sandbox="allow-scripts allow-popups" loading="lazy"></iframe>
-<details><summary>הצגת קוד המקור</summary>
-<p>התצוגה המקוצרת משמיטה את הגופנים ואת המציג. העתקת הקובץ המלא כוללת את שניהם.</p>
-<button class="copy" type="button" data-example="article">העתקת הקובץ המלא</button>
-<pre tabindex="0"><code>&lt;!DOCTYPE html&gt;
-&lt;html lang="en"&gt;
-&lt;head&gt;
-&lt;meta charset="utf-8"&gt;
-&lt;meta name="pagehtml" content="1"&gt;
-&lt;title&gt;How a paragraph is broken into lines&lt;/title&gt;
-&lt;style&gt;
-@page { size: A4; margin: 22mm 20mm 24mm; @bottom-center { content: counter(page); font-size: 9pt; } @footnote { border-top: 0.5pt solid #17324d; border-top-clip: 25mm; } }
-/* Embedded font data omitted. */
-html { font: 10.5pt/1.4 "Text"; font-kerning: normal; }
-body { margin: 0; }
-h1 { font-size: 22pt; line-height: 1.2; margin: 0 0 6pt; text-align: center; }
-.by { text-align: center; margin: 0 0 16pt; }
-.columns { columns: 2; column-gap: 7mm; }
-h2 { font-size: 12pt; line-height: 1.3; margin: 10pt 0 3pt; break-after: avoid; }
-p { margin: 0; text-align: justify; text-indent: 4mm; hyphens: manual; }
-h2 + p, .by, .first { text-indent: 0; }
-[role="doc-footnote"] { font-size: 8.5pt; line-height: 1.35; }
-[role="doc-footnote"] p { text-indent: 0; }
-sup { font-size: 65%; line-height: 0; }
-&lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-&lt;h1&gt;How a paragraph is broken into lines&lt;/h1&gt;
-&lt;p class="by"&gt;An example of an article in two columns&lt;/p&gt;
-&lt;div class="columns"&gt;
-&lt;p class="first"&gt;A paragraph is one long line of words until something cuts it. The simplest way to cut it is to put words on a line for as long as they fit, and then to start another line. This is quick, and it never has to go back.&lt;/p&gt;
-&lt;p&gt;It also has a weakness. A line that takes one more short word may leave a long word for the next, and that line then stands half empty. In justified text the empty room goes into the spaces, so the reader sees a line full of holes between two good ones.&lt;a href="#n1" role="doc-noteref"&gt;&lt;sup&gt;1&lt;/sup&gt;&lt;/a&gt;&lt;/p&gt;
-&lt;aside role="doc-footnote" id="n1"&gt;&lt;p&gt;&lt;sup&gt;1&lt;/sup&gt; The holes are easiest to see in narrow columns, where each line has only a few spaces to share the room.&lt;/p&gt;&lt;/aside&gt;
-&lt;h2&gt;Looking at the whole&lt;/h2&gt;
-&lt;p&gt;The other way is to look at the whole paragraph before cutting it. Each way to break the text gets a mark, and the mark is worse as the spaces are further from their natural width. The way with the best mark wins. A line may then end a word earlier than it could, because this helps the two lines after it.&lt;/p&gt;
-&lt;p&gt;There are very many ways to break a paragraph, but only a few have to be looked at. Once the best way to reach a certain place is known, all the other ways to reach it can be forgotten.&lt;/p&gt;
-&lt;h2&gt;What it asks of a file&lt;/h2&gt;
-&lt;p&gt;For two programs to give the same lines, they have to agree on more than the rule. They need the same fonts, for a letter that is a little wider can move a word. They need the same marks, and the same answer when two ways are equally good.&lt;/p&gt;
-&lt;p&gt;A file that has its fonts inside answers the first need. A standard that says how the marks are given answers the rest.&lt;a href="#n2" role="doc-noteref"&gt;&lt;sup&gt;2&lt;/sup&gt;&lt;/a&gt; The lines can then be the same on two computers that share nothing but the file.&lt;/p&gt;
-&lt;aside role="doc-footnote" id="n2"&gt;&lt;p&gt;&lt;sup&gt;2&lt;/sup&gt; The notes of both columns stand together at the foot of the page, and the columns above make room for them.&lt;/p&gt;&lt;/aside&gt;
-&lt;h2&gt;Why it matters&lt;/h2&gt;
-&lt;p&gt;Someone who cites a page wants the page to stay where it is. Someone who proofreads a book wants the lines to stay as they were read. When the lines move, page numbers move after them, and a list of contents that was right yesterday is wrong today.&lt;/p&gt;
-&lt;p&gt;The reader does not see any of this. A page whose spaces are even looks like nothing at all, and that is how it should be.&lt;/p&gt;
-&lt;/div&gt;
-&lt;/body&gt;
-&lt;/html&gt;
 </code></pre></details></section><section class="sample" id="on-old-maps"><div>
-<h2>אנגלית ועברית</h2><p>מאמר בשני כיווני קריאה, עם הערות, טבלה ומספרי עמודים.</p>
+<h2>מאמר באנגלית ובעברית</h2><p>החלק באנגלית נקרא משמאל לימין, והחלק בעברית מימין לשמאל. יש בו הערות שוליים, טבלה ומספרי עמודים.</p>
 <p class="quiet">3 עמודים · 574 KB</p>
 <p class="tags" dir="ltr"><a href="../../1/core/">core</a></p>
-<p class="do"><a class="main" href="../../examples/on-old-maps.page.html">פתיחה מלאה</a><a href="../../examples/on-old-maps.page.html" download>הורדת HTML</a></p>
-<p class="do"><a href="../../check/?example=on-old-maps">בדיקת הקובץ</a><a href="../try/?example=on-old-maps">ניסיון המרה</a></p>
-</div><iframe class="demo" src="../../examples/on-old-maps.page.html" data-width="560" data-height="794" title="אנגלית ועברית" sandbox="allow-scripts allow-popups" loading="lazy"></iframe>
+<p class="do"><a class="main" href="../../examples/on-old-maps.page.html">פתיחת הדוגמה</a><a href="../../examples/on-old-maps.page.html" download>הורדת HTML</a></p>
+<p class="do"><a href="../../check/?example=on-old-maps">בדיקת הקובץ</a><a href="../try/?example=on-old-maps">המרה ל־Word</a></p>
+</div><iframe class="demo" src="../../examples/on-old-maps.page.html" data-width="560" data-height="794" title="מאמר באנגלית ובעברית" sandbox="allow-scripts allow-popups" loading="lazy"></iframe>
 <details><summary>הצגת קוד המקור</summary>
-<p>התצוגה המקוצרת משמיטה את הגופנים ואת המציג. העתקת הקובץ המלא כוללת את שניהם.</p>
+<p>הקוד מוצג כאן בלי הגופנים ובלי מציג PageHTML. הכפתור ״העתקת הקובץ המלא״ מעתיק גם אותם.</p>
 <button class="copy" type="button" data-example="on-old-maps">העתקת הקובץ המלא</button>
 <pre tabindex="0"><code>&lt;!DOCTYPE html&gt;
 &lt;html lang="en"&gt;
@@ -253,54 +567,16 @@ sup { font-size: 65%; line-height: 0; }
 &lt;/div&gt;
 &lt;/body&gt;
 &lt;/html&gt;
-</code></pre></details></section><section class="sample" id="commentary"><div>
-<h2>טקסט ושני פירושים</h2><p>טקסט עברי מקורי ופירוש מכל צד, בדומה לדף תלמוד. במעבר ל־Word הפירושים הופכים להערות שוליים רגילות.</p>
-<p class="quiet">עמוד אחד · 599 KB</p>
-<p class="tags" dir="ltr"><a href="../../1/core/">core</a> <a href="../../1/layout/">layout</a> <a href="../../1/scholarly/">scholarly</a></p>
-<p class="do"><a class="main" href="../../examples/commentary.page.html">פתיחה מלאה</a><a href="../../examples/commentary.page.html" download>הורדת HTML</a></p>
-<p class="do"><a href="../../check/?example=commentary">בדיקת הקובץ</a><a href="../try/?example=commentary">ניסיון המרה</a></p>
-</div><iframe class="demo" src="../../examples/commentary.page.html" data-width="643" data-height="908" title="טקסט ושני פירושים" sandbox="allow-scripts allow-popups" loading="lazy"></iframe>
-<details><summary>הצגת קוד המקור</summary>
-<p>התצוגה המקוצרת משמיטה את הגופנים ואת המציג. העתקת הקובץ המלא כוללת את שניהם.</p>
-<button class="copy" type="button" data-example="commentary">העתקת הקובץ המלא</button>
-<pre tabindex="0"><code>&lt;!DOCTYPE html&gt;
-&lt;html lang="he" dir="rtl"&gt;
-&lt;head&gt;
-&lt;meta charset="utf-8"&gt;
-&lt;meta name="pagehtml" content="1"&gt;
-&lt;title&gt;על הספר ועל הקורא, עם שני פירושים&lt;/title&gt;
-&lt;style&gt;
-@page { size: 170mm 240mm; margin: 18mm 16mm 20mm; --pagehtml-note-areas: around(inner outer); @bottom-center { content: counter(page, hebrew); } @footnote { column-gap: 5mm; } }
-/* Embedded font data omitted. */
-html { font: 14pt/1.5 "Text"; font-kerning: normal; }
-body { margin: 0; }
-h1 { font-size: 20pt; line-height: 1.3; margin: 0 0 10pt; text-align: center; break-after: avoid; }
-p { margin: 0; text-align: justify; }
-[role="doc-footnote"] { font-size: 9.5pt; line-height: 1.4; }
-.inner { --pagehtml-note-area: inner; font-family: "Rashi", "Text"; }
-.outer { --pagehtml-note-area: outer; }
-sup { font-size: 60%; line-height: 0; }
-&lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-&lt;h1&gt;על הספר ועל הקורא&lt;/h1&gt;
-&lt;p&gt;הפותח ספר&lt;a href="#a1" role="doc-noteref"&gt;&lt;sup&gt;א&lt;/sup&gt;&lt;/a&gt; יקרא תחילה את שמו&lt;a href="#b1" role="doc-noteref"&gt;&lt;sup&gt;1&lt;/sup&gt;&lt;/a&gt; ואת שם מחברו, וידע מה בא ללמוד. ולא יאמר ספר גדול הוא ולא אגמור, אלא יקרא בכל יום דף אחד, ובסוף השנה יראה כמה עלה בידו. הקורא במהירות רואה את המילים, והקורא במתינות&lt;a href="#a2" role="doc-noteref"&gt;&lt;sup&gt;ב&lt;/sup&gt;&lt;/a&gt; רואה גם את מה שביניהן. מצא דבר קשה, לא ידלג עליו ולא יעמוד בו כל היום, אלא יסמן אותו&lt;a href="#b2" role="doc-noteref"&gt;&lt;sup&gt;2&lt;/sup&gt;&lt;/a&gt; וימשיך, שפעמים סוף העניין מפרש את תחילתו. וכשיגמור יחזור אל הסימנים, וימצא שרובם כבר התבארו לו מאליהם.&lt;/p&gt;
-&lt;aside role="doc-footnote" class="inner" id="a1"&gt;&lt;p&gt;&lt;sup&gt;א&lt;/sup&gt; &lt;b&gt;הפותח ספר.&lt;/b&gt; בין שהוא שלו ובין ששאל אותו מאחר. ומי ששאל ספר ייזהר בו יותר משלו, שהרי יחזיר אותו וצריך שיימצא כמו שהיה. ואם נקרע בו דף יודיע לבעליו ולא ימתין שימצא בעצמו. ויש נוהגים להניח סימן של נייר בין הדפים, ולא לקפל את קצה הדף, מפני שהקפל נשאר גם אחרי שהסימן כבר אינו נצרך.&lt;/p&gt;&lt;/aside&gt;
-&lt;aside role="doc-footnote" class="inner" id="a2"&gt;&lt;p&gt;&lt;sup&gt;ב&lt;/sup&gt; &lt;b&gt;והקורא במתינות.&lt;/b&gt; אין הכוונה שיקרא לאט תמיד, אלא שיתאים את הקריאה לעניין. דבר קל קורא ברצף, ודבר עמוק קורא וחוזר. וסימן לדבר, אם הוא יכול לומר במילים שלו מה שקרא, קרא כראוי. ואם אינו יכול, יחזור לראש הפסקה ויקרא אותה שוב.&lt;/p&gt;&lt;/aside&gt;
-&lt;aside role="doc-footnote" class="outer" id="b1"&gt;&lt;p&gt;&lt;sup&gt;1&lt;/sup&gt; &lt;b&gt;את שמו.&lt;/b&gt; שם הספר הוא תחילת הפירוש שלו, שהמחבר בחר בו מכל השמות. ויש לשאול, הרי יש ספרים ששמם אינו מלמד על עניינם. ונראה שגם בהם יש תועלת, שהקורא תמה על השם, והתמיהה מלווה אותו עד שימצא לה תשובה. ומה שכתוב ואת שם מחברו, כדי שידע באיזה זמן ובאיזה מקום נכתבו הדברים, ולא יקשה מזמנו שלו על זמנו של המחבר.&lt;/p&gt;&lt;/aside&gt;
-&lt;aside role="doc-footnote" class="outer" id="b2"&gt;&lt;p&gt;&lt;sup&gt;2&lt;/sup&gt; &lt;b&gt;אלא יסמן אותו.&lt;/b&gt; ולא כתב היכן יסמן. ויש לומר שבספר שלו יסמן בשוליים, ובספר של אחרים יכתוב על נייר נפרד את מספר הדף והשורה. ולכן טוב שהעמודים והשורות יהיו קבועים, שאם ישתנו מהדפסה להדפסה לא יועיל הסימן, ומי שילמד עם חברו מספר אחר לא ימצא את המקום שהוא מדבר עליו.&lt;/p&gt;&lt;/aside&gt;
-&lt;p&gt;ואל יתבייש לשאול, שהשואל נמצא לפעמים מלמד את מי ששאל. וטוב שניים שקוראים ספר אחד מאחד שקורא שניים, שכל אחד רואה מה שחברו לא ראה. וכשהם חלוקים יכתבו את דברי שניהם זה בצד זה, ולא ימחקו דבר, כדי שהבא אחריהם יקרא ויבחר. כך נעשו רוב הספרים שלפנינו, אדם כתב, ואחר בא והוסיף בצד הדף, ומי שבא אחרי שניהם קרא את שלושתם יחד.&lt;/p&gt;
-&lt;/body&gt;
-&lt;/html&gt;
 </code></pre></details></section>
 <h2>יצירת מסמך משלכם</h2>
-<p class="do"><a href="../../start/">יצירה בחמש דקות (באנגלית)</a><a href="../try/">נסו מסמך Word</a></p>
-<aside class="callout"><h3>רוצים לערוך את העמודים?</h3><p>ראו איך כותבים, מעמדים ספר ושומרים אותו כקובץ HTML אחד ב־<a href="https://purepages.app/he#sample" hreflang="he">PurePages</a>. מעבד התמלילים חינמי, ל־Mac, ל־Windows, ל־Linux ולדפדפן.</p><a href="../../implementations/">לכל המימושים (באנגלית)</a></aside>
+<p class="do"><a href="../../start/">כתיבת קובץ ביד (באנגלית)</a><a href="../try/">המרת קובץ Word</a></p>
+<aside class="callout"><h3>עריכת מסמכים במעבד תמלילים</h3><p><a href="https://purepages.app/he#sample" hreflang="he">PurePages</a> הוא מעבד תמלילים חינמי ששומר מסמכים כקובצי PageHTML. הוא פועל ב־Mac, ב־Windows, ב־Linux ובדפדפן.</p><a href="../../implementations/">לכל התוכנות (באנגלית)</a></aside>
 </main>
 <footer><span>© Yechiel Ben David</span>
+<a href="../../status/">מצב המפרט</a>
+<a href="../../governance/">ניהול</a>
 <a href="../../licence/">רישיון</a>
-<a href="../../compare/">השוואה</a>
-<a href="../../implementations/">מימושים</a>
+<a href="../../he/compare/">השוואה לפורמטים אחרים</a>
 <a href="../../check/">בדיקת קובץ</a>
 <a href="../../1/tests/">בדיקות תאימות</a>
 <a href="../../he/privacy/">פרטיות</a>

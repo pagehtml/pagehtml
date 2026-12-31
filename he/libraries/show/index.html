@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; font-src 'self'; script-src 'self'; frame-src 'self'; connect-src https://storage.bdtech.app/_count">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הצגת מסמך בעמודים באתר שלכם</title>
+<meta name="description" content="קובץ PageHTML באתר או ביישום, בעמודים: בשורת HTML אחת, או בעזרת חבילת JavaScript שמתאימה גם לקבצים של אחרים.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PageHTML">
+<meta property="og:title" content="הצגת מסמך בעמודים באתר שלכם">
+<meta property="og:description" content="קובץ PageHTML באתר או ביישום, בעמודים: בשורת HTML אחת, או בעזרת חבילת JavaScript שמתאימה גם לקבצים של אחרים.">
+<meta property="og:url" content="https://pagehtml.org/he/libraries/show/">
+<meta property="og:image" content="https://pagehtml.org/share.png">
+<meta property="og:image:alt" content="The sign of PageHTML: one page ends and the next begins">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pagehtml.org/he/libraries/show/">
+<link rel="alternate" hreflang="en" href="https://pagehtml.org/libraries/show/"><link rel="alternate" hreflang="he" href="https://pagehtml.org/he/libraries/show/">
+<script defer src="../../../site.js" data-count="https://storage.bdtech.app/_count"></script>
+<link rel="icon" href="../../../sign.svg">
+<link rel="stylesheet" href="../../../style.css">
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+<header dir="ltr"><a class="name" href="../../../he/"><picture><source srcset="../../../sign-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../../sign.svg" width="34" height="34" alt=""></picture>PageHTML</a>
+<nav aria-label="ניווט ראשי"><a dir="rtl" href="../../../he/examples/">דוגמאות</a><a dir="rtl" href="../../../he/try/">המרת Word</a><a dir="rtl" href="../../../he/libraries/">בניית יישום</a><a dir="rtl" href="../../../1/">מפרט</a><a dir="rtl" href="../../../implementations/">תוכנות</a></nav>
+<details class="lang"><summary aria-label="בחירת שפה (he)"><span>he</span></summary><ul><li><a href="../../../libraries/show/" hreflang="en" title="English">en</a></li></ul></details>
+<details class="menu"><summary>תפריט</summary><nav><a dir="rtl" href="../../../he/examples/">דוגמאות</a><a dir="rtl" href="../../../he/try/">המרת Word</a><a dir="rtl" href="../../../he/libraries/">בניית יישום</a><a dir="rtl" href="../../../1/">מפרט</a><a dir="rtl" href="../../../implementations/">תוכנות</a><a href="../../../check/">בדיקת קובץ</a></nav></details></header>
+<main id="main">
+<p class="eyebrow"><a href="../">בניית יישום</a></p>
+<h1>הצגת מסמך בעמודים</h1>
+<p class="lead">מוסיפים קובץ PageHTML לאתר או ליישום, והוא מוצג בעמודים.</p>
+<figure class="result"><iframe class="live" src="../../../libraries/show/live/" title="מכתב, מוצג בקוד שבהמשך העמוד" loading="lazy"></iframe><figcaption>מכתב, מוצג בקוד שבהמשך העמוד. <a href="../../../libraries/show/live/">פתיחה בחלון נפרד</a></figcaption></figure>
+<h2 id="without">הדרך הקצרה, בלי חבילה</h2>
+<p>בקובץ PageHTML מוטמע מציג, ולכן מספיקה מסגרת אחת:</p>
+<pre tabindex="0" data-copy><code>&lt;iframe src="letter.page.html" title="Letter" style="width: 100%; height: 90vh; border: 0"&gt;&lt;/iframe&gt;</code></pre>
+<p>הדרך הזו מתאימה לקבצים שאתם יצרתם, כי המסגרת מריצה את הסקריפטים שבקובץ. קובץ שהגיע ממישהו אחר מציגים בעזרת החבילה.</p>
+<h2 id="package">בעזרת החבילה</h2>
+<p>הפונקציה <code>show</code> מציגה את המסמך במציג PageHTML משלה, בתוך מסגרת מבודדת. סקריפטים שהגיעו בקובץ לא רצים, והקובץ לא יכול לגשת לעמוד שלכם או לרשת. היא מציגה גם תוכן שלא מוטמע בו מציג.</p>
+<ol class="steps">
+<li>צריך <a href="https://nodejs.org">Node.js</a> בגרסה 22.12 ומעלה. מריצים בתיקייה ריקה את הפקודה הזו. Vite הוא שרת פיתוח: הוא מגיש את העמוד לדפדפן ומחבר אליו את החבילות. אם כבר יש כזה בפרויקט, מתקינים רק את החבילה הראשונה.
+<pre tabindex="0" data-copy><code>npm install @pagehtml/renderer vite</code></pre></li>
+<li>יוצרים תיקייה בשם <code>public</code>, ושמים בה את <a href="../../../libraries/show/live/letter.page.html" download>letter.page.html</a>.</li>
+<li>שומרים את שני הקבצים האלה בתיקייה הראשית, ולא בתוך <code>public</code>.
+<div class="file"><p><code>index.html</code></p><pre tabindex="0" data-copy><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;title&gt;A document in pages&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div id="book" style="height: 90vh"&gt;&lt;/div&gt;
+  &lt;script type="module" src="main.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+<div class="file"><p><code>main.js</code></p><pre tabindex="0" data-copy><code>import { show } from '@pagehtml/renderer';
+
+async function start() {
+  const file = await (await fetch('letter.page.html')).text();
+  show(document.querySelector('#book'), file);
+}
+start();</code></pre></div></li>
+<li>מריצים, והדפדפן נפתח עם המכתב.
+<pre tabindex="0" data-copy><code>npx vite --open</code></pre></li>
+</ol>
+<h2 id="more">כדאי לדעת</h2>
+<ul>
+<li><strong>את הגובה קובעים אתם.</strong> העמודים ממלאים את האלמנט, ובאלמנט בלי גובה רואים רק רצועה נמוכה.</li>
+<li><strong>מספר העמודים והכותרות</strong> מתקבלים מ־<code>paginate(file)</code> שבאותה חבילה. כך אפשר, לדוגמה, להציג רשימת פרקים.</li>
+<li><strong>מעבר למסמך אחר:</strong> מרוקנים את האלמנט ב־<code>replaceChildren()</code>, וקוראים שוב ל־<code>show</code>.</li>
+<li><strong>אם באתר שלכם מוגדרת Content Security Policy,</strong> היא חלה גם בתוך המסגרת. היא צריכה להתיר <code>'unsafe-inline'</code> ו־<code>'wasm-unsafe-eval'</code> לסקריפטים, <code>'unsafe-inline'</code> לעיצוב, ו־<code>data:</code> לגופנים ולתמונות.</li>
+<li><strong>תוכן בלי מציג, שהגופנים שלו בפורמט WOFF2,</strong> צריך קודם מפענח, בעזרת <code>useBrotli</code>. <a href="../../renderer/#in-your-own-page">כך נותנים אותו</a>. קובץ PageHTML ש־<code>embed</code> יצרה ב־Node.js לא צריך.</li>
+</ul>
+<p>כל מה שהחבילה עושה כתוב <a href="../../renderer/">במדריך שלה</a>. המדריך הבא: <a href="../data/">יצירת מסמכים מנתונים</a>.</p>
+
+</main>
+<footer><span>© Yechiel Ben David</span>
+<a href="../../../status/">מצב המפרט</a>
+<a href="../../../governance/">ניהול</a>
+<a href="../../../licence/">רישיון</a>
+<a href="../../../he/compare/">השוואה לפורמטים אחרים</a>
+<a href="../../../check/">בדיקת קובץ</a>
+<a href="../../../1/tests/">בדיקות תאימות</a>
+<a href="../../../he/privacy/">פרטיות</a>
+<a href="https://github.com/pagehtml/pagehtml/issues">משוב</a>
+<a href="https://github.com/pagehtml/pagehtml">קוד המקור</a></footer>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; font-src 'self'; script-src 'self'; connect-src https://storage.bdtech.app/_count">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The PageHTML specification, edition 1</title>
+<meta name="description" content="The core and the eight modules of PageHTML, the drafts with their dates, and the rules as data.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PageHTML">
+<meta property="og:title" content="The PageHTML specification, edition 1">
+<meta property="og:description" content="The core and the eight modules of PageHTML, the drafts with their dates, and the rules as data.">
+<meta property="og:url" content="https://pagehtml.org/1/">
+<meta property="og:image" content="https://pagehtml.org/share.png">
+<meta property="og:image:alt" content="The sign of PageHTML: one page ends and the next begins">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pagehtml.org/1/">
+
+<script defer src="../site.js" data-count="https://storage.bdtech.app/_count"></script>
+<link rel="icon" href="../sign.svg">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header dir="ltr"><a class="name" href="../"><picture><source srcset="../sign-dark.svg" media="(prefers-color-scheme: dark)"><img src="../sign.svg" width="34" height="34" alt=""></picture>PageHTML</a>
+<nav aria-label="Main"><a dir="ltr" href="../examples/">Examples</a><a dir="ltr" href="../try/">Convert Word</a><a dir="ltr" href="../libraries/">Build an app</a><a dir="ltr" href="../1/" aria-current="page">Specification</a><a dir="ltr" href="../implementations/">Programs</a></nav>
+<details class="lang"><summary aria-label="Choose language (en)"><span>en</span></summary><ul><li><a href="../he/" hreflang="he" title="עברית">he</a></li></ul></details>
+<details class="menu"><summary>Menu</summary><nav><a dir="ltr" href="../examples/">Examples</a><a dir="ltr" href="../try/">Convert Word</a><a dir="ltr" href="../libraries/">Build an app</a><a dir="ltr" href="../1/" aria-current="page">Specification</a><a dir="ltr" href="../implementations/">Programs</a><a href="../check/">Checker</a></nav></details></header>
+<main id="main">
+<h1>The PageHTML specification</h1>
+<p class="lead">Edition 1 says what a PageHTML file holds, what it means, and how its text becomes pages. It has a core and eight optional modules. The English text is the one that decides.</p>
+<dl class="facts head"><div><dt>Edition</dt><dd>1, draft of 31 December 2026. Not frozen</dd></div><div><dt>Editor</dt><dd>Yechiel Ben David. <a href="../governance/">Who decides</a></dd></div><div><dt>Changes</dt><dd><a href="../status/#changes">What changed, by date</a></dd></div><div><dt>Tests</dt><dd><a href="../1/tests/">667 that run automatically</a></dd></div><div><dt>Licence</dt><dd><a href="../licence/">CC BY 4.0. Free to implement</a></dd></div><div><dt>Comments</dt><dd><a href="https://github.com/pagehtml/pagehtml/issues">Open an issue</a></dd></div></dl>
+<h2 id="parts">The parts</h2>
+<p>Begin with the core. It is enough for letters, reports and most books. Add a module when your documents need it.</p>
+<ul class="parts"><li><a href="core/">Core</a><p>Text, headings, lists, tables, images, footnotes, pages and fonts</p><span>162 rules</span><span class="draft">Draft</span></li><li><a href="layout/">Layout</a><p>Columns, sections, running heads, text around images, boxes at a place, tabs, numbers in several levels</p><span>81 rules</span><span class="draft">Draft</span></li><li><a href="type/">Typography</a><p>How lines are chosen, justification, hyphenation, features of fonts, line grids, Arabic, Chinese and Japanese</p><span>37 rules</span><span class="draft">Draft</span></li><li><a href="styles/">Styles</a><p>Styles with names, and themes</p><span>22 rules</span><span class="draft">Draft</span></li><li><a href="fields/">Fields</a><p>Forms, dates, indexes, citations, calculation and merge</p><span>27 rules</span><span class="experimental">Experimental</span></li><li><a href="review/">Review</a><p>Tracked changes and comments</p><span>25 rules</span><span class="experimental">Experimental</span></li><li><a href="graphics/">Graphics</a><p>Equations, SVG, effects on images and letters</p><span>23 rules</span><span class="experimental">Experimental</span></li><li><a href="scholarly/">Scholarly</a><p>Several systems of notes, commentaries around a text, opening words</p><span>32 rules</span><span class="experimental">Experimental</span></li><li><a href="print/">Print</a><p>Bleed, inks, an image over two pages</p><span>13 rules</span><span class="experimental">Experimental</span></li></ul>
+<h2 id="roles">Read it by what you build</h2>
+<p>Each rule names the roles that it binds, so you read only the rules of yours. The numbers here are of the core.</p>
+<ul class="libs"><li><a href="core/?role=writer#rules">Writer</a><span>Exports documents. 51 rules</span></li><li><a href="core/?role=reader#rules">Reader</a><span>Searches, converts, reads aloud. 22 rules</span></li><li><a href="core/?role=editor#rules">Editor</a><span>Changes a document and saves it. It keeps the rules of a reader and a writer too. 20 rules</span></li><li><a href="core/?role=paginator#rules">Paginator</a><span>Shows or prints pages. 97 rules</span></li></ul>
+<p>With these rules alone you can write a program in any language. To build an app with JavaScript packages that already follow them, go to <a href="../libraries/">Build an app</a>.</p>
+<p class="do"><a class="main" href="../build/">Implement the specification</a> <a href="tests/">Test it</a></p>
+<h2 id="words">The words of the specification</h2>
+<dl class="words">
+  <div><dt>Content</dt><dd>The document itself: its text, styles, images and fonts, in one HTML document.</dd></div>
+  <div><dt>PageHTML file</dt><dd>Content with a renderer embedded in it. Any browser that runs scripts shows its pages, with no network and no other program. <a href="core/#12-content-and-file">Content and file</a> in the core.</dd></div>
+  <div><dt>Paginator</dt><dd>The role of a program that makes pages. This is the word of the specification.</dd></div>
+  <div><dt>Renderer</dt><dd>The program inside a file that shows its pages. The core says <a href="core/#33-the-renderer-part">where it stands and what it may do</a>, and anyone may write one. Ours is <a href="../renderer/">the PageHTML viewer</a>, the open source package <code>@pagehtml/renderer</code>.</dd></div>
+</dl>
+<h2 id="drafts">The drafts</h2>
+<p>Every draft keeps an address of its own, and its text there does not change. Cite the draft by that address. <a href="core/">The address without a date</a> always has the latest.</p>
+<ul class="drafts"><li><strong>31 December 2026</strong>, the latest<br><a href="2026-12-31/core/">Core</a> · <a href="2026-12-31/layout/">Layout</a> · <a href="2026-12-31/type/">Typography</a> · <a href="2026-12-31/styles/">Styles</a> · <a href="2026-12-31/fields/">Fields</a> · <a href="2026-12-31/review/">Review</a> · <a href="2026-12-31/graphics/">Graphics</a> · <a href="2026-12-31/scholarly/">Scholarly</a> · <a href="2026-12-31/print/">Print</a></li><li><strong>28 December 2026</strong><br><a href="2026-12-28/core/">Core</a> · <a href="2026-12-28/layout/">Layout</a> · <a href="2026-12-28/type/">Typography</a> · <a href="2026-12-28/styles/">Styles</a> · <a href="2026-12-28/fields/">Fields</a> · <a href="2026-12-28/review/">Review</a> · <a href="2026-12-28/graphics/">Graphics</a> · <a href="2026-12-28/scholarly/">Scholarly</a> · <a href="2026-12-28/print/">Print</a></li></ul><p>Earlier texts, from 26 December 2026, are in <a href="https://github.com/pagehtml/pagehtml/commits/main/en">the public repository</a>.</p>
+<h2 id="data">The rules as data</h2>
+<p>The name, the roles and the level of every rule, for checkers and tests: <a href="core-rules.json">Core</a>, <a href="layout-rules.json">Layout</a>, <a href="type-rules.json">Typography</a>, <a href="styles-rules.json">Styles</a>, <a href="fields-rules.json">Fields</a>, <a href="review-rules.json">Review</a>, <a href="graphics-rules.json">Graphics</a>, <a href="scholarly-rules.json">Scholarly</a>, <a href="print-rules.json">Print</a>.</p>
+<h2 id="who">Who decides</h2>
+<p>One editor decides today, in public. <a href="../governance/">How a rule changes</a>, and <a href="../status/">what is ready and what is missing</a>.</p>
+
+</main>
+<footer><span>© Yechiel Ben David</span>
+<a href="../status/">Status</a>
+<a href="../governance/">Governance</a>
+<a href="../licence/">Licence</a>
+<a href="../compare/">Other formats</a>
+<a href="../check/">Checker</a>
+<a href="../1/tests/">Test suite</a>
+<a href="../privacy/">Privacy</a>
+<a href="https://github.com/pagehtml/pagehtml/issues">Feedback</a>
+<a href="https://github.com/pagehtml/pagehtml">Source</a></footer>
+</body>
+</html>

@@ -5,11 +5,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; font-src 'self'; script-src 'self' 'wasm-unsafe-eval'; frame-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Try PageHTML with a Word file</title>
-<meta name="description" content="Convert a DOCX or a PageHTML document in your browser.">
+<meta name="description" content="Open a Word document in your browser, see it in pages, and save it as one HTML file or as Word. The file is not sent anywhere.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PageHTML">
 <meta property="og:title" content="Try PageHTML with a Word file">
-<meta property="og:description" content="Convert a DOCX or a PageHTML document in your browser.">
+<meta property="og:description" content="Open a Word document in your browser, see it in pages, and save it as one HTML file or as Word. The file is not sent anywhere.">
 <meta property="og:url" content="https://pagehtml.org/try/">
 <meta property="og:image" content="https://pagehtml.org/share.png">
 <meta property="og:image:alt" content="The sign of PageHTML: one page ends and the next begins">
@@ -23,18 +23,18 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header dir="ltr"><a class="name" href="../"><picture><source srcset="../sign-dark.svg" media="(prefers-color-scheme: dark)"><img src="../sign.svg" width="34" height="34" alt=""></picture>PageHTML</a>
-<nav aria-label="Main"><a href="../examples/">Examples</a><a href="../try/" aria-current="page">Try it</a><a href="../build/">Developers</a><a href="../1/core/">Specification</a><a href="../implementations/">Implementations</a><a href="../status/">Status</a></nav>
+<nav aria-label="Main"><a dir="ltr" href="../examples/">Examples</a><a dir="ltr" href="../try/" aria-current="page">Convert Word</a><a dir="ltr" href="../libraries/">Build an app</a><a dir="ltr" href="../1/">Specification</a><a dir="ltr" href="../implementations/">Programs</a></nav>
 <details class="lang"><summary aria-label="Choose language (en)"><span>en</span></summary><ul><li><a href="../he/try/" hreflang="he" title="עברית">he</a></li></ul></details>
-<details class="menu"><summary>Menu</summary><nav><a href="../examples/">Examples</a><a href="../try/" aria-current="page">Try it</a><a href="../build/">Developers</a><a href="../1/core/">Specification</a><a href="../implementations/">Implementations</a><a href="../status/">Status</a><a href="../check/">Checker</a></nav></details></header>
+<details class="menu"><summary>Menu</summary><nav><a dir="ltr" href="../examples/">Examples</a><a dir="ltr" href="../try/" aria-current="page">Convert Word</a><a dir="ltr" href="../libraries/">Build an app</a><a dir="ltr" href="../1/">Specification</a><a dir="ltr" href="../implementations/">Programs</a><a href="../check/">Checker</a></nav></details></header>
 <main id="main">
 <p class="eyebrow">Try PageHTML</p>
-<h1>See your document in pages</h1>
-<p class="lead">Open a Word document (.docx) or a PageHTML file (.html). See how Word styles, tables and footnotes look in HTML. Save a copy in either format.</p>
+<h1>Convert a Word file to PageHTML</h1>
+<p class="lead">Choose a Word file (DOCX) to see it divided into pages and save it as PageHTML. You can also choose a PageHTML file (HTML) and save it as Word.</p>
 <div id="drop">
   <label class="main" for="file">Choose a file</label><input id="file" type="file" accept=".docx,.html,.htm"> or drop it here
-  <p class="or">No file handy? <button id="sample" type="button">Use the sample document</button></p>
+  <p class="or"><button id="sample" type="button">Try it with a sample document</button></p>
 </div>
-<p class="quiet">Your file stays in this browser. Word may break lines differently. Review any changes before sharing.</p>
+<p class="quiet">The conversion runs in your browser, and the file is not sent to a server. Lines and pages may differ from those in Word, so look through the document before you send it on.</p>
 <div id="busy" role="status" aria-live="polite"></div>
 <section id="done" aria-labelledby="name" hidden>
   <div class="bar"><div><h2 id="name" tabindex="-1"></h2><p id="facts"></p></div>
@@ -42,9 +42,9 @@
   <details id="told"><summary></summary><ul></ul></details>
   <iframe id="pages" class="demo" title="Your document" sandbox="allow-scripts"></iframe>
   <h3>What can you do with the file?</h3>
-  <p>Open the downloaded HTML offline. It contains the text, styles and a viewer. Open the Word copy to edit in Word.</p>
-  <p class="do"><a href="../check/">Check a file</a><a href="../word/">Build a converter</a></p>
-  <aside class="callout"><h3>Want to edit the pages visually?</h3><p>Explore <a href="https://purepages.app/#sample" hreflang="en">PurePages</a>, a word processor built on PageHTML. See how to edit text, lay out a book and save it as one HTML file. It is free, for Mac, Windows, Linux and the web.</p><a href="../implementations/">See all the implementations</a></aside>
+  <p>Open the downloaded HTML offline. It contains the text, styles and the PageHTML viewer. Open the Word copy to edit in Word.</p>
+  <p class="do"><a href="../check/">Check a file</a><a href="../word/">Do this in your own code</a></p>
+  <aside class="callout"><h3>Edit documents in a word processor</h3><p><a href="https://purepages.app/#sample" hreflang="en">PurePages</a> is a free word processor that saves documents as PageHTML files. It runs on Mac, Windows, Linux and in a browser.</p><a href="../implementations/">See all the programs</a></aside>
 </section>
 <noscript>JavaScript is needed for local conversion.</noscript>
 <p class="quiet"><a href="notices.txt">Software and font licences</a></p>
@@ -52,9 +52,10 @@
 
 </main>
 <footer><span>© Yechiel Ben David</span>
+<a href="../status/">Status</a>
+<a href="../governance/">Governance</a>
 <a href="../licence/">Licence</a>
 <a href="../compare/">Other formats</a>
-<a href="../implementations/">Implementations</a>
 <a href="../check/">Checker</a>
 <a href="../1/tests/">Test suite</a>
 <a href="../privacy/">Privacy</a>

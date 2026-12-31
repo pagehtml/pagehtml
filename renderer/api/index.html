@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; font-src 'self'; script-src 'self'; connect-src https://storage.bdtech.app/_count">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Everything in @pagehtml/renderer</title>
+<meta name="description" content="Every function, type and error of the JavaScript package @pagehtml/renderer, made from the types in it.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PageHTML">
+<meta property="og:title" content="Everything in @pagehtml/renderer">
+<meta property="og:description" content="Every function, type and error of the JavaScript package @pagehtml/renderer, made from the types in it.">
+<meta property="og:url" content="https://pagehtml.org/renderer/api/">
+<meta property="og:image" content="https://pagehtml.org/share.png">
+<meta property="og:image:alt" content="The sign of PageHTML: one page ends and the next begins">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pagehtml.org/renderer/api/">
+<link rel="alternate" hreflang="en" href="https://pagehtml.org/renderer/api/"><link rel="alternate" hreflang="he" href="https://pagehtml.org/he/renderer/api/">
+<script defer src="../../site.js" data-count="https://storage.bdtech.app/_count"></script>
+<link rel="icon" href="../../sign.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header dir="ltr"><a class="name" href="../../"><picture><source srcset="../../sign-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../sign.svg" width="34" height="34" alt=""></picture>PageHTML</a>
+<nav aria-label="Main"><a dir="ltr" href="../../examples/">Examples</a><a dir="ltr" href="../../try/">Convert Word</a><a dir="ltr" href="../../libraries/">Build an app</a><a dir="ltr" href="../../1/">Specification</a><a dir="ltr" href="../../implementations/">Programs</a></nav>
+<details class="lang"><summary aria-label="Choose language (en)"><span>en</span></summary><ul><li><a href="../../he/renderer/api/" hreflang="he" title="עברית">he</a></li></ul></details>
+<details class="menu"><summary>Menu</summary><nav><a dir="ltr" href="../../examples/">Examples</a><a dir="ltr" href="../../try/">Convert Word</a><a dir="ltr" href="../../libraries/">Build an app</a><a dir="ltr" href="../../1/">Specification</a><a dir="ltr" href="../../implementations/">Programs</a><a href="../../check/">Checker</a></nav></details></header>
+<main id="main">
+<p class="eyebrow"><a href="../../renderer/"><bdi dir="ltr">@pagehtml/renderer</bdi></a></p>
+<h1>Everything in <bdi dir="ltr">@pagehtml/renderer</bdi></h1>
+<p class="lead">Every function, type and error of the package, made from the types in it. For examples, read <a href="../../renderer/">the guide</a>. It also says <a href="../../renderer/#what-it-does-not-do">what the package does not do</a>.</p>
+<p class="do"><a href="#functions">Functions</a><a href="#types">Types</a><a href="#errors">Errors</a><a href="#command">The command</a></p>
+<h2 id="functions">Functions</h2><h3 id="paginate">paginate</h3><pre tabindex="0"><code>paginate(file: Uint8Array | string, options?: <a href="#Options">Options</a>): <a href="#Pagination">Pagination</a></code></pre><p>Where every line of a file stands. Runs nothing in it.</p><p>Throws:</p><ul><li><a href="#NoFontError"><code>NoFontError</code></a> when it has fonts and none can be read, or when there is no text in it, such as when it is images alone</li></ul><h3 id="embed">embed</h3><pre tabindex="0"><code>embed(file: Uint8Array | string): string</code></pre><p>Makes a PageHTML file of content: the same document with a renderer in it, so that any browser shows its pages with no network. A renderer that is there is replaced. Content with no fonts is given Noto Serif.</p><p>Throws:</p><ul><li><a href="#NoFontError"><code>NoFontError</code></a> as <code>paginate</code> does</li><li><code>Error</code> when there is no <code>&lt;/body&gt;</code> in it, or when a WOFF2 font needs <code>useBrotli</code></li></ul><h3 id="show">show</h3><pre tabindex="0"><code>show(place: Element, file: Uint8Array | string): HTMLIFrameElement</code></pre><p>In a browser: shows the pages of a file in a frame of its own, which is put in <code>place</code>.</p><p>Throws:</p><ul><li><a href="#NoFontError"><code>NoFontError</code></a> and Error, as <code>embed</code> does</li></ul><h3 id="useBrotli">useBrotli</h3><pre tabindex="0"><code>useBrotli(decode: (data: Uint8Array) =&gt; Uint8Array): void</code></pre><p>How to open Brotli, which WOFF2 fonts are packed with. Node needs no call. In a browser, give one before <code>paginate</code> or <code>embed</code>.</p>
+<h2 id="types">Types</h2><p>A name with <code>?</code> after it may be left out.</p><h3 id="Line">Line</h3><p>Lengths are CSS pixels, 96 to an inch, from the top left corner of the page.</p><dl class="api"><dt><code dir="ltr">text: string</code></dt><dd></dd><dt><code dir="ltr">x: number</code></dt><dd></dd><dt><code dir="ltr">y: number</code></dt><dd></dd><dt><code dir="ltr">width: number</code></dt><dd></dd><dt><code dir="ltr">height: number</code></dt><dd></dd><dt><code dir="ltr">baseline: number</code></dt><dd>From the top of the page.</dd><dt><code dir="ltr">note?: true</code></dt><dd>It is of a footnote.</dd><dt><code dir="ltr">turned?: number</code></dt><dd>By how many degrees the line is turned, clockwise. Its box is then the one it takes on the sheet, and <code>baseline</code> is as before the turn.</dd></dl><h3 id="Page">Page</h3><dl class="api"><dt><code dir="ltr">number: number</code></dt><dd>The number that is printed on it, or would be.</dd><dt><code dir="ltr">side: 'right' | 'left'</code></dt><dd></dd><dt><code dir="ltr">width: number</code></dt><dd></dd><dt><code dir="ltr">height: number</code></dt><dd></dd><dt><code dir="ltr">lines: <a href="#Line">Line</a>[]</code></dt><dd>From the top down. Heads and numbers in the margins are not here, but in <code>margins</code>.</dd><dt><code dir="ltr">margins: { name: string; text: string }[]</code></dt><dd>What stands in the margins, by the name of the box: <code>bottom-center</code> and the like.</dd></dl><h3 id="Heading">Heading</h3><dl class="api"><dt><code dir="ltr">text: string</code></dt><dd></dd><dt><code dir="ltr">level: number</code></dt><dd></dd><dt><code dir="ltr">page: number</code></dt><dd>Which of <code>pages</code> it is on, from 0.</dd></dl><h3 id="Pagination">Pagination</h3><dl class="api"><dt><code dir="ltr">pages: <a href="#Page">Page</a>[]</code></dt><dd></dd><dt><code dir="ltr">headings: <a href="#Heading">Heading</a>[]</code></dt><dd></dd><dt><code dir="ltr">missing: string[]</code></dt><dd>Characters that no font of the file has. Not empty: another program may break these lines elsewhere.</dd><dt><code dir="ltr">notDone: string[]</code></dt><dd>What in the file was not done as it is written, in words for a developer.</dd></dl><h3 id="Font">Font</h3><p>A font to measure with, in place of the one that a file with none is given.</p><dl class="api"><dt><code dir="ltr">family: string</code></dt><dd></dd><dt><code dir="ltr">data: Uint8Array</code></dt><dd>The bytes of a WOFF2, WOFF or TrueType file.</dd><dt><code dir="ltr">weight?: number</code></dt><dd></dd><dt><code dir="ltr">italic?: boolean</code></dt><dd></dd></dl><h3 id="Options">Options</h3><dl class="api"><dt><code dir="ltr">fonts?: <a href="#Font">Font</a>[]</code></dt><dd>For the characters that no font of the file has, in this order. They are not put into the file.</dd></dl>
+<h2 id="errors">Errors</h2><h3 id="NoFontError">NoFontError</h3><p>Thrown when the file has fonts, and none of them can be read.</p>
+<h2 id="command">The command</h2><p><code>npx @pagehtml/renderer --help</code> prints this:</p><pre tabindex="0"><code>pagehtml-renderer book.html [book.page.html]
+
+Embeds a renderer in PageHTML content, which makes it a PageHTML file: any browser shows its pages. With a second name, the first file stays as it is.</code></pre>
+</main>
+<footer><span>© Yechiel Ben David</span>
+<a href="../../status/">Status</a>
+<a href="../../governance/">Governance</a>
+<a href="../../licence/">Licence</a>
+<a href="../../compare/">Other formats</a>
+<a href="../../check/">Checker</a>
+<a href="../../1/tests/">Test suite</a>
+<a href="../../privacy/">Privacy</a>
+<a href="https://github.com/pagehtml/pagehtml/issues">Feedback</a>
+<a href="https://github.com/pagehtml/pagehtml">Source</a></footer>
+</body>
+</html>

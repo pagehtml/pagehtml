@@ -5,17 +5,17 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; font-src 'self'; script-src 'self'; connect-src https://storage.bdtech.app/_count">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>@pagehtml/word: PageHTML and Word</title>
-<meta name="description" content="Turns a Word file into PageHTML, and PageHTML into a Word file.">
+<meta name="description" content="A JavaScript package and command that turn a Word file (docx) into PageHTML and back, and say what did not come through. No Word and no server.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PageHTML">
 <meta property="og:title" content="@pagehtml/word: PageHTML and Word">
-<meta property="og:description" content="Turns a Word file into PageHTML, and PageHTML into a Word file.">
+<meta property="og:description" content="A JavaScript package and command that turn a Word file (docx) into PageHTML and back, and say what did not come through. No Word and no server.">
 <meta property="og:url" content="https://pagehtml.org/word/">
 <meta property="og:image" content="https://pagehtml.org/share.png">
 <meta property="og:image:alt" content="The sign of PageHTML: one page ends and the next begins">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://pagehtml.org/word/">
-
+<link rel="alternate" hreflang="en" href="https://pagehtml.org/word/"><link rel="alternate" hreflang="he" href="https://pagehtml.org/he/word/">
 <script defer src="../site.js" data-count="https://storage.bdtech.app/_count"></script>
 <link rel="icon" href="../sign.svg">
 <link rel="stylesheet" href="../style.css">
@@ -23,36 +23,38 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header dir="ltr"><a class="name" href="../"><picture><source srcset="../sign-dark.svg" media="(prefers-color-scheme: dark)"><img src="../sign.svg" width="34" height="34" alt=""></picture>PageHTML</a>
-<nav aria-label="Main"><a href="../examples/">Examples</a><a href="../try/">Try it</a><a href="../build/">Developers</a><a href="../1/core/">Specification</a><a href="../implementations/">Implementations</a><a href="../status/">Status</a></nav>
-<details class="lang"><summary aria-label="Choose language (en)"><span>en</span></summary><ul><li><a href="../he/" hreflang="he" title="עברית">he</a></li></ul></details>
-<details class="menu"><summary>Menu</summary><nav><a href="../examples/">Examples</a><a href="../try/">Try it</a><a href="../build/">Developers</a><a href="../1/core/">Specification</a><a href="../implementations/">Implementations</a><a href="../status/">Status</a><a href="../check/">Checker</a></nav></details></header>
+<nav aria-label="Main"><a dir="ltr" href="../examples/">Examples</a><a dir="ltr" href="../try/">Convert Word</a><a dir="ltr" href="../libraries/">Build an app</a><a dir="ltr" href="../1/">Specification</a><a dir="ltr" href="../implementations/">Programs</a></nav>
+<details class="lang"><summary aria-label="Choose language (en)"><span>en</span></summary><ul><li><a href="../he/word/" hreflang="he" title="עברית">he</a></li></ul></details>
+<details class="menu"><summary>Menu</summary><nav><a dir="ltr" href="../examples/">Examples</a><a dir="ltr" href="../try/">Convert Word</a><a dir="ltr" href="../libraries/">Build an app</a><a dir="ltr" href="../1/">Specification</a><a dir="ltr" href="../implementations/">Programs</a><a href="../check/">Checker</a></nav></details></header>
 <main id="main">
-<h1 id="pagehtmlword">@pagehtml/word</h1><p class="callout"><a href="../try/">Try it in your browser</a> to add a viewer and available fonts automatically. The basic command below creates editable content. Supply fonts for missing characters, inspect the conversion notices and use <a href="../renderer/">the viewer</a> to show pages offline.</p>
-<p class="lead">Turns a Word file (docx) into <a href="https://pagehtml.org">PageHTML</a>, and PageHTML into a Word file, in Hebrew, Arabic, English and other languages. It needs no Word and no server, installs nothing beside it, and works in Node and in a browser.</p>
+<h1 id="pagehtmlword">@pagehtml/word</h1>
+<p class="lead">Turns a Word file (docx) into <a href="https://pagehtml.org">PageHTML</a>, and PageHTML into a Word file, in Hebrew, Arabic, English and other languages. It needs no Word and no server, and works in Node and in a browser.</p>
 <p><strong>This is version 0:</strong> names may still change. To try it with a file of yours, with nothing to install: <a href="https://pagehtml.org/try/">pagehtml.org/try</a>.</p>
-<p class="do"><a class="main" href="https://github.com/pagehtml/word">Source on GitHub</a> <a href="https://www.npmjs.com/package/@pagehtml/word">On npm</a></p>
+<p class="do"><a class="main" href="https://github.com/pagehtml/word">Source on GitHub</a> <a href="https://www.npmjs.com/package/@pagehtml/word">On npm</a> <a href="api/">All functions and types</a></p>
 <h2 id="from-the-command-line">From the command line</h2>
-<pre tabindex="0"><code>npx @pagehtml/word report.docx          # makes report.page.html
-npx @pagehtml/word report.page.html     # makes report.docx</code></pre>
-<p>It says what did not go over. <code>--help</code> has the rest.</p>
+<pre tabindex="0"><code>npx @pagehtml/word report.docx                      # makes report.page.html
+npx @pagehtml/word report.page.html copy.docx       # makes copy.docx</code></pre>
+<p><code>report.page.html</code> is a PageHTML file: an ordinary HTML file with the <a href="https://www.npmjs.com/package/@pagehtml/renderer">PageHTML viewer</a> embedded in it, which any browser opens in pages. With <code>--content</code> you get only the document, <code>report.html</code>, with no viewer in it.</p>
+<p>The command says what did not go over. A file that is there already is written over only when you give its name. <code>--help</code> has the rest.</p>
 <h2 id="from-word">From Word</h2>
+<p>In a program, <code>fromWord</code> gives the content: the document alone, in one HTML text.</p>
 <pre tabindex="0"><code>import { readFileSync, writeFileSync } from 'node:fs';
 import { fromWord } from '@pagehtml/word';
 
 const { html, title, notices } = await fromWord(readFileSync('report.docx'));
-writeFileSync('report.page.html', html);
+writeFileSync('report.html', html);
 console.log(title);
 for (const n of notices) if (n.level !== 'ok') console.log(n.level, n.text);</code></pre>
-<ul><li><strong>The file is valid,</strong> by <a href="https://pagehtml.org/check/">the checker</a> of the standard.</li><li><strong>What goes over:</strong> styles, headings, lists and their numbers, tables, footnotes and endnotes, sections, columns, running heads, page numbers, pictures, drawings and text boxes, charts as drawings, equations, tracked changes and comments, fields to fill, tables of contents.</li><li><strong><code>notices</code> says what did not,</strong> or went over in another way. Look at it before you send the file to others.</li><li><strong>Nothing in the file is run.</strong> Macros, and links that run code, do not go over.</li></ul>
+<ul><li><strong>The content is valid,</strong> by <a href="https://pagehtml.org/check/">the checker</a> of the standard.</li><li><strong>What goes over:</strong> styles, headings, lists and their numbers, tables, footnotes and endnotes, sections, columns, running heads, page numbers, pictures, drawings and text boxes, charts as drawings, equations, tracked changes and comments, fields to fill, tables of contents.</li><li><strong><code>notices</code> says what did not,</strong> or went over in another way. Look at it before you send the file to others.</li><li><strong>Nothing in the file is run.</strong> Macros, and links that run code, do not go over.</li></ul>
 <h3 id="fonts">Fonts</h3>
-<p>A Word file names its fonts, and most often does not hold them. So the file that is made names them too, and its lines may break elsewhere on another computer. To match line breaks with the same layout engine and version, supply fonts covering the entire text:</p>
+<p>A Word file names its fonts, and most often does not hold them. So the content names them too, and its lines may break elsewhere on another computer. The command puts Noto Serif into the file, which has the letters of Hebrew, Greek, Cyrillic and Latin. For another font, or for other letters, give it: <code>--font Body=body.woff2</code>, and again for each font. Together they need every letter of the text, or none of them goes in and the command says which letters they lack. Equations are drawn only with a font of mathematics, such as STIX Two Math, and the command says so when there is none. In a program:</p>
 <pre tabindex="0"><code>import { readFileSync, writeFileSync } from 'node:fs';
 import { fromWord } from '@pagehtml/word';
 
 const { html, sealed, missing } = await fromWord(readFileSync('report.docx'), {
   fonts: [{ family: 'Body', data: readFileSync('body.woff2') }],
 });
-writeFileSync('report.page.html', html);
+writeFileSync('report.html', html);
 console.log(sealed, missing);</code></pre>
 <p>Fonts go in when together they have every character of the text. When they do not, none goes in, <code>sealed</code> is false, and <code>missing</code> has the characters. A font whose family the text names is used for that text, and the others for the rest. A font that says it may not be embedded is refused.</p>
 <h2 id="to-word">To Word</h2>
@@ -64,7 +66,7 @@ writeFileSync('report.docx', bytes);
 for (const n of notices) console.log(n.text);</code></pre>
 <p>It is a Word file like any other: styles are Word's styles, footnotes are Word's footnotes, and tracked changes can be accepted there. The same file gives the same bytes.</p>
 <h2 id="show-it-or-make-a-pdf">Show it, or make a PDF</h2>
-<p>What is made has no pages until a program makes them. <a href="https://www.npmjs.com/package/@pagehtml/renderer">@pagehtml/renderer</a> puts a renderer into the file, and then any browser shows its pages. <a href="https://www.npmjs.com/package/@pagehtml/pdf">@pagehtml/pdf</a> makes a PDF. Both need the fonts to be in the file, or to be given to them.</p>
+<p>What <code>fromWord</code> gives is the content alone. <code>embed(html)</code> of <a href="https://www.npmjs.com/package/@pagehtml/renderer">@pagehtml/renderer</a> makes a PageHTML file of it, and any browser then shows its pages. <a href="https://www.npmjs.com/package/@pagehtml/pdf">@pagehtml/pdf</a> makes a PDF. When no font is in it, both use Noto Serif, which has the letters of Hebrew, Greek, Cyrillic and Latin.</p>
 <h2 id="what-it-does-not-do">What it does not do</h2>
 <ul><li>It reads <code>.docx</code>. An old <code>.doc</code>, or a file with a password, has to be saved again in Word.</li><li>Word breaks lines and pages in a way of its own, so a page may end at another line than in Word.</li><li>Pictures of the kinds EMF and WMF, of older Windows, are left as an empty place of the same size. In Word they can be saved as PNG.</li><li>A GIF becomes a PNG of its first picture.</li><li>An effect that the format does not have, such as a reflection of letters, is left out, and <code>notices</code> says so.</li></ul>
 <h2 id="licence-and-credit">Licence and credit</h2>
@@ -72,9 +74,10 @@ for (const n of notices) console.log(n.text);</code></pre>
 <p>It is built on <a href="https://github.com/mwilliamson/mammoth.js">mammoth</a> by Michael Williamson. The licences of what is inside it are in <code>THIRD-PARTY-NOTICES.txt</code>.</p>
 </main>
 <footer><span>© Yechiel Ben David</span>
+<a href="../status/">Status</a>
+<a href="../governance/">Governance</a>
 <a href="../licence/">Licence</a>
 <a href="../compare/">Other formats</a>
-<a href="../implementations/">Implementations</a>
 <a href="../check/">Checker</a>
 <a href="../1/tests/">Test suite</a>
 <a href="../privacy/">Privacy</a>

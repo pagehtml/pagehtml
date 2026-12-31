@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; font-src 'self'; script-src 'self'; frame-src 'self'; connect-src https://storage.bdtech.app/_count">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@pagehtml/renderer: מציג PageHTML</title>
+<meta name="description" content="חבילת JavaScript שמטמיעה מציג PageHTML בתוכן, וכך יוצרת מסמך שכל דפדפן מציג בעמודים. היא גם מציגה מסמכים בתוך האתר שלכם.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PageHTML">
+<meta property="og:title" content="@pagehtml/renderer: מציג PageHTML">
+<meta property="og:description" content="חבילת JavaScript שמטמיעה מציג PageHTML בתוכן, וכך יוצרת מסמך שכל דפדפן מציג בעמודים. היא גם מציגה מסמכים בתוך האתר שלכם.">
+<meta property="og:url" content="https://pagehtml.org/he/renderer/">
+<meta property="og:image" content="https://pagehtml.org/share.png">
+<meta property="og:image:alt" content="The sign of PageHTML: one page ends and the next begins">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pagehtml.org/he/renderer/">
+<link rel="alternate" hreflang="en" href="https://pagehtml.org/renderer/"><link rel="alternate" hreflang="he" href="https://pagehtml.org/he/renderer/">
+<script defer src="../../site.js" data-count="https://storage.bdtech.app/_count"></script>
+<link rel="icon" href="../../sign.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+<header dir="ltr"><a class="name" href="../../he/"><picture><source srcset="../../sign-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../sign.svg" width="34" height="34" alt=""></picture>PageHTML</a>
+<nav aria-label="ניווט ראשי"><a dir="rtl" href="../../he/examples/">דוגמאות</a><a dir="rtl" href="../../he/try/">המרת Word</a><a dir="rtl" href="../../he/libraries/">בניית יישום</a><a dir="rtl" href="../../1/">מפרט</a><a dir="rtl" href="../../implementations/">תוכנות</a></nav>
+<details class="lang"><summary aria-label="בחירת שפה (he)"><span>he</span></summary><ul><li><a href="../../renderer/" hreflang="en" title="English">en</a></li></ul></details>
+<details class="menu"><summary>תפריט</summary><nav><a dir="rtl" href="../../he/examples/">דוגמאות</a><a dir="rtl" href="../../he/try/">המרת Word</a><a dir="rtl" href="../../he/libraries/">בניית יישום</a><a dir="rtl" href="../../1/">מפרט</a><a dir="rtl" href="../../implementations/">תוכנות</a><a href="../../check/">בדיקת קובץ</a></nav></details></header>
+<main id="main">
+<h1 id="pagehtmlrenderer"><bdi dir="ltr">@pagehtml/renderer</bdi></h1>
+<p class="lead">מציג PageHTML: חבילת JavaScript שמטמיעה את עצמה בתוכן של מסמך, וכך יוצרת מסמך PageHTML שכל דפדפן מציג בעמודים. היא מחלקת את הטקסט לשורות ולעמודים, עם הערות השוליים של כל עמוד, ועובדת ב־Node.js ובדפדפן.</p>
+<p><strong>זו גרסה 0:</strong> שמות עוד עשויים להשתנות.</p>
+<p class="do"><a class="main" href="api/">תיעוד מלא</a> <a href="https://github.com/pagehtml/renderer">קוד המקור ב־GitHub</a> <a href="https://www.npmjs.com/package/@pagehtml/renderer">החבילה ב־npm</a></p>
+<h2 id="see-it">דוגמה</h2>
+<p>המסמך On Old Maps הוא קובץ HTML אחד שמוטמע בו מציג PageHTML, ויש בו 3 עמודים. השורות, ההערות ומספרי העמודים מחושבים עכשיו, בדפדפן שלכם.</p>
+<iframe class="demo" src="../../renderer/on-old-maps.page.html" data-width="560" data-height="794" title="On Old Maps" sandbox="allow-scripts allow-popups" loading="lazy"></iframe>
+<p class="do"><a href="../../renderer/on-old-maps.page.html">פתיחה בחלון מלא</a> <a href="../../renderer/on-old-maps.page.html" download>הורדה</a></p>
+<p>כדי להדפיס את כל העמודים, משתמשים בכפתור שבסרגל של המסמך, או יוצרים PDF. <a href="../pdf/#see-it">אפשר להשוות ל־PDF של אותו מסמך</a>.</p>
+<h2 id="a-file-that-shows-its-pages-by-itself">קובץ שמציג את העמודים שלו בעצמו</h2>
+<pre tabindex="0"><code>npx @pagehtml/renderer book.html book.page.html</code></pre>
+<p>הקובץ <code>book.html</code> הוא התוכן: המסמך ב־HTML וב־CSS. הקובץ <code>book.page.html</code> הוא מסמך PageHTML: אותו תוכן, ומוטמע בו המציג, שהוא החבילה הזו. כל דפדפן שמריץ סקריפטים מציג אותו בעמודים, בלי רשת ובלי להתקין דבר, ואפשר להמשיך לערוך אותו. כשסקריפטים לא רצים, הטקסט מוצג כדף אחד ארוך. המציג מוסיף לקובץ בערך חצי מגה־בייט. הסרגל שלו מופיע בשפת המסמך: עברית, אנגלית, ערבית, גרמנית, ספרדית, צרפתית, פורטוגזית או רוסית. בכל שפה אחרת הוא באנגלית.</p>
+<p>כך עושים את זה מתוך תוכנית, <code>make.mjs</code>:</p>
+<pre tabindex="0"><code>import { readFileSync, writeFileSync } from 'node:fs';
+import { embed } from '@pagehtml/renderer';
+
+writeFileSync('book.page.html', embed(readFileSync('book.html')));</code></pre>
+<p><strong>גופנים.</strong> השורות מסתיימות באותם מקומות בכל מחשב רק כשהגופנים נמצאים בקובץ. לתוכן בלי גופנים החבילה מוסיפה את Noto Serif, שיש בו עברית, יוונית, קירילית ולטינית. נכנסים לקובץ רק הכתבים שמופיעים בטקסט. גופן משלכם כותבים בתוכן בעזרת <code>@font-face</code>, עם כתובת <code>data:</code>.</p>
+<p><strong>משפת תכנות אחרת.</strong> הקובץ <code>renderer-part.html</code> שבחבילה הוא המציג, מוכן להטמעה. מכניסים אותו כמו שהוא, ממש לפני <code>&lt;/body&gt;</code>. הוא זהה לכל המסמכים. הגופנים צריכים כבר להיות בתוכן, כ־WOFF או כ־TrueType. לדוגמה, ב־Python:</p>
+<pre tabindex="0"><code>part = open('node_modules/@pagehtml/renderer/renderer-part.html', encoding='utf-8').read()
+head, end = content.rsplit('&lt;/body&gt;', 1)
+page_html = head + part + '&lt;/body&gt;' + end</code></pre>
+<h2 id="where-every-line-stands">המקום של כל שורה</h2>
+<p>הפונקציה <code>paginate</code> מחשבת את העמודים ומחזירה מה נמצא בכל אחד מהם, בלי להציג אותם:</p>
+<pre tabindex="0"><code>import { readFileSync } from 'node:fs';
+import { paginate } from '@pagehtml/renderer';
+
+const { pages, headings, missing, notDone } = paginate(readFileSync('on-old-maps.page.html'));
+console.log(pages.length, 'pages');
+for (const line of pages[0].lines) console.log(line.x, line.y, line.text);
+for (const h of headings) console.log(h.text, pages[h.page].number);</code></pre>
+<p>השורות נמדדות לפי הגופנים שבקובץ, או לפי Noto Serif כשאין בו גופנים. כדי למדוד לפי גופן אחר, נותנים אותו: <code>paginate(file, { fonts: [{ family: 'Body', data: readFileSync('body.woff2') }] })</code>. ב־<code>missing</code> רשומים התווים שאין להם גופן, וב־<code>notDone</code> כתוב מה עוד לא יצא כמו שכתוב בקובץ. לדוגמה, משוואות צריכות גופן מתמטי, כמו STIX Two Math.</p>
+<h2 id="in-your-own-page">הצגה בתוך האתר שלכם</h2>
+<pre tabindex="0"><code>import { show } from '@pagehtml/renderer';
+
+show(document.querySelector('#book'), await (await fetch('on-old-maps.page.html')).text());</code></pre>
+<p>העמודים מוצגים במסגרת שממלאת את האלמנט, ולכן צריך לתת לאלמנט גובה. המסגרת מבודדת: סקריפטים שבקובץ לא רצים, הקובץ לא טוען דבר מהרשת, ואין לו גישה לעמוד שמסביבו. קישור שלוחצים עליו נפתח בחלון חדש.</p>
+<p><strong>עם כלי אריזה,</strong> כמו esbuild,‏ webpack או Vite, אין מה להגדיר ואין קובץ להעתיק. כשב־<code>package.json</code> כתוב <code>"type": "commonjs"</code>, כמו ש־<code>npm init -y</code> כותבת, webpack מקבל <code>import</code> רק בקובץ עם הסיומת <code>.mjs</code>. גם <code>require</code> עובד שם. הקוד רץ ב־Safari, ב־Firefox, וב־Chrome וב־Edge מגרסה 115.</p>
+<p>בדפדפן, גופנים בפורמט WOFF2 צריכים מפענח Brotli. נותנים אותו פעם אחת: <code>useBrotli(decode)</code>. קובץ עם גופני WOFF או TrueType לא צריך אותו, וגם לא קובץ ש־<code>embed</code> יצרה ב־Node.js.</p>
+<h2 id="what-it-does-not-do">מה החבילה לא עושה</h2>
+<ul>
+<li>היא לא מפיקה PDF. לזה יש את <a href="../pdf/"><bdi dir="ltr">@pagehtml/pdf</bdi></a>. קובץ ש־<code>embed</code> יצרה אפשר להדפיס מהדפדפן, בכפתור שבסרגל או בתפריט של הדפדפן: כל עמוד יוצא על דף בגודל שלו, והדפדפן יכול לשמור את זה כ־PDF. ב־Safari כל הדפים יוצאים באותו גודל. את מה ש־<code>show</code> מציגה אי אפשר להדפיס כך: יודפס רק מה שרואים על המסך.</li>
+<li>היא לא עורכת. כדי לקרוא מסמך או לשנות אותו משתמשים ב־<a href="../document/"><bdi dir="ltr">@pagehtml/document</bdi></a>.</li>
+<li>היא לא הדרך היחידה לחלק מסמך PageHTML לעמודים. המפרט משאיר חלק מההחלטות פתוחות, לדוגמה באיזה משני מקומות טובים לשבור שורה. לכן תוכנה אחרת יכולה להחליט אחרת, וגם היא תפעל לפי המפרט.</li>
+</ul>
+<h2 id="licence-and-credit">רישיון וקרדיט</h2>
+<p><a href="../../licence/">Apache License 2.0</a>. מותר להשתמש בחבילה בכל תוכנה, גם בתוכנה שנמכרת. מי שמפיץ אותה הלאה מצרף את הרישיון ואת הקרדיט שבקובץ <a href="https://github.com/pagehtml/renderer/blob/main/NOTICE">NOTICE</a>. בקובץ ש־<code>embed</code> יצרה שניהם כבר נמצאים, בכפתור ⓘ, ולכן שם לא צריך להוסיף דבר.</p>
+
+</main>
+<footer><span>© Yechiel Ben David</span>
+<a href="../../status/">מצב המפרט</a>
+<a href="../../governance/">ניהול</a>
+<a href="../../licence/">רישיון</a>
+<a href="../../he/compare/">השוואה לפורמטים אחרים</a>
+<a href="../../check/">בדיקת קובץ</a>
+<a href="../../1/tests/">בדיקות תאימות</a>
+<a href="../../he/privacy/">פרטיות</a>
+<a href="https://github.com/pagehtml/pagehtml/issues">משוב</a>
+<a href="https://github.com/pagehtml/pagehtml">קוד המקור</a></footer>
+</body>
+</html>

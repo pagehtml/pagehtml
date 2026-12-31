@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; font-src 'self'; script-src 'self'; connect-src https://storage.bdtech.app/_count">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PageHTML 1: Styles, draft of 31 December 2026</title>
+<meta name="description" content="The text of 31 December 2026, kept at its own address.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PageHTML">
+<meta property="og:title" content="PageHTML 1: Styles, draft of 31 December 2026">
+<meta property="og:description" content="The text of 31 December 2026, kept at its own address.">
+<meta property="og:url" content="https://pagehtml.org/1/2026-12-31/styles/">
+<meta property="og:image" content="https://pagehtml.org/share.png">
+<meta property="og:image:alt" content="The sign of PageHTML: one page ends and the next begins">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pagehtml.org/1/styles/">
+
+<script defer src="../../../site.js" data-count="https://storage.bdtech.app/_count"></script>
+<link rel="icon" href="../../../sign.svg">
+<link rel="stylesheet" href="../../../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header dir="ltr"><a class="name" href="../../../"><picture><source srcset="../../../sign-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../../sign.svg" width="34" height="34" alt=""></picture>PageHTML</a>
+<nav aria-label="Main"><a dir="ltr" href="../../../examples/">Examples</a><a dir="ltr" href="../../../try/">Convert Word</a><a dir="ltr" href="../../../libraries/">Build an app</a><a dir="ltr" href="../../../1/" aria-current="page">Specification</a><a dir="ltr" href="../../../implementations/">Programs</a></nav>
+<details class="lang"><summary aria-label="Choose language (en)"><span>en</span></summary><ul><li><a href="../../../he/" hreflang="he" title="עברית">he</a></li></ul></details>
+<details class="menu"><summary>Menu</summary><nav><a dir="ltr" href="../../../examples/">Examples</a><a dir="ltr" href="../../../try/">Convert Word</a><a dir="ltr" href="../../../libraries/">Build an app</a><a dir="ltr" href="../../../1/" aria-current="page">Specification</a><a dir="ltr" href="../../../implementations/">Programs</a><a href="../../../check/">Checker</a></nav></details></header>
+<main id="main">
+<div class="spec"><nav class="side" aria-label="Specification"><details><summary>All parts</summary><ul><li><a href="../core/">Core</a></li><li><a href="../layout/">Layout</a></li><li><a href="../type/">Typography</a></li><li><a href="../styles/" aria-current="page">Styles</a></li><li><a href="../fields/">Fields</a></li><li><a href="../review/">Review</a></li><li><a href="../graphics/">Graphics</a></li><li><a href="../scholarly/">Scholarly</a></li><li><a href="../print/">Print</a></li></ul></details><ul class="sections"><li><a href="#abstract">Abstract</a></li><li><a href="#1-what-the-module-adds">1. What the module adds</a><ul><li><a href="#11-names">1.1 Names</a></li><li><a href="#12-without-the-module">1.2 Without the module</a></li></ul></li><li><a href="#2-styles-with-names">2. Styles with names</a></li><li><a href="#3-themes">3. Themes</a><ul><li><a href="#31-a-font-that-was-replaced">3.1 A font that was replaced</a></li></ul></li><li><a href="#4-styles-of-tables">4. Styles of tables</a></li><li><a href="#5-the-template">5. The template</a></li><li><a href="#6-saving-a-file-again">6. Saving a file again</a></li><li><a href="#appendix-rules-by-role">Appendix. Rules by role</a></li></ul></nav><div class="text"><h1 id="pagehtml-1-styles">PageHTML 1: Styles</h1>
+<p><strong>Module <code>styles</code> of edition 1, draft for comments, 27 December 2026.</strong> Not frozen: until it is, any rule may change. This English text is the one that decides.</p>
+<dl class="facts head"><div><dt>This draft</dt><dd><a href="../../../1/2026-12-31/styles/">pagehtml.org/1/2026-12-31/styles/</a></dd></div><div><dt>Latest</dt><dd><a href="../../../1/styles/">pagehtml.org/1/styles/</a></dd></div><div><dt>Previous</dt><dd><a href="../../../1/2026-12-28/styles/">28 December 2026</a></dd></div><div><dt>Editor</dt><dd>Yechiel Ben David. <a href="../../../governance/">Who decides</a></dd></div><div><dt>Changes</dt><dd><a href="../../../status/#changes">What changed, by date</a></dd></div><div><dt>Tests</dt><dd><a href="../../../1/tests/">23 that run automatically</a></dd></div><div><dt>Licence</dt><dd><a href="../../../licence/">CC BY 4.0. Free to implement</a></dd></div><div><dt>Comments</dt><dd><a href="https://github.com/pagehtml/pagehtml/issues">Open an issue</a></dd></div></dl><h2 id="abstract">Abstract</h2>
+<p>A document has a &quot;Heading&quot; and a &quot;Quotation&quot;, a set of colors, and tables that look alike. This module gives them names, so that a person can change all of them in one place, and so that they go on being styles in a word processor. It changes nothing in how CSS works: a named style is a class, a theme is a set of custom properties, and a table style is a class and rules for cells.</p>
+<p>The module adds to <a href="../core/">the core</a>, whose words, roles and rules hold here too.</p>
+<h2 id="contents">Contents</h2>
+<ul class="toc"><li><a href="#1-what-the-module-adds">1. What the module adds</a></li><li><a href="#2-styles-with-names">2. Styles with names</a></li><li><a href="#3-themes">3. Themes</a></li><li><a href="#4-styles-of-tables">4. Styles of tables</a></li><li><a href="#5-the-template">5. The template</a></li><li><a href="#6-saving-a-file-again">6. Saving a file again</a></li><li><a href="#appendix-rules-by-role">Appendix. Rules by role</a></li></ul>
+<h2 id="1-what-the-module-adds">1. What the module adds</h2>
+<h3 id="11-names">1.1 Names</h3>
+<div class="wide" role="region" tabindex="0" aria-label="Table 1. Property / Values / Initial / Inherited / On"><table><thead><tr><th scope="col">Property</th><th scope="col">Values</th><th scope="col">Initial</th><th scope="col">Inherited</th><th scope="col">On</th></tr></thead><tbody><tr><td><code>--pagehtml-style-name</code></td><td><code>&lt;string&gt;</code></td><td><code>none</code></td><td>no</td><td>a rule</td></tr><tr><td><code>--pagehtml-style-parent</code></td><td><code>&lt;string&gt;</code></td><td><code>none</code></td><td>no</td><td>a rule</td></tr><tr><td><code>--pagehtml-style-for</code></td><td><code>table</code></td><td><code>none</code></td><td>no</td><td>a rule</td></tr><tr><td><code>--pagehtml-source-font</code></td><td><code>&lt;string&gt;</code></td><td><code>none</code></td><td>no</td><td>a rule or an element</td></tr></tbody></table></div>
+<p>A theme has these names, in a rule whose selector is <code>:root</code>. <a href="#3-themes">Section 3</a> says what each may be.</p>
+<div class="wide" role="region" tabindex="0" aria-label="Table 2. What / Names"><table><thead><tr><th scope="col">What</th><th scope="col">Names</th></tr></thead><tbody><tr><td>Colors of text and background</td><td><code>--pagehtml-theme-dark-1</code>, <code>--pagehtml-theme-light-1</code>, <code>--pagehtml-theme-dark-2</code>, <code>--pagehtml-theme-light-2</code></td></tr><tr><td>Colors that stand out</td><td><code>--pagehtml-theme-accent-1</code> to <code>--pagehtml-theme-accent-6</code></td></tr><tr><td>Colors of links</td><td><code>--pagehtml-theme-link</code>, <code>--pagehtml-theme-link-visited</code></td></tr><tr><td>Fonts</td><td><code>--pagehtml-theme-heading-font</code>, <code>--pagehtml-theme-body-font</code>, and for Hebrew and Arabic letters <code>--pagehtml-theme-heading-font-complex</code>, <code>--pagehtml-theme-body-font-complex</code></td></tr></tbody></table></div>
+<div class="wide" role="region" tabindex="0" aria-label="Table 3. Attribute / On / Values"><table><thead><tr><th scope="col">Attribute</th><th scope="col">On</th><th scope="col">Values</th></tr></thead><tbody><tr><td><code>data-pagehtml-table-style</code></td><td><code>table</code></td><td></td></tr></tbody></table></div>
+<p>The <code>meta</code> named <code>pagehtml-template</code> is described in <a href="#5-the-template">section 5</a>.</p>
+<h3 id="12-without-the-module">1.2 Without the module</h3>
+<p>A program that does not know this module shows the same text. It shows the same pages too, but for the colors and fonts that come from a theme: those are read by whoever reads <code>var()</code>, as every browser does. All the other names of the module are for editing, and nothing on the page depends on them.</p>
+<h2 id="2-styles-with-names">2. Styles with names</h2>
+<p>A named style is a class, or the name of an element, such as <code>h1</code>, with a rule that says its name:</p>
+<pre tabindex="0"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;pagehtml&quot; content=&quot;1&quot;&gt;
+&lt;title&gt;Two styles&lt;/title&gt;
+&lt;style&gt;
+html { font-size: 11pt; line-height: 1.4; font-kerning: normal; }
+.text { --pagehtml-style-name: &quot;Body Text&quot;; margin: 0 0 6pt; }
+.quote { --pagehtml-style-name: &quot;Quotation&quot;; --pagehtml-style-parent: &quot;Body Text&quot;; margin: 0 24pt 6pt; font-style: italic; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;p class=&quot;text&quot;&gt;He said:&lt;/p&gt;
+&lt;p class=&quot;quote&quot;&gt;The map is not the land.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="rule" id="style-name"><a href="#style-name">style-name</a> · <em>writer</em> · <code>--pagehtml-style-name</code> is the name of a style as a person sees it. It MUST be a string, and stands in the rule of the style, whose selector is one class or one element. Two styles SHOULD NOT have one name.</p>
+<p class="rule" id="style-parent"><a href="#style-parent">style-parent</a> · <em>writer</em> · <code>--pagehtml-style-parent</code> is the name of the style that this one was made from. It MUST be a string, and SHOULD be the <code>--pagehtml-style-name</code> of a style in the file.</p>
+<p class="rule" id="style-whole"><a href="#style-whole">style-whole</a> · <em>reader, paginator</em> · Nothing passes from a style to the styles made from it. A program MUST take the look of the text from the rules of CSS alone, as if <code>--pagehtml-style-name</code>, <code>--pagehtml-style-parent</code> and <code>--pagehtml-style-for</code> were not written. So the rule of a style has all that the style says, also what its parent says.</p>
+<p class="rule" id="style-edit"><a href="#style-edit">style-edit</a> · <em>editor</em> · An editor that changes a style whose name others have as their parent SHOULD carry the change over to them, but for what they say otherwise, since nothing passes by itself. An editor that changes the name of a style MUST change it in every <code>--pagehtml-style-parent</code> that names it.</p>
+<p class="rule" id="style-known"><a href="#style-known">style-known</a> · <em>writer</em> · Some names say what the paragraphs are for, so that a program can build them anew: <code>TOC 1</code> to <code>TOC 9</code> for a table of contents by its levels, <code>Table of Figures</code> for a list of figures or tables, <code>Index 1</code> to <code>Index 9</code> for an index, and <code>Index Heading</code> for a letter above a group in it. A writer SHOULD use these names for such lists, and SHOULD NOT use them for anything else. They are in English whatever the language of the document is.</p>
+<p class="rule" id="style-known-keep"><a href="#style-known-keep">style-known-keep</a> · <em>reader, paginator</em> · Such a list is ordinary text of the file. A program MUST show it as it is written, and MUST NOT add lines to it or take lines away.</p>
+<h2 id="3-themes">3. Themes</h2>
+<p>A theme is a set of colors and fonts that a document names once and uses in many places.</p>
+<pre tabindex="0"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;pagehtml&quot; content=&quot;1&quot;&gt;
+&lt;title&gt;A theme&lt;/title&gt;
+&lt;style&gt;
+:root {
+  --pagehtml-theme-accent-1: #1f4e79;
+  --pagehtml-theme-accent-1-lighter-80: hsl(from var(--pagehtml-theme-accent-1) h s calc(l * 0.2 + 80));
+  --pagehtml-theme-heading-font: &quot;Lato&quot;, &quot;Arial&quot;;
+}
+html { font-size: 11pt; line-height: 1.4; font-kerning: normal; }
+h1 { font-family: var(--pagehtml-theme-heading-font); color: var(--pagehtml-theme-accent-1); }
+.note { background-color: var(--pagehtml-theme-accent-1-lighter-80); }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;Maps&lt;/h1&gt;
+&lt;p class=&quot;note&quot;&gt;All of them are old.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="rule" id="theme-root"><a href="#theme-root">theme-root</a> · <em>writer</em> · A rule whose selector is <code>:root</code> alone MAY define names of a theme, and values that another module puts there. It MUST NOT have any property but custom ones. <code>:root</code> MUST NOT be part of another selector.</p>
+<p class="rule" id="theme-value"><a href="#theme-value">theme-value</a> · <em>writer</em> · The value of a color MUST be <code>#rgb</code>, <code>#rrggbb</code>, or a shade as in <strong>theme-shade</strong>. The value of a font MUST be a list of families in quotes, with commas between them.</p>
+<p class="rule" id="theme-shade"><a href="#theme-shade">theme-shade</a> · <em>writer</em> · A shade is another color of the theme, lighter or darker. Its name is the name of that color with <code>-lighter-</code> or <code>-darker-</code> and a number of percent after it. Its value MUST be <code>hsl(from var(&lt;color&gt;) h s calc(l * &lt;number&gt;))</code>, or the same with <code> + &lt;number&gt;</code> after the first number, where <code>&lt;color&gt;</code> is a name that <code>:root</code> defines and that does not lead back to the shade itself. <em>N</em> percent lighter is <code>l * (1 − N/100) + N</code>, and <em>N</em> percent darker is <code>l * (1 − N/100)</code>. No other <code>hsl(from …)</code>, and no other <code>calc()</code> in a color, is in the format.</p>
+<p class="rule" id="theme-use"><a href="#theme-use">theme-use</a> · <em>writer</em> · <code>var(&lt;name&gt;)</code> MAY stand wherever a color may, for a name of a color, and in <code>font-family</code>, for a name of fonts. The name MUST be one that <code>:root</code> defines. A <code>var()</code> SHOULD NOT have a second value.</p>
+<p class="rule" id="theme-compute"><a href="#theme-compute">theme-compute</a> · <em>paginator</em> · A paginator MUST put in place of <code>var()</code> the value that <code>:root</code> defines, wherever in the sheets it stands, the last one when there are several. A shade MUST be computed in HSL as in <a href="https://www.w3.org/TR/css-color-5/#relative-HSL">CSS Color 5</a>: the hue and the saturation of the color, and the new lightness, from 0 to 100, which is cut to that range.</p>
+<p class="rule" id="theme-missing"><a href="#theme-missing">theme-missing</a> · <em>paginator</em> · When a name that is used is not defined, or is not of the kind that is asked for, the declaration MUST count as if it were not written, and the paginator MUST report it.</p>
+<p class="rule" id="theme-source"><a href="#theme-source">theme-source</a> · <em>writer</em> · A name of fonts with <code>-source</code> after it, such as <code>--pagehtml-theme-body-font-source</code>, MAY say how the first font was called in the file that the document came from. It is for a program that writes such a file again, and MUST NOT be used in a <code>var()</code>.</p>
+<h3 id="31-a-font-that-was-replaced">3.1 A font that was replaced</h3>
+<p class="rule" id="font-source"><a href="#font-source">font-source</a> · <em>writer</em> · Where another font was put in place of the one that a document asked for, as in <a href="../core/#font-substitute">font-substitute</a>, <code>--pagehtml-source-font</code> MAY say the name of the first. It MUST be a string.</p>
+<p class="rule" id="font-source-ignored"><a href="#font-source-ignored">font-source-ignored</a> · <em>paginator</em> · <code>--pagehtml-source-font</code> MUST NOT have a part in choosing a font or in measuring text.</p>
+<h2 id="4-styles-of-tables">4. Styles of tables</h2>
+<p>A table style is a class on <code>table</code>, and rules for the cells by their place. Other classes, beside it, say which parts of the style the table shows.</p>
+<p class="rule" id="table-style"><a href="#table-style">table-style</a> · <em>writer</em> · The rule of the class MUST have <code>--pagehtml-style-for: table</code>, and SHOULD have a <code>--pagehtml-style-name</code>. The look of each part SHOULD be written with these selectors, where <code>.c</code> stands for the class, so that an editor knows which part a rule is of:</p>
+<div class="wide" role="region" tabindex="0" aria-label="Table 4. Part / Selector / The table shows it when it has"><table><thead><tr><th scope="col">Part</th><th scope="col">Selector</th><th scope="col">The table shows it when it has</th></tr></thead><tbody><tr><td>Every cell</td><td><code>.c &gt; * &gt; tr &gt; *</code></td><td>the class of the style</td></tr><tr><td>Columns in bands</td><td><code>.c.col-bands &gt; tbody &gt; tr &gt; :nth-child(odd)</code></td><td>the class <code>col-bands</code></td></tr><tr><td>Rows in bands</td><td><code>.c.bands &gt; tbody &gt; tr:nth-child(odd) &gt; *</code></td><td>the class <code>bands</code></td></tr><tr><td>First column</td><td><code>.c.first-col &gt; tbody &gt; tr &gt; :first-child</code></td><td>the class <code>first-col</code></td></tr><tr><td>Last column</td><td><code>.c.last-col &gt; tbody &gt; tr &gt; :last-child</code></td><td>the class <code>last-col</code></td></tr><tr><td>Last row</td><td><code>.c.last-row &gt; tbody &gt; tr:last-child &gt; *</code></td><td>the class <code>last-row</code></td></tr><tr><td>Head</td><td><code>.c &gt; thead &gt; tr &gt; *</code></td><td>a <code>thead</code></td></tr></tbody></table></div>
+<p>What is said of the letters is said of the paragraphs in the cells too, with <code>X, X &gt; p</code> for a selector <code>X</code>.</p>
+<p class="rule" id="table-style-order"><a href="#table-style-order">table-style-order</a> · <em>writer</em> · Where two parts reach one cell, the rules of CSS decide between them. A writer SHOULD write the parts in the order of the table above, from the first to the last.</p>
+<p class="rule" id="table-style-name"><a href="#table-style-name">table-style-name</a> · <em>writer</em> · In a file that has the look written on the cells themselves, <code>data-pagehtml-table-style</code> on the <code>table</code> MAY say which table style it came from. Its value is the class of the style, and after it, with spaces between them, the parts that the table shows: <code>head</code> and the classes of the table above.</p>
+<p class="rule" id="table-style-ignored"><a href="#table-style-ignored">table-style-ignored</a> · <em>reader, paginator</em> · <code>data-pagehtml-table-style</code> MUST NOT change what the table looks like.</p>
+<h2 id="5-the-template">5. The template</h2>
+<p class="rule" id="template-name"><a href="#template-name">template-name</a> · <em>writer</em> · A <code>&lt;meta name=&quot;pagehtml-template&quot; content=&quot;…&quot;&gt;</code> in the <code>head</code> MAY name the kind of document, such as <code>book</code>. The name MUST start with a lowercase Latin letter, have only lowercase Latin letters, digits and hyphens, and be at most 64 characters long.</p>
+<p class="rule" id="template-ignored"><a href="#template-ignored">template-ignored</a> · <em>reader, paginator</em> · The name of the template MUST NOT change anything on the page. An editor may choose by it which tools to show. One that does not know the name opens the file like any other. What the file wants to look like is written in it, property after property, and never by the name of a template.</p>
+<h2 id="6-saving-a-file-again">6. Saving a file again</h2>
+<p class="rule" id="style-keep"><a href="#style-keep">style-keep</a> · <em>editor</em> · An editor MUST keep the names of the styles, the names of the theme and where they are used, <code>--pagehtml-source-font</code>, <code>data-pagehtml-table-style</code> and the template, also where the pages would be the same without them. In particular, it MUST NOT write the value of a color or of a font in place of the <code>var()</code> that names it.</p>
+<h2 id="appendix-rules-by-role">Appendix. Rules by role</h2>
+<p><strong>Writer</strong> (13): <a href="#style-name">style-name</a>, <a href="#style-parent">style-parent</a>, <a href="#style-known">style-known</a>, <a href="#theme-root">theme-root</a>, <a href="#theme-value">theme-value</a>, <a href="#theme-shade">theme-shade</a>, <a href="#theme-use">theme-use</a>, <a href="#theme-source">theme-source</a>, <a href="#font-source">font-source</a>, <a href="#table-style">table-style</a>, <a href="#table-style-order">table-style-order</a>, <a href="#table-style-name">table-style-name</a>, <a href="#template-name">template-name</a></p>
+<p><strong>Reader</strong> (4): <a href="#style-whole">style-whole</a>, <a href="#style-known-keep">style-known-keep</a>, <a href="#table-style-ignored">table-style-ignored</a>, <a href="#template-ignored">template-ignored</a></p>
+<p><strong>Paginator</strong> (7): <a href="#style-whole">style-whole</a>, <a href="#style-known-keep">style-known-keep</a>, <a href="#theme-compute">theme-compute</a>, <a href="#theme-missing">theme-missing</a>, <a href="#font-source-ignored">font-source-ignored</a>, <a href="#table-style-ignored">table-style-ignored</a>, <a href="#template-ignored">template-ignored</a></p>
+<p><strong>Editor</strong> (2): <a href="#style-edit">style-edit</a>, <a href="#style-keep">style-keep</a></p></div></div>
+</main>
+<footer><span>© Yechiel Ben David</span>
+<a href="../../../status/">Status</a>
+<a href="../../../governance/">Governance</a>
+<a href="../../../licence/">Licence</a>
+<a href="../../../compare/">Other formats</a>
+<a href="../../../check/">Checker</a>
+<a href="../../../1/tests/">Test suite</a>
+<a href="../../../privacy/">Privacy</a>
+<a href="https://github.com/pagehtml/pagehtml/issues">Feedback</a>
+<a href="https://github.com/pagehtml/pagehtml">Source</a></footer>
+</body>
+</html>

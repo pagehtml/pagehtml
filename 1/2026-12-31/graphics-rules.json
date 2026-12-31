@@ -1,0 +1,27 @@
+{
+ "format": "pagehtml", "edition": 1,
+ "module": "graphics", "rules": [{ "id": "image-only", "roles": ["writer"], "level": "must" },
+  { "id": "image-cut", "roles": ["paginator"], "level": "must" },
+  { "id": "image-ratio", "roles": ["paginator"], "level": "must" },
+  { "id": "image-mirror", "roles": ["paginator"], "level": "must" },
+  { "id": "image-tone", "roles": ["paginator"], "level": "must" },
+  { "id": "drawing-parts", "roles": ["writer"], "level": "must" },
+  { "id": "drawing-size", "roles": ["paginator"], "level": "must" },
+  { "id": "drawing-safe", "roles": ["reader", "paginator"], "level": "must" },
+  { "id": "drawing-rest", "roles": ["paginator"], "level": "must" },
+  { "id": "drawing-words", "roles": ["paginator"], "level": "must" },
+  { "id": "drawing-path", "roles": ["paginator"], "level": "must" },
+  { "id": "drawing-art", "roles": ["editor"], "level": "must" },
+  { "id": "letter-order", "roles": ["paginator"], "level": "must" },
+  { "id": "letter-place", "roles": ["paginator"], "level": "must" },
+  { "id": "words-frame", "roles": ["paginator"], "level": "must" },
+  { "id": "equation-parts", "roles": ["writer"], "level": "must" },
+  { "id": "equation-character", "roles": ["paginator"], "level": "must" },
+  { "id": "equation-look", "roles": ["paginator"], "level": "must" },
+  { "id": "equation-large", "roles": ["paginator"], "level": "must" },
+  { "id": "equation-direction", "roles": ["paginator"], "level": "must" },
+  { "id": "equation-wide", "roles": ["paginator"], "level": "must" },
+  { "id": "equation-font", "roles": ["paginator"], "level": "must" },
+  { "id": "equation-said", "roles": ["reader", "paginator"], "level": "must" }
+ ]
+}

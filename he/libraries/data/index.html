@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; font-src 'self'; script-src 'self'; frame-src 'self'; connect-src https://storage.bdtech.app/_count">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>יצירת מסמכים ו־PDF מנתונים</title>
+<meta name="description" content="תוכנית Node.js שיוצרת חשבונית מנתונים, כקובץ PageHTML וכ־PDF, בלי דפדפן. הקוד המלא, להעתקה.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PageHTML">
+<meta property="og:title" content="יצירת מסמכים ו־PDF מנתונים">
+<meta property="og:description" content="תוכנית Node.js שיוצרת חשבונית מנתונים, כקובץ PageHTML וכ־PDF, בלי דפדפן. הקוד המלא, להעתקה.">
+<meta property="og:url" content="https://pagehtml.org/he/libraries/data/">
+<meta property="og:image" content="https://pagehtml.org/share.png">
+<meta property="og:image:alt" content="The sign of PageHTML: one page ends and the next begins">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pagehtml.org/he/libraries/data/">
+<link rel="alternate" hreflang="en" href="https://pagehtml.org/libraries/data/"><link rel="alternate" hreflang="he" href="https://pagehtml.org/he/libraries/data/">
+<script defer src="../../../site.js" data-count="https://storage.bdtech.app/_count"></script>
+<link rel="icon" href="../../../sign.svg">
+<link rel="stylesheet" href="../../../style.css">
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+<header dir="ltr"><a class="name" href="../../../he/"><picture><source srcset="../../../sign-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../../sign.svg" width="34" height="34" alt=""></picture>PageHTML</a>
+<nav aria-label="ניווט ראשי"><a dir="rtl" href="../../../he/examples/">דוגמאות</a><a dir="rtl" href="../../../he/try/">המרת Word</a><a dir="rtl" href="../../../he/libraries/">בניית יישום</a><a dir="rtl" href="../../../1/">מפרט</a><a dir="rtl" href="../../../implementations/">תוכנות</a></nav>
+<details class="lang"><summary aria-label="בחירת שפה (he)"><span>he</span></summary><ul><li><a href="../../../libraries/data/" hreflang="en" title="English">en</a></li></ul></details>
+<details class="menu"><summary>תפריט</summary><nav><a dir="rtl" href="../../../he/examples/">דוגמאות</a><a dir="rtl" href="../../../he/try/">המרת Word</a><a dir="rtl" href="../../../he/libraries/">בניית יישום</a><a dir="rtl" href="../../../1/">מפרט</a><a dir="rtl" href="../../../implementations/">תוכנות</a><a href="../../../check/">בדיקת קובץ</a></nav></details></header>
+<main id="main">
+<p class="eyebrow"><a href="../">בניית יישום</a></p>
+<h1>יצירת מסמכים מנתונים</h1>
+<p class="lead">חשבוניות, דוחות, תעודות ומכתבים שתוכנה יוצרת מהנתונים שלכם. כל מסמך יוצא כקובץ PageHTML וכ־PDF, בלי דפדפן.</p>
+<figure class="result"><iframe class="demo" src="../../../libraries/data/live/invoice.page.html" data-width="559" data-height="794" title="חשבונית שיצרה התוכנית שבהמשך העמוד" sandbox="allow-scripts allow-popups" loading="lazy"></iframe><figcaption>חשבונית שיצרה התוכנית שבהמשך העמוד. <a href="../../../libraries/data/live/invoice.page.html">פתיחה בחלון נפרד</a></figcaption></figure>
+<p class="do"><a href="../../../libraries/data/live/invoice.pdf">אותה חשבונית כ־PDF</a> <a href="../../../libraries/data/live/invoice.page.html" download>הורדת קובץ ה־PageHTML</a></p>
+<h2 id="steps">איך עושים את זה</h2>
+<ol class="steps">
+<li>צריך <a href="https://nodejs.org">Node.js</a> בגרסה 20 ומעלה. מריצים בתיקייה ריקה:
+<pre tabindex="0" data-copy><code>npm install @pagehtml/document @pagehtml/renderer @pagehtml/pdf</code></pre></li>
+<li>שומרים שם את הקובץ הזה.
+<div class="file"><p><code>invoice.mjs</code></p><pre tabindex="0" data-copy><code>import { writeFileSync } from 'node:fs';
+import { write } from '@pagehtml/document';
+import { embed } from '@pagehtml/renderer';
+import { toPdf } from '@pagehtml/pdf';
+
+// The data. In your program it comes from a database, a form or a file.
+const order = {
+  number: 1042,
+  date: '31 December 2026',
+  customer: 'Harbour Books',
+  items: [
+    { name: 'Map of the old city, on paper', quantity: 3, price: 40 },
+    { name: 'Map of the harbour, framed', quantity: 1, price: 125 },
+    { name: 'Tube for sending a map', quantity: 3, price: 4.5 },
+  ],
+};
+
+const money = (n) =&gt; `$${n.toFixed(2)}`;
+const total = order.items.reduce((sum, item) =&gt; sum + item.quantity * item.price, 0);
+
+// The design: ordinary CSS.
+const look = `
+h1 { color: #0b5d4a; font-size: 26pt; margin: 0 0 4pt; }
+table { margin: 24pt 0 12pt; }
+th { background-color: #0b5d4a; color: #ffffff; }
+`;
+
+const content = write({
+  title: `Invoice ${order.number}`,
+  language: 'en',
+  page: { size: 'A5', margin: '18mm', numbers: true },
+  blocks: [
+    { heading: 1, text: `Invoice ${order.number}` },
+    { text: order.date },
+    { text: ['For ', { text: order.customer, bold: true }] },
+    {
+      head: 1,
+      table: [
+        ['Item', 'Quantity', 'Price', 'Sum'],
+        ...order.items.map((item) =&gt; [item.name, String(item.quantity), money(item.price), money(item.quantity * item.price)]),
+      ],
+    },
+    { align: 'end', text: [{ text: `Total: ${money(total)}`, bold: true }, { note: 'To be paid within 30 days.' }] },
+  ],
+}).replace('&lt;/style&gt;', `${look}&lt;/style&gt;`);
+
+// The same document twice: a file for the browser, and a PDF.
+writeFileSync('invoice.page.html', embed(content));
+
+const { bytes, pages, missing } = await toPdf(content);
+writeFileSync('invoice.pdf', bytes);
+console.log(`${pages} page. Characters with no font: ${missing.length}`);</code></pre></div></li>
+<li>מריצים. נוצרים <code>invoice.page.html</code> ו־<code>invoice.pdf</code>.
+<pre tabindex="0" data-copy><code>node invoice.mjs</code></pre></li>
+</ol>
+<h2 id="how">איך זה עובד</h2>
+<ul>
+<li><strong><code>write</code></strong> יוצרת את התוכן מרשימה של חלקים: כותרות, פסקאות, רשימות, טבלאות, תמונות וציטוטים. טקסט נכנס כמו שהוא, ולכן גם לקוח ששמו <code>&lt;b&gt;</code> לא ישבור את המסמך.</li>
+<li><strong><code>look</code></strong> הוא CSS שמתווסף לתוכן. אפשר להשתמש בכל תכונה <a href="../../../1/core/#5-styles">שברשימה של הפורמט</a>.</li>
+<li><strong><code>embed</code></strong> מטמיעה מציג PageHTML בתוכן. כך נוצר מסמך PageHTML, שדפדפן פותח בעמודים.</li>
+<li><strong><code>toPdf</code></strong> מפיקה PDF מאותו תוכן. לפני ששולחים אותו בודקים את <code>missing</code>: אלה התווים שאין להם גופן. אם יש כאלה, מעבירים ל־<code>write</code> גופן שמכיל אותם:
+<pre tabindex="0" data-copy><code>import { readFileSync } from 'node:fs';
+
+const content = write({
+  title: 'Invoice 1042', language: 'en',
+  fonts: [{ family: 'My Font', data: readFileSync('my-font.ttf') }],
+  blocks: [{ text: 'Text in the font' }],
+});</code></pre></li>
+</ul>
+<h2 id="more">כדאי לדעת</h2>
+<ul>
+<li><strong>מימין לשמאל:</strong> עם <code>language: 'he'</code> כל המסמך בנוי מימין לשמאל, כולל הטבלאות. כך גם עם <code>'ar'</code>, אבל לערבית צריך להעביר גופן משלכם ב־<code>fonts</code>.</li>
+<li><strong>טבלה ארוכה</strong> ממשיכה לעמוד הבא, ושורת הכותרת שלה חוזרת שם.</li>
+<li><strong>לעיצוב עם טורים, כותרות רצות או משוואות</strong> כותבים את התוכן ישירות כ־HTML, במקום לקרוא ל־<code>write</code>. כך מתחילים: <a href="../../../start/">PageHTML in five minutes</a> (באנגלית). הקריאות ל־<code>embed</code> ול־<code>toPdf</code> נשארות כמו שהן.</li>
+<li><strong>בשרת</strong> שולחים את <code>bytes</code> כתשובה, עם הסוג <code>application/pdf</code>.</li>
+</ul>
+<p>המדריכים של החבילות: <a href="../../document/">document</a>, <a href="../../renderer/">renderer</a> ו־<a href="../../pdf/">pdf</a>. המדריך הבא: <a href="../word/">פתיחה והמרה של קובצי Word</a>.</p>
+
+</main>
+<footer><span>© Yechiel Ben David</span>
+<a href="../../../status/">מצב המפרט</a>
+<a href="../../../governance/">ניהול</a>
+<a href="../../../licence/">רישיון</a>
+<a href="../../../he/compare/">השוואה לפורמטים אחרים</a>
+<a href="../../../check/">בדיקת קובץ</a>
+<a href="../../../1/tests/">בדיקות תאימות</a>
+<a href="../../../he/privacy/">פרטיות</a>
+<a href="https://github.com/pagehtml/pagehtml/issues">משוב</a>
+<a href="https://github.com/pagehtml/pagehtml">קוד המקור</a></footer>
+</body>
+</html>

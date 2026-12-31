@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; font-src 'self'; script-src 'self'; connect-src https://storage.bdtech.app/_count">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>תיעוד מלא: @pagehtml/word</title>
+<meta name="description" content="כל הפונקציות, הטיפוסים והשגיאות של חבילת ה־JavaScript ‏@pagehtml/word.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PageHTML">
+<meta property="og:title" content="תיעוד מלא: @pagehtml/word">
+<meta property="og:description" content="כל הפונקציות, הטיפוסים והשגיאות של חבילת ה־JavaScript ‏@pagehtml/word.">
+<meta property="og:url" content="https://pagehtml.org/he/word/api/">
+<meta property="og:image" content="https://pagehtml.org/share.png">
+<meta property="og:image:alt" content="The sign of PageHTML: one page ends and the next begins">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pagehtml.org/he/word/api/">
+<link rel="alternate" hreflang="en" href="https://pagehtml.org/word/api/"><link rel="alternate" hreflang="he" href="https://pagehtml.org/he/word/api/">
+<script defer src="../../../site.js" data-count="https://storage.bdtech.app/_count"></script>
+<link rel="icon" href="../../../sign.svg">
+<link rel="stylesheet" href="../../../style.css">
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+<header dir="ltr"><a class="name" href="../../../he/"><picture><source srcset="../../../sign-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../../sign.svg" width="34" height="34" alt=""></picture>PageHTML</a>
+<nav aria-label="ניווט ראשי"><a dir="rtl" href="../../../he/examples/">דוגמאות</a><a dir="rtl" href="../../../he/try/">המרת Word</a><a dir="rtl" href="../../../he/libraries/">בניית יישום</a><a dir="rtl" href="../../../1/">מפרט</a><a dir="rtl" href="../../../implementations/">תוכנות</a></nav>
+<details class="lang"><summary aria-label="בחירת שפה (he)"><span>he</span></summary><ul><li><a href="../../../word/api/" hreflang="en" title="English">en</a></li></ul></details>
+<details class="menu"><summary>תפריט</summary><nav><a dir="rtl" href="../../../he/examples/">דוגמאות</a><a dir="rtl" href="../../../he/try/">המרת Word</a><a dir="rtl" href="../../../he/libraries/">בניית יישום</a><a dir="rtl" href="../../../1/">מפרט</a><a dir="rtl" href="../../../implementations/">תוכנות</a><a href="../../../check/">בדיקת קובץ</a></nav></details></header>
+<main id="main">
+<p class="eyebrow"><a href="../../../he/word/"><bdi dir="ltr">@pagehtml/word</bdi></a></p>
+<h1>תיעוד מלא: <bdi dir="ltr">@pagehtml/word</bdi></h1>
+<p class="lead">כל הפונקציות, הטיפוסים והשגיאות של החבילה. דוגמאות נמצאות ב<a href="../../../he/word/">מדריך</a>, וכתוב בו גם <a href="../../../he/word/#what-it-does-not-do">מה החבילה לא עושה</a>.</p>
+<p class="do"><a href="#functions">פונקציות</a><a href="#types">טיפוסים</a><a href="#errors">שגיאות</a><a href="#command">הפקודה</a></p>
+<h2 id="functions">פונקציות</h2><h3 id="fromWord">fromWord</h3><pre tabindex="0"><code>fromWord(file: Uint8Array, options?: <a href="#FromOptions">FromOptions</a>): Promise&lt;<a href="#FromWord">FromWord</a>&gt;</code></pre><p>ממירה קובץ Word (‏docx) לתוכן PageHTML. קוד שנמצא בקובץ לא רץ, והחבילה לא פונה לרשת.</p><p>שגיאות:</p><ul><li><a href="#NotReadError"><code>NotReadError</code></a> כשזה לא קובץ docx, או שאי אפשר לפתוח אותו</li><li><code>TypeError</code> כשאי אפשר לקרוא גופן שנתתם, או כשכתוב בגופן שאסור להטמיע אותו</li></ul><h3 id="toWord">toWord</h3><pre tabindex="0"><code>toWord(file: Uint8Array | string, options?: <a href="#ToOptions">ToOptions</a>): Promise&lt;<a href="#ToWord">ToWord</a>&gt;</code></pre><p>ממירה קובץ PageHTML לקובץ Word ‏(docx).</p><p>שגיאות:</p><ul><li><a href="#NotReadError"><code>NotReadError</code></a> כשזה לא HTML</li></ul><h3 id="useBrotli">useBrotli</h3><pre tabindex="0"><code>useBrotli(decode: (data: Uint8Array) =&gt; Uint8Array): void</code></pre><p>נותנת לחבילה פונקציה שפותחת Brotli, הדחיסה של גופני WOFF2. ב־Node.js אין צורך בזה. בדפדפן צריך את זה רק כשנותנים גופנים כאלה.</p>
+<h2 id="types">טיפוסים</h2><p>סימן <code>?</code> אחרי שם אומר שלא חובה לתת אותו.</p><h3 id="Notice">Notice</h3><p>הודעה למי שהביא את הקובץ. ‏<code>lost</code>: לא עבר. ‏<code>changed</code>: עבר בצורה אחרת. ‏<code>ok</code>: עבר.</p><dl class="api"><dt><code dir="ltr">level: 'lost' | 'changed' | 'ok'</code></dt><dd></dd><dt><code dir="ltr">text: string</code></dt><dd></dd></dl><h3 id="Font">Font</h3><p>גופן להטמעה בקובץ.</p><dl class="api"><dt><code dir="ltr">family: string</code></dt><dd></dd><dt><code dir="ltr">data: Uint8Array</code></dt><dd>הבייטים של קובץ גופן בפורמט WOFF2, ‏WOFF או TrueType.</dd><dt><code dir="ltr">weight?: number</code></dt><dd></dd><dt><code dir="ltr">italic?: boolean</code></dt><dd></dd></dl><h3 id="FromOptions">FromOptions</h3><dl class="api"><dt><code dir="ltr">title?: string</code></dt><dd>שם המסמך. אם לא נותנים, השם נלקח מקובץ ה־Word, או מהכותרת הראשונה בו.</dd><dt><code dir="ltr">language?: string</code></dt><dd>לדוגמה "en" או "he". אם לא נותנים, השפה נקבעת לפי האותיות בטקסט.</dd><dt><code dir="ltr">fonts?: <a href="#Font">Font</a>[]</code></dt><dd>גופנים להטמעה בקובץ. גופן ששמו כתוב במסמך משמש לטקסט שלו. האחרים משמשים, לפי הסדר, לתווים שאין בגופנים האלה.</dd></dl><h3 id="FromWord">FromWord</h3><dl class="api"><dt><code dir="ltr">html: string</code></dt><dd>תוכן PageHTML תקין. ‏<code>embed</code> של <code>@pagehtml/renderer</code> מטמיעה בו מציג, וכך נוצר קובץ שמוצג בעמודים.</dd><dt><code dir="ltr">title: string</code></dt><dd></dd><dt><code dir="ltr">language: string</code></dt><dd></dd><dt><code dir="ltr">sealed: boolean</code></dt><dd>‏<code>true</code> כשלכל תו יש גופן בקובץ, ולכן השורות זהות בכל מקום. גופנים מוטמעים רק במקרה הזה.</dd><dt><code dir="ltr">missing: string[]</code></dt><dd>תווים שאין להם גופן מתאים.</dd><dt><code dir="ltr">notices: <a href="#Notice">Notice</a>[]</code></dt><dd></dd></dl><h3 id="ToOptions">ToOptions</h3><dl class="api"><dt><code dir="ltr">title?: string</code></dt><dd>שם המסמך. אם לא נותנים, השם נלקח מקובץ ה־PageHTML.</dd></dl><h3 id="ToWord">ToWord</h3><dl class="api"><dt><code dir="ltr">bytes: Uint8Array</code></dt><dd>קובץ ה־docx.</dd><dt><code dir="ltr">notices: <a href="#Notice">Notice</a>[]</code></dt><dd></dd></dl>
+<h2 id="errors">שגיאות</h2><h3 id="NotReadError">NotReadError</h3><p>אי אפשר לקרוא את הקובץ שנתתם. הודעת השגיאה מנוסחת למי שבחר את הקובץ.</p>
+<h2 id="command">הפקודה</h2><p>ממירה קובץ Word לקובץ PageHTML, וקובץ PageHTML לקובץ Word. הכיוון נקבע לפי מה שיש בקובץ, ולא לפי שמו. בלי שם שני, התוצאה נשמרת ליד הקובץ ובשם שלו, וקובץ שכבר קיים באותו מקום לא נדרס. כשכותבים שם שני, קובץ קיים בשם הזה כן נדרס.</p><dl class="api"><dt><code dir="ltr">--content</code></dt><dd>רק המסמך, בלי מציג (בהמרה ל־PageHTML). דפדפן מציג אותו כדף אחד ארוך</dd><dt><code dir="ltr">--title "A title"</code></dt><dd>שם המסמך, במקום השם שכתוב בקובץ</dd><dt><code dir="ltr">--language he</code></dt><dd>השפה, במקום השפה שנקבעת לפי האותיות (בהמרה ל־PageHTML)</dd><dt><code dir="ltr">--font Body=body.woff2</code></dt><dd>מטמיעה גופן בקובץ (בהמרה ל־PageHTML). כותבים את האפשרות שוב לכל גופן נוסף, וביחד צריך להיות בהם כל תו שבטקסט. לגופן מודגש ונטוי: Body:700=…, ‏Body:italic=…, ‏Body:700italic=…</dd><dt><code dir="ltr">--quiet</code></dt><dd>לא מדווחת מה לא עבר</dd></dl><p>הפקודה <code>npx @pagehtml/word --help</code> מדפיסה את זה:</p><pre tabindex="0"><code>pagehtml-word report.docx [report.page.html]   from Word to a PageHTML file, which any browser opens in pages
+pagehtml-word report.page.html [report.docx]   from PageHTML to Word
+
+What is in the file says which way, and not its name. With no second name, what is made stands beside the file, under its name,
+and a file that is there already is not written over. A second name is written over.
+
+  --content                  only the document, with no viewer in it (to PageHTML). A browser shows it as one long page
+  --title "A title"          in place of the one that the file says
+  --language he              in place of the one that its letters say (to PageHTML)
+  --font Body=body.woff2     puts a font in the file (to PageHTML). Say it again for more: together they need every letter of the text.
+                             For bold and italic:
+                             Body:700=body-bold.woff2, Body:italic=…, Body:700italic=…
+  --quiet                    does not say what did not go over</code></pre>
+</main>
+<footer><span>© Yechiel Ben David</span>
+<a href="../../../status/">מצב המפרט</a>
+<a href="../../../governance/">ניהול</a>
+<a href="../../../licence/">רישיון</a>
+<a href="../../../he/compare/">השוואה לפורמטים אחרים</a>
+<a href="../../../check/">בדיקת קובץ</a>
+<a href="../../../1/tests/">בדיקות תאימות</a>
+<a href="../../../he/privacy/">פרטיות</a>
+<a href="https://github.com/pagehtml/pagehtml/issues">משוב</a>
+<a href="https://github.com/pagehtml/pagehtml">קוד המקור</a></footer>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; font-src 'self'; script-src 'self'; frame-src 'self'; connect-src https://storage.bdtech.app/_count">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An editor with a preview of the pages</title>
+<meta name="description" content="A small editor for the browser that shows the pages of the text beside it, with footnotes. The full code, to copy.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PageHTML">
+<meta property="og:title" content="An editor with a preview of the pages">
+<meta property="og:description" content="A small editor for the browser that shows the pages of the text beside it, with footnotes. The full code, to copy.">
+<meta property="og:url" content="https://pagehtml.org/libraries/editor/">
+<meta property="og:image" content="https://pagehtml.org/share.png">
+<meta property="og:image:alt" content="The sign of PageHTML: one page ends and the next begins">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pagehtml.org/libraries/editor/">
+<link rel="alternate" hreflang="en" href="https://pagehtml.org/libraries/editor/"><link rel="alternate" hreflang="he" href="https://pagehtml.org/he/libraries/editor/">
+<script defer src="../../site.js" data-count="https://storage.bdtech.app/_count"></script>
+<link rel="icon" href="../../sign.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header dir="ltr"><a class="name" href="../../"><picture><source srcset="../../sign-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../sign.svg" width="34" height="34" alt=""></picture>PageHTML</a>
+<nav aria-label="Main"><a dir="ltr" href="../../examples/">Examples</a><a dir="ltr" href="../../try/">Convert Word</a><a dir="ltr" href="../../libraries/">Build an app</a><a dir="ltr" href="../../1/">Specification</a><a dir="ltr" href="../../implementations/">Programs</a></nav>
+<details class="lang"><summary aria-label="Choose language (en)"><span>en</span></summary><ul><li><a href="../../he/libraries/editor/" hreflang="he" title="עברית">he</a></li></ul></details>
+<details class="menu"><summary>Menu</summary><nav><a dir="ltr" href="../../examples/">Examples</a><a dir="ltr" href="../../try/">Convert Word</a><a dir="ltr" href="../../libraries/">Build an app</a><a dir="ltr" href="../../1/">Specification</a><a dir="ltr" href="../../implementations/">Programs</a><a href="../../check/">Checker</a></nav></details></header>
+<main id="main">
+<p class="eyebrow"><a href="../">Build an app</a></p>
+<h1>An editor with pages beside it</h1>
+<p class="lead">You write on one side and see the pages on the other: headings, bold and italic, lists, and footnotes at the bottom of their page.</p>
+<figure class="result"><iframe class="live" src="live/" title="The editor that the code below makes. Type in it" loading="lazy"></iframe><figcaption>The editor that the code below makes. Type in it. <a href="live/">Open it alone</a></figcaption></figure>
+<h2 id="steps">Make it</h2>
+<ol class="steps">
+<li>With <a href="https://nodejs.org">Node.js</a> 22.12 or newer, run this in an empty folder.
+<pre tabindex="0" data-copy><code>npm install @pagehtml/document @pagehtml/renderer vite</code></pre></li>
+<li>Save these two files there.
+<div class="file"><p><code>index.html</code></p><pre tabindex="0" data-copy><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;title&gt;An editor with pages&lt;/title&gt;
+  &lt;style&gt;
+    body { margin: 0; height: 100vh; display: grid; grid-template: auto 1fr / 2fr 3fr; font: 16px/1.5 sans-serif; }
+    #tools { grid-column: 1 / -1; padding: 8px; border-bottom: 1px solid #cccccc; }
+    #text { overflow: auto; padding: 16px; outline: none; }
+    #text .note { background: #fff2b8; }
+    #pages { position: relative; }
+    @media (max-width: 600px) { body { grid-template: auto 1fr 1fr / 1fr; } }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div id="tools"&gt;
+    &lt;button data-do="formatBlock" data-with="h1"&gt;Heading&lt;/button&gt;
+    &lt;button data-do="formatBlock" data-with="p"&gt;Text&lt;/button&gt;
+    &lt;button data-do="bold"&gt;&lt;b&gt;Bold&lt;/b&gt;&lt;/button&gt;
+    &lt;button data-do="italic"&gt;&lt;i&gt;Italic&lt;/i&gt;&lt;/button&gt;
+    &lt;button data-do="insertUnorderedList"&gt;List&lt;/button&gt;
+    &lt;button id="note"&gt;Footnote&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div id="text" contenteditable="true" role="textbox" aria-multiline="true" aria-label="The text"&gt;
+    &lt;h1&gt;A walk to the harbour&lt;/h1&gt;
+    &lt;p&gt;Type here, and the pages on the other side &lt;b&gt;change with you&lt;/b&gt;.&lt;/p&gt;
+    &lt;p&gt;Select some words and press Footnote.&lt;span class="note" contenteditable="false"&gt;They become a note at the bottom of the page.&lt;/span&gt;&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div id="pages"&gt;&lt;/div&gt;
+  &lt;script type="module" src="main.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+<div class="file"><p><code>main.js</code></p><pre tabindex="0" data-copy><code>import { write } from '@pagehtml/document';
+import { show } from '@pagehtml/renderer';
+
+const text = document.querySelector('#text');
+const pages = document.querySelector('#pages');
+
+/** The text inside an element, with what is bold, italic or a footnote. */
+function inside(element, look = {}) {
+  return [...element.childNodes].flatMap((node) =&gt; {
+    if (node.nodeType === Node.TEXT_NODE) return [{ ...look, text: node.data.replace(/\s+/g, ' ') }];
+    if (node.nodeName === 'BR') return ['\n'];
+    if (node.className === 'note') return [{ note: node.textContent }];
+    if (/^(B|STRONG)$/.test(node.nodeName)) return inside(node, { ...look, bold: true });
+    if (/^(I|EM)$/.test(node.nodeName)) return inside(node, { ...look, italic: true });
+    return inside(node, look);
+  });
+}
+
+/** The document, as write() takes it: a block for every heading, paragraph and list. */
+function documentOf(editor) {
+  const blocks = [...editor.children].map((element) =&gt; {
+    // Some browsers put a list inside the paragraph that it was made from.
+    const list = element.nodeName === 'UL' ? element : element.querySelector('ul');
+    if (list) return { list: 'bulleted', items: [...list.children].map((item) =&gt; inside(item)) };
+    if (element.nodeName === 'H1') return { heading: 1, text: inside(element) };
+    return { text: inside(element) };
+  });
+  const title = editor.querySelector('h1')?.textContent.trim() || 'Untitled';
+  return write({ title, language: 'en', page: { size: 'A5', margin: '18mm', numbers: true }, blocks });
+}
+
+/** Shows the pages. The old ones stay until the new ones are ready. */
+function preview() {
+  const old = [...pages.children];
+  const frame = show(pages, documentOf(text));
+  frame.style.position = 'absolute';
+  frame.style.visibility = 'hidden';
+  frame.onload = () =&gt; {
+    frame.style.visibility = 'visible';
+    for (const before of old) before.remove();
+  };
+}
+
+let waiting;
+text.oninput = () =&gt; {
+  clearTimeout(waiting);
+  waiting = setTimeout(preview, 400);
+};
+
+// Text that is pasted comes in without the design of the place it was copied from.
+text.onpaste = (event) =&gt; {
+  event.preventDefault();
+  document.execCommand('insertText', false, event.clipboardData.getData('text/plain'));
+};
+
+// The buttons. The selection stays in the text when one is pressed.
+document.execCommand('defaultParagraphSeparator', false, 'p');
+document.querySelector('#tools').onmousedown = (event) =&gt; event.preventDefault();
+for (const button of document.querySelectorAll('[data-do]')) {
+  button.onclick = () =&gt; document.execCommand(button.dataset.do, false, button.dataset.with);
+}
+document.querySelector('#note').onclick = () =&gt; {
+  const range = getSelection().rangeCount ? getSelection().getRangeAt(0) : null;
+  if (!range || range.collapsed || !text.contains(range.commonAncestorContainer)) return;
+  const note = document.createElement('span');
+  note.className = 'note';
+  note.contentEditable = 'false'; // One unit, so that typing after it is not a part of it.
+  note.textContent = range.toString();
+  range.deleteContents();
+  range.insertNode(note);
+  preview();
+};
+
+preview();</code></pre></div></li>
+<li>Run it.
+<pre tabindex="0" data-copy><code>npx vite --open</code></pre></li>
+</ol>
+<h2 id="how">How it works</h2>
+<ul>
+<li><strong>The text</strong> is an element that the browser itself lets a user edit, with <code>contenteditable</code>.</li>
+<li><strong><code>documentOf</code></strong> turns it into blocks, and <code>write</code> makes PageHTML content of them.</li>
+<li><strong><code>preview</code></strong> shows the pages again, a moment after the typing stops.</li>
+</ul>
+<h2 id="limits">What it does not do</h2>
+<ul>
+<li><strong>The user does not type in the pages themselves.</strong> None of the packages has an editor that does that. <a href="../../status/#what-is-missing">What is missing</a>.</li>
+<li><strong>After a change, the preview shows the first page again.</strong> It is a limit of <code>show</code>, and it is felt in a long document.</li>
+<li><strong>A footnote is one unit.</strong> To change it, delete it and write it again.</li>
+<li><strong>This is a small editor.</strong> For a larger one, put an editing library in its place, and change <code>documentOf</code> to read the document of that library.</li>
+</ul>
+<p>To save as a file, as a PDF or for Word, take <a href="../starter.zip" download>the starter project</a>. It is this editor with the code of <a href="../word/">the guide for Word files</a>.</p>
+
+</main>
+<footer><span>© Yechiel Ben David</span>
+<a href="../../status/">Status</a>
+<a href="../../governance/">Governance</a>
+<a href="../../licence/">Licence</a>
+<a href="../../compare/">Other formats</a>
+<a href="../../check/">Checker</a>
+<a href="../../1/tests/">Test suite</a>
+<a href="../../privacy/">Privacy</a>
+<a href="https://github.com/pagehtml/pagehtml/issues">Feedback</a>
+<a href="https://github.com/pagehtml/pagehtml">Source</a></footer>
+</body>
+</html>

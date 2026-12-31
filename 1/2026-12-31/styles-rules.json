@@ -1,0 +1,26 @@
+{
+ "format": "pagehtml", "edition": 1,
+ "module": "styles", "rules": [{ "id": "style-name", "roles": ["writer"], "level": "must" },
+  { "id": "style-parent", "roles": ["writer"], "level": "must" },
+  { "id": "style-whole", "roles": ["reader", "paginator"], "level": "must" },
+  { "id": "style-edit", "roles": ["editor"], "level": "must" },
+  { "id": "style-known", "roles": ["writer"], "level": "should" },
+  { "id": "style-known-keep", "roles": ["reader", "paginator"], "level": "must" },
+  { "id": "theme-root", "roles": ["writer"], "level": "must" },
+  { "id": "theme-value", "roles": ["writer"], "level": "must" },
+  { "id": "theme-shade", "roles": ["writer"], "level": "must" },
+  { "id": "theme-use", "roles": ["writer"], "level": "must" },
+  { "id": "theme-compute", "roles": ["paginator"], "level": "must" },
+  { "id": "theme-missing", "roles": ["paginator"], "level": "must" },
+  { "id": "theme-source", "roles": ["writer"], "level": "must" },
+  { "id": "font-source", "roles": ["writer"], "level": "must" },
+  { "id": "font-source-ignored", "roles": ["paginator"], "level": "must" },
+  { "id": "table-style", "roles": ["writer"], "level": "must" },
+  { "id": "table-style-order", "roles": ["writer"], "level": "should" },
+  { "id": "table-style-name", "roles": ["writer"], "level": "may" },
+  { "id": "table-style-ignored", "roles": ["reader", "paginator"], "level": "must" },
+  { "id": "template-name", "roles": ["writer"], "level": "must" },
+  { "id": "template-ignored", "roles": ["reader", "paginator"], "level": "must" },
+  { "id": "style-keep", "roles": ["editor"], "level": "must" }
+ ]
+}

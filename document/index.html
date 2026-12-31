@@ -5,17 +5,17 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; font-src 'self'; script-src 'self'; connect-src https://storage.bdtech.app/_count">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>@pagehtml/document: PageHTML in JavaScript</title>
-<meta name="description" content="Opens, changes, writes and checks PageHTML files, in Node and in a browser.">
+<meta name="description" content="A JavaScript library that opens, changes, writes and checks PageHTML files, in Node and in a browser. It keeps everything that it does not know.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PageHTML">
 <meta property="og:title" content="@pagehtml/document: PageHTML in JavaScript">
-<meta property="og:description" content="Opens, changes, writes and checks PageHTML files, in Node and in a browser.">
+<meta property="og:description" content="A JavaScript library that opens, changes, writes and checks PageHTML files, in Node and in a browser. It keeps everything that it does not know.">
 <meta property="og:url" content="https://pagehtml.org/document/">
 <meta property="og:image" content="https://pagehtml.org/share.png">
 <meta property="og:image:alt" content="The sign of PageHTML: one page ends and the next begins">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://pagehtml.org/document/">
-
+<link rel="alternate" hreflang="en" href="https://pagehtml.org/document/"><link rel="alternate" hreflang="he" href="https://pagehtml.org/he/document/">
 <script defer src="../site.js" data-count="https://storage.bdtech.app/_count"></script>
 <link rel="icon" href="../sign.svg">
 <link rel="stylesheet" href="../style.css">
@@ -23,19 +23,19 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header dir="ltr"><a class="name" href="../"><picture><source srcset="../sign-dark.svg" media="(prefers-color-scheme: dark)"><img src="../sign.svg" width="34" height="34" alt=""></picture>PageHTML</a>
-<nav aria-label="Main"><a href="../examples/">Examples</a><a href="../try/">Try it</a><a href="../build/">Developers</a><a href="../1/core/">Specification</a><a href="../implementations/">Implementations</a><a href="../status/">Status</a></nav>
-<details class="lang"><summary aria-label="Choose language (en)"><span>en</span></summary><ul><li><a href="../he/" hreflang="he" title="עברית">he</a></li></ul></details>
-<details class="menu"><summary>Menu</summary><nav><a href="../examples/">Examples</a><a href="../try/">Try it</a><a href="../build/">Developers</a><a href="../1/core/">Specification</a><a href="../implementations/">Implementations</a><a href="../status/">Status</a><a href="../check/">Checker</a></nav></details></header>
+<nav aria-label="Main"><a dir="ltr" href="../examples/">Examples</a><a dir="ltr" href="../try/">Convert Word</a><a dir="ltr" href="../libraries/">Build an app</a><a dir="ltr" href="../1/">Specification</a><a dir="ltr" href="../implementations/">Programs</a></nav>
+<details class="lang"><summary aria-label="Choose language (en)"><span>en</span></summary><ul><li><a href="../he/document/" hreflang="he" title="עברית">he</a></li></ul></details>
+<details class="menu"><summary>Menu</summary><nav><a dir="ltr" href="../examples/">Examples</a><a dir="ltr" href="../try/">Convert Word</a><a dir="ltr" href="../libraries/">Build an app</a><a dir="ltr" href="../1/">Specification</a><a dir="ltr" href="../implementations/">Programs</a><a href="../check/">Checker</a></nav></details></header>
 <main id="main">
 <h1 id="pagehtmldocument">@pagehtml/document</h1>
-<p class="lead">Opens, changes, writes and checks <a href="https://pagehtml.org">PageHTML</a> files. It works in Node and in a browser, opens no file and no connection, and has no dependencies to install.</p>
+<p class="lead">Writes the content of new <a href="https://pagehtml.org">PageHTML</a> files, opens and changes files that exist, and checks both. It works in Node and in a browser, opens no file and no connection, and has no dependencies to install.</p>
 <p><strong>This is version 0:</strong> names may still change.</p>
-<p class="do"><a class="main" href="https://github.com/pagehtml/pagehtml/tree/main/js/open">Source on GitHub</a> <a href="https://www.npmjs.com/package/@pagehtml/document">On npm</a></p>
-<p>Run each snippet as a separate Node module in the same folder. Start with the writer, then read and edit its output. For the full workflow with fonts and viewer, <a href="../build/#quickstart">edit a letter</a>.</p><h2 id="write-a-new-one">Write a new one</h2>
+<p class="do"><a class="main" href="https://github.com/pagehtml/pagehtml/tree/main/js/open">Source on GitHub</a> <a href="https://www.npmjs.com/package/@pagehtml/document">On npm</a> <a href="api/">All functions and types</a></p>
+<p>Run each snippet as a separate Node module in the same folder. Start with the writer, then read and edit its output. For the full workflow with fonts and viewer, <a href="../libraries/#quickstart">edit a letter</a>.</p><h2 id="write-a-new-one">Write a new one</h2>
 <pre tabindex="0"><code>import { writeFileSync } from 'node:fs';
 import { write } from '@pagehtml/document';
 
-writeFileSync('new.page.html', write({
+writeFileSync('new.html', write({
   title: 'On Old Maps',
   language: 'en',
   page: { size: 'A5', margin: '18mm', numbers: true },
@@ -46,13 +46,19 @@ writeFileSync('new.page.html', write({
     { table: [['Map', 'Year'], ['The first', '1482']], head: 1, caption: 'Two maps' },
   ],
 }));</code></pre>
-<p>What comes out is valid, or <code>write</code> throws <code>InvalidError</code> with what is not. Footnotes are numbered by their place.</p>
-<p>To match line breaks within the same layout engine and version, put the fonts in: <code>fonts: [{ family: 'Body', data: readFileSync('body.woff2') }]</code>. Then every character has to be in one of them, and each has to allow being embedded.</p>
+<p>What comes out is valid content, or <code>write</code> throws <code>InvalidError</code> with what is not. Footnotes are numbered by their place.</p>
+<p>To match line breaks within the same layout engine and version, put the fonts in: <code>fonts: [{ family: 'Body', data: readFileSync('body.woff') }]</code>. Then every character has to be in one of them, and each has to allow being embedded. This is checked in WOFF and TrueType fonts. A WOFF2 font is put in without being checked.</p>
+<h2 id="make-it-a-file">Make it a file</h2>
+<p><code>save()</code> and <code>write</code> give the content. A PageHTML file is the content with a viewer embedded in it, and then any browser shows its pages. <a href="https://www.npmjs.com/package/@pagehtml/renderer">@pagehtml/renderer</a> does it:</p>
+<pre tabindex="0"><code>import { readFileSync, writeFileSync } from 'node:fs';
+import { embed } from '@pagehtml/renderer';
+
+writeFileSync('new.page.html', embed(readFileSync('new.html')));</code></pre>
 <h2 id="read-a-file">Read a file</h2>
 <pre tabindex="0"><code>import { readFileSync } from 'node:fs';
 import { open } from '@pagehtml/document';
 
-const file = open(readFileSync('new.page.html'));
+const file = open(readFileSync('new.html'));
 console.log(file.title, file.language);
 for (const p of file.paragraphs) console.log(p.heading ? `# ${p.text}` : p.text);
 for (const n of file.notes) console.log(n.call, n.paragraphs.map((p) =&gt; p.text).join('\n'));</code></pre>
@@ -61,30 +67,31 @@ for (const n of file.notes) console.log(n.call, n.paragraphs.map((p) =&gt; p.tex
 <pre tabindex="0"><code>import { readFileSync, writeFileSync } from 'node:fs';
 import { open } from '@pagehtml/document';
 
-const file = open(readFileSync('new.page.html'));
+const file = open(readFileSync('new.html'));
 const first = file.paragraphs.find((p) =&gt; !p.heading);
 file.replace(first.id, 'map', 'chart');
 file.insertAfter(first.id, 'One more paragraph.');
-if (!file.locked.length) writeFileSync('book-2.page.html', file.save());</code></pre>
-<p>All the rest of the file stays, also what this package does not know. With no change, <code>save()</code> gives the file exactly as it was. A file that does not say its edition is for reading only: <code>locked</code> says why, and <code>save()</code> throws <code>LockedError</code>.</p>
-<p>A file may carry a program that shows it as pages. A changed file is saved without it, since its pages are no longer right. <code>renderer</code> says that there was one.</p>
-<h2 id="check-a-file">Check the edited file</h2><p>The minimal file has no embedded fonts. Use <code>sealed: true</code> to check full font coverage separately.</p>
+if (!file.locked.length) writeFileSync('book-2.html', file.save());</code></pre>
+<p>All the rest of the file stays, also what this package does not know. With no change, <code>save()</code> gives the file exactly as it was. A file that does not say its edition is for reading only: <code>locked</code> says why, and after a change <code>save()</code> throws <code>LockedError</code>.</p>
+<p>A PageHTML file has a viewer embedded in it, a program that shows its pages. <code>save()</code> gives a changed file without it, since its pages are no longer right: what you get is the content, and <a href="#make-it-a-file"><code>embed</code></a> makes a file of it again. <code>renderer</code> says that there was one.</p>
+<h2 id="check-a-file">Check the edited content</h2><p>The PageHTML viewer is not embedded in it yet, so the check is asked for content. Use <code>sealed: true</code> to check that its fonts cover the text.</p>
 <pre tabindex="0"><code>import { readFileSync } from 'node:fs';
 import { check } from '@pagehtml/document';
 
-const { valid, findings } = check(readFileSync('book-2.page.html'), { sealed: false });
+const { valid, findings } = check(readFileSync('book-2.html'), { content: true });
 console.log(valid);
 for (const f of findings) console.log(f.line, f.column, f.level, f.rule, f.what);</code></pre>
-<p>It is the same check as <a href="https://pagehtml.org/check/">@pagehtml/check</a>, which is also a command.</p>
+<p>A file with no renderer in it is not valid. For content alone, ask for <code>{ content: true }</code>. A font in WOFF2 is not read, and is listed in <code>unread</code>: <code>valid</code> then says nothing of its characters. It is the same check as <a href="https://pagehtml.org/check/">@pagehtml/check</a>, which is also a command.</p>
 <h2 id="what-it-does-not-do">What it does not do</h2>
-<ul><li>It makes no pages, so it does not know on which page a text is.</li><li><code>write</code> makes files of the core alone. What belongs to a module, such as columns or equations, <code>open</code> reads and keeps, and <code>write</code> does not make.</li><li>In a table whose foot is written before its rows, the text of the foot comes after them.</li><li><code>replace</code> puts in plain text. It cannot make a word bold.</li></ul>
+<ul><li>It makes no pages, so it does not know on which page a text is.</li><li><code>write</code> makes documents of the core alone. What belongs to a module, such as columns or equations, <code>open</code> reads and keeps, and <code>write</code> does not make.</li><li>In a table whose foot is written before its rows, the text of the foot comes after them.</li><li><code>replace</code> puts in plain text. It cannot make a word bold.</li></ul>
 <h2 id="licence">Licence</h2>
 <p>Apache License 2.0. The notices of what is inside it are in <code>THIRD-PARTY-NOTICES.txt</code>.</p>
 </main>
 <footer><span>© Yechiel Ben David</span>
+<a href="../status/">Status</a>
+<a href="../governance/">Governance</a>
 <a href="../licence/">Licence</a>
 <a href="../compare/">Other formats</a>
-<a href="../implementations/">Implementations</a>
 <a href="../check/">Checker</a>
 <a href="../1/tests/">Test suite</a>
 <a href="../privacy/">Privacy</a>

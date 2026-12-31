@@ -1,4 +1,24 @@
+The fonts of this site. Each has its own copyright, and all are under the SIL Open Font License 1.1, whose text is at the end.
+
+Source Serif 4
+© 2014 - 2021 Adobe Systems Incorporated (http://www.adobe.com/), with Reserved Font Name ‘Source’.
+
+Source Sans 3
+© 2023 Adobe (http://www.adobe.com/), with Reserved Font Name ‘Source’
+
+Source Code Pro
+© 2023 Adobe (http://www.adobe.com/), with Reserved Font Name ‘Source’
+
+IBM Plex Sans Hebrew
+Copyright 2019 IBM Corp. All rights reserved.
+
+Frank Ruhl Libre
 Copyright 2015 The Frank Ruhl Libre Project Authors (https://github.com/fontef/frankruhllibre)
+
+Assistant
+Copyright 2020 The Assistant Project Authors (https://github.com/hafontia/Assistant). Copyright 2010 The Source Sans Pro Authors (https://github.com/adobe-fonts/source-sans-pro), with Reserved Font Name 'Source'. Source is a trademark of Adobe Systems Incorporated in the United States and/or other countries.
+
+Copyright 2020 The Assistant Project Authors (https://github.com/hafontia/Assistant). Copyright 2010 The Source Sans Pro Authors (https://github.com/adobe-fonts/source-sans-pro), with Reserved Font Name 'Source'. Source is a trademark of Adobe Systems Incorporated in the United States and/or other countries.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; font-src 'self'; script-src 'self'; connect-src https://storage.bdtech.app/_count">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instructions for an AI tool that builds with PageHTML</title>
+<meta name="description" content="Which package to use, the rules that are easy to get wrong, what does not exist, and code that works.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PageHTML">
+<meta property="og:title" content="Instructions for an AI tool that builds with PageHTML">
+<meta property="og:description" content="Which package to use, the rules that are easy to get wrong, what does not exist, and code that works.">
+<meta property="og:url" content="https://pagehtml.org/libraries/ai/">
+<meta property="og:image" content="https://pagehtml.org/share.png">
+<meta property="og:image:alt" content="The sign of PageHTML: one page ends and the next begins">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pagehtml.org/libraries/ai/">
+<link rel="alternate" hreflang="en" href="https://pagehtml.org/libraries/ai/"><link rel="alternate" hreflang="he" href="https://pagehtml.org/he/libraries/ai/">
+<script defer src="../../site.js" data-count="https://storage.bdtech.app/_count"></script>
+<link rel="icon" href="../../sign.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header dir="ltr"><a class="name" href="../../"><picture><source srcset="../../sign-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../sign.svg" width="34" height="34" alt=""></picture>PageHTML</a>
+<nav aria-label="Main"><a dir="ltr" href="../../examples/">Examples</a><a dir="ltr" href="../../try/">Convert Word</a><a dir="ltr" href="../../libraries/">Build an app</a><a dir="ltr" href="../../1/">Specification</a><a dir="ltr" href="../../implementations/">Programs</a></nav>
+<details class="lang"><summary aria-label="Choose language (en)"><span>en</span></summary><ul><li><a href="../../he/libraries/ai/" hreflang="he" title="עברית">he</a></li></ul></details>
+<details class="menu"><summary>Menu</summary><nav><a dir="ltr" href="../../examples/">Examples</a><a dir="ltr" href="../../try/">Convert Word</a><a dir="ltr" href="../../libraries/">Build an app</a><a dir="ltr" href="../../1/">Specification</a><a dir="ltr" href="../../implementations/">Programs</a><a href="../../check/">Checker</a></nav></details></header>
+<main id="main">
+<h1 id="building-with-pagehtml-instructions-for-an-ai-tool">Building with PageHTML: instructions for an AI tool</h1><p class="do"><a class="main" href="../../libraries/ai.txt">The file for the tool itself</a></p>
+<p>This file is for an AI tool that writes code or documents with PageHTML. It has all the functions and types of the packages, and it says what does not exist. Use only the names that are in it. The packages are at version 0, so a name that you remember from elsewhere may be wrong.</p>
+<p>Versions this file was made from: <code>@pagehtml/document</code> 0.2.0, <code>@pagehtml/renderer</code> 0.1.7, <code>@pagehtml/pdf</code> 0.1.6, <code>@pagehtml/word</code> 0.2.0, <code>@pagehtml/check</code> 0.2.0.</p>
+<h2 id="what-pagehtml-is">What PageHTML is</h2>
+<p>A PageHTML file is an ordinary HTML file with a viewer embedded in it: JavaScript code that divides the text into pages. Any browser that runs scripts opens it as pages, with no network and nothing to install.</p>
+<ul><li><strong>PageHTML content</strong> is the document alone, in HTML and CSS, with no viewer in it. A browser shows it as one long page.</li><li><strong>A PageHTML file</strong> is the content after <code>embed</code> put the viewer in it. By convention its name ends in <code>.page.html</code>.</li></ul>
+<p><code>write</code> and <code>fromWord</code> return content. <code>save</code> returns content after a change, and with no change it returns the file as it was. Only <code>embed</code> makes a file, so a document that was changed needs <code>embed</code> again. <code>paginate</code>, <code>show</code>, <code>toPdf</code> and <code>toWord</code> take a file or content. Give people the file, not the content.</p>
+<h2 id="which-package-to-use">Which package to use</h2>
+<div class="wide" role="region" tabindex="0" aria-label="Table 1. To do this / Use"><table><thead><tr><th scope="col">To do this</th><th scope="col">Use</th></tr></thead><tbody><tr><td>Make a document from data</td><td><code>write</code> of <code>@pagehtml/document</code>, then <code>embed</code> of <code>@pagehtml/renderer</code></td></tr><tr><td>Read the text of a file, or change it</td><td><code>open</code> of <code>@pagehtml/document</code></td></tr><tr><td>Show pages inside a site or an app</td><td><code>show</code> of <code>@pagehtml/renderer</code></td></tr><tr><td>Know on which page something is, or how many pages there are</td><td><code>paginate</code> of <code>@pagehtml/renderer</code></td></tr><tr><td>Make a PDF</td><td><code>toPdf</code> of <code>@pagehtml/pdf</code></td></tr><tr><td>Open a Word file, or make one</td><td><code>fromWord</code> and <code>toWord</code> of <code>@pagehtml/word</code></td></tr><tr><td>Check a file</td><td><code>check</code> of <code>@pagehtml/document</code>, or the command <code>npx @pagehtml/check file.page.html</code></td></tr></tbody></table></div>
+<p>All of them work in Node.js 20 or newer, and in a browser with a bundler such as Vite. They are ES modules. None of them needs a server or a headless browser.</p>
+<h2 id="rules-that-are-easy-to-get-wrong">Rules that are easy to get wrong</h2>
+<ol><li><code>toPdf</code>, <code>fromWord</code> and <code>toWord</code> return a promise. <code>write</code>, <code>open</code>, <code>check</code>, <code>paginate</code>, <code>embed</code> and <code>show</code> do not.</li><li>Give the bytes of a file that was chosen or fetched in a browser as <code>new Uint8Array(await file.arrayBuffer())</code>, not as an <code>ArrayBuffer</code>.</li><li><code>show</code> fills the element that it is given, so the element needs a height. In React and the like, call it in an effect, with a ref to an empty element, and empty the element before showing another document.</li><li>Do not divide the text into pages yourself, and do not put in empty paragraphs to reach the next page. Say <code>newPage: true</code> in a block of <code>write</code>, or <code>break-before: page</code> in CSS.</li><li>Do not write the number of a page or of a footnote as text. Use <code>page: { numbers: true }</code>, and <code>{ note: '…' }</code> at the place that calls the note.</li><li>To design what <code>write</code> made, put CSS before the end of its style: <code>content.replace('&lt;/style&gt;', () =&gt; css + '&lt;/style&gt;')</code>. Then run <code>check(content, { content: true })</code>, since not every property of CSS is in the format. For example, <code>width</code> on a table needs <code>table-layout: fixed</code> with it, and then the columns are of one width.</li><li>Everything has to be inside the file. An image goes to <code>write</code> as bytes, and in HTML it is a <code>data:</code> address. No script, style sheet, font or image is taken from the network.</li><li>A document with no fonts is given Noto Serif, which has Hebrew, Greek, Cyrillic and Latin. For Arabic, Chinese and other scripts, give a font in <code>fonts</code>. It also lacks arrows, check marks, emoji and many signs of mathematics, such as → ✓ ≤ ∞. Use words in their place, or a font that has them.</li><li>Look at what is returned: <code>missing</code> and <code>notDone</code> of <code>paginate</code> and <code>toPdf</code>, <code>notices</code> of <code>fromWord</code> and <code>toWord</code>, <code>locked</code> of <code>open</code>. Tell the user what is in them.</li><li>In a browser, a font in WOFF2 needs <code>useBrotli</code> first, in each package that you use: each keeps its own. A font in WOFF or TrueType does not. Prefer those two in <code>write</code> as well: it checks that they have every character of the text, and a WOFF2 font it cannot check. <code>unread</code> in what <code>check</code> returns lists such fonts.</li><li><code>save</code> throws when <code>locked</code> is not empty and the document was changed. An HTML file that is not PageHTML can be read, but not changed.</li></ol>
+<h2 id="what-does-not-exist">What does not exist</h2>
+<p>Do not invent these, and tell the user when they ask for one:</p>
+<ul><li><strong>An editor component.</strong> No package lets a user type inside the pages. <a href="../../libraries/editor/">The guide for an editor</a> has text on one side and pages on the other.</li><li><strong>Keeping the place in <code>show</code>.</strong> After each call it begins at the first page.</li><li><strong>A change of the design by <code>open</code>.</strong> It replaces text, adds a paragraph and removes one. It cannot make a word bold.</li><li><strong>Columns, equations, tracked changes and the like in <code>write</code>.</strong> To make them, write the content as HTML by the specification.</li><li><strong>A PDF of any page of the web.</strong> <code>toPdf</code> is for PageHTML.</li><li><strong>Old Word files.</strong> <code>.doc</code>, and files with a password, are not read.</li><li><strong>The same pages as in Word.</strong> A page may end at another line.</li><li><strong>Packages for other languages.</strong> In another language, write the content as HTML, and run <code>npx @pagehtml/renderer content.html file.page.html</code>.</li></ul>
+<h2 id="make-a-document-from-data">Make a document from data</h2>
+<p>This program runs as it is, after <code>npm install @pagehtml/document @pagehtml/renderer @pagehtml/pdf</code>. Save it as <code>invoice.mjs</code>.</p>
+<pre tabindex="0"><code>import { writeFileSync } from 'node:fs';
+import { write } from '@pagehtml/document';
+import { embed } from '@pagehtml/renderer';
+import { toPdf } from '@pagehtml/pdf';
+
+// The data. In your program it comes from a database, a form or a file.
+const order = {
+  number: 1042,
+  date: '31 December 2026',
+  customer: 'Harbour Books',
+  items: [
+    { name: 'Map of the old city, on paper', quantity: 3, price: 40 },
+    { name: 'Map of the harbour, framed', quantity: 1, price: 125 },
+    { name: 'Tube for sending a map', quantity: 3, price: 4.5 },
+  ],
+};
+
+const money = (n) =&gt; `$${n.toFixed(2)}`;
+const total = order.items.reduce((sum, item) =&gt; sum + item.quantity * item.price, 0);
+
+// The design: ordinary CSS.
+const look = `
+h1 { color: #0b5d4a; font-size: 26pt; margin: 0 0 4pt; }
+table { margin: 24pt 0 12pt; }
+th { background-color: #0b5d4a; color: #ffffff; }
+`;
+
+const content = write({
+  title: `Invoice ${order.number}`,
+  language: 'en',
+  page: { size: 'A5', margin: '18mm', numbers: true },
+  blocks: [
+    { heading: 1, text: `Invoice ${order.number}` },
+    { text: order.date },
+    { text: ['For ', { text: order.customer, bold: true }] },
+    {
+      head: 1,
+      table: [
+        ['Item', 'Quantity', 'Price', 'Sum'],
+        ...order.items.map((item) =&gt; [item.name, String(item.quantity), money(item.price), money(item.quantity * item.price)]),
+      ],
+    },
+    { align: 'end', text: [{ text: `Total: ${money(total)}`, bold: true }, { note: 'To be paid within 30 days.' }] },
+  ],
+}).replace('&lt;/style&gt;', `${look}&lt;/style&gt;`);
+
+// The same document twice: a file for the browser, and a PDF.
+writeFileSync('invoice.page.html', embed(content));
+
+const { bytes, pages, missing } = await toPdf(content);
+writeFileSync('invoice.pdf', bytes);
+console.log(`${pages} page. Characters with no font: ${missing.length}`);</code></pre>
+<h2 id="change-a-document">Change a document</h2>
+<p>This needs <code>npm install @pagehtml/document @pagehtml/renderer</code>. Save it as <code>edit.mjs</code>, with the file <a href="../../examples/letter.page.html">letter.page.html</a> beside it.</p>
+<pre tabindex="0"><code>import {readFile, writeFile} from 'node:fs/promises'
+import {open, check} from '@pagehtml/document'
+import {embed} from '@pagehtml/renderer'
+const file = open(await readFile('letter.page.html'))
+const line = file.paragraphs.find(p =&gt; p.text.includes('3 April'))
+file.replace(line.id, '3 April', '4 April')
+const result = embed(file.save())
+const report = check(result, {sealed:true})
+if (!report.valid) throw new Error(JSON.stringify(report.findings))
+await writeFile('edited.page.html', result)</code></pre>
+<h2 id="show-a-document-in-a-page">Show a document in a page</h2>
+<p>This needs <code>npm install @pagehtml/renderer vite</code>, and a PageHTML file named <code>letter.page.html</code> in a folder named <code>public</code>, such as <a href="../../examples/letter.page.html">this one</a>.</p>
+<p><code>index.html</code>:</p>
+<pre tabindex="0"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;title&gt;A document in pages&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div id=&quot;book&quot; style=&quot;height: 90vh&quot;&gt;&lt;/div&gt;
+  &lt;script type=&quot;module&quot; src=&quot;main.js&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p><code>main.js</code>, beside it. Run it with <code>npx vite</code>.</p>
+<pre tabindex="0"><code>import { show } from '@pagehtml/renderer';
+
+async function start() {
+  const file = await (await fetch('letter.page.html')).text();
+  show(document.querySelector('#book'), file);
+}
+start();</code></pre>
+<h2 id="open-and-convert-a-word-file-in-a-browser">Open and convert a Word file in a browser</h2>
+<p>This needs <code>npm install @pagehtml/word @pagehtml/renderer @pagehtml/pdf vite</code>. The last line of <code>main.js</code> opens <code>report.docx</code> from the folder <code>public</code>, so put a Word file there, or take the line out. Run it with <code>npx vite</code>.</p>
+<p><code>index.html</code>:</p>
+<pre tabindex="0"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;title&gt;A Word file in pages&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;p&gt;
+    &lt;label&gt;Open a Word file: &lt;input type=&quot;file&quot; id=&quot;file&quot; accept=&quot;.docx&quot;&gt;&lt;/label&gt;
+  &lt;/p&gt;
+  &lt;p&gt;
+    &lt;button id=&quot;pdf&quot;&gt;Save as PDF&lt;/button&gt;
+    &lt;button id=&quot;html&quot;&gt;Save as PageHTML&lt;/button&gt;
+    &lt;button id=&quot;word&quot;&gt;Save as Word&lt;/button&gt;
+  &lt;/p&gt;
+  &lt;p id=&quot;said&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+  &lt;div id=&quot;book&quot; style=&quot;height: 80vh&quot;&gt;&lt;/div&gt;
+  &lt;script type=&quot;module&quot; src=&quot;main.js&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p><code>main.js</code>, beside it:</p>
+<pre tabindex="0"><code>import { fromWord, toWord } from '@pagehtml/word';
+import { embed, show } from '@pagehtml/renderer';
+import { toPdf } from '@pagehtml/pdf';
+
+const $ = (id) =&gt; document.getElementById(id);
+let html = '';
+let name = '';
+
+/** Turns a Word file into PageHTML and shows its pages. */
+async function open(bytes, fileName) {
+  try {
+    const made = await fromWord(new Uint8Array(bytes));
+    html = made.html;
+    name = fileName.replace(/\.docx$/i, '');
+    $('book').replaceChildren();
+    show($('book'), html);
+    // What did not go over, or went over in another way.
+    $('said').textContent = made.notices.filter((n) =&gt; n.level !== 'ok').map((n) =&gt; n.text).join(' ');
+  } catch (error) {
+    $('said').textContent = `${fileName} was not opened: ${error.message}`;
+  }
+}
+
+function save(data, type, fileName) {
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([data], { type }));
+  link.download = fileName;
+  link.click();
+  setTimeout(() =&gt; URL.revokeObjectURL(link.href), 1000);
+}
+
+$('file').onchange = async () =&gt; {
+  const file = $('file').files[0];
+  if (file) await open(await file.arrayBuffer(), file.name);
+};
+$('pdf').onclick = async () =&gt; save((await toPdf(html)).bytes, 'application/pdf', `${name}.pdf`);
+$('html').onclick = () =&gt; save(embed(html), 'text/html', `${name}.page.html`);
+$('word').onclick = async () =&gt; save((await toWord(html)).bytes, 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', `${name}-copy.docx`);
+
+// A file to begin with.
+fetch('report.docx').then(async (r) =&gt; open(await r.arrayBuffer(), 'report.docx'));</code></pre>
+<h2 id="write-the-content-by-hand">Write the content by hand</h2>
+<p>When the program is not in JavaScript, or <code>write</code> does not have what is needed, write the HTML by these pages:</p>
+<ul><li><a href="../../start.txt">PageHTML in five minutes</a>: a whole example, and the rules that matter first.</li><li><a href="../../1/core/">The core of the specification</a>, and <a href="../../1/">its modules</a>.</li></ul>
+<p>Then check it with <code>npx @pagehtml/check --content content.html</code>, correct what it says, and embed the viewer with <code>npx @pagehtml/renderer content.html file.page.html</code>.</p>
+<h2 id="all-the-functions-and-types">All the functions and types</h2>
+<p>In the file for the tool, all the types are written here. On the site, each package has a page of them:</p>
+<ul><li><a href="../../document/api/">@pagehtml/document</a></li><li><a href="../../renderer/api/">@pagehtml/renderer</a></li><li><a href="../../pdf/api/">@pagehtml/pdf</a></li><li><a href="../../word/api/">@pagehtml/word</a></li><li><a href="../../libraries/check/api/">@pagehtml/check</a></li></ul>
+</main>
+<footer><span>© Yechiel Ben David</span>
+<a href="../../status/">Status</a>
+<a href="../../governance/">Governance</a>
+<a href="../../licence/">Licence</a>
+<a href="../../compare/">Other formats</a>
+<a href="../../check/">Checker</a>
+<a href="../../1/tests/">Test suite</a>
+<a href="../../privacy/">Privacy</a>
+<a href="https://github.com/pagehtml/pagehtml/issues">Feedback</a>
+<a href="https://github.com/pagehtml/pagehtml">Source</a></footer>
+</body>
+</html>

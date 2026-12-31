@@ -5,11 +5,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; font-src 'self'; script-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Check a PageHTML file</title>
-<meta name="description" content="Checks a file in your browser, without sending it anywhere.">
+<meta name="description" content="Check a PageHTML file against the rules of the format, in your browser. Each fault has its line and a link to the rule. The file is not sent anywhere.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PageHTML">
 <meta property="og:title" content="Check a PageHTML file">
-<meta property="og:description" content="Checks a file in your browser, without sending it anywhere.">
+<meta property="og:description" content="Check a PageHTML file against the rules of the format, in your browser. Each fault has its line and a link to the rule. The file is not sent anywhere.">
 <meta property="og:url" content="https://pagehtml.org/check/">
 <meta property="og:image" content="https://pagehtml.org/share.png">
 <meta property="og:image:alt" content="The sign of PageHTML: one page ends and the next begins">
@@ -23,9 +23,9 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header dir="ltr"><a class="name" href="../"><picture><source srcset="../sign-dark.svg" media="(prefers-color-scheme: dark)"><img src="../sign.svg" width="34" height="34" alt=""></picture>PageHTML</a>
-<nav aria-label="Main"><a href="../examples/">Examples</a><a href="../try/">Try it</a><a href="../build/">Developers</a><a href="../1/core/">Specification</a><a href="../implementations/">Implementations</a><a href="../status/">Status</a></nav>
+<nav aria-label="Main"><a dir="ltr" href="../examples/">Examples</a><a dir="ltr" href="../try/">Convert Word</a><a dir="ltr" href="../libraries/">Build an app</a><a dir="ltr" href="../1/">Specification</a><a dir="ltr" href="../implementations/">Programs</a></nav>
 <details class="lang"><summary aria-label="Choose language (en)"><span>en</span></summary><ul><li><a href="../he/" hreflang="he" title="עברית">he</a></li></ul></details>
-<details class="menu"><summary>Menu</summary><nav><a href="../examples/">Examples</a><a href="../try/">Try it</a><a href="../build/">Developers</a><a href="../1/core/">Specification</a><a href="../implementations/">Implementations</a><a href="../status/">Status</a><a href="../check/">Checker</a></nav></details></header>
+<details class="menu"><summary>Menu</summary><nav><a dir="ltr" href="../examples/">Examples</a><a dir="ltr" href="../try/">Convert Word</a><a dir="ltr" href="../libraries/">Build an app</a><a dir="ltr" href="../1/">Specification</a><a dir="ltr" href="../implementations/">Programs</a><a href="../check/">Checker</a></nav></details></header>
 <main id="main">
 <p class="eyebrow">Developer tools</p>
 <h1>Check a PageHTML file</h1>
@@ -33,21 +33,23 @@
 <div id="drop">
   <p><label class="main" for="file">Choose a file</label> <input id="file" type="file" accept=".html,.htm,text/html"> or drop one here</p>
   <p><label><input id="sealed" type="checkbox"> Require full font coverage for sharing</label></p>
+  <p>The checker takes a PageHTML file, or its content before the PageHTML viewer is embedded in it, and says which it was.</p>
   <div class="do"><button id="good" type="button">Try a valid example</button><button id="bad" type="button">Try a broken example</button></div>
 </div>
 <div id="said" role="status" aria-live="polite"></div>
 <h2>Check locally from a terminal</h2>
 <p>Run the checker with Node.js to verify the embedded fonts, including WOFF2. Replace the file name with your own.</p>
 <pre tabindex="0"><code>npx @pagehtml/check --sealed letter.page.html</code></pre>
-<p><a href="../start/">Create a first file</a> · <a href="../try/">Add fonts and a viewer</a> · <a href="../1/tests/">Test an implementation</a></p>
+<p><a href="../start/">Create a first file</a> · <a href="../try/">Make a file from your content</a> · <a href="../1/tests/">Test an implementation</a></p>
 <noscript>Enable JavaScript for the browser checker or use the command above.</noscript>
 <script type="module" src="../check.js"></script>
 
 </main>
 <footer><span>© Yechiel Ben David</span>
+<a href="../status/">Status</a>
+<a href="../governance/">Governance</a>
 <a href="../licence/">Licence</a>
 <a href="../compare/">Other formats</a>
-<a href="../implementations/">Implementations</a>
 <a href="../check/">Checker</a>
 <a href="../1/tests/">Test suite</a>
 <a href="../privacy/">Privacy</a>

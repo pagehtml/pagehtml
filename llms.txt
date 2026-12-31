@@ -1,0 +1,8 @@
+# PageHTML
+
+> PageHTML is an open format for documents with pages: an ordinary HTML file with a viewer embedded in it, which any browser opens in pages. It is a draft for comments.
+
+- [Building an app with the JavaScript packages](https://pagehtml.org/libraries/ai.txt): every function and type, code that works, and what does not exist
+- [Writing a document](https://pagehtml.org/start.txt): the content of a file, from one HTML example
+- [The specification](https://pagehtml.org/1/): the core and its modules
+- [The rules of the core as data](https://pagehtml.org/1/core-rules.json)

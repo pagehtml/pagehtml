@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; font-src 'self'; script-src 'self'; connect-src https://storage.bdtech.app/_count">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הוראות לכלי AI שבונה עם PageHTML</title>
+<meta name="description" content="איזו חבילה מתאימה למה, כללים שקל לטעות בהם, מה לא קיים, וקוד שעובד.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PageHTML">
+<meta property="og:title" content="הוראות לכלי AI שבונה עם PageHTML">
+<meta property="og:description" content="איזו חבילה מתאימה למה, כללים שקל לטעות בהם, מה לא קיים, וקוד שעובד.">
+<meta property="og:url" content="https://pagehtml.org/he/libraries/ai/">
+<meta property="og:image" content="https://pagehtml.org/share.png">
+<meta property="og:image:alt" content="The sign of PageHTML: one page ends and the next begins">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pagehtml.org/he/libraries/ai/">
+<link rel="alternate" hreflang="en" href="https://pagehtml.org/libraries/ai/"><link rel="alternate" hreflang="he" href="https://pagehtml.org/he/libraries/ai/">
+<script defer src="../../../site.js" data-count="https://storage.bdtech.app/_count"></script>
+<link rel="icon" href="../../../sign.svg">
+<link rel="stylesheet" href="../../../style.css">
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+<header dir="ltr"><a class="name" href="../../../he/"><picture><source srcset="../../../sign-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../../sign.svg" width="34" height="34" alt=""></picture>PageHTML</a>
+<nav aria-label="ניווט ראשי"><a dir="rtl" href="../../../he/examples/">דוגמאות</a><a dir="rtl" href="../../../he/try/">המרת Word</a><a dir="rtl" href="../../../he/libraries/">בניית יישום</a><a dir="rtl" href="../../../1/">מפרט</a><a dir="rtl" href="../../../implementations/">תוכנות</a></nav>
+<details class="lang"><summary aria-label="בחירת שפה (he)"><span>he</span></summary><ul><li><a href="../../../libraries/ai/" hreflang="en" title="English">en</a></li></ul></details>
+<details class="menu"><summary>תפריט</summary><nav><a dir="rtl" href="../../../he/examples/">דוגמאות</a><a dir="rtl" href="../../../he/try/">המרת Word</a><a dir="rtl" href="../../../he/libraries/">בניית יישום</a><a dir="rtl" href="../../../1/">מפרט</a><a dir="rtl" href="../../../implementations/">תוכנות</a><a href="../../../check/">בדיקת קובץ</a></nav></details></header>
+<main id="main">
+<h1 id="בנייה-עם-pagehtml-הוראות-לכלי-ai">בנייה עם PageHTML: הוראות לכלי AI</h1><p class="do"><a class="main" href="../../../libraries/ai.txt">הקובץ שנותנים לכלי (באנגלית)</a></p>
+<p>ההוראות האלה מיועדות לכלי AI שכותב קוד או מסמכים עם PageHTML. יש בהן את כל הפונקציות והטיפוסים של החבילות, וכתוב בהן מה לא קיים. משתמשים רק בשמות שמופיעים כאן. החבילות בגרסה 0, ולכן שם שזכור ממקום אחר עלול להיות שגוי.</p>
+<p>הגרסאות שלפיהן נכתבו ההוראות: <code>@pagehtml/document</code> 0.2.0, <code>@pagehtml/renderer</code> 0.1.7, <code>@pagehtml/pdf</code> 0.1.6, <code>@pagehtml/word</code> 0.2.0, <code>@pagehtml/check</code> 0.2.0.</p>
+<h2 id="מהו-pagehtml">מהו PageHTML</h2>
+<p>קובץ PageHTML הוא קובץ HTML רגיל שמוטמע בו מציג PageHTML: קוד JavaScript שמחלק את הטקסט לעמודים. כל דפדפן שמריץ סקריפטים פותח אותו בעמודים, בלי רשת ובלי להתקין דבר.</p>
+<ul><li><strong>תוכן PageHTML</strong> הוא המסמך עצמו, ב־HTML וב־CSS, בלי מציג. דפדפן מציג אותו כדף אחד ארוך.</li><li><strong>קובץ PageHTML</strong> הוא התוכן אחרי ש־<code>embed</code> הטמיעה בו מציג. מקובל שהשם שלו מסתיים ב־<code>.page.html</code>.</li></ul>
+<p><code>write</code> ו־<code>fromWord</code> מחזירות תוכן. <code>save</code> מחזירה תוכן אחרי שינוי, ובלי שינוי היא מחזירה את הקובץ כמו שהיה. רק <code>embed</code> יוצרת קובץ, ולכן מסמך שהשתנה צריך שוב את <code>embed</code>. ‏<code>paginate</code>, ‏<code>show</code>, ‏<code>toPdf</code> ו־<code>toWord</code> מקבלות גם קובץ וגם תוכן. לאנשים נותנים את הקובץ, ולא את התוכן.</p>
+<h2 id="איזו-חבילה-מתאימה-למה">איזו חבילה מתאימה למה</h2>
+<div class="wide" role="region" tabindex="0" aria-label="טבלה 1. מה רוצים לעשות / במה משתמשים"><table><thead><tr><th scope="col">מה רוצים לעשות</th><th scope="col">במה משתמשים</th></tr></thead><tbody><tr><td>ליצור מסמך מנתונים</td><td><code>write</code> של <code>@pagehtml/document</code>, ואחריה <code>embed</code> של <code>@pagehtml/renderer</code></td></tr><tr><td>לקרוא את הטקסט של קובץ, או לשנות אותו</td><td><code>open</code> של <code>@pagehtml/document</code></td></tr><tr><td>להציג עמודים בתוך אתר או יישום</td><td><code>show</code> של <code>@pagehtml/renderer</code></td></tr><tr><td>לדעת באיזה עמוד נמצא משהו, או כמה עמודים יש</td><td><code>paginate</code> של <code>@pagehtml/renderer</code></td></tr><tr><td>להפיק PDF</td><td><code>toPdf</code> של <code>@pagehtml/pdf</code></td></tr><tr><td>לפתוח קובץ Word, או ליצור קובץ כזה</td><td><code>fromWord</code> ו־<code>toWord</code> של <code>@pagehtml/word</code></td></tr><tr><td>לבדוק קובץ</td><td><code>check</code> של <code>@pagehtml/document</code>, או הפקודה <code>npx @pagehtml/check file.page.html</code></td></tr></tbody></table></div>
+<p>כל החבילות עובדות ב־Node.js בגרסה 20 ומעלה, ובדפדפן בעזרת כלי אריזה כמו Vite. הן מודולים של ES. אף אחת לא צריכה שרת, או דפדפן שרץ ברקע.</p>
+<h2 id="כללים-שקל-לטעות-בהם">כללים שקל לטעות בהם</h2>
+<ol><li>‏<code>toPdf</code>, ‏<code>fromWord</code> ו־<code>toWord</code> מחזירות Promise. ‏<code>write</code>, ‏<code>open</code>, ‏<code>check</code>, ‏<code>paginate</code>, ‏<code>embed</code> ו־<code>show</code> לא.</li><li>את הבייטים של קובץ שנבחר או נטען בדפדפן נותנים כ־<code>new Uint8Array(await file.arrayBuffer())</code>, ולא כ־<code>ArrayBuffer</code>.</li><li>‏<code>show</code> ממלאת את האלמנט שנותנים לה, ולכן צריך לתת לו גובה. ב־React ובכלים דומים קוראים לה בתוך effect, עם ref לאלמנט ריק, ומרוקנים את האלמנט לפני שמציגים מסמך אחר.</li><li>לא מחלקים את הטקסט לעמודים ביד, ולא מוסיפים פסקאות ריקות כדי להגיע לעמוד הבא. כותבים <code>newPage: true</code> בבלוק של <code>write</code>, או <code>break-before: page</code> ב־CSS.</li><li>לא כותבים מספר עמוד או מספר של הערת שוליים כטקסט. משתמשים ב־<code>page: { numbers: true }</code>, וב־<code>{ note: '…' }</code> במקום שמפנה להערה.</li><li>כדי לעצב מה ש־<code>write</code> יצרה, מוסיפים CSS לפני התג <code>&lt;/style&gt;</code>: <code>content.replace('&lt;/style&gt;', () =&gt; css + '&lt;/style&gt;')</code>. אחר כך מריצים <code>check(content, { content: true })</code>, כי לא כל תכונה של CSS נמצאת בפורמט. לדוגמה, <code>width</code> בטבלה צריך גם <code>table-layout: fixed</code>, ואז כל העמודות ברוחב אחד.</li><li>הכול חייב להיות בתוך הקובץ. ל־<code>write</code> נותנים תמונה כבייטים, וב־HTML היא כתובת <code>data:</code>. סקריפט, גיליון עיצוב, גופן או תמונה לא נטענים מהרשת.</li><li>מסמך בלי גופנים מקבל את Noto Serif, שיש בו עברית, יוונית, קירילית ולטינית. לערבית, לסינית ולכתבים אחרים נותנים גופן ב־<code>fonts</code>. אין בו גם חצים, סימני וי, אמוג'י והרבה סימנים של מתמטיקה, כמו → ✓ ≤ ∞. כותבים מילים במקומם, או נותנים גופן שיש בו אותם.</li><li>בודקים מה הפונקציות מחזירות: <code>missing</code> ו־<code>notDone</code> ב־<code>paginate</code> וב־<code>toPdf</code>, ‏<code>notices</code> ב־<code>fromWord</code> וב־<code>toWord</code>, ו־<code>locked</code> ב־<code>open</code>. מספרים למשתמש מה כתוב שם.</li><li>בדפדפן, גופן WOFF2 צריך קודם את <code>useBrotli</code>, בכל חבילה שמשתמשים בה בנפרד. גופן WOFF או TrueType לא צריך. עדיף לתת את שני אלה גם ל־<code>write</code>: היא בודקת שיש בהם כל תו של הטקסט, ובגופן WOFF2 היא לא יכולה לבדוק. הגופנים שלא נבדקו רשומים ב־<code>unread</code>, בדוח ש־<code>check</code> מחזירה.</li><li>‏<code>save</code> זורקת שגיאה כש־<code>locked</code> לא ריק והמסמך השתנה. קובץ HTML שאינו PageHTML אפשר לקרוא, אבל לא לשנות.</li></ol>
+<h2 id="מה-לא-קיים">מה לא קיים</h2>
+<p>לא ממציאים את הדברים האלה, ואומרים למשתמש כשהוא מבקש אחד מהם:</p>
+<ul><li><strong>רכיב של עורך.</strong> אין חבילה שמאפשרת להקליד בתוך העמודים. ב<a href="../../../he/libraries/editor/">מדריך לבניית עורך</a> כותבים בצד אחד ורואים את העמודים בצד השני.</li><li><strong>שמירה על המקום ב־<code>show</code>.</strong> אחרי כל קריאה התצוגה מתחילה בעמוד הראשון.</li><li><strong>שינוי של העיצוב בעזרת <code>open</code>.</strong> היא מחליפה טקסט, מוסיפה פסקה ומוחקת פסקה. היא לא יכולה להדגיש מילה.</li><li><strong>טורים, נוסחאות, מעקב שינויים וכדומה ב־<code>write</code>.</strong> כדי ליצור אותם כותבים את התוכן כ־HTML, לפי המפרט.</li><li><strong>PDF מכל דף אינטרנט.</strong> ‏<code>toPdf</code> מיועדת ל־PageHTML.</li><li><strong>קובצי Word ישנים.</strong> קובץ <code>.doc</code>, או קובץ עם סיסמה, לא נקראים.</li><li><strong>אותם עמודים כמו ב־Word.</strong> עמוד עשוי להסתיים בשורה אחרת.</li><li><strong>חבילות לשפות תכנות אחרות.</strong> בשפה אחרת כותבים את התוכן כ־HTML, ומריצים <code>npx @pagehtml/renderer content.html file.page.html</code>.</li></ul>
+<h2 id="יצירת-מסמך-מנתונים">יצירת מסמך מנתונים</h2>
+<p>התוכנית הזו רצה כמו שהיא, אחרי <code>npm install @pagehtml/document @pagehtml/renderer @pagehtml/pdf</code>. שומרים אותה בשם <code>invoice.mjs</code>.</p>
+<pre tabindex="0"><code>import { writeFileSync } from 'node:fs';
+import { write } from '@pagehtml/document';
+import { embed } from '@pagehtml/renderer';
+import { toPdf } from '@pagehtml/pdf';
+
+// The data. In your program it comes from a database, a form or a file.
+const order = {
+  number: 1042,
+  date: '31 December 2026',
+  customer: 'Harbour Books',
+  items: [
+    { name: 'Map of the old city, on paper', quantity: 3, price: 40 },
+    { name: 'Map of the harbour, framed', quantity: 1, price: 125 },
+    { name: 'Tube for sending a map', quantity: 3, price: 4.5 },
+  ],
+};
+
+const money = (n) =&gt; `$${n.toFixed(2)}`;
+const total = order.items.reduce((sum, item) =&gt; sum + item.quantity * item.price, 0);
+
+// The design: ordinary CSS.
+const look = `
+h1 { color: #0b5d4a; font-size: 26pt; margin: 0 0 4pt; }
+table { margin: 24pt 0 12pt; }
+th { background-color: #0b5d4a; color: #ffffff; }
+`;
+
+const content = write({
+  title: `Invoice ${order.number}`,
+  language: 'en',
+  page: { size: 'A5', margin: '18mm', numbers: true },
+  blocks: [
+    { heading: 1, text: `Invoice ${order.number}` },
+    { text: order.date },
+    { text: ['For ', { text: order.customer, bold: true }] },
+    {
+      head: 1,
+      table: [
+        ['Item', 'Quantity', 'Price', 'Sum'],
+        ...order.items.map((item) =&gt; [item.name, String(item.quantity), money(item.price), money(item.quantity * item.price)]),
+      ],
+    },
+    { align: 'end', text: [{ text: `Total: ${money(total)}`, bold: true }, { note: 'To be paid within 30 days.' }] },
+  ],
+}).replace('&lt;/style&gt;', `${look}&lt;/style&gt;`);
+
+// The same document twice: a file for the browser, and a PDF.
+writeFileSync('invoice.page.html', embed(content));
+
+const { bytes, pages, missing } = await toPdf(content);
+writeFileSync('invoice.pdf', bytes);
+console.log(`${pages} page. Characters with no font: ${missing.length}`);</code></pre>
+<h2 id="שינוי-של-מסמך">שינוי של מסמך</h2>
+<p>צריך להריץ <code>npm install @pagehtml/document @pagehtml/renderer</code>. שומרים את התוכנית בשם <code>edit.mjs</code>, ולידה את הקובץ <a href="../../../examples/letter.page.html">letter.page.html</a>.</p>
+<pre tabindex="0"><code>import {readFile, writeFile} from 'node:fs/promises'
+import {open, check} from '@pagehtml/document'
+import {embed} from '@pagehtml/renderer'
+const file = open(await readFile('letter.page.html'))
+const line = file.paragraphs.find(p =&gt; p.text.includes('3 April'))
+file.replace(line.id, '3 April', '4 April')
+const result = embed(file.save())
+const report = check(result, {sealed:true})
+if (!report.valid) throw new Error(JSON.stringify(report.findings))
+await writeFile('edited.page.html', result)</code></pre>
+<h2 id="הצגת-מסמך-בתוך-עמוד">הצגת מסמך בתוך עמוד</h2>
+<p>צריך להריץ <code>npm install @pagehtml/renderer vite</code>, ולשים קובץ PageHTML בשם <code>letter.page.html</code> בתיקייה בשם <code>public</code>. לדוגמה, <a href="../../../examples/letter.page.html">המכתב מעמוד הדוגמאות</a>.</p>
+<p><code>index.html</code>:</p>
+<pre tabindex="0"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;title&gt;A document in pages&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div id=&quot;book&quot; style=&quot;height: 90vh&quot;&gt;&lt;/div&gt;
+  &lt;script type=&quot;module&quot; src=&quot;main.js&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p><code>main.js</code>, באותה תיקייה. מריצים עם <code>npx vite</code>.</p>
+<pre tabindex="0"><code>import { show } from '@pagehtml/renderer';
+
+async function start() {
+  const file = await (await fetch('letter.page.html')).text();
+  show(document.querySelector('#book'), file);
+}
+start();</code></pre>
+<h2 id="פתיחה-והמרה-של-קובץ-word-בדפדפן">פתיחה והמרה של קובץ Word בדפדפן</h2>
+<p>צריך להריץ <code>npm install @pagehtml/word @pagehtml/renderer @pagehtml/pdf vite</code>. השורה האחרונה ב־<code>main.js</code> פותחת את <code>report.docx</code> מהתיקייה <code>public</code>, ולכן שמים שם קובץ Word, או מוחקים את השורה. מריצים עם <code>npx vite</code>.</p>
+<p><code>index.html</code>:</p>
+<pre tabindex="0"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;title&gt;A Word file in pages&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;p&gt;
+    &lt;label&gt;Open a Word file: &lt;input type=&quot;file&quot; id=&quot;file&quot; accept=&quot;.docx&quot;&gt;&lt;/label&gt;
+  &lt;/p&gt;
+  &lt;p&gt;
+    &lt;button id=&quot;pdf&quot;&gt;Save as PDF&lt;/button&gt;
+    &lt;button id=&quot;html&quot;&gt;Save as PageHTML&lt;/button&gt;
+    &lt;button id=&quot;word&quot;&gt;Save as Word&lt;/button&gt;
+  &lt;/p&gt;
+  &lt;p id=&quot;said&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+  &lt;div id=&quot;book&quot; style=&quot;height: 80vh&quot;&gt;&lt;/div&gt;
+  &lt;script type=&quot;module&quot; src=&quot;main.js&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p><code>main.js</code>, באותה תיקייה:</p>
+<pre tabindex="0"><code>import { fromWord, toWord } from '@pagehtml/word';
+import { embed, show } from '@pagehtml/renderer';
+import { toPdf } from '@pagehtml/pdf';
+
+const $ = (id) =&gt; document.getElementById(id);
+let html = '';
+let name = '';
+
+/** Turns a Word file into PageHTML and shows its pages. */
+async function open(bytes, fileName) {
+  try {
+    const made = await fromWord(new Uint8Array(bytes));
+    html = made.html;
+    name = fileName.replace(/\.docx$/i, '');
+    $('book').replaceChildren();
+    show($('book'), html);
+    // What did not go over, or went over in another way.
+    $('said').textContent = made.notices.filter((n) =&gt; n.level !== 'ok').map((n) =&gt; n.text).join(' ');
+  } catch (error) {
+    $('said').textContent = `${fileName} was not opened: ${error.message}`;
+  }
+}
+
+function save(data, type, fileName) {
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([data], { type }));
+  link.download = fileName;
+  link.click();
+  setTimeout(() =&gt; URL.revokeObjectURL(link.href), 1000);
+}
+
+$('file').onchange = async () =&gt; {
+  const file = $('file').files[0];
+  if (file) await open(await file.arrayBuffer(), file.name);
+};
+$('pdf').onclick = async () =&gt; save((await toPdf(html)).bytes, 'application/pdf', `${name}.pdf`);
+$('html').onclick = () =&gt; save(embed(html), 'text/html', `${name}.page.html`);
+$('word').onclick = async () =&gt; save((await toWord(html)).bytes, 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', `${name}-copy.docx`);
+
+// A file to begin with.
+fetch('report.docx').then(async (r) =&gt; open(await r.arrayBuffer(), 'report.docx'));</code></pre>
+<h2 id="כתיבת-התוכן-ביד">כתיבת התוכן ביד</h2>
+<p>כשהתוכנית לא כתובה ב־JavaScript, או שאין ב־<code>write</code> מה שצריך, כותבים את ה־HTML לפי הדפים האלה (באנגלית):</p>
+<ul><li><a href="../../../start.txt">PageHTML in five minutes</a>: דוגמה שלמה, והכללים שחשובים בהתחלה.</li><li><a href="../../../1/core/">ליבת המפרט</a>, ו<a href="../../../1/">המודולים שלו</a>.</li></ul>
+<p>אחר כך בודקים בעזרת <code>npx @pagehtml/check --content content.html</code>, מתקנים מה שכתוב שם, ומטמיעים מציג בעזרת <code>npx @pagehtml/renderer content.html file.page.html</code>.</p>
+<h2 id="כל-הפונקציות-והטיפוסים">כל הפונקציות והטיפוסים</h2>
+<p>בקובץ באנגלית שנותנים לכלי, כל הטיפוסים כתובים במקום הזה. כאן הם נמצאים בעמוד נפרד לכל חבילה:</p>
+<ul><li><a href="../../../he/document/api/"><bdi dir="ltr">@pagehtml/document</bdi></a></li><li><a href="../../../he/renderer/api/"><bdi dir="ltr">@pagehtml/renderer</bdi></a></li><li><a href="../../../he/pdf/api/"><bdi dir="ltr">@pagehtml/pdf</bdi></a></li><li><a href="../../../he/word/api/"><bdi dir="ltr">@pagehtml/word</bdi></a></li><li><a href="../../../he/libraries/check/api/"><bdi dir="ltr">@pagehtml/check</bdi></a></li></ul>
+</main>
+<footer><span>© Yechiel Ben David</span>
+<a href="../../../status/">מצב המפרט</a>
+<a href="../../../governance/">ניהול</a>
+<a href="../../../licence/">רישיון</a>
+<a href="../../../he/compare/">השוואה לפורמטים אחרים</a>
+<a href="../../../check/">בדיקת קובץ</a>
+<a href="../../../1/tests/">בדיקות תאימות</a>
+<a href="../../../he/privacy/">פרטיות</a>
+<a href="https://github.com/pagehtml/pagehtml/issues">משוב</a>
+<a href="https://github.com/pagehtml/pagehtml">קוד המקור</a></footer>
+</body>
+</html>

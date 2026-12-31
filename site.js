@@ -32,18 +32,17 @@
   }
 
   if ($('change')) {
-    let expanded = false
-    const save = $('save'), original = save.href, pages = [...$('sheets').children]
+    let expanded = true
+    const links = [$('open'), $('save')], original = links[0].href, sheets = [...$('sheets').children], long = [...$('long').children]
     $('change').onclick = () => {
       expanded = !expanded
-      $('change').textContent = expanded ? t('Remove the paragraph','להסיר את הפסקה') : t('Add a paragraph','להוסיף פסקה')
-      $('change').setAttribute('aria-pressed', String(expanded))
-      $('added').hidden = !expanded
-      pages.forEach((el, i) => {el.hidden = expanded === (i === 0)})
+      $('change').textContent = expanded ? t('Remove a paragraph','הסרת פסקה') : t('Put the paragraph back','החזרת הפסקה')
+      $('change').setAttribute('aria-pressed', String(!expanded))
+      for (const list of [sheets, long]) list.forEach((el, i) => {el.hidden = expanded === (i === 0)})
       $('state').textContent = expanded
-        ? t('The page was full, so a second one began. The footnote went with its sentence.','העמוד התמלא, ולכן נפתח עמוד שני. הערת השוליים עברה יחד עם המשפט שלה.')
-        : t('Back to one page.','שוב עמוד אחד.')
-      save.href = expanded ? original.replace('/sky', '/expanded') : original
+        ? t('The text is on two pages again. The footnote is on the second page, with the sentence it belongs to.','הטקסט שוב בשני עמודים. הערת השוליים בעמוד השני, יחד עם המשפט שהיא שייכת אליו.')
+        : t('The text is on one page now, and the footnote is at the bottom of the page.','הטקסט עכשיו בעמוד אחד, והערת השוליים בתחתית העמוד.')
+      for (const a of links) a.href = expanded ? original : original.replace('/expanded', '/sky')
     }
   }
 
@@ -105,7 +104,7 @@
   document.querySelectorAll('.demo').forEach(fit)
   document.addEventListener('fit-page', e => fit(e.target))
 
-  const known = ['letter','article','report','on-old-maps','commentary']
+  const known = ['letter','article','report','on-old-maps','commentary','magazine','novel','languages']
   const sample = id => import(new URL('samples/'+id+'.js', root).href).then(m=>m.default)
   const id = new URLSearchParams(location.search).get('example')
   if (known.includes(id) && $('file')) {
@@ -124,7 +123,7 @@
         file.dispatchEvent(new Event('change'))
       } catch {
         const log = $('busy') || $('said')
-        log.textContent = t('Could not load the sample. Choose a file instead.','לא ניתן לטעון את הדוגמה. בחרו קובץ מהמחשב.')
+        log.textContent = t('Could not load the sample. Choose a file instead.','לא ניתן לטעון את הדוגמה. בחרו קובץ משלכם.')
       }
     })
   }
@@ -140,6 +139,18 @@
       } catch {b.textContent = t('Copy unavailable. Download the HTML above.','העתקה אינה זמינה. הורידו את הקובץ בעזרת הקישור למעלה.')}
     }
   }
+  for (const pre of document.querySelectorAll('pre[data-copy]')) {
+    const box = document.createElement('div'), copy = btn(t('Copy','העתקה'), async () => {
+      try {
+        await navigator.clipboard.writeText(pre.textContent)
+        copy.textContent = t('Copied','הועתק')
+      } catch {copy.textContent = t('Select and copy','סמנו והעתיקו')}
+      setTimeout(() => {copy.textContent = t('Copy','העתקה')}, 2000)
+    })
+    box.className = 'copied'
+    pre.before(box)
+    box.append(pre, copy)
+  }
   if ($('compare')) {
     const pick = $('compare'), table = document.querySelector('main table')
     pick.parentElement.hidden = false
@@ -150,6 +161,26 @@
       }
     }
     pick.onchange()
+  }
+  const sections = document.querySelector('.sections')
+  if (sections) {
+    const links = [...sections.querySelectorAll('a')], heads = links.map(a => $(decodeURIComponent(a.hash.slice(1))))
+    let now
+    const mark = () => {
+      let i = heads.findLastIndex(h => h.getBoundingClientRect().top < 140)
+      if (i < 0) i = 0
+      if (links[i] === now) return
+      now?.removeAttribute('aria-current')
+      sections.querySelectorAll('.open').forEach(li => li.classList.remove('open'))
+      now = links[i]
+      now.setAttribute('aria-current', 'true')
+      sections.querySelectorAll(':scope > li').forEach(li => li.classList.toggle('open', li.contains(now)))
+      const box = sections.closest('.side'), at = now.offsetTop
+      if (at < box.scrollTop + 40 || at > box.scrollTop + box.clientHeight - 80) box.scrollTop = at - box.clientHeight / 2
+    }
+    sections.classList.add('live')
+    addEventListener('scroll', mark, {passive: true})
+    mark()
   }
   if ($('query')) {
     const query = $('query'), role = $('role'), results = $('results')
@@ -172,6 +203,9 @@
         return a
       }))
     }
+    // The list of the roles on the page of the specification leads here with a role that is chosen.
+    const asked = new URLSearchParams(location.search).get('role')
+    if ([...role.options].some(o => o.value === asked)) role.value = asked
     query.onfocus = search
     query.oninput = search
     role.onchange = search

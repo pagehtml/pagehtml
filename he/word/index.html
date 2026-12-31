@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; font-src 'self'; script-src 'self'; connect-src https://storage.bdtech.app/_count">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@pagehtml/word: המרה בין Word ל־PageHTML</title>
+<meta name="description" content="חבילת JavaScript ופקודה שממירות קובץ Word‏ (docx) למסמך PageHTML ובחזרה, ומדווחות מה לא עבר. בלי Word ובלי שרת.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PageHTML">
+<meta property="og:title" content="@pagehtml/word: המרה בין Word ל־PageHTML">
+<meta property="og:description" content="חבילת JavaScript ופקודה שממירות קובץ Word‏ (docx) למסמך PageHTML ובחזרה, ומדווחות מה לא עבר. בלי Word ובלי שרת.">
+<meta property="og:url" content="https://pagehtml.org/he/word/">
+<meta property="og:image" content="https://pagehtml.org/share.png">
+<meta property="og:image:alt" content="The sign of PageHTML: one page ends and the next begins">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pagehtml.org/he/word/">
+<link rel="alternate" hreflang="en" href="https://pagehtml.org/word/"><link rel="alternate" hreflang="he" href="https://pagehtml.org/he/word/">
+<script defer src="../../site.js" data-count="https://storage.bdtech.app/_count"></script>
+<link rel="icon" href="../../sign.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+<header dir="ltr"><a class="name" href="../../he/"><picture><source srcset="../../sign-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../sign.svg" width="34" height="34" alt=""></picture>PageHTML</a>
+<nav aria-label="ניווט ראשי"><a dir="rtl" href="../../he/examples/">דוגמאות</a><a dir="rtl" href="../../he/try/">המרת Word</a><a dir="rtl" href="../../he/libraries/">בניית יישום</a><a dir="rtl" href="../../1/">מפרט</a><a dir="rtl" href="../../implementations/">תוכנות</a></nav>
+<details class="lang"><summary aria-label="בחירת שפה (he)"><span>he</span></summary><ul><li><a href="../../word/" hreflang="en" title="English">en</a></li></ul></details>
+<details class="menu"><summary>תפריט</summary><nav><a dir="rtl" href="../../he/examples/">דוגמאות</a><a dir="rtl" href="../../he/try/">המרת Word</a><a dir="rtl" href="../../he/libraries/">בניית יישום</a><a dir="rtl" href="../../1/">מפרט</a><a dir="rtl" href="../../implementations/">תוכנות</a><a href="../../check/">בדיקת קובץ</a></nav></details></header>
+<main id="main">
+<h1 id="pagehtmlword"><bdi dir="ltr">@pagehtml/word</bdi></h1>
+<p class="lead">פקודה וחבילת JavaScript שממירות קובץ Word‏ (docx) למסמך PageHTML, ומסמך PageHTML לקובץ Word, בעברית, בערבית, באנגלית ובשפות נוספות. הן לא צריכות Word או שרת, והחבילה עובדת ב־Node.js ובדפדפן.</p>
+<p><strong>זו גרסה 0:</strong> שמות עוד עשויים להשתנות. אפשר לנסות את ההמרה עם קובץ שלכם, בלי להתקין דבר, <a href="../try/">בעמוד המרת Word</a>.</p>
+<p class="do"><a class="main" href="api/">תיעוד מלא</a> <a href="https://github.com/pagehtml/word">קוד המקור ב־GitHub</a> <a href="https://www.npmjs.com/package/@pagehtml/word">החבילה ב־npm</a></p>
+<h2 id="from-the-command-line">הפקודה</h2>
+<pre tabindex="0"><code>npx @pagehtml/word report.docx                      # makes report.page.html
+npx @pagehtml/word report.page.html copy.docx       # makes copy.docx</code></pre>
+<p>השורה הראשונה ממירה את <code>report.docx</code> ויוצרת את <code>report.page.html</code>. השנייה ממירה מסמך PageHTML ויוצרת את <code>copy.docx</code>.</p>
+<p><code>report.page.html</code> הוא קובץ HTML רגיל שמוטמע בו <a href="../renderer/">מציג PageHTML</a>, וכל דפדפן פותח אותו בעמודים. עם האפשרות <code>--content</code> מקבלים רק את התוכן, <code>report.html</code>, בלי מציג.</p>
+<p>הפקודה מדווחת מה לא עבר. קובץ תוצאה שכבר קיים נדרס רק כשכותבים בפקודה את השם שלו, כמו <code>copy.docx</code> בשורה השנייה. שאר האפשרויות מופיעות ב־<code>--help</code>, ו<a href="api/#command">בתיעוד המלא</a> יש להן הסבר בעברית.</p>
+<h2 id="from-word">מ־Word ל־PageHTML</h2>
+<p>בתוכנית, הפונקציה <code>fromWord</code> מחזירה את התוכן: המסמך עצמו, כטקסט HTML אחד, בלי מציג.</p>
+<pre tabindex="0"><code>import { readFileSync, writeFileSync } from 'node:fs';
+import { fromWord } from '@pagehtml/word';
+
+const { html, title, notices } = await fromWord(readFileSync('report.docx'));
+writeFileSync('report.html', html);
+console.log(title);
+for (const n of notices) if (n.level !== 'ok') console.log(n.level, n.text);</code></pre>
+<ul>
+<li><strong>התוכן תקין</strong> לפי <a href="../libraries/check/">הבדיקה</a> של המפרט.</li>
+<li><strong>מה עובר:</strong> סגנונות, כותרות, רשימות והמספור שלהן, טבלאות, הערות שוליים והערות סיום, מקטעים, טורים, כותרות עליונות ותחתונות, מספרי עמודים, תמונות, ציורים ותיבות טקסט, תרשימים (כציורים), משוואות, מעקב שינויים והערות, שדות למילוי ותוכן עניינים.</li>
+<li><strong>ב־<code>notices</code> כתוב מה לא עבר,</strong> או עבר בצורה אחרת. בודקים את זה לפני ששולחים את הקובץ לאחרים.</li>
+<li><strong>שום קוד שבקובץ ה־Word לא רץ.</strong> פקודות מאקרו, וקישורים שמריצים קוד, לא עוברים.</li>
+</ul>
+<h3 id="fonts">גופנים</h3>
+<p>בקובץ Word כתובים שמות הגופנים, ובדרך כלל הגופנים עצמם לא נמצאים בו. לכן גם בתוכן שמתקבל כתובים רק השמות, והשורות עשויות להסתיים במקומות אחרים במחשב אחר.</p>
+<p><strong>בפקודה:</strong> היא מטמיעה בקובץ את Noto Serif, שיש בו עברית, יוונית, קירילית ולטינית. לגופן אחר, או לאותיות אחרות, מוסיפים <code>--font Body=body.woff2</code>, פעם אחת לכל גופן. בכל הגופנים ביחד צריך להיות כל תו שבטקסט. אם חסר תו, אף אחד מהם לא מוטמע, והפקודה מדפיסה אילו תווים חסרים. משוואות מוצגות רק עם גופן מתמטי, כמו STIX Two Math, והפקודה מודיעה כשאין כזה.</p>
+<p><strong>בתוכנית:</strong></p>
+<pre tabindex="0"><code>import { readFileSync, writeFileSync } from 'node:fs';
+import { fromWord } from '@pagehtml/word';
+
+const { html, sealed, missing } = await fromWord(readFileSync('report.docx'), {
+  fonts: [{ family: 'Body', data: readFileSync('body.woff2') }],
+});
+writeFileSync('report.html', html);
+console.log(sealed, missing);</code></pre>
+<p>גם כאן הגופנים מוטמעים רק כשיש בהם ביחד כל תו שבטקסט. כשחסר תו, אף גופן לא מוטמע, <code>sealed</code> הוא <code>false</code>, והתווים החסרים רשומים ב־<code>missing</code>. אם נתתם גופן באותו שם שמוגדר במסמך לטקסט מסוים, הוא משמש לטקסט הזה, והאחרים משמשים לשאר. גופן שכתוב בו שאסור להטמיע אותו נדחה.</p>
+<h2 id="to-word">מ־PageHTML ל־Word</h2>
+<pre tabindex="0"><code>import { readFileSync, writeFileSync } from 'node:fs';
+import { toWord } from '@pagehtml/word';
+
+const { bytes, notices } = await toWord(readFileSync('report.page.html'));
+writeFileSync('report.docx', bytes);
+for (const n of notices) console.log(n.text);</code></pre>
+<p>מתקבל קובץ Word רגיל: הסגנונות הם סגנונות של Word, הערות השוליים הן הערות שוליים של Word, ושינויים במעקב אפשר לאשר שם. מאותו קובץ יוצאים תמיד אותם בייטים.</p>
+<h2 id="show-it-or-make-a-pdf">הצגה בעמודים, או PDF</h2>
+<p>הפונקציה <code>embed(html)</code> של <a href="../renderer/"><bdi dir="ltr">@pagehtml/renderer</bdi></a> יוצרת קובץ PageHTML מהתוכן ש־<code>fromWord</code> החזירה, וכל דפדפן מציג אותו בעמודים. החבילה <a href="../pdf/"><bdi dir="ltr">@pagehtml/pdf</bdi></a> מפיקה ממנו PDF. כשאין גופן בתוכן, שתיהן משתמשות ב־Noto Serif.</p>
+<h2 id="what-it-does-not-do">מה החבילה לא עושה</h2>
+<ul>
+<li>היא קוראת רק <code>.docx</code>. קובץ <code>.doc</code> ישן, או קובץ עם סיסמה, צריך לשמור מחדש ב־Word.</li>
+<li>היא לא שומרת על אותה חלוקה לעמודים כמו ב־Word. ל־Word יש דרך משלו לשבור שורות ועמודים, ולכן עמוד עשוי להסתיים בשורה אחרת.</li>
+<li>היא לא ממירה תמונות EMF ו־WMF, שהן פורמטים של Windows ישן. במקומן נשאר מקום ריק באותו גודל. ב־Word אפשר לשמור אותן כ־PNG.</li>
+<li>היא לא שומרת על הנפשה. קובץ GIF הופך ל־PNG של התמונה הראשונה שלו.</li>
+<li>היא לא מעבירה אפקט שאין בפורמט, לדוגמה השתקפות של אותיות, וכותבת את זה ב־<code>notices</code>.</li>
+</ul>
+<h2 id="licence-and-credit">רישיון וקרדיט</h2>
+<p><a href="../../licence/">Apache License 2.0</a>. מותר להשתמש בחבילה בכל תוכנה, גם בתוכנה שנמכרת. מי שמפיץ אותה הלאה מצרף את הרישיון ואת הקרדיט שבקובץ <a href="https://github.com/pagehtml/renderer/blob/main/NOTICE">NOTICE</a>. לקובץ שהחבילה המירה לא צריך לצרף דבר.</p>
+<p>החבילה בנויה על <a href="https://github.com/mwilliamson/mammoth.js">mammoth</a> של Michael Williamson. הרישיונות של הקוד שכלול בה נמצאים בקובץ <code>THIRD-PARTY-NOTICES.txt</code>.</p>
+
+</main>
+<footer><span>© Yechiel Ben David</span>
+<a href="../../status/">מצב המפרט</a>
+<a href="../../governance/">ניהול</a>
+<a href="../../licence/">רישיון</a>
+<a href="../../he/compare/">השוואה לפורמטים אחרים</a>
+<a href="../../check/">בדיקת קובץ</a>
+<a href="../../1/tests/">בדיקות תאימות</a>
+<a href="../../he/privacy/">פרטיות</a>
+<a href="https://github.com/pagehtml/pagehtml/issues">משוב</a>
+<a href="https://github.com/pagehtml/pagehtml">קוד המקור</a></footer>
+</body>
+</html>

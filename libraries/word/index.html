@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; font-src 'self'; script-src 'self'; frame-src 'self'; connect-src https://storage.bdtech.app/_count">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open and convert Word files in a browser</title>
+<meta name="description" content="A page that opens a Word file, shows its pages, and saves it as a PDF, as PageHTML or as Word, with no server. The full code, to copy.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PageHTML">
+<meta property="og:title" content="Open and convert Word files in a browser">
+<meta property="og:description" content="A page that opens a Word file, shows its pages, and saves it as a PDF, as PageHTML or as Word, with no server. The full code, to copy.">
+<meta property="og:url" content="https://pagehtml.org/libraries/word/">
+<meta property="og:image" content="https://pagehtml.org/share.png">
+<meta property="og:image:alt" content="The sign of PageHTML: one page ends and the next begins">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pagehtml.org/libraries/word/">
+<link rel="alternate" hreflang="en" href="https://pagehtml.org/libraries/word/"><link rel="alternate" hreflang="he" href="https://pagehtml.org/he/libraries/word/">
+<script defer src="../../site.js" data-count="https://storage.bdtech.app/_count"></script>
+<link rel="icon" href="../../sign.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header dir="ltr"><a class="name" href="../../"><picture><source srcset="../../sign-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../sign.svg" width="34" height="34" alt=""></picture>PageHTML</a>
+<nav aria-label="Main"><a dir="ltr" href="../../examples/">Examples</a><a dir="ltr" href="../../try/">Convert Word</a><a dir="ltr" href="../../libraries/">Build an app</a><a dir="ltr" href="../../1/">Specification</a><a dir="ltr" href="../../implementations/">Programs</a></nav>
+<details class="lang"><summary aria-label="Choose language (en)"><span>en</span></summary><ul><li><a href="../../he/libraries/word/" hreflang="he" title="עברית">he</a></li></ul></details>
+<details class="menu"><summary>Menu</summary><nav><a dir="ltr" href="../../examples/">Examples</a><a dir="ltr" href="../../try/">Convert Word</a><a dir="ltr" href="../../libraries/">Build an app</a><a dir="ltr" href="../../1/">Specification</a><a dir="ltr" href="../../implementations/">Programs</a><a href="../../check/">Checker</a></nav></details></header>
+<main id="main">
+<p class="eyebrow"><a href="../">Build an app</a></p>
+<h1>Open and convert Word files</h1>
+<p class="lead">A page that opens a Word file, shows its pages, and saves it as a PDF, as PageHTML or as Word again. It all runs in the browser, so the file does not leave the computer.</p>
+<figure class="result"><iframe class="live" src="live/" title="The page that the code below makes. Try it with a Word file of yours" loading="lazy"></iframe><figcaption>The page that the code below makes. Try it with a Word file of yours. <a href="live/">Open it alone</a></figcaption></figure>
+<h2 id="command">With no code at all</h2>
+<p>Two commands in a terminal. The first turns the Word file into PageHTML, and the second makes a PDF of the result:</p>
+<pre tabindex="0" data-copy><code>npx @pagehtml/word report.docx
+npx @pagehtml/pdf report.page.html report.pdf</code></pre>
+<h2 id="steps">In a page of yours</h2>
+<ol class="steps">
+<li>With <a href="https://nodejs.org">Node.js</a> 22.12 or newer, run this in an empty folder.
+<pre tabindex="0" data-copy><code>npm install @pagehtml/word @pagehtml/renderer @pagehtml/pdf vite</code></pre></li>
+<li>Make a folder named <code>public</code>, and put <a href="live/report.docx" download>report.docx</a> in it, or a file of yours with that name.</li>
+<li>Save these two files in the main folder, not in <code>public</code>.
+<div class="file"><p><code>index.html</code></p><pre tabindex="0" data-copy><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;title&gt;A Word file in pages&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;p&gt;
+    &lt;label&gt;Open a Word file: &lt;input type="file" id="file" accept=".docx"&gt;&lt;/label&gt;
+  &lt;/p&gt;
+  &lt;p&gt;
+    &lt;button id="pdf"&gt;Save as PDF&lt;/button&gt;
+    &lt;button id="html"&gt;Save as PageHTML&lt;/button&gt;
+    &lt;button id="word"&gt;Save as Word&lt;/button&gt;
+  &lt;/p&gt;
+  &lt;p id="said" role="status"&gt;&lt;/p&gt;
+  &lt;div id="book" style="height: 80vh"&gt;&lt;/div&gt;
+  &lt;script type="module" src="main.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+<div class="file"><p><code>main.js</code></p><pre tabindex="0" data-copy><code>import { fromWord, toWord } from '@pagehtml/word';
+import { embed, show } from '@pagehtml/renderer';
+import { toPdf } from '@pagehtml/pdf';
+
+const $ = (id) =&gt; document.getElementById(id);
+let html = '';
+let name = '';
+
+/** Turns a Word file into PageHTML and shows its pages. */
+async function open(bytes, fileName) {
+  try {
+    const made = await fromWord(new Uint8Array(bytes));
+    html = made.html;
+    name = fileName.replace(/\.docx$/i, '');
+    $('book').replaceChildren();
+    show($('book'), html);
+    // What did not go over, or went over in another way.
+    $('said').textContent = made.notices.filter((n) =&gt; n.level !== 'ok').map((n) =&gt; n.text).join(' ');
+  } catch (error) {
+    $('said').textContent = `${fileName} was not opened: ${error.message}`;
+  }
+}
+
+function save(data, type, fileName) {
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([data], { type }));
+  link.download = fileName;
+  link.click();
+  setTimeout(() =&gt; URL.revokeObjectURL(link.href), 1000);
+}
+
+$('file').onchange = async () =&gt; {
+  const file = $('file').files[0];
+  if (file) await open(await file.arrayBuffer(), file.name);
+};
+$('pdf').onclick = async () =&gt; save((await toPdf(html)).bytes, 'application/pdf', `${name}.pdf`);
+$('html').onclick = () =&gt; save(embed(html), 'text/html', `${name}.page.html`);
+$('word').onclick = async () =&gt; save((await toWord(html)).bytes, 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', `${name}-copy.docx`);
+
+// A file to begin with.
+fetch('report.docx').then(async (r) =&gt; open(await r.arrayBuffer(), 'report.docx'));</code></pre></div></li>
+<li>Run it.
+<pre tabindex="0" data-copy><code>npx vite --open</code></pre></li>
+</ol>
+<h2 id="more">Good to know</h2>
+<ul>
+<li><strong>Tell your users what did not go over.</strong> <code>fromWord</code> returns it in <code>notices</code>, in words, for example that a font was replaced. <code>main.js</code> shows it over the pages.</li>
+<li><strong>Pages may end at another line than in Word,</strong> because Word breaks lines in a way of its own, and because the fonts of a Word file are most often not inside it. To keep a font, put its TrueType file in <code>public</code>, and give it to <code>fromWord</code> under the name that the Word file uses:
+<pre tabindex="0" data-copy><code>const font = new Uint8Array(await (await fetch('my-font.ttf')).arrayBuffer());
+const made = await fromWord(new Uint8Array(bytes), { fonts: [{ family: 'My Font', data: font }] });</code></pre>
+When the fonts that you gave lack a character of the text, none of them is put in, and <code>notices</code> says so.</li>
+<li><strong>Only <code>.docx</code> is read.</strong> An older <code>.doc</code>, or a file with a password, has to be saved again in Word.</li>
+<li><strong>The PDF is smaller</strong> when the browser is given the file that cuts fonts down. <a href="../../pdf/#in-a-browser">How to give it</a>.</li>
+</ul>
+<p>What goes over from Word is in <a href="../../word/">the guide of the package</a>. Next: <a href="../editor/">an editor with pages</a>.</p>
+
+</main>
+<footer><span>© Yechiel Ben David</span>
+<a href="../../status/">Status</a>
+<a href="../../governance/">Governance</a>
+<a href="../../licence/">Licence</a>
+<a href="../../compare/">Other formats</a>
+<a href="../../check/">Checker</a>
+<a href="../../1/tests/">Test suite</a>
+<a href="../../privacy/">Privacy</a>
+<a href="https://github.com/pagehtml/pagehtml/issues">Feedback</a>
+<a href="https://github.com/pagehtml/pagehtml">Source</a></footer>
+</body>
+</html>

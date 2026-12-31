@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; font-src 'self'; script-src 'self'; connect-src https://storage.bdtech.app/_count">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>תיעוד מלא: @pagehtml/check</title>
+<meta name="description" content="כל הפונקציות, הטיפוסים והשגיאות של חבילת ה־JavaScript ‏@pagehtml/check.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PageHTML">
+<meta property="og:title" content="תיעוד מלא: @pagehtml/check">
+<meta property="og:description" content="כל הפונקציות, הטיפוסים והשגיאות של חבילת ה־JavaScript ‏@pagehtml/check.">
+<meta property="og:url" content="https://pagehtml.org/he/libraries/check/api/">
+<meta property="og:image" content="https://pagehtml.org/share.png">
+<meta property="og:image:alt" content="The sign of PageHTML: one page ends and the next begins">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pagehtml.org/he/libraries/check/api/">
+<link rel="alternate" hreflang="en" href="https://pagehtml.org/libraries/check/api/"><link rel="alternate" hreflang="he" href="https://pagehtml.org/he/libraries/check/api/">
+<script defer src="../../../../site.js" data-count="https://storage.bdtech.app/_count"></script>
+<link rel="icon" href="../../../../sign.svg">
+<link rel="stylesheet" href="../../../../style.css">
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+<header dir="ltr"><a class="name" href="../../../../he/"><picture><source srcset="../../../../sign-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../../../sign.svg" width="34" height="34" alt=""></picture>PageHTML</a>
+<nav aria-label="ניווט ראשי"><a dir="rtl" href="../../../../he/examples/">דוגמאות</a><a dir="rtl" href="../../../../he/try/">המרת Word</a><a dir="rtl" href="../../../../he/libraries/">בניית יישום</a><a dir="rtl" href="../../../../1/">מפרט</a><a dir="rtl" href="../../../../implementations/">תוכנות</a></nav>
+<details class="lang"><summary aria-label="בחירת שפה (he)"><span>he</span></summary><ul><li><a href="../../../../libraries/check/api/" hreflang="en" title="English">en</a></li></ul></details>
+<details class="menu"><summary>תפריט</summary><nav><a dir="rtl" href="../../../../he/examples/">דוגמאות</a><a dir="rtl" href="../../../../he/try/">המרת Word</a><a dir="rtl" href="../../../../he/libraries/">בניית יישום</a><a dir="rtl" href="../../../../1/">מפרט</a><a dir="rtl" href="../../../../implementations/">תוכנות</a><a href="../../../../check/">בדיקת קובץ</a></nav></details></header>
+<main id="main">
+<p class="eyebrow"><a href="../../../../he/libraries/check/"><bdi dir="ltr">@pagehtml/check</bdi></a></p>
+<h1>תיעוד מלא: <bdi dir="ltr">@pagehtml/check</bdi></h1>
+<p class="lead">כל הפונקציות, הטיפוסים והשגיאות של החבילה. דוגמאות נמצאות ב<a href="../../../../he/libraries/check/">מדריך</a>, וכתוב בו גם <a href="../../../../he/libraries/check/#what-it-does-not-check">מה החבילה לא עושה</a>.</p>
+<p class="do"><a href="#functions">פונקציות</a><a href="#types">טיפוסים</a><a href="#command">הפקודה</a></p>
+<h2 id="functions">פונקציות</h2><h3 id="check">check</h3><pre tabindex="0"><code>check(file: Uint8Array | string, options?: <a href="#Options">Options</a>): <a href="#Report">Report</a></code></pre><p>בודקת קובץ PageHTML, לפי הבייטים או הטקסט שלו.</p><dl class="api"><dt><code dir="ltr">EDITION: number</code></dt><dd>מהדורת התקן שהבדיקה מתבססת עליה.</dd></dl>
+<h2 id="types">טיפוסים</h2><p>סימן <code>?</code> אחרי שם אומר שלא חובה לתת אותו.</p><h3 id="Finding">Finding</h3><p>דבר אחד בקובץ שלא מתאים לתקן.</p><dl class="api"><dt><code dir="ltr">rule: string</code></dt><dd>השם של הכלל. הכתובת שלו: ‎https://pagehtml.org/1/core/#&lt;id&gt;.</dd><dt><code dir="ltr">module?: string</code></dt><dd>המודול שהכלל שייך אליו, בכתובת ‎https://pagehtml.org/1/&lt;module&gt;/#&lt;id&gt;. אם הוא חסר, הכלל הוא מהליבה.</dd><dt><code dir="ltr">level: 'error' | 'advice'</code></dt><dd>‏<code>error</code>: כלל שהופר. ‏<code>advice</code>: המלצה שלא קוימה.</dd><dt><code dir="ltr">what: string</code></dt><dd></dd><dt><code dir="ltr">line: number</code></dt><dd>מספר השורה, החל מ־1.</dd><dt><code dir="ltr">column: number</code></dt><dd></dd><dt><code dir="ltr">offset: number</code></dt><dd>כמה תווים יש בקובץ לפני המקום הזה.</dd><dt><code dir="ltr">count: number</code></dt><dd>כמה פעמים זה קורה במקום הזה.</dd></dl><h3 id="Options">Options</h3><dl class="api"><dt><code dir="ltr">name?: string</code></dt><dd>שם הקובץ, כדי לבדוק גם אותו.</dd><dt><code dir="ltr">sealed?: boolean</code></dt><dd>בודקת גם שהקובץ מתאים לשליחה לאחרים: לכל תו שמוצג יש גופן בתוך הקובץ.</dd><dt><code dir="ltr">content?: boolean</code></dt><dd>מה שנבדק הוא תוכן שעוד לא מוטמע בו מציג. בלי האפשרות הזו הוא נבדק כקובץ PageHTML שלם.</dd></dl><h3 id="Report">Report</h3><dl class="api"><dt><code dir="ltr">valid: boolean</code></dt><dd>‏<code>true</code> כשאף כלל לא הופר. המלצות לא נחשבות.</dd><dt><code dir="ltr">findings: <a href="#Finding">Finding</a>[]</code></dt><dd></dd><dt><code dir="ltr">untested: string[]</code></dt><dd>כללים למי שכותב קובץ, שתוכנה לא יכולה לבדוק בקובץ הזה, או שלא ביקשו לבדוק.</dd><dt><code dir="ltr">unread: { family: string; why: string }[]</code></dt><dd>גופנים שלא היה אפשר לקרוא, ולכן הכללים שלהם לא נבדקו.</dd></dl>
+<h2 id="command">הפקודה</h2><p>בודקת קבצים לפי מהדורה 1 של התקן, ומציינת איזה כלל הופר, באיזו שורה ובאיזו עמודה.</p><dl class="api"><dt><code dir="ltr">--content</code></dt><dd>הקובץ הוא תוכן שעוד לא מוטמע בו מציג. בלי האפשרות הזו, קובץ בלי מציג לא תקין</dd><dt><code dir="ltr">--sealed</code></dt><dd>בודקת גם שהקובץ מתאים לשליחה לאחרים: לכל תו שמוצג יש גופן בתוך הקובץ</dd><dt><code dir="ltr">--json</code></dt><dd>מדפיסה מסמך JSON אחד לכל הקבצים</dd><dt><code dir="ltr">--quiet</code></dt><dd>שגיאות בלבד, בלי המלצות</dd><dt><code dir="ltr">--version, --help</code></dt><dd>מדפיסה את הגרסה, או את העזרה</dd></dl><p>קוד היציאה: 0 כשכל הקבצים תקינים, 1 כשיש קובץ לא תקין, ו־2 כשאי אפשר לקרוא קובץ.</p><p>הפקודה <code>npx @pagehtml/check --help</code> מדפיסה את זה:</p><pre tabindex="0"><code>Usage: pagehtml-check [options] &lt;file.html&gt; ...
+
+Checks files against PageHTML edition 1: the rule that is broken, the line and the column.
+
+  --content   it is content, with no renderer in it yet. Without this, a file with none is not valid
+  --sealed    also hold the file to what a file for others is: all its letters are in its own fonts
+  --json      one JSON document for all files
+  --quiet     errors only, no advice
+  --version, --help
+
+Exit code: 0 all are valid, 1 one is not, 2 one could not be read.</code></pre>
+</main>
+<footer><span>© Yechiel Ben David</span>
+<a href="../../../../status/">מצב המפרט</a>
+<a href="../../../../governance/">ניהול</a>
+<a href="../../../../licence/">רישיון</a>
+<a href="../../../../he/compare/">השוואה לפורמטים אחרים</a>
+<a href="../../../../check/">בדיקת קובץ</a>
+<a href="../../../../1/tests/">בדיקות תאימות</a>
+<a href="../../../../he/privacy/">פרטיות</a>
+<a href="https://github.com/pagehtml/pagehtml/issues">משוב</a>
+<a href="https://github.com/pagehtml/pagehtml">קוד המקור</a></footer>
+</body>
+</html>

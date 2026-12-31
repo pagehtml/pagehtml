@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="pagehtml" content="1">
+  <title>A first document</title>
+  <style>
+    html { line-height: 1.4; font-kerning: none; }
+    body { margin: 0; }
+    img { max-width: 100%; }
+    @page { size: A5; margin: 18mm; @bottom-center { content: counter(page); } }
+    h1 { break-after: avoid; }
+  </style>
+</head>
+<body>
+  <h1 id="start">A first document</h1>
+  <p>Text with a note.<a href="#n1" role="doc-noteref"><sup>1</sup></a></p>
+  <aside role="doc-footnote" id="n1"><p><sup>1</sup> The note, at the bottom of its page.</p></aside>
+</body>
+</html>

@@ -5,11 +5,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; font-src 'self'; script-src 'self'; connect-src https://storage.bdtech.app/_count">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PageHTML from Pandoc</title>
-<meta name="description" content="Create PageHTML from Markdown, Word, EPUB and other formats.">
+<meta name="description" content="A writer for Pandoc that makes PageHTML files from Markdown, LaTeX, EPUB and other formats, with page numbers, footnotes and page references.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PageHTML">
 <meta property="og:title" content="PageHTML from Pandoc">
-<meta property="og:description" content="Create PageHTML from Markdown, Word, EPUB and other formats.">
+<meta property="og:description" content="A writer for Pandoc that makes PageHTML files from Markdown, LaTeX, EPUB and other formats, with page numbers, footnotes and page references.">
 <meta property="og:url" content="https://pagehtml.org/pandoc/">
 <meta property="og:image" content="https://pagehtml.org/share.png">
 <meta property="og:image:alt" content="The sign of PageHTML: one page ends and the next begins">
@@ -23,15 +23,17 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header dir="ltr"><a class="name" href="../"><picture><source srcset="../sign-dark.svg" media="(prefers-color-scheme: dark)"><img src="../sign.svg" width="34" height="34" alt=""></picture>PageHTML</a>
-<nav aria-label="Main"><a href="../examples/">Examples</a><a href="../try/">Try it</a><a href="../build/">Developers</a><a href="../1/core/">Specification</a><a href="../implementations/">Implementations</a><a href="../status/">Status</a></nav>
+<nav aria-label="Main"><a dir="ltr" href="../examples/">Examples</a><a dir="ltr" href="../try/">Convert Word</a><a dir="ltr" href="../libraries/">Build an app</a><a dir="ltr" href="../1/">Specification</a><a dir="ltr" href="../implementations/">Programs</a></nav>
 <details class="lang"><summary aria-label="Choose language (en)"><span>en</span></summary><ul><li><a href="../he/" hreflang="he" title="עברית">he</a></li></ul></details>
-<details class="menu"><summary>Menu</summary><nav><a href="../examples/">Examples</a><a href="../try/">Try it</a><a href="../build/">Developers</a><a href="../1/core/">Specification</a><a href="../implementations/">Implementations</a><a href="../status/">Status</a><a href="../check/">Checker</a></nav></details></header>
+<details class="menu"><summary>Menu</summary><nav><a dir="ltr" href="../examples/">Examples</a><a dir="ltr" href="../try/">Convert Word</a><a dir="ltr" href="../libraries/">Build an app</a><a dir="ltr" href="../1/">Specification</a><a dir="ltr" href="../implementations/">Programs</a><a href="../check/">Checker</a></nav></details></header>
 <main id="main">
-<h1 id="pagehtml-from-pandoc">PageHTML from Pandoc</h1><p class="do"><a href="book.md" download>Download Markdown</a><a href="pagehtml.lua" download>Download the writer</a><a href="book.page.html" download>Expected HTML</a></p>
-<p><a href="https://pandoc.org">Pandoc</a> turns documents from one format into another. With this writer it makes <a href="https://pagehtml.org">PageHTML</a> files from Markdown, Word, LaTeX, EPUB and everything else it reads.</p>
-<pre tabindex="0"><code>pandoc book.md -t pagehtml.lua -o book.page.html</code></pre>
+<h1 id="pagehtml-from-pandoc">PageHTML from Pandoc</h1><p class="do"><a href="book.md" download>Download Markdown</a><a href="pagehtml.lua" download>Download the writer</a><a href="book.html" download>Expected content</a></p>
+<p><a href="https://pandoc.org">Pandoc</a> turns documents from one format into another. With this writer it makes <a href="https://pagehtml.org">PageHTML</a> content from Markdown, Word, LaTeX, EPUB and everything else it reads.</p>
+<pre tabindex="0"><code>pandoc book.md -t pagehtml.lua -o book.html
+npx @pagehtml/renderer book.html book.page.html</code></pre>
+<p>The first command makes the content, and the second makes it a PageHTML file: it embeds the program that shows its pages in any browser.</p>
 <p>The writer is one file, <a href="../pandoc/pagehtml.lua">pagehtml.lua</a>. Put it beside the document, or give its path after <code>-t</code>. It needs Pandoc 3.7.1 or later, and was tested with 3.15.</p>
-<p>What comes out is one file with its images inside and no script. It follows the core of PageHTML 1.</p>
+<p>What the writer gives is one HTML document with its images inside and no script. It follows the core of PageHTML 1.</p>
 <h2 id="a-document">A document</h2>
 <pre tabindex="0"><code>---
 title: A short book
@@ -67,15 +69,16 @@ See page [](#one){.pageref}.</code></pre>
 <p>The core has a closed list of what a file may hold. For what is not in it, the writer keeps the words and Pandoc prints a warning.</p>
 <div class="wide" role="region" tabindex="0" aria-label="Table 3. In the document / In the file"><table><thead><tr><th scope="col">In the document</th><th scope="col">In the file</th></tr></thead><tbody><tr><td>An equation</td><td>Text: <code>x² + α</code>, or its TeX where Pandoc cannot write it so</td></tr><tr><td>An image that is not PNG or JPEG, or that is not found</td><td>Its description, in brackets</td></tr><tr><td>Small capitals</td><td>Ordinary letters</td></tr><tr><td>A code block</td><td>A paragraph with ends of lines, and spaces that do not collapse. No colours</td></tr><tr><td><code>(a)</code> or <code>1)</code> in a list</td><td><code>a.</code> or <code>1.</code></td></tr><tr><td>Raw HTML</td><td>Read again as a document, so its text and structure stay where the core has them. A tag inside a line is left out, and its text stays</td></tr><tr><td>A <code>style</code> attribute</td><td>Left out</td></tr><tr><td><code>header-includes</code></td><td>Left out</td></tr><tr><td>A link to <code>javascript:</code></td><td>Its text</td></tr></tbody></table></div>
 <p><code>css</code> is put in as it is. It may break the list of the core, so check the file afterwards:</p>
-<pre tabindex="0"><code>npx @pagehtml/check book.page.html</code></pre>
+<pre tabindex="0"><code>npx @pagehtml/check --content book.html</code></pre>
 <p>For PageHTML that you write yourself inside Markdown, use a raw block or run marked <code>{=pagehtml}</code>. It is not checked either.</p>
-<p>The licence of the writer is the Apache License 2.0.</p><h2>From text to pages</h2><p>Use embeddable fonts covering every character, as described above. Then check the file and add the viewer.</p><pre tabindex="0"><code>npx @pagehtml/check --sealed book.page.html
-npx @pagehtml/renderer book.page.html pages.page.html</code></pre><p>Alternatively open the minimal output in <a href="../try/">the converter</a> to add available fonts and a viewer.</p>
+<p>The licence of the writer is the Apache License 2.0.</p><h2>From text to pages</h2><p>Use embeddable fonts covering every character, as described above. Then check the content, and embed the PageHTML viewer to make it a PageHTML file.</p><pre tabindex="0"><code>npx @pagehtml/check --content --sealed book.html
+npx @pagehtml/renderer book.html book.page.html</code></pre><p>Or open the content on <a href="../try/">the Convert Word page</a>, which adds available fonts and the viewer.</p>
 </main>
 <footer><span>© Yechiel Ben David</span>
+<a href="../status/">Status</a>
+<a href="../governance/">Governance</a>
 <a href="../licence/">Licence</a>
 <a href="../compare/">Other formats</a>
-<a href="../implementations/">Implementations</a>
 <a href="../check/">Checker</a>
 <a href="../1/tests/">Test suite</a>
 <a href="../privacy/">Privacy</a>

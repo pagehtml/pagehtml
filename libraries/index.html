@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; font-src 'self'; script-src 'self'; connect-src https://storage.bdtech.app/_count">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build an app with PageHTML</title>
+<meta name="description" content="Guides with full code and a starter project: show a document in pages, make documents from data, convert Word files, make PDFs, and write an editor.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PageHTML">
+<meta property="og:title" content="Build an app with PageHTML">
+<meta property="og:description" content="Guides with full code and a starter project: show a document in pages, make documents from data, convert Word files, make PDFs, and write an editor.">
+<meta property="og:url" content="https://pagehtml.org/libraries/">
+<meta property="og:image" content="https://pagehtml.org/share.png">
+<meta property="og:image:alt" content="The sign of PageHTML: one page ends and the next begins">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pagehtml.org/libraries/">
+<link rel="alternate" hreflang="en" href="https://pagehtml.org/libraries/"><link rel="alternate" hreflang="he" href="https://pagehtml.org/he/libraries/">
+<script defer src="../site.js" data-count="https://storage.bdtech.app/_count"></script>
+<link rel="icon" href="../sign.svg">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header dir="ltr"><a class="name" href="../"><picture><source srcset="../sign-dark.svg" media="(prefers-color-scheme: dark)"><img src="../sign.svg" width="34" height="34" alt=""></picture>PageHTML</a>
+<nav aria-label="Main"><a dir="ltr" href="../examples/">Examples</a><a dir="ltr" href="../try/">Convert Word</a><a dir="ltr" href="../libraries/" aria-current="page">Build an app</a><a dir="ltr" href="../1/">Specification</a><a dir="ltr" href="../implementations/">Programs</a></nav>
+<details class="lang"><summary aria-label="Choose language (en)"><span>en</span></summary><ul><li><a href="../he/libraries/" hreflang="he" title="עברית">he</a></li></ul></details>
+<details class="menu"><summary>Menu</summary><nav><a dir="ltr" href="../examples/">Examples</a><a dir="ltr" href="../try/">Convert Word</a><a dir="ltr" href="../libraries/" aria-current="page">Build an app</a><a dir="ltr" href="../1/">Specification</a><a dir="ltr" href="../implementations/">Programs</a><a href="../check/">Checker</a></nav></details></header>
+<main id="main">
+<h1>Build an app with PageHTML</h1>
+<p class="lead">Five open source JavaScript packages show a document in pages, make one from data, convert Word files, and make PDFs. They run in Node.js and in a browser.</p>
+<p>A PageHTML document is an ordinary HTML file with a PageHTML viewer inside it: JavaScript code that divides the text into pages.</p>
+<h2 id="guides">What are you building?</h2>
+<p>Each guide is one page, with all the code to copy and the result working beside it.</p>
+<div class="tiles two guides">
+<div><h3><a href="show/">A site that shows documents</a></h3><p>Show a document in pages inside your site or app.</p></div>
+<div><h3><a href="data/">A program that makes documents</a></h3><p>Invoices, reports and letters from your data, as PageHTML files and as PDFs.</p></div>
+<div><h3><a href="word/">A converter for Word files</a></h3><p>Open a Word file, show its pages, and save it as a PDF, as PageHTML or as Word.</p></div>
+<div><h3><a href="editor/">An editor</a></h3><p>Write on one side, and see the pages on the other.</p></div>
+</div>
+<div class="callout" id="starter"><h2>Start from a working app</h2>
+<p>The starter project is a small app that does all of this: an editor with pages, opening Word and PageHTML files, and saving as PageHTML, PDF and Word. <a href="starter.zip" download>Download starter.zip</a>, unpack it, and run in its folder, with <a href="https://nodejs.org">Node.js</a> 22.12 or newer:</p>
+<pre tabindex="0" data-copy><code>npm install
+npm start</code></pre>
+<p>The browser opens with the app. The file <code>README.md</code> says where to change what.</p></div>
+<h2 id="packages">The packages</h2>
+<div class="wide" tabindex="0" role="region" aria-label="Packages"><table class="packages"><thead><tr><th scope="col">Package</th><th scope="col">What it does</th><th scope="col">Version</th><th scope="col">More</th></tr></thead><tbody><tr><th scope="row"><a href="../document/"><bdi dir="ltr">@pagehtml/document</bdi></a><br><code>npm install @pagehtml/document</code></th><td>Creates a PageHTML document by the rules of the format, together with the package <code>renderer</code>, which embeds the viewer in it. Also opens a PageHTML document and edits it: replaces, adds and removes text. Tags and styles that the package does not know stay as they were. An HTML file that is not PageHTML can be read, but not edited</td><td>0.2.0</td><td class="more"><a href="../document/api/">Reference</a><br><a href="https://www.npmjs.com/package/@pagehtml/document">npm</a><br><a href="https://github.com/pagehtml/pagehtml/tree/main/js/open">Source</a></td></tr><tr><th scope="row"><a href="../renderer/"><bdi dir="ltr">@pagehtml/renderer</bdi></a><br><code>npm install @pagehtml/renderer</code></th><td>Embeds the PageHTML viewer in the HTML content of a document, which makes it a PageHTML document. Makes the pages, and shows them in a browser</td><td>0.1.7</td><td class="more"><a href="../renderer/api/">Reference</a><br><a href="https://www.npmjs.com/package/@pagehtml/renderer">npm</a><br><a href="https://github.com/pagehtml/renderer">Source</a></td></tr><tr><th scope="row"><a href="../pdf/"><bdi dir="ltr">@pagehtml/pdf</bdi></a><br><code>npm install @pagehtml/pdf</code></th><td>Makes a PDF from a PageHTML document, with the same pages, footnotes, bookmarks and links, with no browser</td><td>0.1.6</td><td class="more"><a href="../pdf/api/">Reference</a><br><a href="https://www.npmjs.com/package/@pagehtml/pdf">npm</a><br><a href="https://github.com/pagehtml/renderer/tree/main/topdf">Source</a></td></tr><tr><th scope="row"><a href="../word/"><bdi dir="ltr">@pagehtml/word</bdi></a><br><code>npm install @pagehtml/word</code></th><td>Turns a Word file into PageHTML, and back. It says what did not come through</td><td>0.2.0</td><td class="more"><a href="../word/api/">Reference</a><br><a href="https://www.npmjs.com/package/@pagehtml/word">npm</a><br><a href="https://github.com/pagehtml/word">Source</a></td></tr><tr><th scope="row"><a href="../libraries/check/"><bdi dir="ltr">@pagehtml/check</bdi></a><br><code>npm install @pagehtml/check</code></th><td>Checks a PageHTML document, and names the rule, the line and the column of each fault</td><td>0.2.0</td><td class="more"><a href="../libraries/check/api/">Reference</a><br><a href="https://www.npmjs.com/package/@pagehtml/check">npm</a><br><a href="https://github.com/pagehtml/pagehtml/tree/main/js/check">Source</a></td></tr></tbody></table></div>
+<p>"Reference" leads to every function and type of the package. The packages are under the Apache 2.0 licence, which allows apps that are sold. They are at version 0, so a name in them may still change. None of them is an editor that a user types in: <a href="../status/#what-is-missing">see what is missing</a>.</p>
+<h2 id="ai">Building with an AI tool</h2>
+<p>The <a href="ai.txt">instructions file for AI tools</a> has every function and type of the packages, code that works, and a list of what does not exist, so that the tool does not invent it. Give the tool the file or its address, and say what to build. You can <a href="ai/">read the instructions as a page</a>. For example:</p>
+<pre tabindex="0" data-copy><code>Read https://pagehtml.org/libraries/ai.txt and build a page that opens a Word file, shows its pages and saves it as a PDF.</code></pre>
+<h2 id="quickstart">Change a document that is there</h2>
+<p>The package <code>document</code> opens a PageHTML document, changes its text, and keeps the rest of it. Download <a href="../examples/letter.page.html" download>letter.page.html</a> and <a href="edit.mjs" download>edit.mjs</a> into an empty folder, and run this there:</p>
+<pre tabindex="0" data-copy><code>npm install @pagehtml/document @pagehtml/renderer
+node edit.mjs</code></pre>
+<p>Open <code>edited.page.html</code>. The return date in the letter is now 4 April, and the pages were made again. The program checks the file before it writes it.</p>
+<details><summary>See the program</summary><pre tabindex="0"><code>import {readFile, writeFile} from 'node:fs/promises'
+import {open, check} from '@pagehtml/document'
+import {embed} from '@pagehtml/renderer'
+const file = open(await readFile('letter.page.html'))
+const line = file.paragraphs.find(p =&gt; p.text.includes('3 April'))
+file.replace(line.id, '3 April', '4 April')
+const result = embed(file.save())
+const report = check(result, {sealed:true})
+if (!report.valid) throw new Error(JSON.stringify(report.findings))
+await writeFile('edited.page.html', result)</code></pre></details>
+<h2 id="other">Without JavaScript</h2>
+<ul>
+  <li><a href="../start/">PageHTML in five minutes</a>: a document is HTML and CSS, so a program in any language can write one.</li>
+  <li><a href="../pandoc/">A writer for Pandoc</a> makes PageHTML from Markdown, and from every other format that Pandoc reads.</li>
+  <li><a href="https://github.com/pagehtml/pagehtml/tree/main/example">An example in Go</a>, a reader and a writer to copy from. It is only an example, and is not maintained as a library.</li>
+  <li><a href="../start.txt">PageHTML in five minutes, as plain text</a>, for an AI tool that writes documents and not code.</li>
+</ul>
+<p>To write a viewer or a reader of your own from the rules, with no package of ours, see <a href="../build/">how to implement the specification</a>.</p>
+
+</main>
+<footer><span>© Yechiel Ben David</span>
+<a href="../status/">Status</a>
+<a href="../governance/">Governance</a>
+<a href="../licence/">Licence</a>
+<a href="../compare/">Other formats</a>
+<a href="../check/">Checker</a>
+<a href="../1/tests/">Test suite</a>
+<a href="../privacy/">Privacy</a>
+<a href="https://github.com/pagehtml/pagehtml/issues">Feedback</a>
+<a href="https://github.com/pagehtml/pagehtml">Source</a></footer>
+</body>
+</html>

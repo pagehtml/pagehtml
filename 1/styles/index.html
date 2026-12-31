@@ -5,11 +5,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; font-src 'self'; script-src 'self'; connect-src https://storage.bdtech.app/_count">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PageHTML 1: Styles</title>
-<meta name="description" content="PageHTML edition 1. Rules and examples for styles.">
+<meta name="description" content="Styles with names, and themes. The styles module of the PageHTML specification, with a test for every rule.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PageHTML">
 <meta property="og:title" content="PageHTML 1: Styles">
-<meta property="og:description" content="PageHTML edition 1. Rules and examples for styles.">
+<meta property="og:description" content="Styles with names, and themes. The styles module of the PageHTML specification, with a test for every rule.">
 <meta property="og:url" content="https://pagehtml.org/1/styles/">
 <meta property="og:image" content="https://pagehtml.org/share.png">
 <meta property="og:image:alt" content="The sign of PageHTML: one page ends and the next begins">
@@ -23,16 +23,16 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header dir="ltr"><a class="name" href="../../"><picture><source srcset="../../sign-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../sign.svg" width="34" height="34" alt=""></picture>PageHTML</a>
-<nav aria-label="Main"><a href="../../examples/">Examples</a><a href="../../try/">Try it</a><a href="../../build/">Developers</a><a href="../../1/core/">Specification</a><a href="../../implementations/">Implementations</a><a href="../../status/">Status</a></nav>
+<nav aria-label="Main"><a dir="ltr" href="../../examples/">Examples</a><a dir="ltr" href="../../try/">Convert Word</a><a dir="ltr" href="../../libraries/">Build an app</a><a dir="ltr" href="../../1/" aria-current="page">Specification</a><a dir="ltr" href="../../implementations/">Programs</a></nav>
 <details class="lang"><summary aria-label="Choose language (en)"><span>en</span></summary><ul><li><a href="../../he/" hreflang="he" title="עברית">he</a></li></ul></details>
-<details class="menu"><summary>Menu</summary><nav><a href="../../examples/">Examples</a><a href="../../try/">Try it</a><a href="../../build/">Developers</a><a href="../../1/core/">Specification</a><a href="../../implementations/">Implementations</a><a href="../../status/">Status</a><a href="../../check/">Checker</a></nav></details></header>
+<details class="menu"><summary>Menu</summary><nav><a dir="ltr" href="../../examples/">Examples</a><a dir="ltr" href="../../try/">Convert Word</a><a dir="ltr" href="../../libraries/">Build an app</a><a dir="ltr" href="../../1/" aria-current="page">Specification</a><a dir="ltr" href="../../implementations/">Programs</a><a href="../../check/">Checker</a></nav></details></header>
 <main id="main">
-<h1 id="pagehtml-1-styles">PageHTML 1: Styles</h1><p class="eyebrow">Draft · 22 rules · <a href="../../status/">Edition status</a></p><div class="tools"><a href="#contents">Contents</a><label>Find a rule <input id="query" type="search" placeholder="Rule ID or text"></label>
+<div class="spec"><nav class="side" aria-label="Specification"><details><summary>All parts</summary><ul><li><a href="../core/">Core</a></li><li><a href="../layout/">Layout</a></li><li><a href="../type/">Typography</a></li><li><a href="../styles/" aria-current="page">Styles</a></li><li><a href="../fields/">Fields</a></li><li><a href="../review/">Review</a></li><li><a href="../graphics/">Graphics</a></li><li><a href="../scholarly/">Scholarly</a></li><li><a href="../print/">Print</a></li></ul></details><ul class="sections"><li><a href="#abstract">Abstract</a></li><li><a href="#1-what-the-module-adds">1. What the module adds</a><ul><li><a href="#11-names">1.1 Names</a></li><li><a href="#12-without-the-module">1.2 Without the module</a></li></ul></li><li><a href="#2-styles-with-names">2. Styles with names</a></li><li><a href="#3-themes">3. Themes</a><ul><li><a href="#31-a-font-that-was-replaced">3.1 A font that was replaced</a></li></ul></li><li><a href="#4-styles-of-tables">4. Styles of tables</a></li><li><a href="#5-the-template">5. The template</a></li><li><a href="#6-saving-a-file-again">6. Saving a file again</a></li><li><a href="#appendix-rules-by-role">Appendix. Rules by role</a></li></ul></nav><div class="text"><h1 id="pagehtml-1-styles">PageHTML 1: Styles</h1><p class="eyebrow">Draft · 22 rules · <a href="../../status/">Edition status</a></p>
+<p><strong>Module <code>styles</code> of edition 1, draft for comments, 27 December 2026.</strong> Not frozen: until it is, any rule may change. This English text is the one that decides.</p>
+<dl class="facts head"><div><dt>This draft</dt><dd><a href="../../1/2026-12-31/styles/">pagehtml.org/1/2026-12-31/styles/</a></dd></div><div><dt>Latest</dt><dd><a href="../../1/styles/">pagehtml.org/1/styles/</a></dd></div><div><dt>Previous</dt><dd><a href="../../1/2026-12-28/styles/">28 December 2026</a></dd></div><div><dt>Editor</dt><dd>Yechiel Ben David. <a href="../../governance/">Who decides</a></dd></div><div><dt>Changes</dt><dd><a href="../../status/#changes">What changed, by date</a></dd></div><div><dt>Tests</dt><dd><a href="../../1/tests/">23 that run automatically</a></dd></div><div><dt>Licence</dt><dd><a href="../../licence/">CC BY 4.0. Free to implement</a></dd></div><div><dt>Comments</dt><dd><a href="https://github.com/pagehtml/pagehtml/issues">Open an issue</a></dd></div></dl><div class="tools" id="rules"><a href="#contents">Contents</a><label>Find a rule <input id="query" type="search" placeholder="Rule ID or text"></label>
   <label>Role <select id="role"><option value="">All roles</option><option>editor</option><option>paginator</option><option>reader</option><option>writer</option></select></label>
   <a href="../styles-rules.json">JSON</a><button id="clear" hidden>Clear</button></div>
-  <div id="results" hidden><p role="status"></p><div></div></div>
-<p><strong>Module <code>styles</code> of edition 1, draft for comments, 27 December 2026.</strong> Not frozen: until it is, any rule may change. This English text is the one that decides.</p>
-<aside class="callout"><p>Give the CSS class a name that a word processor can display. Change one rule and both section titles follow.</p><pre tabindex="0"><code>.chapter { --pagehtml-style-name: "Chapter"; color: teal; }
+  <div id="results" hidden><p role="status"></p><div></div></div><aside class="callout"><p>Give the CSS class a name that a word processor can display. Change one rule and both section titles follow.</p><pre tabindex="0"><code>.chapter { --pagehtml-style-name: "Chapter"; color: teal; }
 &lt;h2 class="chapter"&gt;The harbour&lt;/h2&gt;
 &lt;h2 class="chapter"&gt;The river&lt;/h2&gt;</code></pre><div class="style-demo"><label><input type="checkbox"> Change the Chapter style</label><p>The harbour</p><p>The river</p></div></aside><h2 id="abstract">Abstract</h2>
 <p>A document has a &quot;Heading&quot; and a &quot;Quotation&quot;, a set of colors, and tables that look alike. This module gives them names, so that a person can change all of them in one place, and so that they go on being styles in a word processor. It changes nothing in how CSS works: a named style is a class, a theme is a set of custom properties, and a table style is a class and rules for cells.</p>
@@ -124,12 +124,13 @@ h1 { font-family: var(--pagehtml-theme-heading-font); color: var(--pagehtml-them
 <p><strong>Writer</strong> (13): <a href="#style-name">style-name</a>, <a href="#style-parent">style-parent</a>, <a href="#style-known">style-known</a>, <a href="#theme-root">theme-root</a>, <a href="#theme-value">theme-value</a>, <a href="#theme-shade">theme-shade</a>, <a href="#theme-use">theme-use</a>, <a href="#theme-source">theme-source</a>, <a href="#font-source">font-source</a>, <a href="#table-style">table-style</a>, <a href="#table-style-order">table-style-order</a>, <a href="#table-style-name">table-style-name</a>, <a href="#template-name">template-name</a></p>
 <p><strong>Reader</strong> (4): <a href="#style-whole">style-whole</a>, <a href="#style-known-keep">style-known-keep</a>, <a href="#table-style-ignored">table-style-ignored</a>, <a href="#template-ignored">template-ignored</a></p>
 <p><strong>Paginator</strong> (7): <a href="#style-whole">style-whole</a>, <a href="#style-known-keep">style-known-keep</a>, <a href="#theme-compute">theme-compute</a>, <a href="#theme-missing">theme-missing</a>, <a href="#font-source-ignored">font-source-ignored</a>, <a href="#table-style-ignored">table-style-ignored</a>, <a href="#template-ignored">template-ignored</a></p>
-<p><strong>Editor</strong> (2): <a href="#style-edit">style-edit</a>, <a href="#style-keep">style-keep</a></p>
+<p><strong>Editor</strong> (2): <a href="#style-edit">style-edit</a>, <a href="#style-keep">style-keep</a></p></div></div>
 </main>
 <footer><span>© Yechiel Ben David</span>
+<a href="../../status/">Status</a>
+<a href="../../governance/">Governance</a>
 <a href="../../licence/">Licence</a>
 <a href="../../compare/">Other formats</a>
-<a href="../../implementations/">Implementations</a>
 <a href="../../check/">Checker</a>
 <a href="../../1/tests/">Test suite</a>
 <a href="../../privacy/">Privacy</a>

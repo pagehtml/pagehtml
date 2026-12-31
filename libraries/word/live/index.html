@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'self'; frame-src 'self' blob:; base-uri 'none'; form-action 'none'">
+  <meta name="robots" content="noindex">
+  <title>A Word file in pages</title>
+</head>
+<body>
+  <p>
+    <label>Open a Word file: <input type="file" id="file" accept=".docx"></label>
+  </p>
+  <p>
+    <button id="pdf">Save as PDF</button>
+    <button id="html">Save as PageHTML</button>
+    <button id="word">Save as Word</button>
+  </p>
+  <p id="said" role="status"></p>
+  <div id="book" style="height: 80vh"></div>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

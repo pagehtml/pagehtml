@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; font-src 'self'; script-src 'self'; connect-src https://storage.bdtech.app/_count">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>תיעוד מלא: @pagehtml/pdf</title>
+<meta name="description" content="כל הפונקציות, הטיפוסים והשגיאות של חבילת ה־JavaScript ‏@pagehtml/pdf.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PageHTML">
+<meta property="og:title" content="תיעוד מלא: @pagehtml/pdf">
+<meta property="og:description" content="כל הפונקציות, הטיפוסים והשגיאות של חבילת ה־JavaScript ‏@pagehtml/pdf.">
+<meta property="og:url" content="https://pagehtml.org/he/pdf/api/">
+<meta property="og:image" content="https://pagehtml.org/share.png">
+<meta property="og:image:alt" content="The sign of PageHTML: one page ends and the next begins">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pagehtml.org/he/pdf/api/">
+<link rel="alternate" hreflang="en" href="https://pagehtml.org/pdf/api/"><link rel="alternate" hreflang="he" href="https://pagehtml.org/he/pdf/api/">
+<script defer src="../../../site.js" data-count="https://storage.bdtech.app/_count"></script>
+<link rel="icon" href="../../../sign.svg">
+<link rel="stylesheet" href="../../../style.css">
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+<header dir="ltr"><a class="name" href="../../../he/"><picture><source srcset="../../../sign-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../../sign.svg" width="34" height="34" alt=""></picture>PageHTML</a>
+<nav aria-label="ניווט ראשי"><a dir="rtl" href="../../../he/examples/">דוגמאות</a><a dir="rtl" href="../../../he/try/">המרת Word</a><a dir="rtl" href="../../../he/libraries/">בניית יישום</a><a dir="rtl" href="../../../1/">מפרט</a><a dir="rtl" href="../../../implementations/">תוכנות</a></nav>
+<details class="lang"><summary aria-label="בחירת שפה (he)"><span>he</span></summary><ul><li><a href="../../../pdf/api/" hreflang="en" title="English">en</a></li></ul></details>
+<details class="menu"><summary>תפריט</summary><nav><a dir="rtl" href="../../../he/examples/">דוגמאות</a><a dir="rtl" href="../../../he/try/">המרת Word</a><a dir="rtl" href="../../../he/libraries/">בניית יישום</a><a dir="rtl" href="../../../1/">מפרט</a><a dir="rtl" href="../../../implementations/">תוכנות</a><a href="../../../check/">בדיקת קובץ</a></nav></details></header>
+<main id="main">
+<p class="eyebrow"><a href="../../../he/pdf/"><bdi dir="ltr">@pagehtml/pdf</bdi></a></p>
+<h1>תיעוד מלא: <bdi dir="ltr">@pagehtml/pdf</bdi></h1>
+<p class="lead">כל הפונקציות, הטיפוסים והשגיאות של החבילה. דוגמאות נמצאות ב<a href="../../../he/pdf/">מדריך</a>, וכתוב בו גם <a href="../../../he/pdf/#what-it-does-not-do">מה החבילה לא עושה</a>.</p>
+<p class="do"><a href="#functions">פונקציות</a><a href="#types">טיפוסים</a><a href="#errors">שגיאות</a><a href="#command">הפקודה</a></p>
+<h2 id="functions">פונקציות</h2><h3 id="toPdf">toPdf</h3><pre tabindex="0"><code>toPdf(file: Uint8Array | string, options?: <a href="#Options">Options</a>): Promise&lt;<a href="#Pdf">Pdf</a>&gt;</code></pre><p>מפיקה PDF מקובץ PageHTML. קוד שנמצא בקובץ לא רץ. מאותו קובץ יוצא תמיד אותו PDF בדיוק.</p><p>שגיאות:</p><ul><li><a href="#NoFontError"><code>NoFontError</code></a> כשיש בקובץ גופנים ואי אפשר לקרוא אף אחד מהם, או כשאין בו טקסט, לדוגמה כשיש בו רק תמונות</li><li><code>Error</code> כשערך ב־<code>print</code> לא כתוב כנדרש, או כשנותנים <code>x4</code> בלי <code>profile</code></li></ul><h3 id="useBrotli">useBrotli</h3><pre tabindex="0"><code>useBrotli(decode: (data: Uint8Array) =&gt; Uint8Array): void</code></pre><p>נותנת לחבילה פונקציה שפותחת Brotli, הדחיסה של גופני WOFF2. ב־Node.js אין צורך בזה. בדפדפן קוראים לה לפני <code>toPdf</code>.</p><h3 id="useSubsetter">useSubsetter</h3><pre tabindex="0"><code>useSubsetter(wasm: BufferSource | (() =&gt; Promise&lt;BufferSource&gt;)): void</code></pre><p>נותנת לחבילה את הקובץ שמשאיר בגופן רק את האותיות שבשימוש: <code>harfbuzzjs/dist/harfbuzz-subset.wasm</code>. ב־Node.js אין צורך בזה. בדפדפן, בלי הקובץ הזה, הגופנים נכנסים ל־PDF שלמים.</p>
+<h2 id="types">טיפוסים</h2><p>סימן <code>?</code> אחרי שם אומר שלא חובה לתת אותו.</p><h3 id="Font">Font</h3><p>גופן למדידה, במקום הגופן שמקבל קובץ שאין בו גופנים.</p><dl class="api"><dt><code dir="ltr">family: string</code></dt><dd></dd><dt><code dir="ltr">data: Uint8Array</code></dt><dd>הבייטים של קובץ גופן בפורמט WOFF2, ‏WOFF או TrueType.</dd><dt><code dir="ltr">weight?: number</code></dt><dd></dd><dt><code dir="ltr">italic?: boolean</code></dt><dd></dd></dl><h3 id="Print">Print</h3><p>הגדרות לבית דפוס. זה חדש ועוד לא הוכח: אף בית דפוס לא הדפיס מזה. לכן כדאי לבקש מבית הדפוס הגהה לפני ההדפסה.</p><dl class="api"><dt><code dir="ltr">to?: 'house' | 'kdp' | 'final'</code></dt><dd>‏<code>house</code> (ברירת המחדל): גלישה של 3 מ"מ, או כמה שכתוב בקובץ, וסימני חיתוך. ‏<code>kdp</code>: הגלישה והשוליים של Amazon KDP. ‏<code>final</code>: העמוד בגודלו, בלי תוספות.</dd><dt><code dir="ltr">bleed?: number</code></dt><dd>גלישה (bleed): בכמה מילימטרים ממשיך מעבר לקו החיתוך מה שמגיע לקצה העמוד.</dd><dt><code dir="ltr">marks?: boolean</code></dt><dd>סימני חיתוך: קווים שמראים היכן לחתוך.</dd><dt><code dir="ltr">signature?: number</code></dt><dd>מספר העמודים בקונטרס. אם מספר העמודים במסמך לא מתחלק בו, החבילה מודיעה על כך ב־<code>findings</code>.</dd><dt><code dir="ltr">profile?: Uint8Array</code></dt><dd>פרופיל הצבע של מכונת הדפוס: קובץ ICC לארבעה צבעי דיו, שבית הדפוס נותן. הצבעים והתמונות נכתבים אז בצבעי הדיו האלה. בלעדיו, שחור ואפור הם בדיו שחור בלבד, ושאר הצבעים נכתבים כמו על המסך.</dd><dt><code dir="ltr">x4?: { date: string }</code></dt><dd>כותב את הקובץ בתקן PDF/X-4. חייבים לתת גם <code>profile</code>. התקן דורש את תאריך היצירה, ולכן נותנים אותו כאן.</dd></dl><h3 id="Finding">Finding</h3><p>דבר שעלול לצאת לא טוב בדפוס.</p><dl class="api"><dt><code dir="ltr">kind: string</code></dt><dd></dd><dt><code dir="ltr">level: 'error' | 'warning'</code></dt><dd>‏<code>error</code>: ייראה בדפוס. ‏<code>warning</code>: ייתכן שזה בכוונה.</dd><dt><code dir="ltr">page: number</code></dt><dd>העמוד הראשון שבו זה מופיע, החל מ־0.</dd><dt><code dir="ltr">pages: number</code></dt><dd>בכמה עמודים זה מופיע.</dd><dt><code dir="ltr">says: string</code></dt><dd>הסבר במילים (באנגלית).</dd></dl><h3 id="Options">Options</h3><dl class="api"><dt><code dir="ltr">fonts?: <a href="#Font">Font</a>[]</code></dt><dd>גופנים לתווים שאין להם גופן בקובץ, לפי הסדר הזה.</dd><dt><code dir="ltr">bookmarks?: boolean</code></dt><dd>סימניות מהכותרות. הן נוצרות, אלא אם הערך הוא <code>false</code>.</dd><dt><code dir="ltr">links?: boolean</code></dt><dd>קישורים, כולל הפניות לעמודים והפניות להערות. הם נוצרים, אלא אם הערך הוא <code>false</code>.</dd><dt><code dir="ltr">print?: <a href="#Print">Print</a></code></dt><dd>הגדרות לבית דפוס. ב־PDF כזה אין סימניות ואין קישורים.</dd></dl><h3 id="Pdf">Pdf</h3><dl class="api"><dt><code dir="ltr">bytes: Uint8Array</code></dt><dd></dd><dt><code dir="ltr">pages: number</code></dt><dd>כמה עמודים יש ב־PDF.</dd><dt><code dir="ltr">missing: string[]</code></dt><dd>תווים שאין להם גופן בקובץ. הם לא מופיעים ב־PDF כמו שצריך.</dd><dt><code dir="ltr">notDone: string[]</code></dt><dd>מה בקובץ לא בוצע כמו שכתוב, במילים שמיועדות למפתח (באנגלית).</dd><dt><code dir="ltr">findings: <a href="#Finding">Finding</a>[]</code></dt><dd>מה שנמצא בבדיקת העמודים לפני הדפוס. ריק כשלא ביקשו <code>print</code>.</dd></dl>
+<h2 id="errors">שגיאות</h2><h3 id="NoFontError">NoFontError</h3><p>יש גופנים בקובץ, ואי אפשר לקרוא אף אחד מהם.</p>
+<h2 id="command">הפקודה</h2><p>מפיקה PDF מקובץ PageHTML. בלי שם שני, ה־PDF נשמר ליד הקובץ ובשם שלו. האפשרויות הן לבית דפוס. הן חדשות, ולכן כדאי לבקש הגהה לפני ההדפסה.</p><dl class="api"><dt><code dir="ltr">--print house|kdp|final</code></dt><dd>‏house: גלישה וסימני חיתוך. ‏kdp: הגלישה של Amazon KDP. ‏final: העמוד בגודלו, בלי תוספות</dd><dt><code dir="ltr">--bleed 3</code></dt><dd>גלישה, במילימטרים: בכמה ממשיך מעבר לקו החיתוך מה שמגיע לקצה העמוד</dd><dt><code dir="ltr">--no-marks</code></dt><dd>בלי סימני חיתוך</dd><dt><code dir="ltr">--signature 16</code></dt><dd>מודיעה כשמספר העמודים לא מתחלק במספר הזה, שהוא גודל הקונטרס</dd><dt><code dir="ltr">--profile press.icc</code></dt><dd>פרופיל הצבע של מכונת הדפוס. הצבעים נכתבים בארבעת צבעי הדיו שלה</dd><dt><code dir="ltr">--x4</code></dt><dd>כותבת בתקן PDF/X-4. צריך לתת גם פרופיל</dd></dl><p>הפקודה <code>npx @pagehtml/pdf --help</code> מדפיסה את זה:</p><pre tabindex="0"><code>pagehtml-pdf book.page.html [book.pdf] [options]
+
+Writes the PDF of a PageHTML file. With no second name, it stands beside the file, under its name.
+
+For a printing house (new: send a proof first):
+  --print house|kdp|final   bleed and crop marks; the bleed of Amazon KDP; or the page in its size and no more
+  --bleed 3                 how far what reaches the edge goes past it, in millimetres
+  --no-marks                without crop marks
+  --signature 16            say when the number of pages is not a multiple of this
+  --profile press.icc       the color profile of the press: colors are written in its four inks
+  --x4                      write it as PDF/X-4, with a profile</code></pre>
+</main>
+<footer><span>© Yechiel Ben David</span>
+<a href="../../../status/">מצב המפרט</a>
+<a href="../../../governance/">ניהול</a>
+<a href="../../../licence/">רישיון</a>
+<a href="../../../he/compare/">השוואה לפורמטים אחרים</a>
+<a href="../../../check/">בדיקת קובץ</a>
+<a href="../../../1/tests/">בדיקות תאימות</a>
+<a href="../../../he/privacy/">פרטיות</a>
+<a href="https://github.com/pagehtml/pagehtml/issues">משוב</a>
+<a href="https://github.com/pagehtml/pagehtml">קוד המקור</a></footer>
+</body>
+</html>

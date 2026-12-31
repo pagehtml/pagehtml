@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; font-src 'self'; script-src 'self'; connect-src https://storage.bdtech.app/_count">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@pagehtml/pdf: הפקת PDF ממסמך PageHTML</title>
+<meta name="description" content="חבילת JavaScript ופקודה שמפיקות PDF ממסמך PageHTML בלי דפדפן, עם טקסט לחיפוש, סימניות, קישורים והערות שוליים.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PageHTML">
+<meta property="og:title" content="@pagehtml/pdf: הפקת PDF ממסמך PageHTML">
+<meta property="og:description" content="חבילת JavaScript ופקודה שמפיקות PDF ממסמך PageHTML בלי דפדפן, עם טקסט לחיפוש, סימניות, קישורים והערות שוליים.">
+<meta property="og:url" content="https://pagehtml.org/he/pdf/">
+<meta property="og:image" content="https://pagehtml.org/share.png">
+<meta property="og:image:alt" content="The sign of PageHTML: one page ends and the next begins">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pagehtml.org/he/pdf/">
+<link rel="alternate" hreflang="en" href="https://pagehtml.org/pdf/"><link rel="alternate" hreflang="he" href="https://pagehtml.org/he/pdf/">
+<script defer src="../../site.js" data-count="https://storage.bdtech.app/_count"></script>
+<link rel="icon" href="../../sign.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+<header dir="ltr"><a class="name" href="../../he/"><picture><source srcset="../../sign-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../sign.svg" width="34" height="34" alt=""></picture>PageHTML</a>
+<nav aria-label="ניווט ראשי"><a dir="rtl" href="../../he/examples/">דוגמאות</a><a dir="rtl" href="../../he/try/">המרת Word</a><a dir="rtl" href="../../he/libraries/">בניית יישום</a><a dir="rtl" href="../../1/">מפרט</a><a dir="rtl" href="../../implementations/">תוכנות</a></nav>
+<details class="lang"><summary aria-label="בחירת שפה (he)"><span>he</span></summary><ul><li><a href="../../pdf/" hreflang="en" title="English">en</a></li></ul></details>
+<details class="menu"><summary>תפריט</summary><nav><a dir="rtl" href="../../he/examples/">דוגמאות</a><a dir="rtl" href="../../he/try/">המרת Word</a><a dir="rtl" href="../../he/libraries/">בניית יישום</a><a dir="rtl" href="../../1/">מפרט</a><a dir="rtl" href="../../implementations/">תוכנות</a><a href="../../check/">בדיקת קובץ</a></nav></details></header>
+<main id="main">
+<h1 id="pagehtmlpdf"><bdi dir="ltr">@pagehtml/pdf</bdi></h1>
+<p class="lead">פקודה וחבילת JavaScript שמפיקות PDF ממסמך PageHTML: עם העמודים, הערות השוליים, הטבלאות ומספרי העמודים שלו, בעברית, בערבית, באנגלית ובכתבים נוספים. החבילה עובדת ב־Node.js ובדפדפן, וב־Node.js היא לא צריכה דפדפן.</p>
+<p><strong>זו גרסה 0:</strong> שמות עוד עשויים להשתנות.</p>
+<p class="do"><a class="main" href="api/">תיעוד מלא</a> <a href="https://github.com/pagehtml/renderer/tree/main/topdf">קוד המקור ב־GitHub</a> <a href="https://www.npmjs.com/package/@pagehtml/pdf">החבילה ב־npm</a></p>
+<h2 id="see-it">השוואה בין המסמך ל־PDF</h2>
+<div class="tiles two"><div><a href="../../renderer/on-old-maps.page.html"><img class="plate" src="../../examples/on-old-maps.png" alt="העמוד הראשון בדפדפן">פתיחת מסמך ה־PageHTML</a></div><div><a href="../../pdf/on-old-maps.pdf"><img class="plate" src="../../pdf/proof.png" alt="העמוד הראשון ב־PDF">פתיחת ה־PDF</a></div></div>
+<p>המסמך לדוגמה, On Old Maps, כתוב באנגלית ובעברית, והחבילה הפיקה ממנו את ה־PDF. בדפדפן וב־PDF יש אותם 3 עמודים, עם אותן שורות. כדי לנסות את הקוד שבהמשך, <a download href="../../renderer/on-old-maps.page.html">מורידים את המסמך</a>.</p>
+<h2 id="from-the-command-line">הפקודה</h2>
+<pre tabindex="0"><code>npx @pagehtml/pdf on-old-maps.page.html book.pdf</code></pre>
+<h2 id="in-a-program">הפקה מתוך תוכנית</h2>
+<p>שומרים את הקוד בשם <code>make.mjs</code>, ומריצים <code>node make.mjs</code>:</p>
+<pre tabindex="0"><code>import { readFileSync, writeFileSync } from 'node:fs';
+import { toPdf } from '@pagehtml/pdf';
+
+const { bytes, pages, missing, notDone } = await toPdf(readFileSync('on-old-maps.page.html'));
+writeFileSync('book.pdf', bytes);
+console.log(pages, 'pages', missing, notDone);</code></pre>
+<ul>
+<li><strong>העמודים זהים לאלה של <a href="../renderer/"><bdi dir="ltr">@pagehtml/renderer</bdi></a>,</strong> עם אותן שורות. מה שרואים בדפדפן הוא מה שיש ב־PDF.</li>
+<li><strong>אפשר לחפש טקסט ולהעתיק אותו,</strong> גם מימין לשמאל. הגופנים נמצאים ב־PDF, רק עם האותיות שבשימוש. חיפוש של עברית מנוקדת עובד ב־Chrome וב־Firefox, ולא עובד בתצוגה מקדימה ב־Mac.</li>
+<li><strong>הכותרות הן סימניות,</strong> וההפניות לעמודים, להערות ולכתובות הן קישורים. כדי להשמיט אותם: <code>toPdf(file, { bookmarks: false, links: false })</code>.</li>
+<li><strong>מאותו קובץ יוצאים תמיד אותם בייטים:</strong> לא נכתב ב־PDF תאריך.</li>
+<li><strong>ב־<code>missing</code> וב־<code>notDone</code></strong> כתוב מה לא יצא כמו שכתוב בקובץ. בודקים אותם לפני ששולחים את ה־PDF לאחרים.</li>
+</ul>
+<p>הטקסט נמדד לפי הגופנים שבקובץ. כשאין בו גופנים, החבילה משתמשת ב־Noto Serif, שיש בו עברית, יוונית, קירילית ולטינית. כדי להשתמש בגופן אחר, נותנים אותו: <code>toPdf(file, { fonts: [{ family: 'Body', data: readFileSync('body.woff2') }] })</code>.</p>
+<h2 id="for-a-printing-house">PDF לבית דפוס</h2>
+<p><strong>האפשרות הזו חדשה, ועוד לא הוכחה.</strong> אף בית דפוס לא הדפיס ממנה. קובצי ה־PDF/X-4 נפתחו בלי שגיאות ב־Ghostscript וב־Poppler, אבל לא אושרו בכלי שבודק את התקן הזה. בקשו מבית הדפוס הגהה לפני ההדפסה, ו<a href="https://github.com/pagehtml/renderer/issues">ספרו לנו איך יצא</a>.</p>
+<pre tabindex="0"><code>npx @pagehtml/pdf on-old-maps.page.html book.pdf --print house --bleed 3 --profile press.icc --x4</code></pre>
+<pre tabindex="0"><code>import { readFileSync, writeFileSync } from 'node:fs';
+import { toPdf } from '@pagehtml/pdf';
+
+const { bytes, findings } = await toPdf(readFileSync('on-old-maps.page.html'), { print: { to: 'house', bleed: 3, signature: 16 } });
+writeFileSync('book.pdf', bytes);
+for (const f of findings) console.log(f.level, 'page', f.page + 1, f.says);</code></pre>
+<ul>
+<li><strong><code>to</code></strong> הוא <code>house</code> (גלישה וסימני חיתוך), <code>kdp</code> (הגלישה והשוליים של Amazon KDP, כמו שכתוב באתר שלהם בדצמבר 2026) או <code>final</code> (העמוד בגודלו, בלי תוספות).</li>
+<li><strong>שחור מודפס בדיו שחור בלבד,</strong> בטקסט, בקווים ובתמונות אפורות, כדי שאותיות קטנות יישארו חדות.</li>
+<li><strong>כשנותנים ב־<code>profile</code></strong> את קובץ ה־ICC שקיבלתם מבית הדפוס, הצבעים והתמונות נכתבים בארבעת צבעי הדיו של מכונת הדפוס. החבילה לא כוללת פרופיל. אם כתוב בקובץ ה־PageHTML כמה מכל דיו יש בצבע מסוים, החבילה משתמשת במה שכתוב.</li>
+<li><strong>עם <code>x4: { date }</code></strong> בנוסף, הקובץ נכתב בתקן PDF/X-4. צריך לתת תאריך, כי התקן דורש שיהיה תאריך בקובץ.</li>
+<li><strong>ב־<code>findings</code></strong> כתוב מה עלול לצאת לא טוב: גופן חסר, תמונה ברזולוציה נמוכה, טקסט קרוב לקו החיתוך, שוליים צרים ליד הכריכה או יותר מדי דיו. זו אזהרה בלבד, וה־PDF נוצר בכל מקרה.</li>
+</ul>
+<p>ב־PDF לבית דפוס אין סימניות ואין קישורים. החבילה לא תומכת בצבעי ספוט וב־PDF/X-1a, ולא מסדרת כמה עמודים על גיליון דפוס אחד.</p>
+<h2 id="in-a-browser">הפקה בדפדפן</h2>
+<p><strong>עם כלי אריזה,</strong> כמו esbuild,‏ webpack או Vite, אין מה להגדיר ואין קובץ שחייבים להעתיק. כשב־<code>package.json</code> כתוב <code>"type": "commonjs"</code>, כמו ש־<code>npm init -y</code> כותבת, webpack מקבל <code>import</code> רק בקובץ עם הסיומת <code>.mjs</code>. גם <code>require</code> עובד שם. הקוד רץ ב־Safari, ב־Firefox, וב־Chrome וב־Edge מגרסה 115.</p>
+<p>החבילה נעזרת במפענח לגופני WOFF2, ובקוד שמשאיר בגופן רק את האותיות שבשימוש. ב־Node.js היא מוצאת את שניהם בעצמה. בדפדפן נותנים לה אותם פעם אחת, לפני שקוראים ל־<code>toPdf</code>:</p>
+<pre tabindex="0"><code>import { toPdf, useBrotli, useSubsetter } from '@pagehtml/pdf';
+
+useBrotli(decode); // for fonts that are packed as WOFF2
+useSubsetter(await (await fetch('/harfbuzz-subset.wasm')).arrayBuffer()); // a copy of node_modules/harfbuzzjs/dist/harfbuzz-subset.wasm</code></pre>
+<p>אפשר לוותר על שניהם. בלי הראשון, החבילה לא יכולה לקרוא גופנים בפורמט WOFF2. בלי השני, הגופנים נכנסים ל־PDF בשלמותם, והוא גדול יותר.</p>
+<h2 id="what-it-does-not-do">מה החבילה לא עושה</h2>
+<ul>
+<li>היא מפיקה PDF ממסמכי PageHTML, ולא מכל דף אינטרנט. כדי ליצור מסמך PageHTML משתמשים ב־<a href="../document/"><bdi dir="ltr">@pagehtml/document</bdi></a>.</li>
+<li>אין ב־PDF תגיות לקוראי מסך. למי שמשתמש בקורא מסך נותנים את מסמך ה־PageHTML עצמו.</li>
+<li>הערות סקירה לא נכנסות ל־PDF.</li>
+</ul>
+<h2 id="licence-and-credit">רישיון וקרדיט</h2>
+<p><a href="../../licence/">Apache License 2.0</a>. מותר להשתמש בחבילה בכל תוכנה, גם בתוכנה שנמכרת. מי שמפיץ אותה הלאה מצרף את הרישיון ואת הקרדיט שבקובץ <a href="https://github.com/pagehtml/renderer/blob/main/NOTICE">NOTICE</a>. ל־PDF שהחבילה הפיקה לא צריך לצרף דבר.</p>
+
+</main>
+<footer><span>© Yechiel Ben David</span>
+<a href="../../status/">מצב המפרט</a>
+<a href="../../governance/">ניהול</a>
+<a href="../../licence/">רישיון</a>
+<a href="../../he/compare/">השוואה לפורמטים אחרים</a>
+<a href="../../check/">בדיקת קובץ</a>
+<a href="../../1/tests/">בדיקות תאימות</a>
+<a href="../../he/privacy/">פרטיות</a>
+<a href="https://github.com/pagehtml/pagehtml/issues">משוב</a>
+<a href="https://github.com/pagehtml/pagehtml">קוד המקור</a></footer>
+</body>
+</html>

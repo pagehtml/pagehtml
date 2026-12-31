@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; font-src 'self'; script-src 'self'; connect-src https://storage.bdtech.app/_count">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@pagehtml/check: בדיקת מסמך PageHTML</title>
+<meta name="description" content="פקודה וחבילת JavaScript שבודקות מסמך PageHTML, ומציינות לכל שגיאה את הכלל, השורה והעמודה.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PageHTML">
+<meta property="og:title" content="@pagehtml/check: בדיקת מסמך PageHTML">
+<meta property="og:description" content="פקודה וחבילת JavaScript שבודקות מסמך PageHTML, ומציינות לכל שגיאה את הכלל, השורה והעמודה.">
+<meta property="og:url" content="https://pagehtml.org/he/libraries/check/">
+<meta property="og:image" content="https://pagehtml.org/share.png">
+<meta property="og:image:alt" content="The sign of PageHTML: one page ends and the next begins">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pagehtml.org/he/libraries/check/">
+<link rel="alternate" hreflang="en" href="https://pagehtml.org/libraries/check/"><link rel="alternate" hreflang="he" href="https://pagehtml.org/he/libraries/check/">
+<script defer src="../../../site.js" data-count="https://storage.bdtech.app/_count"></script>
+<link rel="icon" href="../../../sign.svg">
+<link rel="stylesheet" href="../../../style.css">
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+<header dir="ltr"><a class="name" href="../../../he/"><picture><source srcset="../../../sign-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../../sign.svg" width="34" height="34" alt=""></picture>PageHTML</a>
+<nav aria-label="ניווט ראשי"><a dir="rtl" href="../../../he/examples/">דוגמאות</a><a dir="rtl" href="../../../he/try/">המרת Word</a><a dir="rtl" href="../../../he/libraries/">בניית יישום</a><a dir="rtl" href="../../../1/">מפרט</a><a dir="rtl" href="../../../implementations/">תוכנות</a></nav>
+<details class="lang"><summary aria-label="בחירת שפה (he)"><span>he</span></summary><ul><li><a href="../../../libraries/check/" hreflang="en" title="English">en</a></li></ul></details>
+<details class="menu"><summary>תפריט</summary><nav><a dir="rtl" href="../../../he/examples/">דוגמאות</a><a dir="rtl" href="../../../he/try/">המרת Word</a><a dir="rtl" href="../../../he/libraries/">בניית יישום</a><a dir="rtl" href="../../../1/">מפרט</a><a dir="rtl" href="../../../implementations/">תוכנות</a><a href="../../../check/">בדיקת קובץ</a></nav></details></header>
+<main id="main">
+<h1 id="pagehtmlcheck"><bdi dir="ltr">@pagehtml/check</bdi></h1>
+<p class="do"><a href="../../../check/">בדיקת קובץ כאן, בדפדפן (באנגלית)</a></p>
+<p class="lead">פקודה וחבילת JavaScript שבודקות מסמך PageHTML, או את התוכן שלו בלבד, לפי מהדורה 1 של המפרט. תוכן הוא המסמך ב־HTML וב־CSS, לפני שמוטמע בו מציג PageHTML: קוד JavaScript שמחלק את הטקסט לעמודים. לכל שגיאה הבדיקה מציינת איזה כלל הופר, באיזו שורה ובאיזו עמודה.</p>
+<pre tabindex="0"><code>npx @pagehtml/check book.page.html</code></pre>
+<p>לדוגמה, כך מדווחת הפקודה על קישור שמריץ קוד:</p>
+<pre tabindex="0"><code>book.page.html:12:4: error: href=&quot;javascript:go()&quot; [link-target]
+book.page.html: not valid</code></pre>
+<p>בסוף השורה, בסוגריים מרובעים, כתוב שם הכלל. הכתובת שלו היא <code>https://pagehtml.org/1/core/#</code> ואחריה השם. כלל של מודול נכתב עם שם המודול, לדוגמה <code>[layout:caption-side]</code>, והוא נמצא בכתובת <code>https://pagehtml.org/1/layout/#caption-side</code>.</p>
+<div class="wide" role="region" tabindex="0" aria-label="האפשרויות של הפקודה"><table><thead><tr><th scope="col">אפשרות</th><th scope="col">מה היא עושה</th></tr></thead><tbody>
+<tr><td><code>--content</code></td><td>בודקת תוכן שעוד לא מוטמע בו מציג. בלי האפשרות הזו, קובץ בלי מציג לא תקין</td></tr>
+<tr><td><code>--sealed</code></td><td>לקובץ שנשלח לאחרים: בודקת גם שלכל תו שמוצג יש גופן בתוך הקובץ</td></tr>
+<tr><td><code>--json</code></td><td>מדפיסה מסמך JSON אחד לכל הקבצים</td></tr>
+<tr><td><code>--quiet</code></td><td>מדפיסה שגיאות בלבד, בלי המלצות</td></tr>
+</tbody></table></div>
+<p>קוד היציאה הוא 0 כשכל הקבצים תקינים, 1 כשיש קובץ לא תקין, ו־2 כשאי אפשר לקרוא קובץ.</p>
+<p class="do"><a class="main" href="api/">תיעוד מלא</a> <a href="https://github.com/pagehtml/pagehtml/tree/main/js/check">קוד המקור ב־GitHub</a> <a href="https://www.npmjs.com/package/@pagehtml/check">החבילה ב־npm</a></p>
+<h2 id="in-a-program">בדיקה מתוך תוכנית</h2>
+<pre tabindex="0"><code>import { check } from '@pagehtml/check';
+
+const { valid, findings } = check(html); // or check(html, { content: true })
+for (const f of findings) console.log(f.line, f.column, f.level, f.rule, f.what);</code></pre>
+<p>כאן <code>html</code> הוא הטקסט של הקובץ. החבילה עובדת ב־Node.js ובדפדפן, לא ניגשת לקבצים או לרשת, ולא מתקינה חבילות נוספות.</p>
+<h2 id="licence">רישיון</h2>
+<p>Apache License 2.0. הרישיונות של הקוד שכלול בחבילה נמצאים בקובץ <code>THIRD-PARTY-NOTICES.txt</code>.</p>
+<h2 id="what-it-does-not-check">מה החבילה לא בודקת</h2>
+<ul>
+<li>כללים שרק אדם יכול לבדוק, לדוגמה אם הטקסט החלופי של תמונה אומר מה רואים בה. הכללים שלא נבדקו רשומים בדוח, ב־<code>untested</code>.</li>
+<li>איך העמודים נראים. היא בודקת את הקובץ, ולא את התוכנה שמציגה אותו.</li>
+<li>גופני WOFF2, כשקוראים ל־<code>check</code> מתוך תוכנית, ב־Node.js או בדפדפן. הם רשומים ב־<code>unread</code>, ו־<code>valid</code> לא אומר דבר על התווים שלהם. הפקודה כן קוראת אותם.</li>
+</ul>
+
+</main>
+<footer><span>© Yechiel Ben David</span>
+<a href="../../../status/">מצב המפרט</a>
+<a href="../../../governance/">ניהול</a>
+<a href="../../../licence/">רישיון</a>
+<a href="../../../he/compare/">השוואה לפורמטים אחרים</a>
+<a href="../../../check/">בדיקת קובץ</a>
+<a href="../../../1/tests/">בדיקות תאימות</a>
+<a href="../../../he/privacy/">פרטיות</a>
+<a href="https://github.com/pagehtml/pagehtml/issues">משוב</a>
+<a href="https://github.com/pagehtml/pagehtml">קוד המקור</a></footer>
+</body>
+</html>

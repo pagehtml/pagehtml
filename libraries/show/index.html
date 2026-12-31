@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; font-src 'self'; script-src 'self'; frame-src 'self'; connect-src https://storage.bdtech.app/_count">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Show a document in pages in your site</title>
+<meta name="description" content="Put a PageHTML file on a site or in an app, as pages: with one line of HTML, or with a JavaScript package that is safe for files from others.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PageHTML">
+<meta property="og:title" content="Show a document in pages in your site">
+<meta property="og:description" content="Put a PageHTML file on a site or in an app, as pages: with one line of HTML, or with a JavaScript package that is safe for files from others.">
+<meta property="og:url" content="https://pagehtml.org/libraries/show/">
+<meta property="og:image" content="https://pagehtml.org/share.png">
+<meta property="og:image:alt" content="The sign of PageHTML: one page ends and the next begins">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pagehtml.org/libraries/show/">
+<link rel="alternate" hreflang="en" href="https://pagehtml.org/libraries/show/"><link rel="alternate" hreflang="he" href="https://pagehtml.org/he/libraries/show/">
+<script defer src="../../site.js" data-count="https://storage.bdtech.app/_count"></script>
+<link rel="icon" href="../../sign.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header dir="ltr"><a class="name" href="../../"><picture><source srcset="../../sign-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../sign.svg" width="34" height="34" alt=""></picture>PageHTML</a>
+<nav aria-label="Main"><a dir="ltr" href="../../examples/">Examples</a><a dir="ltr" href="../../try/">Convert Word</a><a dir="ltr" href="../../libraries/">Build an app</a><a dir="ltr" href="../../1/">Specification</a><a dir="ltr" href="../../implementations/">Programs</a></nav>
+<details class="lang"><summary aria-label="Choose language (en)"><span>en</span></summary><ul><li><a href="../../he/libraries/show/" hreflang="he" title="עברית">he</a></li></ul></details>
+<details class="menu"><summary>Menu</summary><nav><a dir="ltr" href="../../examples/">Examples</a><a dir="ltr" href="../../try/">Convert Word</a><a dir="ltr" href="../../libraries/">Build an app</a><a dir="ltr" href="../../1/">Specification</a><a dir="ltr" href="../../implementations/">Programs</a><a href="../../check/">Checker</a></nav></details></header>
+<main id="main">
+<p class="eyebrow"><a href="../">Build an app</a></p>
+<h1>Show a document in pages</h1>
+<p class="lead">Put a PageHTML file on your site or in your app, and it appears as pages.</p>
+<figure class="result"><iframe class="live" src="live/" title="The letter, shown by the code below" loading="lazy"></iframe><figcaption>The letter, shown by the code below. <a href="live/">Open it alone</a></figcaption></figure>
+<h2 id="without">The short way, with no package</h2>
+<p>A PageHTML file has its viewer inside it, so a frame is enough:</p>
+<pre tabindex="0" data-copy><code>&lt;iframe src="letter.page.html" title="Letter" style="width: 100%; height: 90vh; border: 0"&gt;&lt;/iframe&gt;</code></pre>
+<p>Use this for files that you made. The frame runs the scripts that are in the file. For a file that came from someone else, use the package.</p>
+<h2 id="package">With the package</h2>
+<p><code>show</code> draws the document with a viewer of its own, in an isolated frame. The scripts that came in the file do not run, and the file cannot reach your page or the network. It also shows content that has no viewer in it.</p>
+<ol class="steps">
+<li>With <a href="https://nodejs.org">Node.js</a> 22.12 or newer, run this in an empty folder. Vite is a development server: it serves the page to the browser, with the packages in it. If your project has one already, install only the first package.
+<pre tabindex="0" data-copy><code>npm install @pagehtml/renderer vite</code></pre></li>
+<li>Make a folder named <code>public</code>, and put <a href="live/letter.page.html" download>letter.page.html</a> in it.</li>
+<li>Save these two files in the main folder, not in <code>public</code>.
+<div class="file"><p><code>index.html</code></p><pre tabindex="0" data-copy><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;title&gt;A document in pages&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div id="book" style="height: 90vh"&gt;&lt;/div&gt;
+  &lt;script type="module" src="main.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+<div class="file"><p><code>main.js</code></p><pre tabindex="0" data-copy><code>import { show } from '@pagehtml/renderer';
+
+async function start() {
+  const file = await (await fetch('letter.page.html')).text();
+  show(document.querySelector('#book'), file);
+}
+start();</code></pre></div></li>
+<li>Run it. The browser opens with the letter.
+<pre tabindex="0" data-copy><code>npx vite --open</code></pre></li>
+</ol>
+<h2 id="more">Good to know</h2>
+<ul>
+<li><strong>The height is yours to set.</strong> The pages fill the element, and in an element with no height they are cut to a low strip.</li>
+<li><strong>The number of pages and the headings</strong> come from <code>paginate(file)</code> of the same package, for example to make a list of chapters.</li>
+<li><strong>To another document:</strong> empty the element with <code>replaceChildren()</code>, and call <code>show</code> again.</li>
+<li><strong>If your site has a Content Security Policy,</strong> it holds inside the frame too, and has to allow <code>'unsafe-inline'</code> and <code>'wasm-unsafe-eval'</code> for scripts, <code>'unsafe-inline'</code> for styles, and <code>data:</code> for fonts and images.</li>
+<li><strong>Content whose fonts are WOFF2</strong> and that has no viewer in it needs a decoder first, with <code>useBrotli</code>. <a href="../../renderer/">How to give it</a>. A PageHTML file that <code>embed</code> made in Node.js needs none.</li>
+</ul>
+<p>All that the package does is in <a href="../../renderer/">its guide</a>. Next: <a href="../data/">make documents from data</a>.</p>
+
+</main>
+<footer><span>© Yechiel Ben David</span>
+<a href="../../status/">Status</a>
+<a href="../../governance/">Governance</a>
+<a href="../../licence/">Licence</a>
+<a href="../../compare/">Other formats</a>
+<a href="../../check/">Checker</a>
+<a href="../../1/tests/">Test suite</a>
+<a href="../../privacy/">Privacy</a>
+<a href="https://github.com/pagehtml/pagehtml/issues">Feedback</a>
+<a href="https://github.com/pagehtml/pagehtml">Source</a></footer>
+</body>
+</html>
