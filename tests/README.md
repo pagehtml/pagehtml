@@ -8,7 +8,7 @@ A folder for every rule, named by the rule: those of [the core](../en/core.md) i
 
 | `kind` | What is there | What passes |
 |---|---|---|
-| `check` | `valid`, `invalid`: two files. `finding`: the rule, the level, and the line and column where it is broken | A checker finds nothing against this rule and no error in the valid file, and finds this in the invalid one. With `sealed`, the files are made for others to receive |
+| `check` | `valid`, `invalid`: two files. `finding`: the rule, the level, and the line and column where it is broken | A checker finds nothing against this rule and no error in the valid file, and finds this in the invalid one. With `sealed`, the files are made for others to receive. With `whole`, they are held to be PageHTML files. Without it they are [content](../en/core.md#12-content-and-file), and what **renderer-required** asks for is not looked for |
 | `report` | `file`, `right`, `wrong`: lists of findings | A checker gives the list in `right`, in this order |
 | `read` | `file`, `right`, `wrong`: what a reader gives | The result has all that `right` says, and not all that `wrong` says |
 | `pages` | `file`, `right`, `wrong`: what a paginator gives | The same |

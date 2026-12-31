@@ -100,9 +100,10 @@ export function open(file: Uint8Array | string): PageHTML {
       touched();
     },
     insertAfter(id, text) {
-      blockOf(id);
-      const now = doc.newId();
-      apply(doc, { type: 'insert', after: id, block: { ...newBlockAfter(doc, id), id: now } });
+      const b = blockOf(id), now = doc.newId(), made = newBlockAfter(doc, id);
+      // The look of the paragraph, and not of its last words: they may be a link, or the raised number of a note.
+      if (made.type === b.type) made.runs = b.format?.base ? [{ start: 0, end: 0, style: b.format.base }] : undefined;
+      apply(doc, { type: 'insert', after: id, block: { ...made, id: now } });
       apply(doc, { type: 'setText', block: now, text: plain(text) });
       touched();
       return now;
@@ -111,6 +112,8 @@ export function open(file: Uint8Array | string): PageHTML {
       const b = blockOf(id), call = b.runs?.find((r) => r.note !== undefined)?.note;
       if (call !== undefined && b.note === undefined) throw new RangeError(`paragraph ${id} calls the note ${call}`);
       if (b.note !== undefined && doc.blocks.filter((x) => x.note === b.note).length === 1) throw new RangeError(`paragraph ${id} is all that the note ${b.note} has`);
+      if (b.cell && doc.blocks.filter((x) => x.cell === b.cell).length === 1) throw new RangeError(`paragraph ${id} is all that its cell has`);
+      if (doc.blocks.length === 1) throw new RangeError(`paragraph ${id} is all that the document has`);
       apply(doc, { type: 'remove', block: id });
       touched();
     },

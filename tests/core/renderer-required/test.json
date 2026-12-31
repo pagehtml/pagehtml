@@ -1,0 +1,39 @@
+{
+  "rule": "renderer-required",
+  "roles": [
+    "writer"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "check",
+      "valid": "valid.html",
+      "invalid": "invalid.html",
+      "finding": {
+        "rule": "renderer-required",
+        "level": "error",
+        "line": 18,
+        "column": 1
+      },
+      "whole": true
+    },
+    {
+      "kind": "check",
+      "valid": "valid-2.html",
+      "invalid": "invalid-2.html",
+      "finding": {
+        "rule": "renderer-required",
+        "level": "error",
+        "line": 19,
+        "column": 1
+      },
+      "whole": true
+    },
+    {
+      "kind": "person",
+      "question": "Open the file in a browser with no network. Does it show the content as pages?",
+      "right": "The browser shows pages, each of the size that the file says.",
+      "wrong": "The browser shows one long page."
+    }
+  ]
+}

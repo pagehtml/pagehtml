@@ -1,0 +1,15 @@
+{
+  "rule": "renderer-not-run",
+  "roles": [
+    "writer"
+  ],
+  "level": "must",
+  "tests": [
+    {
+      "kind": "person",
+      "question": "Open the file in a browser with scripts turned off. Is all the text of the document there, in its order?",
+      "right": "The browser shows all the text, as one long page.",
+      "wrong": "The browser shows an empty page, or a part of the text is missing."
+    }
+  ]
+}

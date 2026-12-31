@@ -1,14 +1,17 @@
 # PageHTML from Pandoc
 
-[Pandoc](https://pandoc.org) turns documents from one format into another. With this writer it makes [PageHTML](https://pagehtml.org) files from Markdown, Word, LaTeX, EPUB and everything else it reads.
+[Pandoc](https://pandoc.org) turns documents from one format into another. With this writer it makes [PageHTML](https://pagehtml.org) content from Markdown, Word, LaTeX, EPUB and everything else it reads.
 
 ```sh
-pandoc book.md -t pagehtml.lua -o book.page.html
+pandoc book.md -t pagehtml.lua -o book.html
+npx @pagehtml/renderer book.html book.page.html
 ```
+
+The first command makes the content, and the second makes it a PageHTML file: it embeds the program that shows its pages in any browser.
 
 The writer is one file, [pagehtml.lua](pagehtml.lua). Put it beside the document, or give its path after `-t`. It needs Pandoc 3.7.1 or later, and was tested with 3.15.
 
-What comes out is one file with its images inside and no script. It follows the core of PageHTML 1.
+What the writer gives is one HTML document with its images inside and no script. It follows the core of PageHTML 1.
 
 ## A document
 
@@ -94,7 +97,7 @@ The core has a closed list of what a file may hold. For what is not in it, the w
 `css` is put in as it is. It may break the list of the core, so check the file afterwards:
 
 ```sh
-npx @pagehtml/check book.page.html
+npx @pagehtml/check --content book.html
 ```
 
 For PageHTML that you write yourself inside Markdown, use a raw block or run marked `{=pagehtml}`. It is not checked either.

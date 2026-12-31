@@ -53,13 +53,17 @@ export interface PageHTML {
   readonly locked: string[];
   /** Whether the file carries a program that shows it as pages. A changed file is saved without it, since its pages are no longer right. */
   readonly renderer: boolean;
-  /** Put other text in place of `find`, at the first place it is seen in the paragraph. It takes the look of the text it replaces. */
+  /** Put other text in place of `find`, at the first place it is seen in the paragraph. It takes the look of the text it replaces.
+   * @throws RangeError when `find` or the paragraph is not there, or goes over an image, hidden text or the call of a note */
   replace(paragraph: number, find: string, text: string): void;
-  /** A new paragraph after this one, like it. After a heading it is a plain paragraph. Gives its `id`. */
+  /** A new paragraph after this one, that looks as it does, but not as its bold words or links. After a heading it is a plain paragraph. Gives its `id`.
+   * @throws RangeError when there is no such paragraph */
   insertAfter(paragraph: number, text: string): number;
-  /** Take a paragraph out. One that calls a note is refused. */
+  /** Take a paragraph out.
+   * @throws RangeError when it calls a note, or is all that a note, a cell of a table or the document has */
   remove(paragraph: number): void;
-  /** The file with the changes. All that this package does not know stays in it. Throws LockedError. */
+  /** The document with the changes, as content: a renderer that was in the file is left out. With no change, the file as it was. All that this package does not know stays in it.
+   * @throws LockedError when it was changed and `locked` is not empty */
   save(): string;
 }
 
@@ -123,9 +127,9 @@ export interface NewDocument {
   /** Without it, by the language. */
   direction?: 'rtl' | 'ltr';
   page?: {
-    /** "A4" (the default), "A5", "letter" and the like, or two lengths, such as "148mm 210mm". */
+    /** "A4" (the default), "A3", "A5", "A6", "B5" or "letter", or two lengths, such as "148mm 210mm". */
     size?: string;
-    /** One to four lengths, such as "20mm". */
+    /** One to four lengths in mm, cm, in, pt or px, such as "20mm". */
     margin?: string;
     /** The number of the page at the bottom. */
     numbers?: boolean;
@@ -133,7 +137,7 @@ export interface NewDocument {
   /** The size of the text, such as "11pt". */
   textSize?: string;
   lineHeight?: number;
-  /** Fonts to put in the file. The first family is that of the text, and the next ones are for what it does not have. Then every character has to be in one of them. */
+  /** Fonts to put in the file. The first family is that of the text, and the next ones are for what it does not have. Then every character has to be in one of them. This is not checked in a WOFF2 font. */
   fonts?: NewFont[];
   blocks: Block[];
 }
@@ -162,6 +166,8 @@ export interface CheckOptions {
   name?: string;
   /** Hold it to what a file for others is: every character that is drawn is in a font of the file. */
   sealed?: boolean;
+  /** It is content, with no renderer in it yet, such as `write` makes. Without this, it is held to be a whole PageHTML file. */
+  content?: boolean;
 }
 export interface Report {
   /** No rule is broken. Advice does not count. */
@@ -178,7 +184,9 @@ export interface Report {
 export interface Api {
   /** Open a file: its bytes, or its text. Runs nothing in it. */
   open(file: Uint8Array | string): PageHTML;
-  /** Make a file. It is valid, or InvalidError says what is not. */
+  /** Make the content of a file. `embed` of `@pagehtml/renderer` makes a file of it.
+   * @throws InvalidError when what comes out would not be valid
+   * @throws TypeError when a value is of a form that is not known, such as a font or an image of another kind */
   write(document: NewDocument): string;
   /** Check a file: its bytes, or its text. */
   check(file: Uint8Array | string, options?: CheckOptions): Report;

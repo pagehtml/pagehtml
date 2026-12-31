@@ -29,7 +29,7 @@ There is no signed patent commitment for the text of the standard yet. CC BY 4.0
 
 ## Credit for a copy or a translation
 
-> PageHTML 1: Core, draft of 26 December 2026, by Yechiel Ben David, https://pagehtml.org/1/core/, under CC BY 4.0. [What was changed, or: Translated into … by …. The English text decides.]
+> PageHTML 1: Core, draft of 31 December 2026, by Yechiel Ben David, https://pagehtml.org/1/core/, under CC BY 4.0. [What was changed, or: Translated into … by …. The English text decides.]
 
 ## The name and the logo
 

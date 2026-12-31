@@ -1,6 +1,6 @@
 # An example: a reader and a writer in Go
 
-A small program that reads the text of a PageHTML file and writes valid files, for [the core](../en/core.md) of edition 1. It is here to be read and copied from. **It is an example and not a library:** its interface may change, and nobody promises to maintain it.
+A small program that reads the text of a PageHTML file and writes valid content, for [the core](../en/core.md) of edition 1. It is here to be read and copied from. **It is an example and not a library:** its interface may change, and nobody promises to maintain it.
 
 It was written by an AI agent (Claude) that had the text of the standard and nothing of any other program. Two faults that the test suite found in its reader were mended afterwards.
 
@@ -11,7 +11,7 @@ It needs Go 1.27.
 ```sh
 go build -o example .
 ./example read ../tests/core/note-reader/file.html
-./example write tasks/2-article.json article.page.html
+./example write tasks/2-article.json article.html
 go test .
 ```
 

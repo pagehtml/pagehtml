@@ -1,12 +1,12 @@
 # PageHTML 1: Core
 
-**Edition 1, draft for comments, 26 December 2026.** Not frozen: until it is, any rule may change. This English text is the one that decides. Translations explain it.
+**Edition 1, draft for comments, 31 December 2026.** Not frozen: until it is, any rule may change. This English text is the one that decides. Translations explain it.
 
 ## Abstract
 
-PageHTML is a document with pages, in one HTML file. It opens in any browser with nothing installed, it can go on being edited, and it is ready for print.
+PageHTML is a document with pages, in one HTML file that shows itself. A browser that runs scripts shows its pages, with no other program and no network. The file can go on being edited, and it can be printed.
 
-A PageHTML file is HTML and CSS with a closed list of elements, attributes and properties, all of its resources inside it, and rules for how its text becomes pages. This document defines the **core**: what every program that reads or writes PageHTML supports. Everything else is in optional [modules](#modules).
+A PageHTML file has two parts. The **content** is the document: HTML and CSS with a closed list of elements, attributes and properties, all of its resources inside it, and rules for how its text becomes pages. The **renderer** is a program inside the file that shows the content as pages. This document defines the **core**: what every program that reads or writes PageHTML supports. Everything else is in optional [modules](#modules).
 
 ## Contents
 
@@ -33,13 +33,24 @@ A PageHTML file is HTML and CSS with a closed list of elements, attributes and p
 ### 1.1 Principles
 
 1. **What a standard already has is used as it is.** PageHTML adds a name only for what HTML, CSS and ARIA do not have.
-2. **The document can always be read:** with no renderer, with no network, and by a program that knows none of the modules.
-3. **A valid file stays valid,** with the same meaning.
-4. **A rule that cannot be tested is not a rule.**
+2. **A file shows its own pages.** All that a browser needs for them is inside the file.
+3. **The content can always be read:** where scripts do not run, with no network, and by a program that knows none of the modules.
+4. **A valid file stays valid,** with the same meaning.
+5. **A rule that cannot be tested is not a rule.**
 
-### 1.2 A first document
+### 1.2 Content and file
 
-A complete valid file. Its text is readable in any browser. A paginator gives it A5 pages with a number at the bottom of each.
+| Term | What it is |
+|---|---|
+| **PageHTML content** | The document itself: its text, styles, images and fonts, in one HTML document |
+| **Renderer** | A program that shows the content as pages in a browser |
+| **PageHTML file** | Content with a renderer embedded in it |
+
+Content is what a person or a program writes. A file is what is given to a reader. Embedding the renderer changes nothing in the content: it adds [one element](#33-the-renderer-part) at the end of the `body`. Any program can embed a renderer, and any renderer that keeps the rules of this document will do.
+
+### 1.3 A first document
+
+Complete valid content. A paginator gives it A5 pages with a number at the bottom of each. Once a renderer is embedded in it, it is a PageHTML file, and a browser shows those pages. Where scripts do not run, the browser shows its text as one long page.
 
 ```html valid
 <!DOCTYPE html>
@@ -78,14 +89,16 @@ A program can have one role or several.
 
 | Role | What it promises |
 |---|---|
-| **Writer** | The files it makes are valid |
+| **Writer** | The files it makes are valid, or the content, when it makes content alone |
 | **Reader** | All of the text, in its right order, with its links and notes |
 | **Paginator** | Pages that follow the rules. Not the same pages as another paginator |
 | **Editor** | What was not changed is kept, also where the editor does not know what it is |
 
-A **checker** is a tool and not a role. A **valid file** is one that keeps every rule that binds writers.
+A **checker** is a tool and not a role.
 
-<a id="claim-roles"></a>**claim-roles** · *writer, reader, paginator, editor* · A claim of conformance MUST name the edition, the roles, and the modules supported besides the core. For example: "PageHTML 1, reader and editor, core and `review`".
+A **valid file** keeps every rule that binds writers. **Valid content** keeps all of them but one, **renderer-required**. In every other rule, "file" means content on its own as well.
+
+<a id="claim-roles"></a>**claim-roles** · *writer, reader, paginator, editor* · A claim of conformance MUST name the edition, the roles, and the modules supported besides the core. For example: "PageHTML 1, reader and editor, core and `review`". A writer that makes content with no renderer MUST say so: "PageHTML 1, writer of content, core".
 
 <a id="claim-pages"></a>**claim-pages** · *paginator* · A claim MUST NOT promise the same lines and pages as another program, except for one named version of one engine and for [sealed files](#font-sealed).
 
@@ -97,7 +110,7 @@ A **checker** is a tool and not a role. A **valid file** is one that keeps every
 
 Knowing only part of a file is not a finding that the file is invalid. A name that belongs to a [module](#modules) and not to the core is permitted, and a program without that module treats it as unknown.
 
-<a id="check-report"></a>**check-report** · *checker* · A checker MUST look at the source as well as at the parsed tree, since parsing repairs some faults. It MUST report separately a broken rule, a recommendation not followed, and something it did not test. For a broken rule it SHOULD give the identifier of the rule and the line and column.
+<a id="check-report"></a>**check-report** · *checker* · A checker MUST look at the source as well as at the parsed tree, since parsing repairs some faults. It MUST report separately a broken rule, a recommendation not followed, and something it did not test. It MUST hold what it is given to be a file, unless it is asked to check content. For a broken rule it SHOULD give the identifier of the rule and the line and column.
 
 ### 2.4 Modules
 
@@ -169,19 +182,23 @@ No module will ever be called `x`, so such a name never collides with a later ed
 
 ### 3.3 The renderer part
 
-A file can carry a program that shows it as pages in a browser. The program is not part of the document.
+The renderer is the last element of the `body`. It is part of the file, and not of the content.
 
-<a id="renderer-optional"></a>**renderer-optional** · *writer* · A file MAY have a renderer part, and is just as valid with none. For mail and for archives a file SHOULD have none, since a script is a risk to the one who receives it and a dependency for the one who keeps it.
+<a id="renderer-required"></a>**renderer-required** · *writer* · A file MUST have a renderer part, with a program in it that shows the content as pages in a browser. What has none is [content](#12-content-and-file), and a writer MUST NOT call it a PageHTML file.
 
 <a id="renderer-element"></a>**renderer-element** · *writer* · The renderer part MUST be a single `<div hidden data-pagehtml-renderer>` that is the last child of `body`, followed by white space at the most. It MUST contain only `script` elements and white space, and at least one `script`. No other element of the core has `hidden`.
 
-<a id="renderer-skip"></a>**renderer-skip** · *reader, paginator, editor* · A program MUST leave the renderer part out of the content. It MUST NOT run the scripts of the part in order to read the content. What is in the scripts is the matter of whoever wrote them.
+<a id="renderer-skip"></a>**renderer-skip** · *reader, paginator, editor* · A program MUST leave the renderer part out of the content. It MUST NOT run the scripts of the part in order to read the content. What is in the scripts is the matter of whoever wrote them. A program that reads files MUST read content with no renderer part in the same way.
 
 <a id="renderer-offline"></a>**renderer-offline** · *writer* · The scripts of the part MUST NOT ask for a network, for files or for storage.
 
 <a id="renderer-damaged"></a>**renderer-damaged** · *reader, paginator, editor* · When the part holds text or an element other than `script`, that text or element belongs to the document, although it is inside a `hidden` element. A program MUST show it and report the error. The same holds when there are two parts, when the part is not a child of `body`, and when content follows it. This is what is left when an end tag is lost, and no paragraph may vanish because of it. It MUST NOT run code from such a part, and an editor MUST NOT remove or replace the part without keeping what is in it.
 
-<a id="renderer-replace"></a>**renderer-replace** · *editor* · An editor MAY remove a valid part, or put another in its place as a whole. It MUST NOT add a second. When it removes a part from a file that was to open as pages by itself, it SHOULD say so.
+<a id="renderer-replace"></a>**renderer-replace** · *editor* · An editor MAY put another part in the place of a valid one, as a whole. It MUST NOT add a second. When it saves with no part, what it saves is content and no longer a file, and it MUST say so.
+
+<a id="renderer-not-run"></a>**renderer-not-run** · *writer* · In a browser that runs no scripts, a file MUST show all the text of its content, in the order of the content. Two things MAY be missing there: text that is not on the pages either, such as [hidden text](#hidden-text), and text that stands in the margins of the pages. A file MUST NOT leave it to its renderer to uncover text.
+
+So a preview of mail that blocks scripts shows the document as one continuous text, with its fonts, colors and tables. Only what the renderer adds is not there: the pages, their numbers and running heads, and notes at the bottom of the page. The notes themselves are in the text.
 
 ## 4. Elements and attributes
 
@@ -724,12 +741,12 @@ Vertical text, ruby, emphasis marks and the spacing of Chinese and Japanese are 
 
 <a id="privacy-no-trace"></a>**privacy-no-trace** · *writer* · A writer SHOULD NOT put in a file what its author does not see and did not ask for, such as the name of the user or a path on the disk. When it keeps hidden text, it SHOULD let the author know that it is there.
 
-A browser runs the scripts of any HTML file it opens, and so of a file that claims to be PageHTML and is not. A file with no script in it is the safest to send.
+A browser runs the scripts of any HTML file it opens, and so of a file that claims to be PageHTML and is not. The renderer in a file is code from whoever made the file. A service that receives files from strangers can show them with a renderer of its own ([secure-own-renderer](#secure-own-renderer)), and refuse or replace the one in the file ([renderer-replace](#renderer-replace)).
 
 ## Appendix A. Rules by role
 
 <!-- generated: rules -->
-**Writer** (50): [claim-roles](#claim-roles), [list-closed](#list-closed), [extension-name](#extension-name), [extension-harmless](#extension-harmless), [file-html](#file-html), [file-encoding](#file-encoding), [file-edition](#file-edition), [file-meta](#file-meta), [file-lang](#file-lang), [file-title](#file-title), [file-style](#file-style), [file-self-contained](#file-self-contained), [file-no-script](#file-no-script), [file-name](#file-name), [renderer-optional](#renderer-optional), [renderer-element](#renderer-element), [renderer-offline](#renderer-offline), [element-li](#element-li), [element-heading](#element-heading), [attr-id](#attr-id), [attr-lang](#attr-lang), [attr-alt](#attr-alt), [attr-role](#attr-role), [link-target](#link-target), [block-id-value](#block-id-value), [block-id-place](#block-id-place), [css-selectors](#css-selectors), [css-at-rules](#css-at-rules), [css-line-height](#css-line-height), [css-kerning](#css-kerning), [css-values](#css-values), [css-units](#css-units), [css-place](#css-place), [image-type](#image-type), [page-selectors](#page-selectors), [page-width](#page-width), [table-caption](#table-caption), [note-element](#note-element), [note-call](#note-call), [box-names](#box-names), [box-overlap](#box-overlap), [number-reference](#number-reference), [font-embedded](#font-embedded), [font-sealed](#font-sealed), [font-coverage](#font-coverage), [font-permission](#font-permission), [font-permission-unknown](#font-permission-unknown), [font-substitute](#font-substitute), [access-structure](#access-structure), [privacy-no-trace](#privacy-no-trace)
+**Writer** (51): [claim-roles](#claim-roles), [list-closed](#list-closed), [extension-name](#extension-name), [extension-harmless](#extension-harmless), [file-html](#file-html), [file-encoding](#file-encoding), [file-edition](#file-edition), [file-meta](#file-meta), [file-lang](#file-lang), [file-title](#file-title), [file-style](#file-style), [file-self-contained](#file-self-contained), [file-no-script](#file-no-script), [file-name](#file-name), [renderer-required](#renderer-required), [renderer-element](#renderer-element), [renderer-offline](#renderer-offline), [renderer-not-run](#renderer-not-run), [element-li](#element-li), [element-heading](#element-heading), [attr-id](#attr-id), [attr-lang](#attr-lang), [attr-alt](#attr-alt), [attr-role](#attr-role), [link-target](#link-target), [block-id-value](#block-id-value), [block-id-place](#block-id-place), [css-selectors](#css-selectors), [css-at-rules](#css-at-rules), [css-line-height](#css-line-height), [css-kerning](#css-kerning), [css-values](#css-values), [css-units](#css-units), [css-place](#css-place), [image-type](#image-type), [page-selectors](#page-selectors), [page-width](#page-width), [table-caption](#table-caption), [note-element](#note-element), [note-call](#note-call), [box-names](#box-names), [box-overlap](#box-overlap), [number-reference](#number-reference), [font-embedded](#font-embedded), [font-sealed](#font-sealed), [font-coverage](#font-coverage), [font-permission](#font-permission), [font-permission-unknown](#font-permission-unknown), [font-substitute](#font-substitute), [access-structure](#access-structure), [privacy-no-trace](#privacy-no-trace)
 
 **Reader** (22): [claim-roles](#claim-roles), [list-unknown](#list-unknown), [file-parse](#file-parse), [file-name-read](#file-name-read), [edition-all](#edition-all), [renderer-skip](#renderer-skip), [renderer-damaged](#renderer-damaged), [element-display](#element-display), [link-open](#link-open), [block-id-twice](#block-id-twice), [css-cascade](#css-cascade), [hidden-text](#hidden-text), [hidden-kept](#hidden-kept), [space-collapse](#space-collapse), [space-br](#space-br), [image-bad](#image-bad), [note-reader](#note-reader), [number-stored](#number-stored), [access-order](#access-order), [access-pages-off](#access-pages-off), [secure-no-run](#secure-no-run), [secure-limits](#secure-limits)
 

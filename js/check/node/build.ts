@@ -56,6 +56,8 @@ export interface Options {
   name?: string;
   /** Hold it to what a file for others is: every character that is drawn is in a font of the file. */
   sealed?: boolean;
+  /** It is content, with no renderer in it yet. Without this, it is held to be a whole PageHTML file. */
+  content?: boolean;
 }
 export interface Report {
   /** No rule is broken. Advice does not count. */

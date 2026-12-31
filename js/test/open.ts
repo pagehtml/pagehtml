@@ -16,7 +16,7 @@ const shown = (s: string) => s.replace(/\u00ad/g, '').replace(/[ \n]+$/, '');
 function said({ open, check }: Api, html: string) {
   const f: PageHTML = open(html), full = f.paragraphs.filter((p) => p.text);
   return {
-    reported: !check(html).valid, edition: f.edition, text: full.map((p) => shown(p.text)), names: full.map((p) => p.name ?? null), hidden: f.hidden,
+    reported: !check(html, { content: true }).valid, edition: f.edition, text: full.map((p) => shown(p.text)), names: full.map((p) => p.name ?? null), hidden: f.hidden,
     notes: f.notes.map((n) => ({ id: n.id, text: n.paragraphs.map((p) => shown(p.text)).join('\n'), call: n.call ?? '' })),
     links: [...f.paragraphs, ...f.notes.flatMap((n) => n.paragraphs)].flatMap((p) => p.pieces).filter((p) => p.link !== undefined).map((p) => ({ text: p.text, opens: p.opens ? p.link! : null })),
   };
@@ -30,7 +30,7 @@ export async function runSuite(dir: string, SUITE: string, show = false): Promis
     for (const [i, t] of (JSON.parse(file('test.json')).tests as Record<string, any>[]).entries()) {
       const name = `${rule} ${i + 1}`;
       if (t.kind === 'read') { read++; const got = said(api, file(t.file)), not = ((t.rightIsOneOf ?? [t.right]) as Json[]).map((r) => unlike(r, got)).sort((a, b) => a.length - b.length)[0]; if (!!not.length !== KNOWN.includes(rule)) bad.push(`${name}: ${not.slice(0, 3).join('; ')}`); }
-      if (t.kind === 'check') { checked++; const o = { sealed: t.sealed, ...(rule === 'core/file-name' ? { name: t.invalid } : {}) }; if (!check(file(t.invalid), o).findings.some((f) => f.rule === t.finding.rule && f.line === t.finding.line && f.column === t.finding.column)) bad.push(`${name}: not found`); }
+      if (t.kind === 'check') { checked++; const o = { sealed: t.sealed, content: !t.whole, ...(rule === 'core/file-name' ? { name: t.invalid } : {}) }; if (!check(file(t.invalid), o).findings.some((f) => f.rule === t.finding.rule && f.line === t.finding.line && f.column === t.finding.column)) bad.push(`${name}: not found`); }
       // Of the edits of the suite, this package has the one that puts text in.
       if (t.kind === 'save' && t.edit.insert !== undefined && !t.edit.do) {
         saved++;
@@ -47,7 +47,7 @@ export async function runSuite(dir: string, SUITE: string, show = false): Promis
   mkdirSync(join(tmp, 'node_modules/@pagehtml'), { recursive: true }); cpSync(dir, join(tmp, 'node_modules/@pagehtml/document'), { recursive: true });
   writeFileSync(join(tmp, 'book.page.html'), api.write({ title: 'Maps', language: 'en', blocks: [{ heading: 1, text: 'Maps' }, { text: ['A draft map is an ', { text: 'argument', italic: true }, '.', { note: 'So says a teacher of mine.' }] }] }));
   examples.forEach((code, i) => { const f = join(tmp, `${i}.mjs`); writeFileSync(f, code); try { const out = execFileSync('node', [f], { cwd: tmp, encoding: 'utf8', stdio: 'pipe' }); if (show) console.log(out); } catch (e) { bad.push(`example ${i + 1}: ${(e as { stderr: string }).stderr.slice(0, 500)}`); } });
-  for (const f of ['book-2.page.html', 'new.page.html']) if (!existsSync(join(tmp, f)) || !check(readFileSync(join(tmp, f))).valid) bad.push(`the examples do not make a valid ${f}`);
+  for (const f of ['book-2.html', 'new.html']) if (!existsSync(join(tmp, f)) || !check(readFileSync(join(tmp, f)), { content: true }).valid) bad.push(`the examples do not make a valid ${f}`);
   rmSync(tmp, { recursive: true, force: true });
   return { bad, ran: `of the suite ${read} read, ${saved} saved, ${checked} checked; ${examples.length} examples` };
 }
