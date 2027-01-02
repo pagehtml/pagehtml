@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; font-src 'self'; script-src 'self'; connect-src https://storage.bdtech.app/_count">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PageHTML, מהדורה 1: סגנונות</title>
+<meta name="description" content="סגנונות בעלי שם, וערכות נושא. מודול של מפרט PageHTML בעברית, עם בדיקה לכל כלל.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PageHTML">
+<meta property="og:title" content="PageHTML, מהדורה 1: סגנונות">
+<meta property="og:description" content="סגנונות בעלי שם, וערכות נושא. מודול של מפרט PageHTML בעברית, עם בדיקה לכל כלל.">
+<meta property="og:url" content="https://pagehtml.org/he/1/styles/">
+<meta property="og:image" content="https://pagehtml.org/share.png">
+<meta property="og:image:alt" content="The sign of PageHTML: one page ends and the next begins">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pagehtml.org/he/1/styles/">
+<link rel="alternate" hreflang="en" href="https://pagehtml.org/1/styles/"><link rel="alternate" hreflang="he" href="https://pagehtml.org/he/1/styles/">
+<script defer src="../../../site.js" data-count="https://storage.bdtech.app/_count"></script>
+<link rel="icon" href="../../../sign.svg">
+<link rel="stylesheet" href="../../../style.css">
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+<header dir="ltr"><a class="name" href="../../../he/"><picture><source srcset="../../../sign-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../../sign.svg" width="34" height="34" alt=""></picture>PageHTML</a>
+<nav aria-label="ניווט ראשי"><a dir="rtl" href="../../../he/examples/">דוגמאות</a><a dir="rtl" href="../../../he/try/">המרת Word</a><a dir="rtl" href="../../../he/libraries/">בניית יישום</a><a dir="rtl" href="../../../he/1/" aria-current="page">מפרט</a><a dir="rtl" href="../../../he/implementations/">תוכנות</a></nav>
+<details class="lang"><summary aria-label="בחירת שפה (he)"><span>he</span></summary><ul><li><a href="../../../1/styles/" hreflang="en" title="English">en</a></li></ul></details>
+<details class="menu"><summary>תפריט</summary><nav><a dir="rtl" href="../../../he/examples/">דוגמאות</a><a dir="rtl" href="../../../he/try/">המרת Word</a><a dir="rtl" href="../../../he/libraries/">בניית יישום</a><a dir="rtl" href="../../../he/1/" aria-current="page">מפרט</a><a dir="rtl" href="../../../he/implementations/">תוכנות</a><a href="../../../he/check/">בדיקת קובץ</a></nav></details></header>
+<main id="main">
+<div class="spec"><nav class="side" aria-label="מפרט"><details><summary>כל החלקים</summary><ul><li><a href="../../../he/1/core/">ליבה</a></li><li><a href="../../../he/1/layout/">פריסת עמודים</a></li><li><a href="../../../he/1/type/">טיפוגרפיה</a></li><li><a href="../../../he/1/styles/" aria-current="page">סגנונות</a></li><li><a href="../../../he/1/fields/">שדות</a></li><li><a href="../../../he/1/review/">סקירה</a></li><li><a href="../../../he/1/graphics/">גרפיקה</a></li><li><a href="../../../he/1/scholarly/">ספרי עיון</a></li><li><a href="../../../he/1/print/">דפוס</a></li></ul></details><ul class="sections"><li><a href="#abstract">תקציר</a></li><li><a href="#1-what-the-module-adds">1. מה המודול מוסיף</a><ul><li><a href="#11-names">1.1 שמות</a></li><li><a href="#12-without-the-module">1.2 בלי המודול</a></li></ul></li><li><a href="#2-styles-with-names">2. סגנונות עם שמות</a></li><li><a href="#3-themes">3. ערכות נושא</a><ul><li><a href="#31-a-font-that-was-replaced">3.1 גופן שהוחלף</a></li></ul></li><li><a href="#4-styles-of-tables">4. סגנונות של טבלאות</a></li><li><a href="#5-the-template">5. התבנית</a></li><li><a href="#6-saving-a-file-again">6. שמירה חוזרת של קובץ</a></li><li><a href="#appendix-rules-by-role">נספח. הכללים לפי תפקיד</a></li></ul></nav><div class="text"><h1 id="pagehtml-1-styles">PageHTML, מהדורה 1: סגנונות</h1><p class="callout">תרגום לעיון. <a href="../../../1/styles/" hreflang="en">הנוסח האנגלי</a> הוא הקובע.</p><p class="eyebrow">טיוטה · 22 כללים · <a href="../../../he/status/">מצב המהדורה</a></p>
+<p><strong>המודול <code>styles</code> של מהדורה 1, טיוטה להערות, 27 בדצמבר 2026.</strong> המודול עוד לא סופי, ועד שיהיה סופי כל כלל בו עשוי להשתנות. הנוסח האנגלי הוא הקובע.</p>
+<dl class="facts head"><div><dt>הטיוטה הזאת</dt><dd><a href="../../../1/2026-12-31/styles/"><bdi dir="ltr">pagehtml.org/1/2026-12-31/styles/</bdi></a></dd></div><div><dt>האחרונה</dt><dd><a href="../../../he/1/styles/"><bdi dir="ltr">pagehtml.org/1/styles/</bdi></a></dd></div><div><dt>הקודמת</dt><dd><a href="../../../1/2026-12-28/styles/">28 בדצמבר 2026</a></dd></div><div><dt>עורך</dt><dd>יחיאל בן דוד. <a href="../../../he/governance/">מי מחליט</a></dd></div><div><dt>שינויים</dt><dd><a href="../../../he/status/#changes">מה השתנה, לפי תאריך</a></dd></div><div><dt>בדיקות</dt><dd><a href="../../../he/1/tests/">23 בדיקות שרצות אוטומטית</a></dd></div><div><dt>רישיון</dt><dd><a href="../../../he/licence/">CC BY 4.0. מימוש חופשי</a></dd></div><div><dt>הערות</dt><dd><a href="https://github.com/pagehtml/pagehtml/issues">פתיחת פנייה</a></dd></div></dl><div class="tools" id="rules"><a href="#contents">תוכן העניינים</a><label>חיפוש כלל <input id="query" type="search" placeholder="מזהה של כלל או טקסט"></label>
+  <label>תפקיד <select id="role"><option value="">כל התפקידים</option><option value="editor">עורך</option><option value="paginator">מעמד</option><option value="reader">קורא</option><option value="writer">כותב</option></select></label>
+  <a href="../../../1/styles-rules.json">JSON</a><button id="clear" hidden>ניקוי</button></div>
+  <div id="results" hidden><p role="status"></p><div></div></div><aside class="callout"><p>תנו למחלקת ה־CSS שם שמעבד תמלילים יכול להציג. שנו כלל אחד, ושתי כותרות המקטעים ישתנו איתו.</p><pre tabindex="0" dir="ltr"><code>.chapter { --pagehtml-style-name: "Chapter"; color: teal; }
+&lt;h2 class="chapter"&gt;The harbour&lt;/h2&gt;
+&lt;h2 class="chapter"&gt;The river&lt;/h2&gt;</code></pre><div class="style-demo"><label><input type="checkbox"> Change the Chapter style</label><p>The harbour</p><p>The river</p></div></aside><h2 id="abstract">תקציר</h2>
+<p>במסמך יש ״כותרת״ ו״ציטוט״, קבוצה של צבעים, וטבלאות שנראות אותו דבר. המודול הזה נותן להם שמות, כדי שאפשר יהיה לשנות את כולם במקום אחד, וכדי שיישארו סגנונות גם במעבד תמלילים. הוא לא משנה דבר באופן ש־CSS פועל: סגנון עם שם הוא מחלקה, ערכת נושא היא קבוצה של תכונות מותאמות, וסגנון טבלה הוא מחלקה וכללים לתאים.</p>
+<p>המודול מוסיף ל<a href="../../../he/1/core/">ליבה</a>, והמונחים, התפקידים והכללים שלה חלים גם כאן.</p>
+<h2 id="contents">תוכן העניינים</h2>
+<ul class="toc"><li><a href="#1-what-the-module-adds">1. מה המודול מוסיף</a></li><li><a href="#2-styles-with-names">2. סגנונות עם שמות</a></li><li><a href="#3-themes">3. ערכות נושא</a></li><li><a href="#4-styles-of-tables">4. סגנונות של טבלאות</a></li><li><a href="#5-the-template">5. התבנית</a></li><li><a href="#6-saving-a-file-again">6. שמירה חוזרת של קובץ</a></li><li><a href="#appendix-rules-by-role">נספח. הכללים לפי תפקיד</a></li></ul>
+<h2 id="1-what-the-module-adds">1. מה המודול מוסיף</h2>
+<h3 id="11-names">1.1 שמות</h3>
+<div class="wide" role="region" tabindex="0" aria-label="טבלה 1. תכונה / ערכים / ערך התחלתי / עוברת בירושה / על מה"><table><thead><tr><th scope="col">תכונה</th><th scope="col">ערכים</th><th scope="col">ערך התחלתי</th><th scope="col">עוברת בירושה</th><th scope="col">על מה</th></tr></thead><tbody><tr><td><code>--pagehtml-style-name</code></td><td><code>&lt;string&gt;</code></td><td><code>none</code></td><td>לא</td><td>כלל</td></tr><tr><td><code>--pagehtml-style-parent</code></td><td><code>&lt;string&gt;</code></td><td><code>none</code></td><td>לא</td><td>כלל</td></tr><tr><td><code>--pagehtml-style-for</code></td><td><code>table</code></td><td><code>none</code></td><td>לא</td><td>כלל</td></tr><tr><td><code>--pagehtml-source-font</code></td><td><code>&lt;string&gt;</code></td><td><code>none</code></td><td>לא</td><td>כלל או אלמנט</td></tr></tbody></table></div>
+<p>לערכת נושא יש השמות האלה, בכלל שהסלקטור שלו הוא <code>:root</code>. <a href="#3-themes">סעיף 3</a> אומר מה כל אחד מהם יכול להיות.</p>
+<div class="wide" role="region" tabindex="0" aria-label="טבלה 2. מה / שמות"><table><thead><tr><th scope="col">מה</th><th scope="col">שמות</th></tr></thead><tbody><tr><td>צבעים של טקסט ורקע</td><td><code>--pagehtml-theme-dark-1</code>, <code>--pagehtml-theme-light-1</code>, <code>--pagehtml-theme-dark-2</code>, <code>--pagehtml-theme-light-2</code></td></tr><tr><td>צבעי הדגשה</td><td><code>--pagehtml-theme-accent-1</code> עד <code>--pagehtml-theme-accent-6</code></td></tr><tr><td>צבעים של קישורים</td><td><code>--pagehtml-theme-link</code>, <code>--pagehtml-theme-link-visited</code></td></tr><tr><td>גופנים</td><td><code>--pagehtml-theme-heading-font</code>, ‏<code>--pagehtml-theme-body-font</code>, ולאותיות עבריות וערביות <code>--pagehtml-theme-heading-font-complex</code>, ‏<code>--pagehtml-theme-body-font-complex</code></td></tr></tbody></table></div>
+<div class="wide" role="region" tabindex="0" aria-label="טבלה 3. מאפיין / על מה / ערכים"><table><thead><tr><th scope="col">מאפיין</th><th scope="col">על מה</th><th scope="col">ערכים</th></tr></thead><tbody><tr><td><code>data-pagehtml-table-style</code></td><td><code>table</code></td><td></td></tr></tbody></table></div>
+<p>אלמנט ה־<code>meta</code> בשם <code>pagehtml-template</code> מתואר ב<a href="#5-the-template">סעיף 5</a>.</p>
+<h3 id="12-without-the-module">1.2 בלי המודול</h3>
+<p>תוכנה שלא מכירה את המודול הזה מציגה את אותו טקסט. היא מציגה גם את אותם עמודים, חוץ מהצבעים והגופנים שבאים מערכת נושא: אותם קורא מי שקורא <code>var()</code>, כמו כל דפדפן. כל שאר השמות של המודול נועדו לעריכה, ושום דבר בעמוד לא תלוי בהם.</p>
+<h2 id="2-styles-with-names">2. סגנונות עם שמות</h2>
+<p>סגנון עם שם הוא מחלקה, או שם של אלמנט, כמו <code>h1</code>, עם כלל שאומר את השם שלו:</p>
+<pre tabindex="0" dir="ltr"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;pagehtml&quot; content=&quot;1&quot;&gt;
+&lt;title&gt;Two styles&lt;/title&gt;
+&lt;style&gt;
+html { font-size: 11pt; line-height: 1.4; font-kerning: normal; }
+.text { --pagehtml-style-name: &quot;Body Text&quot;; margin: 0 0 6pt; }
+.quote { --pagehtml-style-name: &quot;Quotation&quot;; --pagehtml-style-parent: &quot;Body Text&quot;; margin: 0 24pt 6pt; font-style: italic; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;p class=&quot;text&quot;&gt;He said:&lt;/p&gt;
+&lt;p class=&quot;quote&quot;&gt;The map is not the land.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="rule" data-roles="writer" id="style-name"><a href="#style-name">style-name</a> · <em>כותב</em> · <code>--pagehtml-style-name</code> אומרת את השם של סגנון כפי שאדם רואה אותו. הערך שלה <strong>חייב</strong> להיות מחרוזת, והיא עומדת בכלל של הסגנון, שהסלקטור שלו הוא מחלקה אחת או אלמנט אחד. <strong>לא מומלץ</strong> שלשני סגנונות יהיה אותו שם. <a class="test" href="https://github.com/pagehtml/pagehtml/blob/c2944718f7e89b48caa2144406afe8134d73a444/tests/styles/style-name/test.json">בדיקה</a></p>
+<p class="rule" data-roles="writer" id="style-parent"><a href="#style-parent">style-parent</a> · <em>כותב</em> · <code>--pagehtml-style-parent</code> אומרת את השם של הסגנון שממנו נוצר הסגנון הזה. הערך שלה <strong>חייב</strong> להיות מחרוזת, ו<strong>מומלץ</strong> שיהיה ה־<code>--pagehtml-style-name</code> של סגנון שנמצא בקובץ. <a class="test" href="https://github.com/pagehtml/pagehtml/blob/c2944718f7e89b48caa2144406afe8134d73a444/tests/styles/style-parent/test.json">בדיקה</a></p>
+<p class="rule" data-roles="reader paginator" id="style-whole"><a href="#style-whole">style-whole</a> · <em>קורא, מעמד</em> · שום דבר לא עובר מסגנון לסגנונות שנוצרו ממנו. תוכנה <strong>חייבת</strong> לקחת את המראה של הטקסט מהכללים של CSS בלבד, כאילו <code>--pagehtml-style-name</code>, ‏<code>--pagehtml-style-parent</code> ו־<code>--pagehtml-style-for</code> לא נכתבו. לכן בכלל של סגנון כתוב כל מה שהסגנון אומר, גם מה שסגנון האב שלו אומר. <a class="test" href="https://github.com/pagehtml/pagehtml/blob/c2944718f7e89b48caa2144406afe8134d73a444/tests/styles/style-whole/test.json">בדיקה</a></p>
+<p class="rule" data-roles="editor" id="style-edit"><a href="#style-edit">style-edit</a> · <em>עורך</em> · כשעורך משנה סגנון שסגנונות אחרים כותבים את שמו כאב שלהם, <strong>מומלץ</strong> שיעביר את השינוי גם אליהם, חוץ ממה שהם אומרים אחרת, כי שום דבר לא עובר מעצמו. עורך שמשנה שם של סגנון <strong>חייב</strong> לשנות אותו בכל <code>--pagehtml-style-parent</code> שכתוב בה השם הזה. <a class="test" href="https://github.com/pagehtml/pagehtml/blob/c2944718f7e89b48caa2144406afe8134d73a444/tests/styles/style-edit/test.json">בדיקה</a></p>
+<p class="rule" data-roles="writer" id="style-known"><a href="#style-known">style-known</a> · <em>כותב</em> · יש שמות שאומרים למה הפסקאות משמשות, כדי שתוכנה תוכל לבנות אותן מחדש: <code>TOC 1</code> עד <code>TOC 9</code> לתוכן עניינים לפי הרמות שלו, <code>Table of Figures</code> לרשימה של איורים או טבלאות, <code>Index 1</code> עד <code>Index 9</code> למפתח, ו־<code>Index Heading</code> לאות שמעל קבוצה במפתח. <strong>מומלץ</strong> שכותב ישתמש בשמות האלה לרשימות כאלה, ו<strong>לא מומלץ</strong> שישתמש בהם לשום דבר אחר. השמות באנגלית, בכל שפה שהמסמך כתוב בה. <a class="test" href="https://github.com/pagehtml/pagehtml/blob/c2944718f7e89b48caa2144406afe8134d73a444/tests/styles/style-known/test.json">בדיקה</a></p>
+<p class="rule" data-roles="reader paginator" id="style-known-keep"><a href="#style-known-keep">style-known-keep</a> · <em>קורא, מעמד</em> · רשימה כזו היא טקסט רגיל של הקובץ. תוכנה <strong>חייבת</strong> להציג אותה כמו שהיא כתובה, ו<strong>אסור</strong> לה להוסיף לרשימה שורות או להסיר ממנה שורות. <a class="test" href="https://github.com/pagehtml/pagehtml/blob/c2944718f7e89b48caa2144406afe8134d73a444/tests/styles/style-known-keep/test.json">בדיקה</a></p>
+<h2 id="3-themes">3. ערכות נושא</h2>
+<p>ערכת נושא היא קבוצה של צבעים וגופנים שהמסמך נותן להם שם פעם אחת ומשתמש בהם בהרבה מקומות.</p>
+<pre tabindex="0" dir="ltr"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;pagehtml&quot; content=&quot;1&quot;&gt;
+&lt;title&gt;A theme&lt;/title&gt;
+&lt;style&gt;
+:root {
+  --pagehtml-theme-accent-1: #1f4e79;
+  --pagehtml-theme-accent-1-lighter-80: hsl(from var(--pagehtml-theme-accent-1) h s calc(l * 0.2 + 80));
+  --pagehtml-theme-heading-font: &quot;Lato&quot;, &quot;Arial&quot;;
+}
+html { font-size: 11pt; line-height: 1.4; font-kerning: normal; }
+h1 { font-family: var(--pagehtml-theme-heading-font); color: var(--pagehtml-theme-accent-1); }
+.note { background-color: var(--pagehtml-theme-accent-1-lighter-80); }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;Maps&lt;/h1&gt;
+&lt;p class=&quot;note&quot;&gt;All of them are old.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="rule" data-roles="writer" id="theme-root"><a href="#theme-root">theme-root</a> · <em>כותב</em> · <strong>מותר</strong> לכלל שהסלקטור שלו הוא <code>:root</code> לבדו להגדיר שמות של ערכת נושא, וערכים שמודול אחר מוסיף בכלל הזה. <strong>אסור</strong> שתהיה בו תכונה כלשהי חוץ מתכונות מותאמות. <strong>אסור</strong> ש־<code>:root</code> יהיה חלק מסלקטור אחר. <a class="test" href="https://github.com/pagehtml/pagehtml/blob/c2944718f7e89b48caa2144406afe8134d73a444/tests/styles/theme-root/test.json">בדיקה</a></p>
+<p class="rule" data-roles="writer" id="theme-value"><a href="#theme-value">theme-value</a> · <em>כותב</em> · הערך של צבע <strong>חייב</strong> להיות <code>#rgb</code>, ‏<code>#rrggbb</code>, או גוון לפי <strong>theme-shade</strong>. הערך של גופן <strong>חייב</strong> להיות רשימה של משפחות במירכאות, עם פסיקים ביניהן. <a class="test" href="https://github.com/pagehtml/pagehtml/blob/c2944718f7e89b48caa2144406afe8134d73a444/tests/styles/theme-value/test.json">בדיקה</a></p>
+<p class="rule" data-roles="writer" id="theme-shade"><a href="#theme-shade">theme-shade</a> · <em>כותב</em> · גוון הוא צבע אחר של ערכת הנושא, כשהוא בהיר או כהה יותר. השם שלו הוא השם של אותו צבע, ואחריו <code>-lighter-</code> או <code>-darker-</code> ומספר של אחוזים. הערך שלו <strong>חייב</strong> להיות <code>hsl(from var(&lt;color&gt;) h s calc(l * &lt;number&gt;))</code>, או אותו דבר עם <code> + &lt;number&gt;</code> אחרי המספר הראשון, כאשר <code>&lt;color&gt;</code> הוא שם ש־<code>:root</code> מגדיר ושאינו מוביל בחזרה אל הגוון עצמו. בהיר ב־<em>N</em> אחוזים הוא <code>l * (1 − N/100) + N</code>, וכהה ב־<em>N</em> אחוזים הוא <code>l * (1 − N/100)</code>. שום <code>hsl(from …)</code> אחר, ושום <code>calc()</code> אחר בתוך צבע, אינם בפורמט. <a class="test" href="https://github.com/pagehtml/pagehtml/blob/c2944718f7e89b48caa2144406afe8134d73a444/tests/styles/theme-shade/test.json">בדיקה</a></p>
+<p class="rule" data-roles="writer" id="theme-use"><a href="#theme-use">theme-use</a> · <em>כותב</em> · <strong>מותר</strong> לכתוב <code>var(&lt;name&gt;)</code> בכל מקום שמותר בו צבע, כשהשם הוא של צבע, וב־<code>font-family</code>, כשהשם הוא של גופנים. השם <strong>חייב</strong> להיות שם ש־<code>:root</code> מגדיר. <strong>לא מומלץ</strong> שיהיה ב־<code>var()</code> ערך שני. <a class="test" href="https://github.com/pagehtml/pagehtml/blob/c2944718f7e89b48caa2144406afe8134d73a444/tests/styles/theme-use/test.json">בדיקה</a></p>
+<p class="rule" data-roles="paginator" id="theme-compute"><a href="#theme-compute">theme-compute</a> · <em>מעמד</em> · מעמד <strong>חייב</strong> לשים במקום <code>var()</code> את הערך ש־<code>:root</code> מגדיר, בכל מקום בגיליונות שההגדרה עומדת בו, וכשיש כמה הגדרות, את האחרונה. גוון <strong>חייב</strong> להיות מחושב ב־HSL כמו ב־<a href="https://www.w3.org/TR/css-color-5/#relative-HSL">CSS Color 5</a>: הגוון הבסיסי (hue) והרוויה של הצבע, והבהירות החדשה, מ־0 עד 100, שנחתכת לטווח הזה. <a class="test" href="https://github.com/pagehtml/pagehtml/blob/c2944718f7e89b48caa2144406afe8134d73a444/tests/styles/theme-compute/test.json">בדיקה</a></p>
+<p class="rule" data-roles="paginator" id="theme-missing"><a href="#theme-missing">theme-missing</a> · <em>מעמד</em> · כשמשתמשים בשם שאינו מוגדר, או שאינו מהסוג הנדרש, ההצהרה <strong>חייבת</strong> להיחשב כאילו לא נכתבה, והמעמד <strong>חייב</strong> לדווח על כך. <a class="test" href="https://github.com/pagehtml/pagehtml/blob/c2944718f7e89b48caa2144406afe8134d73a444/tests/styles/theme-missing/test.json">בדיקה</a></p>
+<p class="rule" data-roles="writer" id="theme-source"><a href="#theme-source">theme-source</a> · <em>כותב</em> · <strong>מותר</strong> לשם של גופנים עם <code>-source</code> אחריו, כמו <code>--pagehtml-theme-body-font-source</code>, לומר איך נקרא הגופן הראשון בקובץ שהמסמך הגיע ממנו. השם הזה מיועד לתוכנה שכותבת שוב קובץ כזה, ו<strong>אסור</strong> להשתמש בו ב־<code>var()</code>. <a class="test" href="https://github.com/pagehtml/pagehtml/blob/c2944718f7e89b48caa2144406afe8134d73a444/tests/styles/theme-source/test.json">בדיקה</a></p>
+<h3 id="31-a-font-that-was-replaced">3.1 גופן שהוחלף</h3>
+<p class="rule" data-roles="writer" id="font-source"><a href="#font-source">font-source</a> · <em>כותב</em> · כשגופן אחר הושם במקום הגופן שהמסמך ביקש, כמו ב־<a href="../../../he/1/core/#font-substitute">font-substitute</a>, <strong>מותר</strong> ל־<code>--pagehtml-source-font</code> לומר את שם הגופן המקורי. הערך שלה <strong>חייב</strong> להיות מחרוזת. <a class="test" href="https://github.com/pagehtml/pagehtml/blob/c2944718f7e89b48caa2144406afe8134d73a444/tests/styles/font-source/test.json">בדיקה</a></p>
+<p class="rule" data-roles="paginator" id="font-source-ignored"><a href="#font-source-ignored">font-source-ignored</a> · <em>מעמד</em> · <strong>אסור</strong> ל־<code>--pagehtml-source-font</code> להשפיע על בחירת גופן או על מדידת טקסט. <a class="test" href="https://github.com/pagehtml/pagehtml/blob/c2944718f7e89b48caa2144406afe8134d73a444/tests/styles/font-source-ignored/test.json">בדיקה</a></p>
+<h2 id="4-styles-of-tables">4. סגנונות של טבלאות</h2>
+<p>סגנון טבלה הוא מחלקה על <code>table</code>, וכללים לתאים לפי המקום שלהם. מחלקות אחרות, לצד המחלקה הזאת, אומרות אילו חלקים של הסגנון הטבלה מציגה.</p>
+<p class="rule" data-roles="writer" id="table-style"><a href="#table-style">table-style</a> · <em>כותב</em> · בכלל של המחלקה <strong>חייבת</strong> להיות <code>--pagehtml-style-for: table</code>, ו<strong>מומלץ</strong> שתהיה בו <code>--pagehtml-style-name</code>. <strong>מומלץ</strong> לכתוב את המראה של כל חלק בסלקטורים האלה, שבהם <code>.c</code> עומד במקום המחלקה, כדי שעורך יידע לאיזה חלק כל כלל שייך: <a class="test" href="https://github.com/pagehtml/pagehtml/blob/c2944718f7e89b48caa2144406afe8134d73a444/tests/styles/table-style/test.json">בדיקה</a></p>
+<div class="wide" role="region" tabindex="0" aria-label="טבלה 4. חלק / סלקטור / הטבלה מציגה אותו כשיש לה"><table><thead><tr><th scope="col">חלק</th><th scope="col">סלקטור</th><th scope="col">הטבלה מציגה אותו כשיש לה</th></tr></thead><tbody><tr><td>כל תא</td><td><code>.c &gt; * &gt; tr &gt; *</code></td><td>המחלקה של הסגנון</td></tr><tr><td>עמודות בפסים</td><td><code>.c.col-bands &gt; tbody &gt; tr &gt; :nth-child(odd)</code></td><td>המחלקה <code>col-bands</code></td></tr><tr><td>שורות בפסים</td><td><code>.c.bands &gt; tbody &gt; tr:nth-child(odd) &gt; *</code></td><td>המחלקה <code>bands</code></td></tr><tr><td>עמודה ראשונה</td><td><code>.c.first-col &gt; tbody &gt; tr &gt; :first-child</code></td><td>המחלקה <code>first-col</code></td></tr><tr><td>עמודה אחרונה</td><td><code>.c.last-col &gt; tbody &gt; tr &gt; :last-child</code></td><td>המחלקה <code>last-col</code></td></tr><tr><td>שורה אחרונה</td><td><code>.c.last-row &gt; tbody &gt; tr:last-child &gt; *</code></td><td>המחלקה <code>last-row</code></td></tr><tr><td>ראש הטבלה</td><td><code>.c &gt; thead &gt; tr &gt; *</code></td><td><code>thead</code></td></tr></tbody></table></div>
+<p>מה שנאמר על האותיות נאמר גם על הפסקאות שבתאים, עם <code>X, X &gt; p</code> לסלקטור <code>X</code>.</p>
+<p class="rule" data-roles="writer" id="table-style-order"><a href="#table-style-order">table-style-order</a> · <em>כותב</em> · כששני חלקים חלים על תא אחד, הכללים של CSS מכריעים ביניהם. <strong>מומלץ</strong> שכותב יכתוב את החלקים בסדר של הטבלה שלמעלה, מהראשון עד האחרון. <a class="test" href="https://github.com/pagehtml/pagehtml/blob/c2944718f7e89b48caa2144406afe8134d73a444/tests/styles/table-style-order/test.json">בדיקה</a></p>
+<p class="rule" data-roles="writer" id="table-style-name"><a href="#table-style-name">table-style-name</a> · <em>כותב</em> · בקובץ שהמראה כתוב בו על התאים עצמם, <strong>מותר</strong> ל־<code>data-pagehtml-table-style</code> על ה־<code>table</code> לומר מאיזה סגנון טבלה המראה הגיע. הערך הוא המחלקה של הסגנון, ואחריה, עם רווחים ביניהם, החלקים שהטבלה מציגה: <code>head</code> והמחלקות שבטבלה שלמעלה. <a class="test" href="https://github.com/pagehtml/pagehtml/blob/c2944718f7e89b48caa2144406afe8134d73a444/tests/styles/table-style-name/test.json">בדיקה</a></p>
+<p class="rule" data-roles="reader paginator" id="table-style-ignored"><a href="#table-style-ignored">table-style-ignored</a> · <em>קורא, מעמד</em> · <strong>אסור</strong> ל־<code>data-pagehtml-table-style</code> לשנות את המראה של הטבלה. <a class="test" href="https://github.com/pagehtml/pagehtml/blob/c2944718f7e89b48caa2144406afe8134d73a444/tests/styles/table-style-ignored/test.json">בדיקה</a></p>
+<h2 id="5-the-template">5. התבנית</h2>
+<p class="rule" data-roles="writer" id="template-name"><a href="#template-name">template-name</a> · <em>כותב</em> · <strong>מותר</strong> ל־<code>&lt;meta name=&quot;pagehtml-template&quot; content=&quot;…&quot;&gt;</code> ב־<code>head</code> לומר את סוג המסמך, כמו <code>book</code>. השם <strong>חייב</strong> להתחיל באות לטינית קטנה, להכיל רק אותיות לטיניות קטנות, ספרות ומקפים, ולהיות באורך של 64 תווים לכל היותר. <a class="test" href="https://github.com/pagehtml/pagehtml/blob/c2944718f7e89b48caa2144406afe8134d73a444/tests/styles/template-name/test.json">בדיקה</a></p>
+<p class="rule" data-roles="reader paginator" id="template-ignored"><a href="#template-ignored">template-ignored</a> · <em>קורא, מעמד</em> · <strong>אסור</strong> לשם של התבנית לשנות משהו בעמוד. עורך יכול לבחור לפיו אילו כלים להציג. עורך שלא מכיר את השם פותח את הקובץ כמו כל קובץ אחר. המראה שהקובץ רוצה כתוב בו, תכונה אחר תכונה, ואף פעם לא באמצעות שם של תבנית. <a class="test" href="https://github.com/pagehtml/pagehtml/blob/c2944718f7e89b48caa2144406afe8134d73a444/tests/styles/template-ignored/test.json">בדיקה</a></p>
+<h2 id="6-saving-a-file-again">6. שמירה חוזרת של קובץ</h2>
+<p class="rule" data-roles="editor" id="style-keep"><a href="#style-keep">style-keep</a> · <em>עורך</em> · עורך <strong>חייב</strong> לשמור את השמות של הסגנונות, את השמות של ערכת הנושא ואת המקומות שמשתמשים בהם, את <code>--pagehtml-source-font</code>, את <code>data-pagehtml-table-style</code> ואת התבנית, גם כשהעמודים היו יוצאים אותו דבר בלעדיהם. בפרט, <strong>אסור</strong> לו לכתוב ערך של צבע או של גופן במקום ה־<code>var()</code> שקורא לו בשם. <a class="test" href="https://github.com/pagehtml/pagehtml/blob/c2944718f7e89b48caa2144406afe8134d73a444/tests/styles/style-keep/test.json">בדיקה</a></p>
+<h2 id="appendix-rules-by-role">נספח. הכללים לפי תפקיד</h2>
+<p><strong>כותב</strong> (13): <a href="#style-name">style-name</a>, <a href="#style-parent">style-parent</a>, <a href="#style-known">style-known</a>, <a href="#theme-root">theme-root</a>, <a href="#theme-value">theme-value</a>, <a href="#theme-shade">theme-shade</a>, <a href="#theme-use">theme-use</a>, <a href="#theme-source">theme-source</a>, <a href="#font-source">font-source</a>, <a href="#table-style">table-style</a>, <a href="#table-style-order">table-style-order</a>, <a href="#table-style-name">table-style-name</a>, <a href="#template-name">template-name</a></p>
+<p><strong>קורא</strong> (4): <a href="#style-whole">style-whole</a>, <a href="#style-known-keep">style-known-keep</a>, <a href="#table-style-ignored">table-style-ignored</a>, <a href="#template-ignored">template-ignored</a></p>
+<p><strong>מעמד</strong> (7): <a href="#style-whole">style-whole</a>, <a href="#style-known-keep">style-known-keep</a>, <a href="#theme-compute">theme-compute</a>, <a href="#theme-missing">theme-missing</a>, <a href="#font-source-ignored">font-source-ignored</a>, <a href="#table-style-ignored">table-style-ignored</a>, <a href="#template-ignored">template-ignored</a></p>
+<p><strong>עורך</strong> (2): <a href="#style-edit">style-edit</a>, <a href="#style-keep">style-keep</a></p></div></div>
+</main>
+<footer><span>© Yechiel Ben David</span>
+<a href="../../../he/status/">מצב המפרט</a>
+<a href="../../../he/governance/">ניהול</a>
+<a href="../../../he/licence/">רישיון</a>
+<a href="../../../he/compare/">השוואה לפורמטים אחרים</a>
+<a href="../../../he/check/">בדיקת קובץ</a>
+<a href="../../../he/1/tests/">בדיקות תאימות</a>
+<a href="../../../he/privacy/">פרטיות</a>
+<a href="https://github.com/pagehtml/pagehtml/issues">משוב</a>
+<a href="https://github.com/pagehtml/pagehtml">קוד המקור</a></footer>
+</body>
+</html>

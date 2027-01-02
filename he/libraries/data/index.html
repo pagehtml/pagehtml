@@ -23,9 +23,9 @@
 <body>
 <a class="skip" href="#main">דילוג לתוכן</a>
 <header dir="ltr"><a class="name" href="../../../he/"><picture><source srcset="../../../sign-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../../sign.svg" width="34" height="34" alt=""></picture>PageHTML</a>
-<nav aria-label="ניווט ראשי"><a dir="rtl" href="../../../he/examples/">דוגמאות</a><a dir="rtl" href="../../../he/try/">המרת Word</a><a dir="rtl" href="../../../he/libraries/">בניית יישום</a><a dir="rtl" href="../../../1/">מפרט</a><a dir="rtl" href="../../../implementations/">תוכנות</a></nav>
+<nav aria-label="ניווט ראשי"><a dir="rtl" href="../../../he/examples/">דוגמאות</a><a dir="rtl" href="../../../he/try/">המרת Word</a><a dir="rtl" href="../../../he/libraries/">בניית יישום</a><a dir="rtl" href="../../../he/1/">מפרט</a><a dir="rtl" href="../../../he/implementations/">תוכנות</a></nav>
 <details class="lang"><summary aria-label="בחירת שפה (he)"><span>he</span></summary><ul><li><a href="../../../libraries/data/" hreflang="en" title="English">en</a></li></ul></details>
-<details class="menu"><summary>תפריט</summary><nav><a dir="rtl" href="../../../he/examples/">דוגמאות</a><a dir="rtl" href="../../../he/try/">המרת Word</a><a dir="rtl" href="../../../he/libraries/">בניית יישום</a><a dir="rtl" href="../../../1/">מפרט</a><a dir="rtl" href="../../../implementations/">תוכנות</a><a href="../../../check/">בדיקת קובץ</a></nav></details></header>
+<details class="menu"><summary>תפריט</summary><nav><a dir="rtl" href="../../../he/examples/">דוגמאות</a><a dir="rtl" href="../../../he/try/">המרת Word</a><a dir="rtl" href="../../../he/libraries/">בניית יישום</a><a dir="rtl" href="../../../he/1/">מפרט</a><a dir="rtl" href="../../../he/implementations/">תוכנות</a><a href="../../../he/check/">בדיקת קובץ</a></nav></details></header>
 <main id="main">
 <p class="eyebrow"><a href="../">בניית יישום</a></p>
 <h1>יצירת מסמכים מנתונים</h1>
@@ -95,7 +95,7 @@ console.log(`${pages} page. Characters with no font: ${missing.length}`);</code>
 <h2 id="how">איך זה עובד</h2>
 <ul>
 <li><strong><code>write</code></strong> יוצרת את התוכן מרשימה של חלקים: כותרות, פסקאות, רשימות, טבלאות, תמונות וציטוטים. טקסט נכנס כמו שהוא, ולכן גם לקוח ששמו <code>&lt;b&gt;</code> לא ישבור את המסמך.</li>
-<li><strong><code>look</code></strong> הוא CSS שמתווסף לתוכן. אפשר להשתמש בכל תכונה <a href="../../../1/core/#5-styles">שברשימה של הפורמט</a>.</li>
+<li><strong><code>look</code></strong> הוא CSS שמתווסף לתוכן. אפשר להשתמש בכל תכונה <a href="../../../he/1/core/#5-styles">שברשימה של הפורמט</a>.</li>
 <li><strong><code>embed</code></strong> מטמיעה מציג PageHTML בתוכן. כך נוצר מסמך PageHTML, שדפדפן פותח בעמודים.</li>
 <li><strong><code>toPdf</code></strong> מפיקה PDF מאותו תוכן. לפני ששולחים אותו בודקים את <code>missing</code>: אלה התווים שאין להם גופן. אם יש כאלה, מעבירים ל־<code>write</code> גופן שמכיל אותם:
 <pre tabindex="0" data-copy><code>import { readFileSync } from 'node:fs';
@@ -110,19 +110,19 @@ const content = write({
 <ul>
 <li><strong>מימין לשמאל:</strong> עם <code>language: 'he'</code> כל המסמך בנוי מימין לשמאל, כולל הטבלאות. כך גם עם <code>'ar'</code>, אבל לערבית צריך להעביר גופן משלכם ב־<code>fonts</code>.</li>
 <li><strong>טבלה ארוכה</strong> ממשיכה לעמוד הבא, ושורת הכותרת שלה חוזרת שם.</li>
-<li><strong>לעיצוב עם טורים, כותרות רצות או משוואות</strong> כותבים את התוכן ישירות כ־HTML, במקום לקרוא ל־<code>write</code>. כך מתחילים: <a href="../../../start/">PageHTML in five minutes</a> (באנגלית). הקריאות ל־<code>embed</code> ול־<code>toPdf</code> נשארות כמו שהן.</li>
+<li><strong>לעיצוב עם טורים, כותרות רצות או משוואות</strong> כותבים את התוכן ישירות כ־HTML, במקום לקרוא ל־<code>write</code>. כך מתחילים: <a href="../../../he/start/">PageHTML in five minutes</a> (באנגלית). הקריאות ל־<code>embed</code> ול־<code>toPdf</code> נשארות כמו שהן.</li>
 <li><strong>בשרת</strong> שולחים את <code>bytes</code> כתשובה, עם הסוג <code>application/pdf</code>.</li>
 </ul>
 <p>המדריכים של החבילות: <a href="../../document/">document</a>, <a href="../../renderer/">renderer</a> ו־<a href="../../pdf/">pdf</a>. המדריך הבא: <a href="../word/">פתיחה והמרה של קובצי Word</a>.</p>
 
 </main>
 <footer><span>© Yechiel Ben David</span>
-<a href="../../../status/">מצב המפרט</a>
-<a href="../../../governance/">ניהול</a>
-<a href="../../../licence/">רישיון</a>
+<a href="../../../he/status/">מצב המפרט</a>
+<a href="../../../he/governance/">ניהול</a>
+<a href="../../../he/licence/">רישיון</a>
 <a href="../../../he/compare/">השוואה לפורמטים אחרים</a>
-<a href="../../../check/">בדיקת קובץ</a>
-<a href="../../../1/tests/">בדיקות תאימות</a>
+<a href="../../../he/check/">בדיקת קובץ</a>
+<a href="../../../he/1/tests/">בדיקות תאימות</a>
 <a href="../../../he/privacy/">פרטיות</a>
 <a href="https://github.com/pagehtml/pagehtml/issues">משוב</a>
 <a href="https://github.com/pagehtml/pagehtml">קוד המקור</a></footer>

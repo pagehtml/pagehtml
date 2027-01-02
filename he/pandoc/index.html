@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; font-src 'self'; script-src 'self'; connect-src https://storage.bdtech.app/_count">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PageHTML מתוך Pandoc</title>
+<meta name="description" content="כותב ל־Pandoc שיוצר תוכן PageHTML מ־Markdown, ‏LaTeX, ‏EPUB ופורמטים אחרים, עם מספרי עמודים, הערות שוליים והפניות לעמודים.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PageHTML">
+<meta property="og:title" content="PageHTML מתוך Pandoc">
+<meta property="og:description" content="כותב ל־Pandoc שיוצר תוכן PageHTML מ־Markdown, ‏LaTeX, ‏EPUB ופורמטים אחרים, עם מספרי עמודים, הערות שוליים והפניות לעמודים.">
+<meta property="og:url" content="https://pagehtml.org/he/pandoc/">
+<meta property="og:image" content="https://pagehtml.org/share.png">
+<meta property="og:image:alt" content="The sign of PageHTML: one page ends and the next begins">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pagehtml.org/he/pandoc/">
+<link rel="alternate" hreflang="en" href="https://pagehtml.org/pandoc/"><link rel="alternate" hreflang="he" href="https://pagehtml.org/he/pandoc/">
+<script defer src="../../site.js" data-count="https://storage.bdtech.app/_count"></script>
+<link rel="icon" href="../../sign.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+<header dir="ltr"><a class="name" href="../../he/"><picture><source srcset="../../sign-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../sign.svg" width="34" height="34" alt=""></picture>PageHTML</a>
+<nav aria-label="ניווט ראשי"><a dir="rtl" href="../../he/examples/">דוגמאות</a><a dir="rtl" href="../../he/try/">המרת Word</a><a dir="rtl" href="../../he/libraries/">בניית יישום</a><a dir="rtl" href="../../he/1/">מפרט</a><a dir="rtl" href="../../he/implementations/">תוכנות</a></nav>
+<details class="lang"><summary aria-label="בחירת שפה (he)"><span>he</span></summary><ul><li><a href="../../pandoc/" hreflang="en" title="English">en</a></li></ul></details>
+<details class="menu"><summary>תפריט</summary><nav><a dir="rtl" href="../../he/examples/">דוגמאות</a><a dir="rtl" href="../../he/try/">המרת Word</a><a dir="rtl" href="../../he/libraries/">בניית יישום</a><a dir="rtl" href="../../he/1/">מפרט</a><a dir="rtl" href="../../he/implementations/">תוכנות</a><a href="../../he/check/">בדיקת קובץ</a></nav></details></header>
+<main id="main">
+<h1 id="pagehtml-from-pandoc">PageHTML מתוך Pandoc</h1><p class="do"><a href="../../pandoc/book.md" download>הורדת Markdown</a><a href="../../pandoc/pagehtml.lua" download>הורדת הכותב</a><a href="../../pandoc/book.html" download>התוכן שאמור להתקבל</a></p>
+<p><a href="https://pandoc.org">Pandoc</a> ממיר מסמכים מפורמט לפורמט. בעזרת הכותב (writer) הזה הוא יוצר תוכן <a href="https://pagehtml.org">PageHTML</a> מ־Markdown, ‏Word, ‏LaTeX, ‏EPUB וכל פורמט אחר שהוא קורא.</p>
+<pre tabindex="0" dir="ltr"><code>pandoc book.md -t pagehtml.lua -o book.html
+npx @pagehtml/renderer book.html book.page.html</code></pre>
+<p>הפקודה הראשונה יוצרת את התוכן, והשנייה הופכת אותו לקובץ PageHTML: היא מטמיעה בו את התוכנה שמציגה את העמודים שלו בכל דפדפן.</p>
+<p>הכותב הוא קובץ אחד, <a href="../../pandoc/pagehtml.lua">pagehtml.lua</a>. שימו אותו ליד המסמך, או כתבו את הנתיב שלו אחרי <code>-t</code>. הוא דורש Pandoc 3.7.1 ומעלה, ונבדק עם 3.15.</p>
+<p>הכותב יוצר מסמך HTML אחד, שהתמונות נמצאות בתוכו ואין בו סקריפט. המסמך כתוב לפי הליבה של PageHTML 1.</p>
+<h2 id="a-document">מסמך לדוגמה</h2>
+<pre tabindex="0" dir="ltr"><code>---
+title: A short book
+author: Dana Levi
+lang: en
+papersize: a5
+margin: 18mm
+---
+
+# The first chapter {#one}
+
+Text with a note.^[It goes to the bottom of its page.]
+
+See page [](#one){.pageref}.</code></pre>
+<p>הוסיפו <code>--toc</code> כדי לקבל תוכן עניינים, עם הפניה לעמוד של כל כותרת.</p>
+<h2 id="settings">הגדרות</h2>
+<p>כתבו אותן בראש המסמך, או בשורת הפקודה בצורה <code>-M name=value</code>.</p>
+<div class="wide" role="region" tabindex="0" aria-label="טבלה 1. שם / מה זה / כשלא כותבים אותה"><table><thead><tr><th scope="col">שם</th><th scope="col">מה זה</th><th scope="col">כשלא כותבים אותה</th></tr></thead><tbody><tr><td><code>title</code>, <code>subtitle</code>, <code>author</code>, <code>date</code>, <code>abstract</code></td><td>הפתיחה של המסמך</td><td>לא נכתב דבר</td></tr><tr><td><code>lang</code></td><td>השפה, למשל <code>en</code> או <code>he</code></td><td><code>und</code>, כלומר ״לא ידועה״</td></tr><tr><td><code>dir</code></td><td><code>rtl</code> או <code>ltr</code></td><td>לפי השפה</td></tr><tr><td><code>papersize</code></td><td><code>a3</code> <code>a4</code> <code>a5</code> <code>a6</code> <code>b5</code> <code>letter</code>, או שני אורכים: <code>120mm 190mm</code></td><td><code>a4</code></td></tr><tr><td><code>margin</code></td><td>בין אורך אחד לארבעה, כמו ב־CSS</td><td><code>20mm</code></td></tr><tr><td><code>margin-top</code> ושאר הצדדים</td><td>אורך אחד</td><td>כמו <code>margin</code></td></tr><tr><td><code>page-numbers</code></td><td><code>false</code> כדי שלא יהיו מספרים</td><td>בתחתית כל עמוד</td></tr><tr><td><code>fontsize</code></td><td>אורך</td><td><code>11pt</code></td></tr><tr><td><code>linestretch</code></td><td>גובה השורה, כמספר</td><td><code>1.4</code></td></tr><tr><td><code>fonts</code></td><td>קובצי הגופנים שייכנסו לקובץ. ראו למטה</td><td>אין</td></tr><tr><td><code>css</code></td><td>גיליון סגנונות שיתווסף לקובץ. אפשר גם לתת אותו עם <code>--css</code></td><td>אין</td></tr><tr><td><code>toc-title</code></td><td>כותרת מעל תוכן העניינים</td><td>אין</td></tr></tbody></table></div>
+<p>גם האפשרויות האלה של Pandoc פועלות: <code>--toc</code>, <code>--toc-depth</code>, <code>--number-sections</code>, <code>--resource-path</code>, ו־<code>--top-level-division=chapter</code>, שמתחילה כל פרק בעמוד חדש.</p>
+<h2 id="fonts">גופנים</h2>
+<p>השורות נגמרות באותם מקומות בכל מחשב רק כשהגופנים נמצאים בקובץ. תנו קובצי TrueType ‏(<code>.ttf</code>), אחד לכל משקל וסגנון:</p>
+<pre tabindex="0" dir="ltr"><code>fonts:
+  - Body-Regular.ttf
+  - Body-Bold.ttf
+  - Body-Italic.ttf
+  - file: Mono-Regular.ttf
+    use: code</code></pre>
+<p>המשקל והסגנון נקראים מתוך הקבצים. הגופנים נכנסים רק אם יש בהם כל תו שבמסמך, ורק אם כל אחד מהם מרשה להטמיע אותו במסמך שאפשר לערוך. אחרת הקובץ נוצר בלי גופנים, והכותב אומר למה, ואילו תווים חסרים. את הרישיון של הגופן עליכם לבדוק בעצמכם.</p>
+<h2 id="page-references-and-page-breaks">הפניות לעמודים ומעברי עמוד</h2>
+<div class="wide" role="region" tabindex="0" aria-label="טבלה 2. מה רוצים / מה כותבים ב־Markdown"><table><thead><tr><th scope="col">מה רוצים</th><th scope="col">מה כותבים ב־Markdown</th></tr></thead><tbody><tr><td>מספר של עמוד</td><td><code>[](#one){.pageref}</code></td></tr><tr><td>עמוד חדש</td><td><code>\newpage</code> בשורה משלו</td></tr></tbody></table></div>
+<p>Pandoc לא מחלק לעמודים, ולכן במקום המספר נכתב <code>?</code>. תוכנה שמעמדת לפי התקן מציגה את המספר הנכון.</p>
+<h2 id="what-changes-on-the-way">מה משתנה בדרך</h2>
+<p>בליבה יש רשימה סגורה של מה שמותר שיהיה בקובץ. כשמשהו במסמך אינו ברשימה, הכותב שומר את המילים שלו ו־Pandoc מדפיס אזהרה.</p>
+<div class="wide" role="region" tabindex="0" aria-label="טבלה 3. במסמך / בקובץ"><table><thead><tr><th scope="col">במסמך</th><th scope="col">בקובץ</th></tr></thead><tbody><tr><td>משוואה</td><td>טקסט: <code>x² + α</code>, או ה־TeX שלה כש־Pandoc לא יכול לכתוב אותה כך</td></tr><tr><td>תמונה שאינה PNG או JPEG, או שלא נמצאה</td><td>התיאור שלה, בסוגריים</td></tr><tr><td>אותיות רישיות קטנות (small capitals)</td><td>אותיות רגילות</td></tr><tr><td>בלוק קוד</td><td>פסקה עם סופי השורות של הקוד, ועם רווחים שאינם מתכווצים. בלי צבעים</td></tr><tr><td><code>(a)</code> או <code>1)</code> ברשימה</td><td><code>a.</code> או <code>1.</code></td></tr><tr><td>HTML גולמי</td><td>נקרא שוב כמסמך, ולכן הטקסט והמבנה שלו נשארים בכל מקום שיש להם מקבילה בליבה. תג בתוך שורה מושמט, והטקסט שלו נשאר</td></tr><tr><td>מאפיין <code>style</code></td><td>מושמט</td></tr><tr><td><code>header-includes</code></td><td>מושמט</td></tr><tr><td>קישור אל <code>javascript:</code></td><td>הטקסט שלו</td></tr></tbody></table></div>
+<p><code>css</code> נכנס כמו שהוא. ייתכן שיש בו דברים שאינם ברשימה של הליבה, ולכן בדקו את הקובץ אחר כך:</p>
+<pre tabindex="0" dir="ltr"><code>npx @pagehtml/check --content book.html</code></pre>
+<p>כדי לכתוב PageHTML בעצמכם בתוך Markdown, השתמשו בבלוק גולמי או ברצף גולמי שמסומן <code>{=pagehtml}</code>. גם הוא לא נבדק.</p>
+<p>הרישיון של הכותב הוא Apache License 2.0.</p><h2>מטקסט לעמודים</h2><p>השתמשו בגופנים שמותר להטמיע ושיש בהם כל תו במסמך, כמו שמוסבר למעלה. אחר כך בדקו את התוכן, והטמיעו בו את מציג PageHTML כדי להפוך אותו לקובץ PageHTML.</p><pre tabindex="0" dir="ltr"><code>npx @pagehtml/check --content --sealed book.html
+npx @pagehtml/renderer book.html book.page.html</code></pre><p>אפשר גם לפתוח את התוכן ב<a href="../../he/try/">עמוד המרת Word</a>, שמוסיף את הגופנים הזמינים ואת המציג.</p>
+</main>
+<footer><span>© Yechiel Ben David</span>
+<a href="../../he/status/">מצב המפרט</a>
+<a href="../../he/governance/">ניהול</a>
+<a href="../../he/licence/">רישיון</a>
+<a href="../../he/compare/">השוואה לפורמטים אחרים</a>
+<a href="../../he/check/">בדיקת קובץ</a>
+<a href="../../he/1/tests/">בדיקות תאימות</a>
+<a href="../../he/privacy/">פרטיות</a>
+<a href="https://github.com/pagehtml/pagehtml/issues">משוב</a>
+<a href="https://github.com/pagehtml/pagehtml">קוד המקור</a></footer>
+</body>
+</html>

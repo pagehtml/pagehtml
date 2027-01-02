@@ -178,7 +178,7 @@
       const box = sections.closest('.side'), at = now.offsetTop
       if (at < box.scrollTop + 40 || at > box.scrollTop + box.clientHeight - 80) box.scrollTop = at - box.clientHeight / 2
     }
-    sections.classList.add('live')
+    sections.classList.add('folded')
     addEventListener('scroll', mark, {passive: true})
     mark()
   }
@@ -190,7 +190,7 @@
       $('clear').hidden = results.hidden = !term && !role.value
       if (results.hidden) return
       const found = rules.filter(r=>(!role.value||r.dataset.roles.split(' ').includes(role.value)) && r.textContent.toLowerCase().includes(term))
-      results.firstElementChild.textContent = found.length + (found.length===1?' rule':' rules')
+      results.firstElementChild.textContent = t(found.length + (found.length===1?' rule':' rules'), found.length===1 ? 'כלל אחד' : found.length + ' כללים')
       if (document.activeElement === query || document.activeElement === role) {
         const top = results.getBoundingClientRect().top
         if (top < 0 || top > innerHeight-150) document.querySelector('.tools').scrollIntoView({block:'start'})

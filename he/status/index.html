@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; font-src 'self'; script-src 'self'; connect-src https://storage.bdtech.app/_count">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>המצב של PageHTML והשינויים בו</title>
+<meta name="description" content="מה מוכן במהדורה 1 של PageHTML, מה עוד עשוי להשתנות לפני שהיא סופית, והשינויים בכללים ובחבילות לפי תאריך.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PageHTML">
+<meta property="og:title" content="המצב של PageHTML והשינויים בו">
+<meta property="og:description" content="מה מוכן במהדורה 1 של PageHTML, מה עוד עשוי להשתנות לפני שהיא סופית, והשינויים בכללים ובחבילות לפי תאריך.">
+<meta property="og:url" content="https://pagehtml.org/he/status/">
+<meta property="og:image" content="https://pagehtml.org/share.png">
+<meta property="og:image:alt" content="The sign of PageHTML: one page ends and the next begins">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pagehtml.org/he/status/">
+<link rel="alternate" hreflang="en" href="https://pagehtml.org/status/"><link rel="alternate" hreflang="he" href="https://pagehtml.org/he/status/">
+<script defer src="../../site.js" data-count="https://storage.bdtech.app/_count"></script>
+<link rel="icon" href="../../sign.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+<header dir="ltr"><a class="name" href="../../he/"><picture><source srcset="../../sign-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../sign.svg" width="34" height="34" alt=""></picture>PageHTML</a>
+<nav aria-label="ניווט ראשי"><a dir="rtl" href="../../he/examples/">דוגמאות</a><a dir="rtl" href="../../he/try/">המרת Word</a><a dir="rtl" href="../../he/libraries/">בניית יישום</a><a dir="rtl" href="../../he/1/">מפרט</a><a dir="rtl" href="../../he/implementations/">תוכנות</a></nav>
+<details class="lang"><summary aria-label="בחירת שפה (he)"><span>he</span></summary><ul><li><a href="../../status/" hreflang="en" title="English">en</a></li></ul></details>
+<details class="menu"><summary>תפריט</summary><nav><a dir="rtl" href="../../he/examples/">דוגמאות</a><a dir="rtl" href="../../he/try/">המרת Word</a><a dir="rtl" href="../../he/libraries/">בניית יישום</a><a dir="rtl" href="../../he/1/">מפרט</a><a dir="rtl" href="../../he/implementations/">תוכנות</a><a href="../../he/check/">בדיקת קובץ</a></nav></details></header>
+<main id="main">
+<h1 id="status-and-changes">מצב ושינויים</h1><div class="callout"><h2>עזרו לבדוק את המהדורה הראשונה</h2><p>נסו את <a href="../../he/1/tests/#first-test">האתגר: קריאת הערת שוליים</a>, בלי להשתמש בספריות של המיזם. ספרו לנו איפה נזקקתם לעזרה, כמה זמן זה לקח והאם התוצאות שלכם תואמות.</p><p class="do"><a href="https://github.com/pagehtml/pagehtml/issues/new?title=Implementation%20report&amp;body=Program%20and%20public%20URL%0AVersion%20%2F%20roles%20%2F%20modules%0AShared%20and%20independent%20components%0ASuite%20revision%20%2F%20command%0APassed%2C%20failed%2C%20skipped%0AWhere%20the%20draft%20was%20unclear%0ASmall%20public%20example%20(no%20confidential%20documents)">דיווח על תוצאה</a><a href="https://github.com/pagehtml/pagehtml/issues/new?title=Draft%20feedback&amp;body=Edition%20and%20rule%20ID%0AWhat%20I%20expected%0AWhat%20I%20found%0ASuggested%20change%0AMinimal%20public%20example%20(no%20private%20documents)">הצעת שינוי</a></p></div>
+<p><strong>מהדורה 1 היא טיוטה להערות.</strong> אפשר להשתמש בה כבר היום. עד שהיא תהיה סופית, ייתכן שכללים עוד ישתנו, וקובץ שנכתב היום עשוי להזדקק אחר כך לתיקון קטן.</p>
+<h2 id="what-is-ready">מה מוכן</h2>
+<div class="wide" role="region" tabindex="0" aria-label="טבלה 1. חלק / מצב"><table><thead><tr><th scope="col">חלק</th><th scope="col">מצב</th></tr></thead><tbody><tr><td><a href="../../he/1/core/">הליבה</a></td><td>כתובה, עם בדיקות לכל כלל</td></tr><tr><td><a href="../../he/1/layout/">פריסת עמודים</a>, <a href="../../he/1/type/">טיפוגרפיה</a> ו<a href="../../he/1/styles/">סגנונות</a></td><td>כתובים, עם בדיקות. טיוטות, כמו הליבה</td></tr><tr><td><a href="../../he/1/fields/">שדות</a>, <a href="../../he/1/review/">סקירה</a>, <a href="../../he/1/graphics/">גרפיקה</a>, <a href="../../he/1/scholarly/">ספרי עיון</a> ו<a href="../../he/1/print/">דפוס</a></td><td>כתובים, עם בדיקות. ניסיוניים: השמות שבהם עשויים להשתנות יותר מהאחרים</td></tr><tr><td><a href="../../he/1/print/">הדפסה</a> בבית דפוס</td><td>לא הוכח. עוד לא הודפס ספר מקובץ PageHTML</td></tr></tbody></table></div>
+<h2 id="what-is-missing">מה חסר</h2>
+<ul><li><strong>תוכנה של מישהו אחר.</strong> כל <a href="../../he/implementations/">תוכנה שעובדת עם PageHTML</a> היום היא של מחבר הפורמט. התוכנות למחשב וחבילות JavaScript משתמשות באותו קוד לחישוב שורות ועמודים, ולכן הן נחשבות מימוש אחד. הדוגמה ב־Go היא הקורא היחיד שלא משתמש בקוד הזה, והיא לא מחשבת עמודים.</li><li><strong>מודולים יציבים.</strong> מודול נעשה יציב כששתי תוכנות בלתי תלויות תומכות בו. היום אין מודול שיש לו שתיים.</li><li><strong>חבילה לעריכה על המסך.</strong> החבילות מציגות מסמך ומשנות אותו מתוך קוד. אף אחת מהן אינה עורך שאפשר להקליד בו.</li><li><strong>הוכחה בבית דפוס</strong>, כמו שכתוב למעלה.</li></ul>
+<h2 id="before-it-is-frozen">לפני שהמהדורה תהיה סופית</h2>
+<ol><li>מפתח שלא השתתף ביצירת הפורמט יכתוב תוכנה לליבה, לפי הטקסט שלה בלבד. עד היום עשו זאת שני סוכני AI ‏(Claude). כך התגלה איפה הטקסט לא ברור, אבל זה לא נחשב לעבודה בלתי תלויה.</li><li>ההערות יקבלו תשובה, והטקסט יתוקן.</li><li>הליבה תיקבע כסופית, כמהדורה 1.</li></ol>
+<p>אין לכך תאריך. זה תלוי במה שימצאו המפתחים הראשונים.</p>
+<h2 id="after-it-is-frozen">אחרי שהמהדורה תהיה סופית</h2>
+<ul><li><strong>קובץ תקין נשאר תקין, ובאותה משמעות.</strong> אפשרות שתתברר כטעות תסומן כלא מומלצת, ולא תוסר.</li><li><strong>אפשר להוסיף דברים חדשים</strong> בלי להעלות את המספר, כל עוד קבצים קיימים שומרים על המשמעות שלהם.</li><li><strong>המספר שבקובץ עולה רק כשהמשמעות של קובץ קיים משתנה.</strong> המטרה היא שזה לא יקרה לעולם. <a href="../../he/1/core/#edition-promise">הכלל</a> כתוב בליבה.</li></ul>
+<p><a href="../../he/governance/">מי מחליט, ואיך כלל משתנה</a> · <a href="../../he/implementations/#results">תוצאות הבדיקות לפי תוכנה</a> · <a href="https://github.com/pagehtml/pagehtml/tree/c2944718f7e89b48caa2144406afe8134d73a444/en">הטיוטה מ־31 בדצמבר</a> · <a href="https://github.com/pagehtml/pagehtml/tree/c2944718f7e89b48caa2144406afe8134d73a444/tests">הבדיקות של אותה טיוטה</a></p><h2 id="changes">שינויים</h2>
+<div class="wide" role="region" tabindex="0" aria-label="טבלה 2. תאריך / מה השתנה"><table><thead><tr><th scope="col">תאריך</th><th scope="col">מה השתנה</th></tr></thead><tbody><tr><td>2 בינואר 2027</td><td>המפרט וכל העמודים הכלליים של האתר נמצאים גם בעברית. הנוסח האנגלי הוא הקובע. אף כלל לא השתנה</td></tr><tr><td>31 בדצמבר 2026</td><td>בקובץ PageHTML חייבת להיות מוטמעת תוכנה שמציגה את העמודים שלו. עד שהיא מוטמעת, המסמך נקרא <a href="../../he/1/core/#12-content-and-file">תוכן PageHTML</a>. הבודק מדווח על קובץ שאין בו תוכנה כזו, ויש לו אפשרות לבדיקת תוכן. <a href="../../he/1/core/#renderer-required">הכלל</a> מחליף כלל שהתיר קובץ בלעדיה</td></tr><tr><td>31 בדצמבר 2026</td><td><a href="../../he/1/core/#renderer-not-run">כלל נפרד</a> אומר שבמקום שסקריפטים לא רצים בו, הדפדפן מציג את כל הטקסט של המסמך, לפי הסדר. עד עכשיו זה נאמר רק כעיקרון</td></tr><tr><td>31 בדצמבר 2026</td><td>גרסאות חדשות של חמש החבילות. <a href="../../he/word/">החבילה של Word</a> יוצרת קובץ PageHTML שלם בפקודה אחת. את החבילות שמציגות עמודים ומפיקות PDF אפשר לארוז לדפדפן בלי להגדיר דבר. מסמך בלי גופנים מקבל את Noto Serif, ולפני כן הוא נדחה</td></tr><tr><td>31 בדצמבר 2026</td><td><a href="../../he/libraries/">ארבעה מדריכים ופרויקט התחלה</a> למי שבונה יישום: הצגת מסמך, יצירת מסמך מנתונים, פתיחת קובצי Word וכתיבת עורך</td></tr><tr><td>31 בדצמבר 2026</td><td><a href="../../he/libraries/#packages">כל הפונקציות והטיפוסים</a> של חמש החבילות, ו<a href="../../he/libraries/ai/">הוראות לכלי AI</a> שבונה איתן, באנגלית ובעברית. גם המדריכים של החבילות מתורגמים לעברית</td></tr><tr><td>31 בדצמבר 2026</td><td>לכל טיוטה יש <a href="../../he/1/#drafts">כתובת משלה</a>, ועמוד חדש מסביר <a href="../../he/governance/">איך PageHTML מנוהל</a>. הליבה אומרת שאפשר להדפיס קובץ, וכבר לא אומרת שהוא מוכן לדפוס</td></tr><tr><td>30 בדצמבר 2026</td><td>גרסאות חדשות של חמש החבילות. שתי תיבות סימון צמודות נשארות שתיים כשמשנים קובץ, וגם כשהוא עובר ל־Word וחוזר. הסרגל בקובץ שיש בו מציג מופיע בשפת המסמך, בשמונה שפות, ובלשונית של הקובץ מופיע הסמל של PageHTML. אף כלל לא השתנה</td></tr><tr><td>28 בדצמבר 2026</td><td><a href="../../he/1/core/#file-meta">הליבה</a> מאפשרת לקובץ לומר על עצמו ארבעה דברים: תיאור, מילות מפתח, נושא וקטגוריה. קובץ שיש בו מציג מודפס מהדפדפן, וכל עמוד יוצא על גיליון בגודל שלו</td></tr><tr><td>27 בדצמבר 2026</td><td>שמונת המודולים באנגלית, וכל אחד עם הכללים והבדיקות שלו. בערכת הבדיקות יש תיקייה לכל מודול. הבודק אומר לאיזה מודול שייך כל כלל</td></tr><tr><td>27 בדצמבר 2026</td><td><a href="../../he/word/">חבילה שממירה Word ל־PageHTML ובחזרה</a>, ו<a href="../../he/try/">עמוד לניסיון שלה</a>. ברישיון כתוב שהשם והלוגו נשארים של בעליהם</td></tr><tr><td>26 בדצמבר 2026</td><td><a href="../../he/pdf/">PDF מקובץ</a>, ו<a href="../../he/renderer/">תוכנה שמציגה את העמודים שלו</a>. שורות הכותרת של טבלה לא נשארות לבדן בסוף עמוד</td></tr><tr><td>26 בדצמבר 2026</td><td>הנוסח הראשון של הליבה, עם הבדיקות שלה, הבודק, דוגמה ב־Go ו<a href="../../he/pandoc/">כותב ל־Pandoc</a></td></tr></tbody></table></div>
+<p>כל הנוסחים נמצאים ב<a href="https://github.com/pagehtml/pagehtml/commits/main">ריפו הציבורי</a>.</p>
+<h2 id="report-what-you-found">דווחו על מה שמצאתם</h2>
+<p><a href="https://github.com/pagehtml/pagehtml/issues">פתחו פנייה</a>. הדיווח המועיל ביותר מציין לפי איזה כלל ניסיתם לעבוד, ואיפה הטקסט לא היה ברור.</p>
+</main>
+<footer><span>© Yechiel Ben David</span>
+<a href="../../he/status/">מצב המפרט</a>
+<a href="../../he/governance/">ניהול</a>
+<a href="../../he/licence/">רישיון</a>
+<a href="../../he/compare/">השוואה לפורמטים אחרים</a>
+<a href="../../he/check/">בדיקת קובץ</a>
+<a href="../../he/1/tests/">בדיקות תאימות</a>
+<a href="../../he/privacy/">פרטיות</a>
+<a href="https://github.com/pagehtml/pagehtml/issues">משוב</a>
+<a href="https://github.com/pagehtml/pagehtml">קוד המקור</a></footer>
+</body>
+</html>

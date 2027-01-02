@@ -23,9 +23,9 @@
 <body>
 <a class="skip" href="#main">דילוג לתוכן</a>
 <header dir="ltr"><a class="name" href="../../../he/"><picture><source srcset="../../../sign-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../../sign.svg" width="34" height="34" alt=""></picture>PageHTML</a>
-<nav aria-label="ניווט ראשי"><a dir="rtl" href="../../../he/examples/">דוגמאות</a><a dir="rtl" href="../../../he/try/">המרת Word</a><a dir="rtl" href="../../../he/libraries/">בניית יישום</a><a dir="rtl" href="../../../1/">מפרט</a><a dir="rtl" href="../../../implementations/">תוכנות</a></nav>
+<nav aria-label="ניווט ראשי"><a dir="rtl" href="../../../he/examples/">דוגמאות</a><a dir="rtl" href="../../../he/try/">המרת Word</a><a dir="rtl" href="../../../he/libraries/">בניית יישום</a><a dir="rtl" href="../../../he/1/">מפרט</a><a dir="rtl" href="../../../he/implementations/">תוכנות</a></nav>
 <details class="lang"><summary aria-label="בחירת שפה (he)"><span>he</span></summary><ul><li><a href="../../../libraries/ai/" hreflang="en" title="English">en</a></li></ul></details>
-<details class="menu"><summary>תפריט</summary><nav><a dir="rtl" href="../../../he/examples/">דוגמאות</a><a dir="rtl" href="../../../he/try/">המרת Word</a><a dir="rtl" href="../../../he/libraries/">בניית יישום</a><a dir="rtl" href="../../../1/">מפרט</a><a dir="rtl" href="../../../implementations/">תוכנות</a><a href="../../../check/">בדיקת קובץ</a></nav></details></header>
+<details class="menu"><summary>תפריט</summary><nav><a dir="rtl" href="../../../he/examples/">דוגמאות</a><a dir="rtl" href="../../../he/try/">המרת Word</a><a dir="rtl" href="../../../he/libraries/">בניית יישום</a><a dir="rtl" href="../../../he/1/">מפרט</a><a dir="rtl" href="../../../he/implementations/">תוכנות</a><a href="../../../he/check/">בדיקת קובץ</a></nav></details></header>
 <main id="main">
 <h1 id="בנייה-עם-pagehtml-הוראות-לכלי-ai">בנייה עם PageHTML: הוראות לכלי AI</h1><p class="do"><a class="main" href="../../../libraries/ai.txt">הקובץ שנותנים לכלי (באנגלית)</a></p>
 <p>ההוראות האלה מיועדות לכלי AI שכותב קוד או מסמכים עם PageHTML. יש בהן את כל הפונקציות והטיפוסים של החבילות, וכתוב בהן מה לא קיים. משתמשים רק בשמות שמופיעים כאן. החבילות בגרסה 0, ולכן שם שזכור ממקום אחר עלול להיות שגוי.</p>
@@ -197,19 +197,19 @@ $('word').onclick = async () =&gt; save((await toWord(html)).bytes, 'application
 fetch('report.docx').then(async (r) =&gt; open(await r.arrayBuffer(), 'report.docx'));</code></pre>
 <h2 id="כתיבת-התוכן-ביד">כתיבת התוכן ביד</h2>
 <p>כשהתוכנית לא כתובה ב־JavaScript, או שאין ב־<code>write</code> מה שצריך, כותבים את ה־HTML לפי הדפים האלה (באנגלית):</p>
-<ul><li><a href="../../../start.txt">PageHTML in five minutes</a>: דוגמה שלמה, והכללים שחשובים בהתחלה.</li><li><a href="../../../1/core/">ליבת המפרט</a>, ו<a href="../../../1/">המודולים שלו</a>.</li></ul>
+<ul><li><a href="../../../start.txt">PageHTML in five minutes</a>: דוגמה שלמה, והכללים שחשובים בהתחלה.</li><li><a href="../../../he/1/core/">ליבת המפרט</a>, ו<a href="../../../he/1/">המודולים שלו</a>.</li></ul>
 <p>אחר כך בודקים בעזרת <code>npx @pagehtml/check --content content.html</code>, מתקנים מה שכתוב שם, ומטמיעים מציג בעזרת <code>npx @pagehtml/renderer content.html file.page.html</code>.</p>
 <h2 id="כל-הפונקציות-והטיפוסים">כל הפונקציות והטיפוסים</h2>
 <p>בקובץ באנגלית שנותנים לכלי, כל הטיפוסים כתובים במקום הזה. כאן הם נמצאים בעמוד נפרד לכל חבילה:</p>
 <ul><li><a href="../../../he/document/api/"><bdi dir="ltr">@pagehtml/document</bdi></a></li><li><a href="../../../he/renderer/api/"><bdi dir="ltr">@pagehtml/renderer</bdi></a></li><li><a href="../../../he/pdf/api/"><bdi dir="ltr">@pagehtml/pdf</bdi></a></li><li><a href="../../../he/word/api/"><bdi dir="ltr">@pagehtml/word</bdi></a></li><li><a href="../../../he/libraries/check/api/"><bdi dir="ltr">@pagehtml/check</bdi></a></li></ul>
 </main>
 <footer><span>© Yechiel Ben David</span>
-<a href="../../../status/">מצב המפרט</a>
-<a href="../../../governance/">ניהול</a>
-<a href="../../../licence/">רישיון</a>
+<a href="../../../he/status/">מצב המפרט</a>
+<a href="../../../he/governance/">ניהול</a>
+<a href="../../../he/licence/">רישיון</a>
 <a href="../../../he/compare/">השוואה לפורמטים אחרים</a>
-<a href="../../../check/">בדיקת קובץ</a>
-<a href="../../../1/tests/">בדיקות תאימות</a>
+<a href="../../../he/check/">בדיקת קובץ</a>
+<a href="../../../he/1/tests/">בדיקות תאימות</a>
 <a href="../../../he/privacy/">פרטיות</a>
 <a href="https://github.com/pagehtml/pagehtml/issues">משוב</a>
 <a href="https://github.com/pagehtml/pagehtml">קוד המקור</a></footer>

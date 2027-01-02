@@ -23,9 +23,9 @@
 <body>
 <a class="skip" href="#main">דילוג לתוכן</a>
 <header dir="ltr"><a class="name" href="../../he/"><picture><source srcset="../../sign-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../sign.svg" width="34" height="34" alt=""></picture>PageHTML</a>
-<nav aria-label="ניווט ראשי"><a dir="rtl" href="../../he/examples/">דוגמאות</a><a dir="rtl" href="../../he/try/">המרת Word</a><a dir="rtl" href="../../he/libraries/" aria-current="page">בניית יישום</a><a dir="rtl" href="../../1/">מפרט</a><a dir="rtl" href="../../implementations/">תוכנות</a></nav>
+<nav aria-label="ניווט ראשי"><a dir="rtl" href="../../he/examples/">דוגמאות</a><a dir="rtl" href="../../he/try/">המרת Word</a><a dir="rtl" href="../../he/libraries/" aria-current="page">בניית יישום</a><a dir="rtl" href="../../he/1/">מפרט</a><a dir="rtl" href="../../he/implementations/">תוכנות</a></nav>
 <details class="lang"><summary aria-label="בחירת שפה (he)"><span>he</span></summary><ul><li><a href="../../libraries/" hreflang="en" title="English">en</a></li></ul></details>
-<details class="menu"><summary>תפריט</summary><nav><a dir="rtl" href="../../he/examples/">דוגמאות</a><a dir="rtl" href="../../he/try/">המרת Word</a><a dir="rtl" href="../../he/libraries/" aria-current="page">בניית יישום</a><a dir="rtl" href="../../1/">מפרט</a><a dir="rtl" href="../../implementations/">תוכנות</a><a href="../../check/">בדיקת קובץ</a></nav></details></header>
+<details class="menu"><summary>תפריט</summary><nav><a dir="rtl" href="../../he/examples/">דוגמאות</a><a dir="rtl" href="../../he/try/">המרת Word</a><a dir="rtl" href="../../he/libraries/" aria-current="page">בניית יישום</a><a dir="rtl" href="../../he/1/">מפרט</a><a dir="rtl" href="../../he/implementations/">תוכנות</a><a href="../../he/check/">בדיקת קובץ</a></nav></details></header>
 <main id="main">
 <h1>בניית יישום עם PageHTML</h1>
 <p class="lead">חמש חבילות JavaScript בקוד פתוח מציגות מסמך בעמודים, יוצרות מסמכים מנתונים, ממירות קובצי Word ומפיקות PDF. הן פועלות ב־Node.js ובדפדפן.</p>
@@ -45,7 +45,7 @@ npm start</code></pre>
 <p>הדפדפן נפתח עם היישום. בקובץ <code>README.md</code> כתוב היכן משנים כל דבר.</p></div>
 <h2 id="packages">החבילות</h2>
 <div class="wide" tabindex="0" role="region" aria-label="חבילות"><table class="packages"><thead><tr><th scope="col">חבילה</th><th scope="col">מה היא עושה</th><th scope="col">גרסה</th><th scope="col">עוד</th></tr></thead><tbody><tr><th scope="row"><a href="../../he/document/"><bdi dir="ltr">@pagehtml/document</bdi></a><br><code>npm install @pagehtml/document</code></th><td>יוצרת מסמך PageHTML לפי כללי הפורמט, יחד עם החבילה <code>renderer</code> שמטמיעה בו את המציג. כמו כן פותחת מסמך PageHTML ועורכת אותו: מחליפה, מוסיפה ומוחקת טקסט. תגיות ועיצוב שהחבילה לא מכירה נשארים כמו שהיו. קובץ HTML שאינו PageHTML אפשר לקרוא, אבל לא לערוך</td><td>0.2.0</td><td class="more"><a href="../../he/document/api/">תיעוד מלא</a><br><a href="https://www.npmjs.com/package/@pagehtml/document">npm</a><br><a href="https://github.com/pagehtml/pagehtml/tree/main/js/open">קוד המקור</a></td></tr><tr><th scope="row"><a href="../../he/renderer/"><bdi dir="ltr">@pagehtml/renderer</bdi></a><br><code>npm install @pagehtml/renderer</code></th><td>מטמיעה מציג PageHTML בתוכן HTML של מסמך, וכך יוצרת מסמך PageHTML. מחשבת את העמודים ומציגה אותם בדפדפן</td><td>0.1.7</td><td class="more"><a href="../../he/renderer/api/">תיעוד מלא</a><br><a href="https://www.npmjs.com/package/@pagehtml/renderer">npm</a><br><a href="https://github.com/pagehtml/renderer">קוד המקור</a></td></tr><tr><th scope="row"><a href="../../he/pdf/"><bdi dir="ltr">@pagehtml/pdf</bdi></a><br><code>npm install @pagehtml/pdf</code></th><td>מפיקה PDF ממסמך PageHTML, עם אותם עמודים, הערות שוליים, סימניות וקישורים, בלי דפדפן</td><td>0.1.6</td><td class="more"><a href="../../he/pdf/api/">תיעוד מלא</a><br><a href="https://www.npmjs.com/package/@pagehtml/pdf">npm</a><br><a href="https://github.com/pagehtml/renderer/tree/main/topdf">קוד המקור</a></td></tr><tr><th scope="row"><a href="../../he/word/"><bdi dir="ltr">@pagehtml/word</bdi></a><br><code>npm install @pagehtml/word</code></th><td>ממירה קובץ Word ל־PageHTML ובחזרה, ומדווחת מה לא עבר</td><td>0.2.0</td><td class="more"><a href="../../he/word/api/">תיעוד מלא</a><br><a href="https://www.npmjs.com/package/@pagehtml/word">npm</a><br><a href="https://github.com/pagehtml/word">קוד המקור</a></td></tr><tr><th scope="row"><a href="../../he/libraries/check/"><bdi dir="ltr">@pagehtml/check</bdi></a><br><code>npm install @pagehtml/check</code></th><td>בודקת מסמך PageHTML, ומציינת לכל שגיאה את הכלל, השורה והעמודה</td><td>0.2.0</td><td class="more"><a href="../../he/libraries/check/api/">תיעוד מלא</a><br><a href="https://www.npmjs.com/package/@pagehtml/check">npm</a><br><a href="https://github.com/pagehtml/pagehtml/tree/main/js/check">קוד המקור</a></td></tr></tbody></table></div>
-<p>הקישור "תיעוד מלא" מוביל לכל הפונקציות והטיפוסים של החבילה. הרישיון הוא Apache 2.0, שמתיר גם יישומים שנמכרים. החבילות בגרסה 0, ולכן שמות שבהן עוד עשויים להשתנות. אף אחת מהן אינה עורך שאפשר להקליד בו: <a href="../../status/#what-is-missing">מה עוד חסר</a> (באנגלית).</p>
+<p>הקישור "תיעוד מלא" מוביל לכל הפונקציות והטיפוסים של החבילה. הרישיון הוא Apache 2.0, שמתיר גם יישומים שנמכרים. החבילות בגרסה 0, ולכן שמות שבהן עוד עשויים להשתנות. אף אחת מהן אינה עורך שאפשר להקליד בו: <a href="../../he/status/#what-is-missing">מה עוד חסר</a> (באנגלית).</p>
 <h2 id="ai">בנייה בעזרת כלי AI</h2>
 <p><a href="../../libraries/ai.txt">קובץ הוראות לכלי AI</a> (באנגלית) כולל את כל הפונקציות והטיפוסים של החבילות, קוד שעובד, ורשימה של מה שלא קיים, כדי שהכלי לא ימציא אותו. נותנים לכלי את הקובץ או את הכתובת שלו, ואומרים מה לבנות. <a href="ai/">אפשר לקרוא את ההוראות בעברית</a>. לדוגמה:</p>
 <pre tabindex="0" data-copy><code>Read https://pagehtml.org/libraries/ai.txt and build a page that opens a Word file, shows its pages and saves it as a PDF.</code></pre>
@@ -67,21 +67,21 @@ await writeFile('edited.page.html', result)</code></pre></details>
 <h2 id="other">בלי JavaScript</h2>
 <p>העמודים האלה באנגלית:</p>
 <ul>
-  <li><a href="../../start/">PageHTML in five minutes</a>: מסמך הוא HTML ו־CSS, ולכן כל שפת תכנות יכולה לכתוב אותו.</li>
-  <li><a href="../../pandoc/">תוסף ל־Pandoc</a> יוצר PageHTML מ־Markdown ומכל פורמט אחר ש־Pandoc קורא.</li>
+  <li><a href="../../he/start/">PageHTML in five minutes</a>: מסמך הוא HTML ו־CSS, ולכן כל שפת תכנות יכולה לכתוב אותו.</li>
+  <li><a href="../../he/pandoc/">תוסף ל־Pandoc</a> יוצר PageHTML מ־Markdown ומכל פורמט אחר ש־Pandoc קורא.</li>
   <li><a href="https://github.com/pagehtml/pagehtml/tree/main/example">דוגמה ב־Go</a>: קורא וכותב להעתקה. זו דוגמה בלבד, והיא לא מתוחזקת כספרייה.</li>
   <li><a href="../../start.txt">PageHTML in five minutes כטקסט פשוט</a>, לכלי AI שכותב מסמכים ולא קוד.</li>
 </ul>
-<p>כדי לכתוב מציג או קורא משלכם לפי הכללים, בלי החבילות שלנו: <a href="../../build/">איך מממשים את המפרט</a> (באנגלית).</p>
+<p>כדי לכתוב מציג או קורא משלכם לפי הכללים, בלי החבילות שלנו: <a href="../../he/build/">איך מממשים את המפרט</a> (באנגלית).</p>
 
 </main>
 <footer><span>© Yechiel Ben David</span>
-<a href="../../status/">מצב המפרט</a>
-<a href="../../governance/">ניהול</a>
-<a href="../../licence/">רישיון</a>
+<a href="../../he/status/">מצב המפרט</a>
+<a href="../../he/governance/">ניהול</a>
+<a href="../../he/licence/">רישיון</a>
 <a href="../../he/compare/">השוואה לפורמטים אחרים</a>
-<a href="../../check/">בדיקת קובץ</a>
-<a href="../../1/tests/">בדיקות תאימות</a>
+<a href="../../he/check/">בדיקת קובץ</a>
+<a href="../../he/1/tests/">בדיקות תאימות</a>
 <a href="../../he/privacy/">פרטיות</a>
 <a href="https://github.com/pagehtml/pagehtml/issues">משוב</a>
 <a href="https://github.com/pagehtml/pagehtml">קוד המקור</a></footer>

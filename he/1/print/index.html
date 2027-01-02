@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; font-src 'self'; script-src 'self'; connect-src https://storage.bdtech.app/_count">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PageHTML, מהדורה 1: דפוס</title>
+<meta name="description" content="גלישת דפוס, צבעי דפוס ותמונה על שני עמודים. מודול של מפרט PageHTML בעברית, עם בדיקה לכל כלל.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PageHTML">
+<meta property="og:title" content="PageHTML, מהדורה 1: דפוס">
+<meta property="og:description" content="גלישת דפוס, צבעי דפוס ותמונה על שני עמודים. מודול של מפרט PageHTML בעברית, עם בדיקה לכל כלל.">
+<meta property="og:url" content="https://pagehtml.org/he/1/print/">
+<meta property="og:image" content="https://pagehtml.org/share.png">
+<meta property="og:image:alt" content="The sign of PageHTML: one page ends and the next begins">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pagehtml.org/he/1/print/">
+<link rel="alternate" hreflang="en" href="https://pagehtml.org/1/print/"><link rel="alternate" hreflang="he" href="https://pagehtml.org/he/1/print/">
+<script defer src="../../../site.js" data-count="https://storage.bdtech.app/_count"></script>
+<link rel="icon" href="../../../sign.svg">
+<link rel="stylesheet" href="../../../style.css">
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+<header dir="ltr"><a class="name" href="../../../he/"><picture><source srcset="../../../sign-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../../sign.svg" width="34" height="34" alt=""></picture>PageHTML</a>
+<nav aria-label="ניווט ראשי"><a dir="rtl" href="../../../he/examples/">דוגמאות</a><a dir="rtl" href="../../../he/try/">המרת Word</a><a dir="rtl" href="../../../he/libraries/">בניית יישום</a><a dir="rtl" href="../../../he/1/" aria-current="page">מפרט</a><a dir="rtl" href="../../../he/implementations/">תוכנות</a></nav>
+<details class="lang"><summary aria-label="בחירת שפה (he)"><span>he</span></summary><ul><li><a href="../../../1/print/" hreflang="en" title="English">en</a></li></ul></details>
+<details class="menu"><summary>תפריט</summary><nav><a dir="rtl" href="../../../he/examples/">דוגמאות</a><a dir="rtl" href="../../../he/try/">המרת Word</a><a dir="rtl" href="../../../he/libraries/">בניית יישום</a><a dir="rtl" href="../../../he/1/" aria-current="page">מפרט</a><a dir="rtl" href="../../../he/implementations/">תוכנות</a><a href="../../../he/check/">בדיקת קובץ</a></nav></details></header>
+<main id="main">
+<div class="spec"><nav class="side" aria-label="מפרט"><details><summary>כל החלקים</summary><ul><li><a href="../../../he/1/core/">ליבה</a></li><li><a href="../../../he/1/layout/">פריסת עמודים</a></li><li><a href="../../../he/1/type/">טיפוגרפיה</a></li><li><a href="../../../he/1/styles/">סגנונות</a></li><li><a href="../../../he/1/fields/">שדות</a></li><li><a href="../../../he/1/review/">סקירה</a></li><li><a href="../../../he/1/graphics/">גרפיקה</a></li><li><a href="../../../he/1/scholarly/">ספרי עיון</a></li><li><a href="../../../he/1/print/" aria-current="page">דפוס</a></li></ul></details><ul class="sections"><li><a href="#abstract">תקציר</a></li><li><a href="#1-what-the-module-adds">1. מה המודול מוסיף</a><ul><li><a href="#11-properties-of-css">1.1 תכונות של CSS</a></li><li><a href="#12-attributes">1.2 מאפיינים</a></li><li><a href="#13-kinds-of-values">1.3 סוגי ערכים</a></li><li><a href="#14-without-the-module">1.4 בלי המודול</a></li></ul></li><li><a href="#2-past-the-edge-of-the-sheet">2. מעבר לקצה הגיליון</a></li><li><a href="#3-inks">3. צבעי דפוס</a></li><li><a href="#4-one-image-over-two-pages">4. תמונה אחת על שני עמודים</a></li><li><a href="#5-printing-without-a-paginator">5. הדפסה בלי מעמד</a></li><li><a href="#appendix-rules-by-role">נספח. הכללים לפי תפקיד</a></li></ul></nav><div class="text"><h1 id="pagehtml-1-print">PageHTML, מהדורה 1: דפוס</h1><p class="callout">תרגום לעיון. <a href="../../../1/print/" hreflang="en">הנוסח האנגלי</a> הוא הקובע.</p><p class="eyebrow">ניסיוני · 13 כללים · <a href="../../../he/status/">מצב המהדורה</a></p>
+<p><strong>המודול <code>print</code> של מהדורה 1, טיוטה להערות, 27 בדצמבר 2026.</strong> המודול עוד לא סופי, ועד שיהיה סופי כל כלל בו עשוי להשתנות. הנוסח האנגלי הוא הקובע.</p>
+<dl class="facts head"><div><dt>הטיוטה הזאת</dt><dd><a href="../../../1/2026-12-31/print/"><bdi dir="ltr">pagehtml.org/1/2026-12-31/print/</bdi></a></dd></div><div><dt>האחרונה</dt><dd><a href="../../../he/1/print/"><bdi dir="ltr">pagehtml.org/1/print/</bdi></a></dd></div><div><dt>הקודמת</dt><dd><a href="../../../1/2026-12-28/print/">28 בדצמבר 2026</a></dd></div><div><dt>עורך</dt><dd>יחיאל בן דוד. <a href="../../../he/governance/">מי מחליט</a></dd></div><div><dt>שינויים</dt><dd><a href="../../../he/status/#changes">מה השתנה, לפי תאריך</a></dd></div><div><dt>בדיקות</dt><dd><a href="../../../he/1/tests/">12 בדיקות שרצות אוטומטית</a></dd></div><div><dt>רישיון</dt><dd><a href="../../../he/licence/">CC BY 4.0. מימוש חופשי</a></dd></div><div><dt>הערות</dt><dd><a href="https://github.com/pagehtml/pagehtml/issues">פתיחת פנייה</a></dd></div></dl><div class="tools" id="rules"><a href="#contents">תוכן העניינים</a><label>חיפוש כלל <input id="query" type="search" placeholder="מזהה של כלל או טקסט"></label>
+  <label>תפקיד <select id="role"><option value="">כל התפקידים</option><option value="editor">עורך</option><option value="paginator">מעמד</option><option value="reader">קורא</option><option value="writer">כותב</option></select></label>
+  <a href="../../../1/print-rules.json">JSON</a><button id="clear" hidden>ניקוי</button></div>
+  <div id="results" hidden><p role="status"></p><div></div></div><aside class="callout"><p>קובץ לבית דפוס עדיין צריך הגהה מודפסת על נייר. בתרשים הזה הרצועה החיצונית היא גלישת הדפוס, הקו המקווקו הוא קו החיתוך, והקו הפנימי הוא הקיפול.</p><div class="bleed"><div>Left page</div><div>עמוד ימני</div></div><p><a href="../../../he/pdf/#for-a-printing-house">הכינו PDF להגהה</a> · <a href="https://github.com/pagehtml/pagehtml/issues/new?title=Draft%20feedback&amp;body=Edition%20and%20rule%20ID%0AWhat%20I%20expected%0AWhat%20I%20found%0ASuggested%20change%0AMinimal%20public%20example%20(no%20private%20documents)">דווחו על ניסיון הדפסה</a></p></aside><h2 id="abstract">תקציר</h2>
+<p>המודול הזה מוסיף את מה שבית דפוס צריך ומסך לא: כמה הצבע נמשך מעבר לקצה הגיליון, מהם צבעי הדפוס של צבע, ואילו שתי תמונות הן תמונה אחת על שני עמודים זה מול זה. הוא גם אומר איך מכינים קובץ להדפסה בתוכנה שלא מכירה כלל את הפורמט הזה.</p>
+<p>המודול מוסיף ל<a href="../../../he/1/core/">ליבה</a>, והמונחים, התפקידים והכללים שלה חלים גם כאן.</p>
+<h2 id="contents">תוכן העניינים</h2>
+<ul class="toc"><li><a href="#1-what-the-module-adds">1. מה המודול מוסיף</a></li><li><a href="#2-past-the-edge-of-the-sheet">2. מעבר לקצה הגיליון</a></li><li><a href="#3-inks">3. צבעי דפוס</a></li><li><a href="#4-one-image-over-two-pages">4. תמונה אחת על שני עמודים</a></li><li><a href="#5-printing-without-a-paginator">5. הדפסה בלי מעמד</a></li><li><a href="#appendix-rules-by-role">נספח. הכללים לפי תפקיד</a></li></ul>
+<h2 id="1-what-the-module-adds">1. מה המודול מוסיף</h2>
+<h3 id="11-properties-of-css">1.1 תכונות של CSS</h3>
+<div class="wide" role="region" tabindex="0" aria-label="טבלה 1. תכונה / היכן, והערכים שלה"><table><thead><tr><th scope="col">תכונה</th><th scope="col">היכן, והערכים שלה</th></tr></thead><tbody><tr><td><code>bleed</code></td><td><code>@page</code>: <code>auto | &lt;length [0,∞]&gt;</code></td></tr></tbody></table></div>
+<p>המודול מוסיף גם תכונות על <code>:root</code>, אחת לכל צבע שיש לו צבעי דפוס: ‏<code>--pagehtml-ink-</code> ושש הספרות של הצבע.</p>
+<h3 id="12-attributes">1.2 מאפיינים</h3>
+<div class="wide" role="region" tabindex="0" aria-label="טבלה 2. מאפיין / על מה / ערכים"><table><thead><tr><th scope="col">מאפיין</th><th scope="col">על מה</th><th scope="col">ערכים</th></tr></thead><tbody><tr><td><code>data-pagehtml-fit</code></td><td><code>table</code></td><td><code>&lt;fit-share&gt;</code></td></tr><tr><td><code>data-pagehtml-print</code></td><td><code>style</code></td><td></td></tr><tr><td><code>data-pagehtml-spread</code></td><td><code>img</code></td><td></td></tr></tbody></table></div>
+<h3 id="13-kinds-of-values">1.3 סוגי ערכים</h3>
+<div class="wide" role="region" tabindex="0" aria-label="טבלה 3. סוג / מה זה"><table><thead><tr><th scope="col">סוג</th><th scope="col">מה זה</th></tr></thead><tbody><tr><td><code>&lt;length&gt;</code></td><td><code>a number and a unit (px pt pc mm cm in q em rem), or 0</code></td></tr><tr><td><code>&lt;fit-share&gt;</code></td><td><code>a number above 0, 1 at most</code></td></tr></tbody></table></div>
+<h3 id="14-without-the-module">1.4 בלי המודול</h3>
+<p>בתוכנה בלי המודול הזה העמודים הם אותם עמודים, והם נראים אותו דבר על המסך. במה שהיא מכינה לבית דפוס אין גלישת דפוס, וצבעי הדפוס הם מה שיוצא מהמרת הצבעים.</p>
+<h2 id="2-past-the-edge-of-the-sheet">2. מעבר לקצה הגיליון</h2>
+<p class="rule" data-roles="paginator" id="bleed-size"><a href="#bleed-size">bleed-size</a> · <em>מעמד</em> · ה־<code>size</code> של עמוד הוא הגודל שלו אחרי החיתוך. <strong>אסור</strong> ש־<code>bleed</code> ישנה את העמודים, או את המראה שלהם על המסך. ‏<code>auto</code> הוא 0. <a class="test" href="https://github.com/pagehtml/pagehtml/blob/c2944718f7e89b48caa2144406afe8134d73a444/tests/print/bleed-size/test.json">בדיקה</a></p>
+<p class="rule" data-roles="paginator" id="bleed-print"><a href="#bleed-print">bleed-print</a> · <em>מעמד</em> · בקובץ לבית דפוס, <strong>חייבים</strong> להדפיס את הרקע של העמוד ואת כל מה שהקובץ מציב מעבר לקצה, עד למרחק של <code>bleed</code> מעבר לכל צד של העמוד. סימני חיתוך לא נכתבים בקובץ: כל בית דפוס רוצה סימנים משלו. <a class="test" href="https://github.com/pagehtml/pagehtml/blob/c2944718f7e89b48caa2144406afe8134d73a444/tests/print/bleed-print/test.json">בדיקה</a></p>
+<p class="rule" data-roles="writer" id="bleed-reach"><a href="#bleed-reach">bleed-reach</a> · <em>כותב</em> · <strong>מומלץ</strong> שתמונה שאמורה להגיע לקצה הגיליון תימשך מעבר לו באורך של <code>bleed</code>, למשל עם <code>--pagehtml-place-x: page -3mm</code>. בלי זה, חיתוך שסוטה במעט משאיר קו לבן. <a class="test" href="https://github.com/pagehtml/pagehtml/blob/c2944718f7e89b48caa2144406afe8134d73a444/tests/print/bleed-reach/test.json">בדיקה</a></p>
+<h2 id="3-inks">3. צבעי דפוס</h2>
+<p class="rule" data-roles="writer" id="ink-write"><a href="#ink-write">ink-write</a> · <em>כותב</em> · צבעי הדפוס של צבע נכתבים על <code>:root</code>, כמו <code>--pagehtml-ink-cc0000: device-cmyk(0 1 1 0.1)</code>. השם <strong>חייב</strong> להסתיים בשש הספרות של הצבע, באותיות קטנות. הערך <strong>חייב</strong> להיות <code>device-cmyk()</code> עם ציאן, מג׳נטה, צהוב ושחור, כל אחד מ־0 עד 1 או מ־0% עד 100%, ובלי שקיפות. לאפור, לשחור וללבן <strong>אסור</strong> שתהיה שורה כזו. <a class="test" href="https://github.com/pagehtml/pagehtml/blob/c2944718f7e89b48caa2144406afe8134d73a444/tests/print/ink-write/test.json">בדיקה</a></p>
+<pre tabindex="0" dir="ltr"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;pagehtml&quot; content=&quot;1&quot;&gt;
+&lt;title&gt;Red in known inks&lt;/title&gt;
+&lt;style&gt;
+:root { --pagehtml-ink-cc0000: device-cmyk(0 1 1 0.1); }
+html { line-height: 1.5; font-kerning: none; }
+h1 { color: #cc0000; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;&lt;h1&gt;Red&lt;/h1&gt;&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="rule" data-roles="paginator" id="ink-use"><a href="#ink-use">ink-use</a> · <em>מעמד</em> · בקובץ שמודפס בארבעה צבעים, צבע שיש לו צבעי דפוס <strong>חייב</strong> להיות מודפס בהם בכל מקום שהוא מופיע בו, גם כשהוא מגיע מערכת הנושא או מגוון שלה. על המסך, ובקובץ שלא מודפס כך, הצבע הוא זה שכתוב. <a class="test" href="https://github.com/pagehtml/pagehtml/blob/c2944718f7e89b48caa2144406afe8134d73a444/tests/print/ink-use/test.json">בדיקה</a></p>
+<p class="rule" data-roles="paginator" id="ink-gray"><a href="#ink-gray">ink-gray</a> · <em>מעמד</em> · בקובץ שמודפס בארבעה צבעים, אפורים ושחור <strong>חייבים</strong> להיות מודפסים בצבע הדפוס השחור בלבד. כל צבע אחר שלא נכתבו לו צבעי דפוס מומר לפי פרופיל הצבע של בית הדפוס. <a class="test" href="https://github.com/pagehtml/pagehtml/blob/c2944718f7e89b48caa2144406afe8134d73a444/tests/print/ink-gray/test.json">בדיקה</a></p>
+<h2 id="4-one-image-over-two-pages">4. תמונה אחת על שני עמודים</h2>
+<p class="rule" data-roles="writer" id="spread-two"><a href="#spread-two">spread-two</a> · <em>כותב</em> · תמונה על שני עמודים זה מול זה נכתבת פעמיים, שלמה בכל פעם, פעם אחת בכל עמוד. לשתיהן אותו גודל ואותו <code>--pagehtml-place-y</code>, שנמדד מהעמוד, וההפרש בין ערכי <code>--pagehtml-place-x</code> שלהן, שנמדדים מהעמוד, הוא רוחב העמוד. ‏<code>data-pagehtml-spread</code> אומר ששתיהן תמונה אחת. אותו שם <strong>חייב</strong> לעמוד על שתי תמונות, לא יותר ולא פחות. <a class="test" href="https://github.com/pagehtml/pagehtml/blob/c2944718f7e89b48caa2144406afe8134d73a444/tests/print/spread-two/test.json">בדיקה</a></p>
+<p class="rule" data-roles="paginator" id="spread-draw"><a href="#spread-draw">spread-draw</a> · <em>מעמד</em> · <strong>אסור</strong> ש־<code>data-pagehtml-spread</code> ישנה את המקום של תמונה או את המראה שלה. <a class="test" href="https://github.com/pagehtml/pagehtml/blob/c2944718f7e89b48caa2144406afe8134d73a444/tests/print/spread-draw/test.json">בדיקה</a></p>
+<p class="rule" data-roles="editor" id="spread-edit"><a href="#spread-edit">spread-edit</a> · <em>עורך</em> · <strong>מומלץ</strong> שעורך שמזיז אחת מהשתיים או משנה את גודלה יעשה אותו דבר לשנייה, ו<strong>מומלץ</strong> שיזהיר כשהן כבר לא עומדות על עמודים זה מול זה. <a class="test" href="https://github.com/pagehtml/pagehtml/blob/c2944718f7e89b48caa2144406afe8134d73a444/tests/print/spread-edit/test.json">בדיקה</a></p>
+<h2 id="5-printing-without-a-paginator">5. הדפסה בלי מעמד</h2>
+<p>תוכנה שלא מכירה את הפורמט הזה מדפיסה את הקובץ כמו כל דף אינטרנט. טבלה שהייתה אמורה להיות מוקטנת או מסובבת נחתכת אז בקצה הגיליון, וחלק מהטקסט הולך לאיבוד. כללים ב־<code>@media print</code> שומרים עליה שלמה.</p>
+<p class="rule" data-roles="writer" id="media-write"><a href="#media-write">media-write</a> · <em>כותב</em> · בקובץ שיש בו טבלה רחבה מהטקסט <strong>מומלץ</strong> לכתוב לה כללים ב־<code>@media print</code>. מה שכתוב שם הוא CSS כלשהו, והרשימות של הפורמט הזה לא מגבילות אותו. בקובץ שנכתב ביד אפשר לכתוב <code>@media print { table { overflow-wrap: anywhere } }</code>. <a class="test" href="https://github.com/pagehtml/pagehtml/blob/c2944718f7e89b48caa2144406afe8134d73a444/tests/print/media-write/test.json">בדיקה</a></p>
+<p class="rule" data-roles="reader paginator" id="media-skip"><a href="#media-skip">media-skip</a> · <em>קורא, מעמד</em> · תוכנה שמכירה את הפורמט הזה <strong>חייבת</strong> לדלג על <code>@media print</code> ועל כל מה שבתוכו. <a class="test" href="https://github.com/pagehtml/pagehtml/blob/c2944718f7e89b48caa2144406afe8134d73a444/tests/print/media-skip/test.json">בדיקה</a></p>
+<p class="rule" data-roles="editor" id="fit-write"><a href="#fit-write">fit-write</a> · <em>עורך</em> · <code>data-pagehtml-fit</code> על <code>table</code> הוא החלק מהגודל שלה שבו היא נכנסת ברוחב הטקסט, מעל 0 ולכל היותר 1. כללי ההדפסה יכולים לפנות אליו. תוכנה ששומרת את הקובץ <strong>חייבת</strong> לכתוב אותו מחדש או להסיר אותו, וכך גם את הכללים שהיא כתבה, שעומדים באלמנט <code>style</code> עם <code>data-pagehtml-print</code>. <a class="test" href="https://github.com/pagehtml/pagehtml/blob/c2944718f7e89b48caa2144406afe8134d73a444/tests/print/fit-write/test.json">בדיקה</a></p>
+<p class="rule" data-roles="reader paginator" id="fit-skip"><a href="#fit-skip">fit-skip</a> · <em>קורא, מעמד</em> · <strong>אסור</strong> לקורא לקחת גודל מ־<code>data-pagehtml-fit</code>: הטבלה היא כמו שהכללים האחרים קובעים. <a class="test" href="https://github.com/pagehtml/pagehtml/blob/c2944718f7e89b48caa2144406afe8134d73a444/tests/print/fit-skip/test.json">בדיקה</a></p>
+<h2 id="appendix-rules-by-role">נספח. הכללים לפי תפקיד</h2>
+<p><strong>כותב</strong> (4): <a href="#bleed-reach">bleed-reach</a>, <a href="#ink-write">ink-write</a>, <a href="#spread-two">spread-two</a>, <a href="#media-write">media-write</a></p>
+<p><strong>קורא</strong> (2): <a href="#media-skip">media-skip</a>, <a href="#fit-skip">fit-skip</a></p>
+<p><strong>מעמד</strong> (7): <a href="#bleed-size">bleed-size</a>, <a href="#bleed-print">bleed-print</a>, <a href="#ink-use">ink-use</a>, <a href="#ink-gray">ink-gray</a>, <a href="#spread-draw">spread-draw</a>, <a href="#media-skip">media-skip</a>, <a href="#fit-skip">fit-skip</a></p>
+<p><strong>עורך</strong> (2): <a href="#spread-edit">spread-edit</a>, <a href="#fit-write">fit-write</a></p></div></div>
+</main>
+<footer><span>© Yechiel Ben David</span>
+<a href="../../../he/status/">מצב המפרט</a>
+<a href="../../../he/governance/">ניהול</a>
+<a href="../../../he/licence/">רישיון</a>
+<a href="../../../he/compare/">השוואה לפורמטים אחרים</a>
+<a href="../../../he/check/">בדיקת קובץ</a>
+<a href="../../../he/1/tests/">בדיקות תאימות</a>
+<a href="../../../he/privacy/">פרטיות</a>
+<a href="https://github.com/pagehtml/pagehtml/issues">משוב</a>
+<a href="https://github.com/pagehtml/pagehtml">קוד המקור</a></footer>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; font-src 'self'; script-src 'self'; connect-src https://storage.bdtech.app/_count">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מימוש PageHTML בתוכנה שלכם</title>
+<meta name="description" content="איך כותבים קורא, כותב, עורך או מעמד של PageHTML בכל שפת תכנות, ואיך בודקים אותם.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PageHTML">
+<meta property="og:title" content="מימוש PageHTML בתוכנה שלכם">
+<meta property="og:description" content="איך כותבים קורא, כותב, עורך או מעמד של PageHTML בכל שפת תכנות, ואיך בודקים אותם.">
+<meta property="og:url" content="https://pagehtml.org/he/build/">
+<meta property="og:image" content="https://pagehtml.org/share.png">
+<meta property="og:image:alt" content="The sign of PageHTML: one page ends and the next begins">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pagehtml.org/he/build/">
+<link rel="alternate" hreflang="en" href="https://pagehtml.org/build/"><link rel="alternate" hreflang="he" href="https://pagehtml.org/he/build/">
+<script defer src="../../site.js" data-count="https://storage.bdtech.app/_count"></script>
+<link rel="icon" href="../../sign.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+<header dir="ltr"><a class="name" href="../../he/"><picture><source srcset="../../sign-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../sign.svg" width="34" height="34" alt=""></picture>PageHTML</a>
+<nav aria-label="ניווט ראשי"><a dir="rtl" href="../../he/examples/">דוגמאות</a><a dir="rtl" href="../../he/try/">המרת Word</a><a dir="rtl" href="../../he/libraries/">בניית יישום</a><a dir="rtl" href="../../he/1/">מפרט</a><a dir="rtl" href="../../he/implementations/">תוכנות</a></nav>
+<details class="lang"><summary aria-label="בחירת שפה (he)"><span>he</span></summary><ul><li><a href="../../build/" hreflang="en" title="English">en</a></li></ul></details>
+<details class="menu"><summary>תפריט</summary><nav><a dir="rtl" href="../../he/examples/">דוגמאות</a><a dir="rtl" href="../../he/try/">המרת Word</a><a dir="rtl" href="../../he/libraries/">בניית יישום</a><a dir="rtl" href="../../he/1/">מפרט</a><a dir="rtl" href="../../he/implementations/">תוכנות</a><a href="../../he/check/">בדיקת קובץ</a></nav></details></header>
+<main id="main">
+<h1 id="implement-pagehtml">מימוש PageHTML</h1>
+<p class="lead">כתבו תוכנה שקוראת, כותבת, עורכת או מעמדת PageHTML, בכל שפת תכנות, לפי הטקסט הציבורי בלבד. לא צריך אף תוכנה שלנו.</p>
+<p class="callout" id="quickstart">רוצים לבנות יישום ב־JavaScript? <a href="../../he/libraries/">התחילו מהחבילות שלנו</a>. הן עושות את רוב מה שכתוב בעמוד הזה.</p>
+<ol class="steps"><li><a href="#choose-a-role">בחרו תפקיד.</a> כותב דורש הכי מעט עבודה, ומעמד הכי הרבה.</li>
+<li><a href="../../he/1/tests/#first-test">בצעו את הבדיקה הראשונה.</a> קראו פסקה אחת ואת הערת השוליים שלה, והשוו את התוצאה.</li>
+<li><a href="../../he/1/core/">פעלו לפי הליבה,</a> ורק לפי הכללים של התפקיד שלכם. <a href="../../he/1/#roles">הכללים לפי תפקיד</a>.</li>
+<li><a href="#run-the-test-suite">הריצו את הבדיקות של התפקיד שלכם,</a> ו<a href="https://github.com/pagehtml/pagehtml/issues/new?title=Implementation%20report&amp;body=Program%20and%20public%20URL%0AVersion%20%2F%20roles%20%2F%20modules%0AShared%20and%20independent%20components%0ASuite%20revision%20%2F%20command%0APassed%2C%20failed%2C%20skipped%0AWhere%20the%20draft%20was%20unclear%0ASmall%20public%20example%20(no%20confidential%20documents)">ספרו לנו איך היה</a>.</li></ol>
+<h2 id="choose-a-role">בוחרים תפקיד</h2>
+<p>תוכנה לא צריכה לעשות הכול. בכל כלל של הליבה רשומים התפקידים שהוא מחייב, וב<a href="../../he/1/core/#appendix-a-rules-by-role">נספח A</a> רשומים הכללים של כל תפקיד.</p>
+<div class="wide" role="region" tabindex="0" aria-label="טבלה 1. מה רוצים לעשות / תפקיד / כללים / כמה עבודה"><table><thead><tr><th scope="col">מה רוצים לעשות</th><th scope="col">תפקיד</th><th scope="col">כללים</th><th scope="col">כמה עבודה</th></tr></thead><tbody><tr><td>לייצא מסמכים</td><td>כותב</td><td>51</td><td>מעט. לא צריך מפענח (parser), וצריך רק את האלמנטים שמשתמשים בהם</td></tr><tr><td>לחפש, להמיר, להקריא בקול</td><td>קורא</td><td>22</td><td>מעט עד בינוני. מפענח HTML וחלק מ־CSS</td></tr><tr><td>לשנות מסמך ולשמור אותו</td><td>עורך</td><td>20, ועוד הכללים של קורא ושל כותב, למה שהעורך קורא וכותב</td><td>בינוני. מה שהתוכנה לא מכירה צריך להישאר</td></tr><tr><td>להציג עמודים או להדפיס אותם</td><td>מעמד</td><td>97</td><td>הרבה. גופנים, שורות, טבלאות והערות שוליים</td></tr></tbody></table></div>
+<p>הכללים קיימים גם כנתונים, ב־<a href="../../1/core-rules.json">core-rules.json</a>: המזהה, התפקידים ודרגת החיוב של כל כלל.</p>
+<p><strong>התחילו מהליבה בלבד.</strong> היא מספיקה למכתבים, לדוחות ולרוב הספרים. טורים, מעקב אחר שינויים, משוואות וכדומה נמצאים ב<a href="../../he/1/core/#24-modules">שמונה מודולים</a>, ולכל אחד טקסט ובדיקות משלו. הוסיפו מודול כשהמסמכים שלכם צריכים אותו, בכל סדר שתרצו. תוכנה שלא תומכת במודול עדיין מציגה את הטקסט של קובץ שמשתמש בו.</p>
+<h2 id="a-writer">כותב</h2>
+<ol><li>כתבו מתוך התוכנה שלכם את התוכן שבעמוד <a href="../../he/start/">״PageHTML בחמש דקות״</a>. הוא תקין.</li><li>הכניסו את הטקסט שלכם. בתוך טקסט כתבו <code>&amp;</code> בצורה <code>&amp;amp;</code> ו־<code>&lt;</code> בצורה <code>&amp;lt;</code>, ובתוך מאפיין גם <code>&quot;</code> בצורה <code>&amp;quot;</code>.</li><li>קבעו את <code>lang</code> ואת <code>dir</code> לפי המסמך, ותנו לו כותרת.</li><li>הוסיפו את מה שיש במסמכים שלכם: כותרות, רשימות, תמונות ככתובות <code>data:</code>, טבלאות והערות שוליים. לכל אחד מהם בדקו את <a href="../../he/1/core/#4-elements-and-attributes">האלמנטים</a> ואת <a href="../../he/1/core/#53-properties">התכונות</a>. מה שלא רשום שם אסור.</li><li>אם הקובץ מיועד לאנשים אחרים, הכניסו לתוכו את הגופנים, לפי <a href="../../he/1/core/#8-fonts">הכללים של הגופנים</a>.</li><li>בדקו כל סוג של תוכן שאתם יוצרים: <code>npx @pagehtml/check --content file.html</code>.</li><li>הטמיעו מציג, והתוכן נעשה קובץ PageHTML ‏(<a href="../../he/1/core/#renderer-required">renderer-required</a>). ב־JavaScript עושים זאת עם <code>embed(content)</code> של <code>@pagehtml/renderer</code>, ומשורת הפקודה עם <code>npx @pagehtml/renderer file.html file.page.html</code>. בכל שפה אחרת הכניסו את הטקסט של <code>renderer-part.html</code>, שנמצא בחבילה הזאת, מיד לפני <code>&lt;/body&gt;</code>. הטקסט הזה זהה לכל המסמכים. בדרך הזאת התוכן צריך לשאת את הגופנים שלו, כ־WOFF או כ־TrueType: המציג הזה לא קורא WOFF2 בעצמו.</li><li>בדקו את הקובץ: <code>npx @pagehtml/check file.page.html</code>.</li></ol>
+<p>אם המסמכים שלכם כבר בפורמט ש־Pandoc קורא, ייתכן ש<a href="../../he/pandoc/">הכותב ל־Pandoc</a> הוא כל מה שאתם צריכים.</p>
+<h2 id="a-reader">קורא</h2>
+<ol><li><strong>פענחו את הקובץ בעזרת מפענח HTML אמיתי</strong> (<a href="../../he/1/core/#file-parse">file-parse</a>). ברוב השפות יש מפענח כזה. אל תקראו את הקובץ בעזרת ביטויים רגולריים, ואל תריצו שום סקריפט.</li><li><strong>מצאו את המהדורה</strong> ב־<code>meta</code> ‏(<a href="../../he/1/core/#edition-all">edition-all</a>). גם אם אתם לא מכירים את המהדורה, המשיכו לקרוא.</li><li><strong>השמיטו את חלק המציג</strong> (<a href="../../he/1/core/#renderer-skip">renderer-skip</a>), אם יש כזה והוא שלם (<a href="../../he/1/core/#renderer-damaged">renderer-damaged</a>).</li><li><strong>חשבו את <code>display</code></strong> של כל אלמנט (<a href="../../he/1/core/#css-cascade">css-cascade</a>). זו התכונה היחידה שקורא צריך לחשב: היא קובעת מה מוסתר, ואיפה פסקה מתחילה ונגמרת (<a href="../../he/1/core/#element-display">element-display</a>).</li><li><strong>אחדו את הרווחים</strong> (<a href="../../he/1/core/#space-collapse">space-collapse</a>), והתייחסו אל <code>br</code> כאל סוף שורה (<a href="../../he/1/core/#space-br">space-br</a>).</li><li><strong>הוציאו את ההערות מהטקסט</strong>, וכל אחת עם הקריאה שלה (<a href="../../he/1/core/#note-reader">note-reader</a>).</li><li><strong>מסרו את הקישורים</strong>, ופתחו רק כתובות מותרות (<a href="../../he/1/core/#link-open">link-open</a>).</li><li><strong>נתקלתם במשהו לא מוכר? המשיכו</strong> (<a href="../../he/1/core/#list-unknown">list-unknown</a>). הטקסט שבתוכו הוא עדיין טקסט.</li></ol>
+<h2 id="an-editor">עורך</h2>
+<p>התחילו מקורא ומכותב. אחר כך:</p>
+<ol><li>שמרו את מה שאתם לא מכירים, כפי שהיה (<a href="../../he/1/core/#save-unknown">save-unknown</a>). הכי קל לשנות את העץ שהתקבל מהפענוח, ולא ליצור את הקובץ מחדש.</li><li>אחרי שמירה, הקובץ הוא אותו מסמך, חוץ ממה ששונה (<a href="../../he/1/core/#save-same">save-same</a>). שמרו אותו עם מציג, זה שהיה בו או אחד משלכם. אם התוכנה שומרת בלי מציג, עליה להודיע שמה שנשמר הוא תוכן (<a href="../../he/1/core/#renderer-replace">renderer-replace</a>).</li><li>כשאי אפשר לשמור על משהו, אל תדרסו את הקובץ הקיים (<a href="../../he/1/core/#save-refuse">save-refuse</a>).</li><li>הקפידו על <a href="../../he/1/core/#45-the-lasting-name-of-a-paragraph">השמות הקבועים של הפסקאות</a>.</li></ol>
+<h2 id="a-paginator">מעמד</h2>
+<p>עשו קודם את הקורא. אחר כך התקדמו בסדר הזה, והריצו את הבדיקות של כל שלב לפני הבא אחריו:</p>
+<ol><li>העמוד והשוליים שלו, וטקסט בגופן אחד, עם שורות שמתמלאות מההתחלה (<a href="../../he/1/core/#6-from-text-to-lines">6.1 עד 6.3</a>).</li><li>כיוון וכתב, אם התוכנה שלכם קוראת עברית או ערבית (<a href="../../he/1/core/#64-direction-and-script">6.4</a>). קשה להוסיף את זה מאוחר יותר.</li><li>גובה השורה, והשוליים בין בלוקים (<a href="../../he/1/core/#65-the-size-of-a-line">6.5</a>, ‏<a href="../../he/1/core/#66-blocks">6.6</a>).</li><li>איפה עמוד נגמר (<a href="../../he/1/core/#72-where-a-page-ends">7.2</a>).</li><li>רשימות, תמונות, ותיבות שוליים עם מספרי עמודים.</li><li>טבלאות (<a href="../../he/1/core/#73-tables">7.3</a>), ואחריהן הערות שוליים (<a href="../../he/1/core/#74-footnotes">7.4</a>). שתי אלה הן רוב העבודה.</li></ol>
+<p>השתמשו בספרייה להרכבת צורות האותיות (shaping), כמו HarfBuzz, ובספרייה לסדר האותיות בטקסט דו־כיווני. העמודים שלכם לא צריכים להיות זהים לאלה של תוכנה אחרת (<a href="../../he/1/core/#claim-pages">claim-pages</a>).</p>
+<h2 id="run-the-test-suite">מריצים את ערכת הבדיקות</h2>
+<p>ב<a href="../../he/1/tests/">ערכה</a> יש תיקייה לכל כלל, עם קבצים ועם התוצאה הצפויה, כ־JSON. אין בה קוד, ולכן אפשר להשתמש בה מכל שפת תכנות.</p>
+<ol><li>עברו על <code>tests/core/*/test.json</code>. בכל קובץ יש רשימה, <code>tests</code>. מודול שאתם תומכים בו נמצא בתיקייה משלו, ליד התיקייה של הליבה, למשל <code>tests/layout/</code>.</li><li>קחו את הבדיקות שה־<code>kind</code> שלהן מתאים לתפקיד שלכם: <code>read</code> לקורא, <code>pages</code> למעמד, <code>save</code> לעורך. <code>check</code> מיועד לבודק.</li><li>תנו לתוכנה שלכם את <code>file</code>, והמירו את מה שהיא מחזירה ל<a href="../../he/1/tests/#what-a-reader-gives">צורה של הערכה</a>.</li><li>השוו ל־<code>right</code>. <a href="../../he/1/tests/#how-a-result-is-compared">השוואת התוצאות</a> היא לפי שלושה כללים פשוטים.</li></ol>
+<p>לכותב אין מה להריץ. בדקו את הקבצים שהוא יוצר. הקבצים שבערכה הם תוכן בלבד, כדי שיישארו קצרים, חוץ מאלה של בדיקות שכתוב בהן <code>whole</code>.</p>
+<p><a href="https://github.com/pagehtml/pagehtml/tree/main/example">הדוגמה ב־Go</a> עושה זאת ב־<code>suite_test.go</code>, בערך ב־80 שורות.</p>
+<h2 id="an-example">דוגמה</h2>
+<p><a href="https://github.com/pagehtml/pagehtml/tree/main/example">קורא וכותב ב־Go</a>, קצרים מספיק כדי לקרוא אותם בישיבה אחת. העתיקו כל מה שעוזר לכם.</p>
+<h2 id="say-what-your-program-does">אומרים מה התוכנה עושה</h2>
+<p>ציינו את המהדורה, את התפקידים ואת המודולים שנוספים על הליבה (<a href="../../he/1/core/#claim-roles">claim-roles</a>): ״PageHTML 1, קורא, ליבה״. לא צריך רשות, ולא משלמים דבר.</p>
+<p>אם הטקסט של הליבה לא הספיק במקום כלשהו, ספרו לנו: זו תקלה בטקסט.</p>
+</main>
+<footer><span>© Yechiel Ben David</span>
+<a href="../../he/status/">מצב המפרט</a>
+<a href="../../he/governance/">ניהול</a>
+<a href="../../he/licence/">רישיון</a>
+<a href="../../he/compare/">השוואה לפורמטים אחרים</a>
+<a href="../../he/check/">בדיקת קובץ</a>
+<a href="../../he/1/tests/">בדיקות תאימות</a>
+<a href="../../he/privacy/">פרטיות</a>
+<a href="https://github.com/pagehtml/pagehtml/issues">משוב</a>
+<a href="https://github.com/pagehtml/pagehtml">קוד המקור</a></footer>
+</body>
+</html>

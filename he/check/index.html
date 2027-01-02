@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; font-src 'self'; script-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>בדיקת קובץ PageHTML</title>
+<meta name="description" content="בדיקה של קובץ PageHTML לפי כללי הפורמט, בדפדפן שלכם. לכל שגיאה מצוינת השורה, עם קישור לכלל. הקובץ לא נשלח לשום מקום.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PageHTML">
+<meta property="og:title" content="בדיקת קובץ PageHTML">
+<meta property="og:description" content="בדיקה של קובץ PageHTML לפי כללי הפורמט, בדפדפן שלכם. לכל שגיאה מצוינת השורה, עם קישור לכלל. הקובץ לא נשלח לשום מקום.">
+<meta property="og:url" content="https://pagehtml.org/he/check/">
+<meta property="og:image" content="https://pagehtml.org/share.png">
+<meta property="og:image:alt" content="The sign of PageHTML: one page ends and the next begins">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pagehtml.org/he/check/">
+<link rel="alternate" hreflang="en" href="https://pagehtml.org/check/"><link rel="alternate" hreflang="he" href="https://pagehtml.org/he/check/">
+<script defer src="../../site.js"></script>
+<link rel="icon" href="../../sign.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+<header dir="ltr"><a class="name" href="../../he/"><picture><source srcset="../../sign-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../sign.svg" width="34" height="34" alt=""></picture>PageHTML</a>
+<nav aria-label="ניווט ראשי"><a dir="rtl" href="../../he/examples/">דוגמאות</a><a dir="rtl" href="../../he/try/">המרת Word</a><a dir="rtl" href="../../he/libraries/">בניית יישום</a><a dir="rtl" href="../../he/1/">מפרט</a><a dir="rtl" href="../../he/implementations/">תוכנות</a></nav>
+<details class="lang"><summary aria-label="בחירת שפה (he)"><span>he</span></summary><ul><li><a href="../../check/" hreflang="en" title="English">en</a></li></ul></details>
+<details class="menu"><summary>תפריט</summary><nav><a dir="rtl" href="../../he/examples/">דוגמאות</a><a dir="rtl" href="../../he/try/">המרת Word</a><a dir="rtl" href="../../he/libraries/">בניית יישום</a><a dir="rtl" href="../../he/1/">מפרט</a><a dir="rtl" href="../../he/implementations/">תוכנות</a><a href="../../he/check/">בדיקת קובץ</a></nav></details></header>
+<main id="main">
+<p class="eyebrow">כלים למפתחים</p>
+<h1>בדיקת קובץ PageHTML</h1>
+<p class="lead">מוצאים שגיאה, עוברים אל הכלל ובודקים שוב. כל הבדיקות רצות בדפדפן הזה, והקובץ לא נשלח לשום מקום.</p>
+<div id="drop">
+  <p><label class="main" for="file">בחירת קובץ</label> <input id="file" type="file" accept=".html,.htm,text/html"> או גוררים קובץ לכאן</p>
+  <p><label><input id="sealed" type="checkbox"> לדרוש שהגופנים שבקובץ יכסו את כל הטקסט, לקראת שיתוף</label></p>
+  <p>הבודק מקבל קובץ PageHTML, או את התוכן שלו לפני שמוטמע בו מציג PageHTML, ואומר מה מהשניים קיבל.</p>
+  <div class="do"><button id="good" type="button">ניסיון עם דוגמה תקינה</button><button id="bad" type="button">ניסיון עם דוגמה שגויה</button></div>
+</div>
+<div id="said" role="status" aria-live="polite"></div>
+<h2>בדיקה במחשב שלכם, מהמסוף</h2>
+<p>הריצו את הבודק ב־Node.js כדי לבדוק גם את הגופנים המוטמעים, כולל WOFF2. החליפו את שם הקובץ בשם הקובץ שלכם.</p>
+<pre tabindex="0" dir="ltr"><code>npx @pagehtml/check --sealed letter.page.html</code></pre>
+<p><a href="../../he/start/">יצירת קובץ ראשון</a> · <a href="../../he/try/">יצירת קובץ מהתוכן שלכם</a> · <a href="../../he/1/tests/">בדיקת מימוש</a></p>
+<noscript>הפעילו JavaScript כדי להשתמש בבודק שבדפדפן, או השתמשו בפקודה שלמעלה.</noscript>
+<script type="module" src="../../check.js"></script>
+
+</main>
+<footer><span>© Yechiel Ben David</span>
+<a href="../../he/status/">מצב המפרט</a>
+<a href="../../he/governance/">ניהול</a>
+<a href="../../he/licence/">רישיון</a>
+<a href="../../he/compare/">השוואה לפורמטים אחרים</a>
+<a href="../../he/check/">בדיקת קובץ</a>
+<a href="../../he/1/tests/">בדיקות תאימות</a>
+<a href="../../he/privacy/">פרטיות</a>
+<a href="https://github.com/pagehtml/pagehtml/issues">משוב</a>
+<a href="https://github.com/pagehtml/pagehtml">קוד המקור</a></footer>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; font-src 'self'; script-src 'self'; connect-src https://storage.bdtech.app/_count">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PageHTML בחמש דקות</title>
+<meta name="description" content="כתיבת התוכן של קובץ PageHTML לפי דוגמת HTML אחת, והפיכתו לקובץ שמציג את העמודים שלו: גודל עמוד, מספרי עמודים, הערת שוליים וגופנים.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PageHTML">
+<meta property="og:title" content="PageHTML בחמש דקות">
+<meta property="og:description" content="כתיבת התוכן של קובץ PageHTML לפי דוגמת HTML אחת, והפיכתו לקובץ שמציג את העמודים שלו: גודל עמוד, מספרי עמודים, הערת שוליים וגופנים.">
+<meta property="og:url" content="https://pagehtml.org/he/start/">
+<meta property="og:image" content="https://pagehtml.org/share.png">
+<meta property="og:image:alt" content="The sign of PageHTML: one page ends and the next begins">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pagehtml.org/he/start/">
+<link rel="alternate" hreflang="en" href="https://pagehtml.org/start/"><link rel="alternate" hreflang="he" href="https://pagehtml.org/he/start/">
+<script defer src="../../site.js" data-count="https://storage.bdtech.app/_count"></script>
+<link rel="icon" href="../../sign.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+<header dir="ltr"><a class="name" href="../../he/"><picture><source srcset="../../sign-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../sign.svg" width="34" height="34" alt=""></picture>PageHTML</a>
+<nav aria-label="ניווט ראשי"><a dir="rtl" href="../../he/examples/">דוגמאות</a><a dir="rtl" href="../../he/try/">המרת Word</a><a dir="rtl" href="../../he/libraries/">בניית יישום</a><a dir="rtl" href="../../he/1/">מפרט</a><a dir="rtl" href="../../he/implementations/">תוכנות</a></nav>
+<details class="lang"><summary aria-label="בחירת שפה (he)"><span>he</span></summary><ul><li><a href="../../start/" hreflang="en" title="English">en</a></li></ul></details>
+<details class="menu"><summary>תפריט</summary><nav><a dir="rtl" href="../../he/examples/">דוגמאות</a><a dir="rtl" href="../../he/try/">המרת Word</a><a dir="rtl" href="../../he/libraries/">בניית יישום</a><a dir="rtl" href="../../he/1/">מפרט</a><a dir="rtl" href="../../he/implementations/">תוכנות</a><a href="../../he/check/">בדיקת קובץ</a></nav></details></header>
+<main id="main">
+<h1 id="pagehtml-in-five-minutes">PageHTML בחמש דקות</h1>
+<p>מסמך PageHTML הוא מסמך עם עמודים, בקובץ HTML אחד. מי שיודע לכתוב HTML כבר יודע לכתוב אותו. כותבים את תוכן המסמך, ופקודה אחת מטמיעה בו את מציג PageHTML, התוכנה שמציגה את העמודים שלו. העמוד הזה מספיק כדי ליצור קובץ תקין. כל הכללים נמצאים ב<a href="../../he/1/core/">ליבה</a> וב<a href="../../he/1/core/#24-modules">מודולים שלה</a>.</p>
+<div class="tiles two">
+<div><h2>התוכן</h2><p>מסמך אחד ב־HTML וב־CSS, בלי מציג PageHTML. הדפדפן מציג אותו כדף אחד ארוך.</p><a href="../../start/first.html" download>הורדת first.html</a></div>
+<div><h2>קובץ PageHTML</h2><p>אותו תוכן, ומוטמעים בו מציג PageHTML וגופן. פתחו אותו בלי רשת ותראו עמוד בגודל A5, עם מספר עמוד והערת שוליים.</p><a href="../../start/first.page.html" download>הורדת first.page.html</a></div></div>
+<p><a href="../../he/try/">עמוד המרת Word</a> יוצר את הקובץ השני מהראשון בלי פקודה. <a href="../../he/check/">הבודק</a> אומר איזה מהשניים הוא קיבל.</p><h2 id="write-the-content">כותבים את התוכן</h2>
+<p>העתיקו את הקוד הזה, שנו את הטקסט ושמרו בשם <code>first.html</code>.</p>
+<pre tabindex="0" dir="ltr"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;pagehtml&quot; content=&quot;1&quot;&gt;
+  &lt;title&gt;A first document&lt;/title&gt;
+  &lt;style&gt;
+    html { line-height: 1.4; font-kerning: none; }
+    body { margin: 0; }
+    img { max-width: 100%; }
+    @page { size: A5; margin: 18mm; @bottom-center { content: counter(page); } }
+    h1 { break-after: avoid; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1 id=&quot;start&quot;&gt;A first document&lt;/h1&gt;
+  &lt;p&gt;Text with a note.&lt;a href=&quot;#n1&quot; role=&quot;doc-noteref&quot;&gt;&lt;sup&gt;1&lt;/sup&gt;&lt;/a&gt;&lt;/p&gt;
+  &lt;aside role=&quot;doc-footnote&quot; id=&quot;n1&quot;&gt;&lt;p&gt;&lt;sup&gt;1&lt;/sup&gt; The note, at the bottom of its page.&lt;/p&gt;&lt;/aside&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p>זהו <strong>תוכן PageHTML</strong>. הדפדפן מציג אותו כדף אחד ארוך, וההערה מופיעה אחרי הפסקה שלה.</p>
+<h2 id="make-it-a-file">הופכים אותו לקובץ</h2>
+<pre tabindex="0" dir="ltr"><code>npx @pagehtml/renderer first.html first.page.html</code></pre>
+<p><code>first.page.html</code> הוא <strong>קובץ PageHTML</strong>: אותו תוכן, שמוטמע בו מציג PageHTML. בליבה תוכנה כזו נקראת בשם הכללי ״מציג״ (renderer). בתוכן לא כתוב שם של גופן, ולכן הפקודה הטמיעה גם גופן, Noto Serif. פתחו את הקובץ בדפדפן. העמוד הוא בגודל A5, ההערה נמצאת בתחתית העמוד שלה, ולעמוד יש מספר. הקובץ לא צריך רשת או תוכנה אחרת, ולכן אפשר לשלוח אותו כמו שהוא.</p>
+<h2 id="the-parts-of-a-document">חלקי המסמך</h2>
+<div class="wide" role="region" tabindex="0" aria-label="טבלה 1. מה רוצים / מה כותבים"><table><thead><tr><th scope="col">מה רוצים</th><th scope="col">מה כותבים</th></tr></thead><tbody><tr><td>גודל העמוד והשוליים שלו</td><td><code>@page { size: A4; margin: 20mm; }</code></td></tr><tr><td>מספר עמוד בתחתית העמוד</td><td><code>@bottom-center { content: counter(page); }</code> בתוך <code>@page</code></td></tr><tr><td>פרק שמתחיל בעמוד חדש</td><td><code>h1 { break-before: page; }</code></td></tr><tr><td>כותרת שנשארת עם הטקסט שאחריה</td><td><code>h2 { break-after: avoid; }</code></td></tr><tr><td>מסמך מימין לשמאל</td><td><code>&lt;html lang=&quot;he&quot; dir=&quot;rtl&quot;&gt;</code></td></tr><tr><td>תמונה</td><td><code>&lt;img src=&quot;data:image/png;base64,…&quot; alt=&quot;What it shows&quot;&gt;</code></td></tr></tbody></table></div>
+<p>הערת שוליים היא <code>aside</code> עם <code>role=&quot;doc-footnote&quot;</code> ועם <code>id</code>, מיד אחרי הפסקה שקוראת לה. הקריאה להערה היא קישור אליה, עם <code>role=&quot;doc-noteref&quot;</code>.</p>
+<p>הפניה לעמוד היא קישור עם עוד תכונה אחת. תוכנות שלא מחשבות עמודים מציגות את המספר שכתוב בקישור:</p>
+<pre tabindex="0" dir="ltr"><code>&lt;p&gt;See page &lt;a href=&quot;#there&quot; style=&quot;content: target-counter(attr(href url), page)&quot;&gt;12&lt;/a&gt;.&lt;/p&gt;
+&lt;h2 id=&quot;there&quot;&gt;There&lt;/h2&gt;</code></pre>
+<h2 id="four-differences-from-a-web-page">ארבעה הבדלים מדף אינטרנט</h2>
+<ol><li><strong>הכול נמצא בתוך הקובץ.</strong> הגופנים והתמונות הם כתובות <code>data:</code>. אין קישורים לגיליונות סגנונות, לגופנים או לתמונות שבשרת.</li><li><strong>אין סקריפט</strong> בתוכן. הסקריפט היחיד בקובץ הוא המציג.</li><li><strong>הרשימה סגורה.</strong> מותר להשתמש רק באלמנטים, בתכונות ובערכים שמופיעים ב<a href="../../he/1/core/#5-styles">ליבה</a> ובמודולים. לדוגמה, <code>display: flex</code> לא נמצא ברשימה.</li><li><strong>גובה השורה תמיד כתוב.</strong> <code>line-height: normal</code> שונה מדפדפן לדפדפן, ולכן הקובץ צריך לתת מספר.</li></ol>
+<h2 id="before-you-send-it-to-others">לפני ששולחים לאחרים</h2>
+<p>לפני שמטמיעים את המציג, הכניסו לתוכן גופנים שמכסים את הטקסט. כדי שהשורות והעמודים יתחלקו באותם מקומות, דרושים גם אותו מנוע עימוד ואותה גרסה שלו. הטמיעו גופן רק אם הרישיון שלו, וגם קובץ הגופן עצמו, מתירים זאת.</p>
+<pre tabindex="0" dir="ltr"><code>@font-face { font-family: Body; src: url(data:font/woff;base64,…) format(&quot;woff&quot;); }
+html { font-family: Body, serif; }</code></pre>
+<p>אחר כך בדקו את הקובץ. הבודק מציין איזה כלל הופר ובאיזו שורה.</p><p class="do"><a class="main" href="../../he/check/">בדיקת קובץ</a><a href="../../he/libraries/">בניית יישום</a></p>
+</main>
+<footer><span>© Yechiel Ben David</span>
+<a href="../../he/status/">מצב המפרט</a>
+<a href="../../he/governance/">ניהול</a>
+<a href="../../he/licence/">רישיון</a>
+<a href="../../he/compare/">השוואה לפורמטים אחרים</a>
+<a href="../../he/check/">בדיקת קובץ</a>
+<a href="../../he/1/tests/">בדיקות תאימות</a>
+<a href="../../he/privacy/">פרטיות</a>
+<a href="https://github.com/pagehtml/pagehtml/issues">משוב</a>
+<a href="https://github.com/pagehtml/pagehtml">קוד המקור</a></footer>
+</body>
+</html>
